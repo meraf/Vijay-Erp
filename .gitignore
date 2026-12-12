@@ -1,0 +1,8 @@
+node_modules/
+.next/
+.env*
+!.env.example
+assets/fonts/
+src/generated/
+src/i18n/generated/
+.data/
