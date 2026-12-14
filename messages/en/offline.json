@@ -1,0 +1,45 @@
+{
+  "connection": {
+    "online": "Connected",
+    "server_unreachable": "Server not reachable",
+    "offline": "No network",
+    "lastSuccess": "Last connected {time}",
+    "never": "Not connected yet"
+  },
+  "saveState": {
+    "device": "Saved on device",
+    "server": "Saved on plant server",
+    "head_office": "Synced to head office",
+    "attention": "Needs attention"
+  },
+  "headOffice": {
+    "not_configured": "Head office sync is not set up",
+    "synced": "Up to date with head office",
+    "pending": "Waiting to sync to head office",
+    "error": "Head office sync has a problem",
+    "unreachable": "Head office not reachable"
+  },
+  "pendingNumber": "Pending number",
+  "errors": {
+    "network_error": "The server could not be reached.",
+    "timeout": "The server did not answer in time.",
+    "server_error": "The server had an error.",
+    "unexpected_response": "The server sent an unexpected answer.",
+    "auth_required": "Sign in again to continue.",
+    "forbidden": "You do not have permission to do this.",
+    "not_found": "The record was not found.",
+    "conflict": "This record was changed by someone else. Check it and send again.",
+    "validation_failed": "Some of the information is not valid.",
+    "rejected": "The server did not accept this.",
+    "payload_too_large": "This is too large to send.",
+    "blob_too_large": "The file is too large.",
+    "blob_missing": "An attached file is missing. Add it again.",
+    "checksum_mismatch": "The file was damaged on the way. It will be sent again.",
+    "storage_full": "The device storage is full. Free some space.",
+    "mutation_in_progress": "This request is still being processed.",
+    "busy": "This is being sent now. Wait a moment.",
+    "invalid_route": "The sending address is not valid.",
+    "database_unreachable": "The database is not reachable.",
+    "image_unreadable": "The picture could not be read."
+  }
+}

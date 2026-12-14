@@ -1,0 +1,45 @@
+{
+  "connection": {
+    "online": "ተገናኝቷል",
+    "server_unreachable": "ሰርቨሩ አይገኝም",
+    "offline": "ኔትወርክ የለም",
+    "lastSuccess": "ለመጨረሻ ጊዜ የተገናኘው፦ {time}",
+    "never": "እስካሁን አልተገናኘም"
+  },
+  "saveState": {
+    "device": "በመሣሪያው ላይ ተቀምጧል",
+    "server": "በፋብሪካው ሰርቨር ላይ ተቀምጧል",
+    "head_office": "ከዋናው መሥሪያ ቤት ጋር ተመሳስሏል",
+    "attention": "ትኩረት ያስፈልገዋል"
+  },
+  "headOffice": {
+    "not_configured": "ከዋናው መሥሪያ ቤት ጋር ማመሳሰል አልተዘጋጀም",
+    "synced": "የዋናው መሥሪያ ቤት መረጃ ወቅታዊ ነው",
+    "pending": "ወደ ዋናው መሥሪያ ቤት ለመላክ በመጠባበቅ ላይ",
+    "error": "ከዋናው መሥሪያ ቤት ጋር ማመሳሰል ላይ ችግር አለ",
+    "unreachable": "ዋናው መሥሪያ ቤት አይገኝም"
+  },
+  "pendingNumber": "ቁጥር በመጠባበቅ ላይ",
+  "errors": {
+    "network_error": "ሰርቨሩን ማግኘት አልተቻለም።",
+    "timeout": "ሰርቨሩ በጊዜ ምላሽ አልሰጠም።",
+    "server_error": "ሰርቨሩ ላይ ስህተት ተፈጥሯል።",
+    "unexpected_response": "ከሰርቨሩ ያልተጠበቀ ምላሽ መጥቷል።",
+    "auth_required": "ለመቀጠል እንደገና ይግቡ።",
+    "forbidden": "ይህን ለማድረግ ፈቃድ የለዎትም።",
+    "not_found": "መዝገቡ አልተገኘም።",
+    "conflict": "ይህ መዝገብ በሌላ ሰው ተቀይሯል። አረጋግጠው እንደገና ይላኩ።",
+    "validation_failed": "አንዳንድ መረጃዎች ትክክል አይደሉም።",
+    "rejected": "ሰርቨሩ ይህን አልተቀበለውም።",
+    "payload_too_large": "ይህ ለመላክ በጣም ትልቅ ነው።",
+    "blob_too_large": "ፋይሉ በጣም ትልቅ ነው።",
+    "blob_missing": "የተያያዘ ፋይል አልተገኘም። እንደገና ያያይዙት።",
+    "checksum_mismatch": "ፋይሉ በመላክ ላይ ሳለ ተበላሽቷል። እንደገና ይላካል።",
+    "storage_full": "የመሣሪያው ማከማቻ ሞልቷል። ቦታ ያስለቅቁ።",
+    "mutation_in_progress": "ይህ ጥያቄ አሁንም በሂደት ላይ ነው።",
+    "busy": "ይህ አሁን እየተላከ ነው። ትንሽ ይጠብቁ።",
+    "invalid_route": "የመላኪያ አድራሻው ትክክል አይደለም።",
+    "database_unreachable": "የመረጃ ቋቱ አይገኝም።",
+    "image_unreadable": "ምስሉን ማንበብ አልተቻለም።"
+  }
+}

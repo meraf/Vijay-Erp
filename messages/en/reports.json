@@ -1,0 +1,15 @@
+{
+  "meta": {
+    "sheet": "Report information",
+    "data": "Data",
+    "report": "Report",
+    "generatedAt": "Generated at",
+    "rows": "Rows",
+    "filters": "Filters",
+    "none": "None"
+  },
+  "total": "Total",
+  "yes": "Yes",
+  "no": "No",
+  "truncated": "Only the first {count} rows are shown. Export to Excel for the full list."
+}

@@ -1,0 +1,49 @@
+{
+  "page": "Page {page} of {total}",
+  "generatedAt": "Generated {time}",
+  "documentNumber": "No. {number}",
+  "copy": {
+    "driver": "DRIVER COPY",
+    "office": "OFFICE COPY"
+  },
+  "watermark": {
+    "reprint": "REPRINT",
+    "duplicate": "DUPLICATE"
+  },
+  "noData": "No data",
+  "nameLine": "Name: {name}",
+  "signature": "Signature",
+  "date": "Date",
+  "selftest": {
+    "title": "PDF self-test",
+    "intro": "Checks that text, tables, pictures and codes print correctly on this server.",
+    "company": "Self-test company",
+    "address": "Test address line",
+    "taxLabel": "Tax number",
+    "scriptsHeading": "Scripts",
+    "english": "English",
+    "hindi": "Hindi",
+    "amharic": "Amharic",
+    "oromo": "Oromiffa",
+    "numbers": "Numbers",
+    "mixed": "Mixed line",
+    "longHeading": "Long text",
+    "longText": "Trucks are weighed on arrival and on departure. The operator compares the photographs, the plate number and the scale reading, and confirms the record only when all three agree. A batch is released for dispatch after its quality results have been approved.",
+    "statusHeading": "Status marks",
+    "pass": "Pass",
+    "fail": "Fail",
+    "hold": "Hold",
+    "tableHeading": "Table across pages",
+    "number": "No.",
+    "item": "Item",
+    "quantity": "Quantity (kg)",
+    "status": "Status",
+    "itemName": "Reinforcing bar {size} mm",
+    "photosHeading": "Embedded pictures",
+    "photoCaption": "Test picture {number}",
+    "qrHeading": "QR code and signatures",
+    "qrCaption": "Opens this system",
+    "operator": "Operator",
+    "supervisor": "Supervisor"
+  }
+}

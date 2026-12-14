@@ -19,3 +19,6 @@ export function canonicalJson(value: unknown): string {
     .sort(([a], [b]) => (a < b ? -1 : 1));
   return `{${entries.map(([k, v]) => `${JSON.stringify(k)}:${canonicalJson(v)}`).join(',')}}`;
 }
+
+/** Links a record to the one before it: changing either changes the hash. */
+export const hashChain = (prevHash: string, payload: unknown) => sha256Hex(canonicalJson([prevHash, payload]));

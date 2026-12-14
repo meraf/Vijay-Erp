@@ -1,0 +1,45 @@
+{
+  "connection": {
+    "online": "Wal qunnameera",
+    "server_unreachable": "Sarvariin hin argamu",
+    "offline": "Neetworkiin hin jiru",
+    "lastSuccess": "Yeroo dhumaaf kan wal qunname: {time}",
+    "never": "Hanga ammaatti wal hin qunnamne"
+  },
+  "saveState": {
+    "device": "Meeshaa irratti olkaa'ameera",
+    "server": "Sarvarii warshaa irratti olkaa'ameera",
+    "head_office": "Waajjira muummee waliin wal simateera",
+    "attention": "Xiyyeeffannoo barbaada"
+  },
+  "headOffice": {
+    "not_configured": "Wal simsiisni waajjira muummee hin qophoofne",
+    "synced": "Waajjirri muummee odeeffannoo haaraa qaba",
+    "pending": "Gara waajjira muummeetti erguuf eeggachaa jira",
+    "error": "Wal simsiisa waajjira muummee irratti rakkoon jira",
+    "unreachable": "Waajjirri muummee hin argamu"
+  },
+  "pendingNumber": "Lakkoofsi eegamaa jira",
+  "errors": {
+    "network_error": "Sarvarii qunnamuun hin danda'amne.",
+    "timeout": "Sarvariin yeroon deebii hin kennine.",
+    "server_error": "Sarvarii irratti dogoggorri uumameera.",
+    "unexpected_response": "Sarvarii irraa deebiin hin eegamne dhufeera.",
+    "auth_required": "Itti fufuuf irra deebiin seenaa.",
+    "forbidden": "Kana gochuuf hayyama hin qabdan.",
+    "not_found": "Galmeen hin argamne.",
+    "conflict": "Galmeen kun nama biraatiin jijjiirameera. Ilaalaa irra deebiin ergaa.",
+    "validation_failed": "Odeeffannoon tokko tokko sirrii miti.",
+    "rejected": "Sarvariin kana hin fudhanne.",
+    "payload_too_large": "Kun erguuf baay'ee guddaa dha.",
+    "blob_too_large": "Faayiliin baay'ee guddaa dha.",
+    "blob_missing": "Faayiliin maxxanfame hin argamne. Irra deebiin itti dabalaa.",
+    "checksum_mismatch": "Faayiliin osoo ergamuu miidhameera. Irra deebiin ni ergama.",
+    "storage_full": "Kuusaan meeshaa guuteera. Bakka gadi lakkisaa.",
+    "mutation_in_progress": "Gaaffiin kun ammallee adeemsa irra jira.",
+    "busy": "Kun amma ergamaa jira. Xiqqoo eegaa.",
+    "invalid_route": "Teessoon ergaa sirrii miti.",
+    "database_unreachable": "Kuusaan deetaa hin argamu.",
+    "image_unreadable": "Suuraa dubbisuun hin danda'amne."
+  }
+}

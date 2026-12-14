@@ -1,0 +1,49 @@
+{
+  "page": "Fuula {page} / {total}",
+  "generatedAt": "Kan qophaa'e: {time}",
+  "documentNumber": "Lakk. {number}",
+  "copy": {
+    "driver": "GARAGALCHA KONKOLAACHISAA",
+    "office": "GARAGALCHA WAAJJIRAA"
+  },
+  "watermark": {
+    "reprint": "IRRA DEEBIIN MAXXANFAME",
+    "duplicate": "GARAGALCHA LAMMAFFAA"
+  },
+  "noData": "Odeeffannoon hin jiru",
+  "nameLine": "Maqaa: {name}",
+  "signature": "Mallattoo",
+  "date": "Guyyaa",
+  "selftest": {
+    "title": "Qorannoo ofii PDF",
+    "intro": "Barreeffamni, gabateen, suuraan fi koodiin sarvarii kana irratti sirriitti maxxanfamuu isaanii mirkaneessa.",
+    "company": "Dhaabbata qorannoo ofii",
+    "address": "Teessoo qorannoo",
+    "taxLabel": "Lakkoofsa gibiraa",
+    "scriptsHeading": "Qubeewwan",
+    "english": "Afaan Ingilizii",
+    "hindi": "Afaan Hindii",
+    "amharic": "Afaan Amaaraa",
+    "oromo": "Afaan Oromoo",
+    "numbers": "Lakkoofsota",
+    "mixed": "Sarara walmakaa",
+    "longHeading": "Barreeffama dheeraa",
+    "longText": "Konkolaataawwan fe'umsaa yeroo seenanii fi ba'an ni madaalamu. Hojjetaan suuraawwan, lakkoofsa gabatee fi dubbisa madaalii wal bira qabee ilaala; sadanuu yeroo walsiman qofa galmee mirkaneessa. Tuunni tokko erga bu'aan qulqullina isaa raggaasifamee booda qofa ergaaf gadhiifama.",
+    "statusHeading": "Mallattoolee haalaa",
+    "pass": "Darbeera",
+    "fail": "Kufeera",
+    "hold": "Qabameera",
+    "tableHeading": "Gabatee fuulota hedduu",
+    "number": "Lakk.",
+    "item": "Meeshaa",
+    "quantity": "Hamma (kg)",
+    "status": "Haala",
+    "itemName": "Sibiila ijaarsaa {size} mm",
+    "photosHeading": "Suuraawwan galfaman",
+    "photoCaption": "Suuraa qorannoo {number}",
+    "qrHeading": "Koodii QR fi mallattoolee",
+    "qrCaption": "Sirna kana bana",
+    "operator": "Hojjetaa",
+    "supervisor": "To'ataa"
+  }
+}

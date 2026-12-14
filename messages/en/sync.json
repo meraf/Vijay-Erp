@@ -1,0 +1,38 @@
+{
+  "title": "Outbox on this device",
+  "description": "Records and files that have not reached the plant server yet.",
+  "status": {
+    "held": "Not attached yet",
+    "pending": "Waiting",
+    "sending": "Sending",
+    "failed": "Needs attention"
+  },
+  "summary": {
+    "pending": "{count, plural, =0 {Nothing waiting} one {# item waiting} other {# items waiting}}",
+    "failed": "{count, plural, =0 {No problems} one {# item needs attention} other {# items need attention}}"
+  },
+  "actions": {
+    "retry": "Retry",
+    "retryAll": "Retry all",
+    "edit": "Edit and resend",
+    "discard": "Discard",
+    "export": "Export for support",
+    "clearCache": "Clear cache",
+    "signInAgain": "Sign in again",
+    "cancel": "Cancel"
+  },
+  "confirm": {
+    "discardTitle": "Discard this item?",
+    "discardBody": "It has not reached the plant server. It and its files will be removed from this device for good.",
+    "logoutTitle": "Sign out with unsent work?",
+    "logoutBody": "{count, plural, one {# item has not been sent. It stays on this device and is sent after you sign in again.} other {# items have not been sent. They stay on this device and are sent after you sign in again.}}",
+    "clearCacheTitle": "Clear downloaded data?",
+    "clearCacheBody": "Downloaded reference lists will be removed. Unsent records and files are kept."
+  },
+  "paused": "Sending is paused until you sign in again. Your work is safe on this device.",
+  "empty": "Everything has been sent.",
+  "storageUsage": "Storage used: {used} of {total}",
+  "attempts": "{count, plural, one {# attempt} other {# attempts}}",
+  "uploadProgress": "{percent}% uploaded",
+  "otherUser": "{count, plural, one {# item belongs to another user and is sent when that user signs in.} other {# items belong to other users and are sent when they sign in.}}"
+}

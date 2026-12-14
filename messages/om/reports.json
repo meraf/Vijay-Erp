@@ -1,0 +1,15 @@
+{
+  "meta": {
+    "sheet": "Odeeffannoo gabaasaa",
+    "data": "Deetaa",
+    "report": "Gabaasa",
+    "generatedAt": "Yeroo itti qophaa'e",
+    "rows": "Sararoota",
+    "filters": "Calaltoota",
+    "none": "Homaa"
+  },
+  "total": "Waliigala",
+  "yes": "Eeyyee",
+  "no": "Lakki",
+  "truncated": "Sararoonni jalqabaa {count} qofti agarsiifamaniiru. Tarree guutuu argachuuf gara Excel ergaa."
+}

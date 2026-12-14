@@ -1,2 +1,13 @@
 # Translations to check with a native speaker
 - Unit names (migration 0300): om "Cittuu" (piece), "Hidhaa" (bundle); am "ቁራጭ" (piece), "እስር" (bundle). Trade usage may differ.
+- Chapter 4, all `om` strings in `offline.json` and `sync.json`: written without native review; check wording and verb forms.
+- `offline.headOffice.synced`: am "የዋናው መሥሪያ ቤት መረጃ ወቅታዊ ነው", om "Waajjirri muummee odeeffannoo haaraa qaba" (the sense is "nothing left to send").
+- `sync.title` (Outbox): am "የመላኪያ ሳጥን", om "Saanduqa ergaa": no settled term.
+- `sync.actions.clearCache`: am "መሸጎጫውን አጽዳ", om "Kuusaa yeroo qulqulleessi": technical term.
+- `sync.actions.*` am: buttons use the masculine imperative while sentences use the polite form; confirm that is wanted.
+- `sync.actions.cancel`: om "Dhiisi".
+- Chapter 5, all `om` strings in `pdf.json` and `reports.json`: written without native review.
+- `pdf.copy.*`: hi "ड्राइवर प्रति" / "कार्यालय प्रति", am "የአሽከርካሪ ቅጂ" / "የቢሮ ቅጂ". Printed on every two-copy document, so check first.
+- `pdf.watermark.duplicate`: hi "दूसरी प्रति", am "ተጨማሪ ቅጂ", om "GARAGALCHA LAMMAFFAA".
+- `pdf.watermark.reprint`: am "በድጋሚ የታተመ", om "IRRA DEEBIIN MAXXANFAME".
+- `pdf.selftest.hold`: hi "रोका गया", am "ታግዷል", om "Qabameera": Chapter 8 must reuse the agreed QC term.

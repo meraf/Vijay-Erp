@@ -1,0 +1,49 @@
+{
+  "page": "ገጽ {page} ከ {total}",
+  "generatedAt": "የተዘጋጀበት፦ {time}",
+  "documentNumber": "ቁጥር {number}",
+  "copy": {
+    "driver": "የአሽከርካሪ ቅጂ",
+    "office": "የቢሮ ቅጂ"
+  },
+  "watermark": {
+    "reprint": "በድጋሚ የታተመ",
+    "duplicate": "ተጨማሪ ቅጂ"
+  },
+  "noData": "ምንም መረጃ የለም",
+  "nameLine": "ስም፦ {name}",
+  "signature": "ፊርማ",
+  "date": "ቀን",
+  "selftest": {
+    "title": "የፒዲኤፍ ራስ-ሙከራ",
+    "intro": "ጽሑፍ፣ ሠንጠረዥ፣ ምስልና ኮድ በዚህ ሰርቨር ላይ በትክክል መታተማቸውን ያረጋግጣል።",
+    "company": "የራስ-ሙከራ ድርጅት",
+    "address": "የሙከራ አድራሻ",
+    "taxLabel": "የግብር ከፋይ ቁጥር",
+    "scriptsHeading": "የጽሕፈት ሥርዓቶች",
+    "english": "እንግሊዝኛ",
+    "hindi": "ሂንዲ",
+    "amharic": "አማርኛ",
+    "oromo": "ኦሮምኛ",
+    "numbers": "ቁጥሮች",
+    "mixed": "የተቀላቀለ መስመር",
+    "longHeading": "ረጅም ጽሑፍ",
+    "longText": "የጭነት መኪኖች ሲገቡም ሲወጡም ይመዘናሉ። ኦፕሬተሩ ፎቶግራፎቹን፣ የሰሌዳ ቁጥሩንና የሚዛኑን ንባብ ያነጻጽራል፤ ሦስቱም ሲስማሙ ብቻ መዝገቡን ያረጋግጣል። የአንድ ምድብ የጥራት ውጤት ከጸደቀ በኋላ ብቻ ለጭነት ይለቀቃል።",
+    "statusHeading": "የሁኔታ ምልክቶች",
+    "pass": "አልፏል",
+    "fail": "አላለፈም",
+    "hold": "ታግዷል",
+    "tableHeading": "በገጾች የሚቀጥል ሠንጠረዥ",
+    "number": "ተ.ቁ",
+    "item": "ዕቃ",
+    "quantity": "መጠን (kg)",
+    "status": "ሁኔታ",
+    "itemName": "የአርማታ ብረት {size} mm",
+    "photosHeading": "የተካተቱ ምስሎች",
+    "photoCaption": "የሙከራ ምስል {number}",
+    "qrHeading": "የQR ኮድና ፊርማዎች",
+    "qrCaption": "ይህን ሥርዓት ይከፍታል",
+    "operator": "ኦፕሬተር",
+    "supervisor": "ተቆጣጣሪ"
+  }
+}

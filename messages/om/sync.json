@@ -1,0 +1,38 @@
+{
+  "title": "Saanduqa ergaa meeshaa kanaa",
+  "description": "Galmeewwanii fi faayilota hanga ammaatti sarvarii warshaa hin geenye.",
+  "status": {
+    "held": "Ammallee hin maxxanfamne",
+    "pending": "Eeggachaa jira",
+    "sending": "Ergamaa jira",
+    "failed": "Xiyyeeffannoo barbaada"
+  },
+  "summary": {
+    "pending": "{count, plural, =0 {Wanti eegu hin jiru} one {Wanti # eegaa jira} other {Wantoonni # eegaa jiru}}",
+    "failed": "{count, plural, =0 {Rakkoon hin jiru} one {Wanti # xiyyeeffannoo barbaada} other {Wantoonni # xiyyeeffannoo barbaadu}}"
+  },
+  "actions": {
+    "retry": "Irra deebiin yaali",
+    "retryAll": "Hunda irra deebiin yaali",
+    "edit": "Gulaaliitii irra deebiin ergi",
+    "discard": "Balleessi",
+    "export": "Deeggarsaaf gadi baasi",
+    "clearCache": "Kuusaa yeroo qulqulleessi",
+    "signInAgain": "Irra deebiin seeni",
+    "cancel": "Dhiisi"
+  },
+  "confirm": {
+    "discardTitle": "Wanta kana balleessuu?",
+    "discardBody": "Sarvarii warshaa hin geenye. Inniifi faayilonni isaa meeshaa kana irraa guutummaatti ni haqamu.",
+    "logoutTitle": "Hojii hin ergamne osoo qabdanii ni baatuu?",
+    "logoutBody": "{count, plural, one {Wanti # hin ergamne. Meeshaa kana irra tura, yeroo irra deebiin seentan ni ergama.} other {Wantoonni # hin ergamne. Meeshaa kana irra turu, yeroo irra deebiin seentan ni ergamu.}}",
+    "clearCacheTitle": "Deetaa buufame haquu?",
+    "clearCacheBody": "Tarreewwan wabii buufaman ni haqamu. Galmeewwanii fi faayilonni hin ergamne ni turu."
+  },
+  "paused": "Hanga irra deebiin seentanitti erguun dhaabbateera. Hojiin keessan meeshaa kana irratti nagaan jira.",
+  "empty": "Wanti hundi ergameera.",
+  "storageUsage": "Kuusaa fayyadame: {total} keessaa {used}",
+  "attempts": "{count, plural, one {Yaalii #} other {Yaaliiwwan #}}",
+  "uploadProgress": "{percent}% fe'ameera",
+  "otherUser": "{count, plural, one {Wanti # kan fayyadamaa biraati, yeroo inni seenu ergama.} other {Wantoonni # kan fayyadamtoota biraati, yeroo isaan seenan ergamu.}}"
+}

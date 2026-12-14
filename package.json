@@ -1,1 +1,44 @@
-{"name":"rebar-erp","version":"0.1.0","private":true,"type":"module","engines":{"node":">=20"},"scripts":{"typecheck":"tsc --noEmit","test":"vitest run","db:migrate":"node scripts/migrate.mjs","db:status":"node scripts/migrate.mjs --status"},"dependencies":{"decimal.js":"10.6.0","drizzle-orm":"0.45.4","postgres":"4.3.0","zod":"4.6.7"},"devDependencies":{"@types/node":"20.19.43","typescript":"5.9.3","vitest":"3.2.7"}}
+{
+  "name": "rebar-erp",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "postinstall": "node scripts/copy-fonts.mjs",
+    "fonts": "node scripts/copy-fonts.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "db:migrate": "node scripts/migrate.mjs",
+    "db:status": "node scripts/migrate.mjs --status",
+    "pdf:selftest": "tsx --tsconfig tsconfig.scripts.json scripts/pdf-selftest.tsx"
+  },
+  "dependencies": {
+    "@expo-google-fonts/noto-sans": "0.4.2",
+    "@expo-google-fonts/noto-sans-devanagari": "0.4.2",
+    "@expo-google-fonts/noto-sans-ethiopic": "0.4.2",
+    "@react-pdf/renderer": "4.9.2",
+    "@tanstack/react-query": "5.108.7",
+    "decimal.js": "10.6.0",
+    "drizzle-orm": "0.45.4",
+    "exceljs": "4.4.0",
+    "idb": "8.0.4",
+    "intl-messageformat": "12.2.1",
+    "postgres": "4.3.0",
+    "qrcode": "1.5.4",
+    "react": "19.3.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "20.19.43",
+    "@types/qrcode": "1.5.6",
+    "@types/react": "19.3.3",
+    "fake-indexeddb": "6.2.9",
+    "pdfjs-dist": "5.6.205",
+    "tsx": "4.23.16",
+    "typescript": "5.9.3",
+    "vitest": "3.2.7"
+  }
+}
