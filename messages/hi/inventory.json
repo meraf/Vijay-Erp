@@ -1,0 +1,108 @@
+{
+  "kinds": {
+    "receipt": "माल की प्राप्ति",
+    "issue_production": "उत्पादन हेतु निकासी",
+    "production_output": "उत्पादन से प्राप्ति",
+    "dispatch": "प्रेषण",
+    "adjustment_in": "समायोजन (वृद्धि)",
+    "adjustment_out": "समायोजन (कमी)",
+    "count_adjustment": "स्टॉक गणना समायोजन",
+    "reversal": "प्रविष्टि का उलटाव"
+  },
+  "types": {
+    "raw_material": "कच्चा माल",
+    "scrap": "कबाड़ धातु",
+    "finished_product": "तैयार उत्पाद",
+    "consumable": "उपभोग्य सामग्री"
+  },
+  "stockStatus": {
+    "ok": "स्टॉक में",
+    "low": "कम",
+    "out": "स्टॉक समाप्त"
+  },
+  "lotStatus": {
+    "open": "खुला",
+    "closed": "बंद"
+  },
+  "reports": {
+    "currentStock": {
+      "title": "वर्तमान स्टॉक"
+    },
+    "movementHistory": {
+      "title": "स्टॉक संचलन का इतिहास"
+    },
+    "lotRegister": {
+      "title": "लॉट रजिस्टर"
+    },
+    "countVariance": {
+      "title": "स्टॉक गणना अंतर"
+    },
+    "lowStock": {
+      "title": "कम स्टॉक सूची"
+    },
+    "col": {
+      "code": "कोड",
+      "name": "सामग्री",
+      "type": "प्रकार",
+      "unit": "इकाई",
+      "onHand": "उपलब्ध मात्रा",
+      "minStock": "न्यूनतम स्टॉक",
+      "status": "स्थिति",
+      "number": "संख्या",
+      "occurredAt": "दिनांक और समय",
+      "kind": "संचलन प्रकार",
+      "quantity": "मात्रा",
+      "party": "आपूर्तिकर्ता / ग्राहक",
+      "lotNo": "लॉट संख्या",
+      "supplierLotNo": "आपूर्तिकर्ता की लॉट संख्या",
+      "reason": "कारण",
+      "notes": "टिप्पणियाँ",
+      "user": "दर्ज करने वाला",
+      "receivedAt": "प्राप्ति की तिथि",
+      "supplier": "आपूर्तिकर्ता",
+      "received": "प्राप्त मात्रा",
+      "remaining": "शेष",
+      "session": "गणना संख्या",
+      "snapshot": "प्रणाली में मात्रा",
+      "counted": "गिनी गई मात्रा",
+      "variance": "अंतर",
+      "shortfall": "कमी"
+    }
+  },
+  "alerts": {
+    "lowStockTitle": "कम स्टॉक",
+    "lowStockBody": "{name} घटकर {onHand} {unit} रह गया है, जो न्यूनतम {min} {unit} से कम है।"
+  },
+  "warnings": {
+    "negative_stock": "इस सामग्री का स्टॉक अब शून्य से कम है।"
+  },
+  "errors": {
+    "invalid_input": "कुछ मान मान्य नहीं हैं।",
+    "item_not_found": "सामग्री नहीं मिली।",
+    "item_inactive": "यह सामग्री निष्क्रिय है और उपयोग नहीं की जा सकती।",
+    "unit_not_allowed": "इस सामग्री के लिए यह इकाई मान्य नहीं है।",
+    "no_conversion": "इस सामग्री के लिए इस इकाई में रूपांतरण संभव नहीं है। सामग्री में प्रति मीटर या प्रति नग वज़न भरें।",
+    "too_many_decimals": "अधिकतम 3 दशमलव स्थान का उपयोग करें।",
+    "quantity_too_small": "मात्रा इतनी कम है कि मूल इकाई में दर्ज नहीं हो सकती।",
+    "insufficient_stock": "पर्याप्त स्टॉक नहीं है। उपलब्ध: {available} {unit}, माँगा गया: {requested} {unit}।",
+    "reason_required": "कारण चुनें।",
+    "note_required": "बदलाव का कारण बताने वाली टिप्पणी लिखें।",
+    "scrap_requires_weighbridge": "ख़रीदा गया कबाड़ उसकी वेब्रिज रिपोर्ट से ही प्राप्त होना चाहिए। हाथ से प्राप्त करने के लिए अधिकृत उपयोगकर्ता और कारण आवश्यक है।",
+    "permission_denied": "इस कार्य की अनुमति आपके पास नहीं है।",
+    "lot_not_found": "इस सामग्री के लिए लॉट नहीं मिला।",
+    "lot_insufficient": "लॉट में केवल {available} {unit} शेष है।",
+    "picks_mismatch": "लॉट की मात्राओं का योग दर्ज की गई मात्रा के बराबर होना चाहिए।",
+    "lot_pick_required": "जिन लॉट से माल लेना है उन्हें चुनें।",
+    "movement_not_found": "संचलन नहीं मिला।",
+    "already_reversed": "इस संचलन का उलटाव पहले ही हो चुका है।",
+    "cannot_reverse_reversal": "उलटाव को दोबारा उलटा नहीं जा सकता। नया संचलन दर्ज करें।",
+    "lot_partly_used": "इस लॉट का कुछ भाग पहले ही उपयोग हो चुका है। पहले बाद की निकासियाँ उलटें।",
+    "reversal_reason_required": "उलटाव का कारण लिखें।",
+    "dispatch_blocked": "यह प्रेषण आगे नहीं बढ़ सकता। चिह्नित सामग्री जाँचें।",
+    "count_not_found": "स्टॉक गणना नहीं मिली।",
+    "count_invalid_state": "गणना की स्थिति \"{status}\" होने पर यह संभव नहीं है।",
+    "count_incomplete": "गणना को समीक्षा के लिए भेजने से पहले हर पंक्ति में मात्रा दर्ज करें।",
+    "count_no_lines": "गिनने के लिए कम से कम एक सामग्री चुनें।",
+    "reason_code_missing": "स्टॉक गणना के लिए कारण कोड सेट नहीं है।"
+  }
+}

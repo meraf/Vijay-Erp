@@ -1,0 +1,14 @@
+{
+  "opening_balance": "Hambaa jalqabaa",
+  "found_stock": "Kuusaan argame",
+  "customer_return": "Maamilaan deebifame",
+  "damage": "Meeshaa miidhame",
+  "loss_theft": "Dhabamuu ykn hannaa",
+  "process_loss": "Balleessaa adeemsaa",
+  "supplier_return": "Dhiyeessaaf deebifame",
+  "measurement_correction": "Sirreeffama safaraa",
+  "count_correction": "Sirreeffama lakkaa'insa kuusaa",
+  "entry_error": "Dogoggora galmee",
+  "duplicate_entry": "Galmee lamaffaa",
+  "wrong_item": "Meeshaa ykn hanga dogoggoraa"
+}

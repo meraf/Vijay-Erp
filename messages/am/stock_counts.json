@@ -1,0 +1,14 @@
+{
+  "status": {
+    "draft": "ረቂቅ",
+    "counting": "በመቆጠር ላይ",
+    "review": "በግምገማ ላይ",
+    "approved": "ጸድቋል",
+    "cancelled": "ተሰርዟል"
+  },
+  "variance": {
+    "over": "ትርፍ",
+    "short": "ጉድለት",
+    "match": "ይመሳሰላል"
+  }
+}

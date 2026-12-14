@@ -1,0 +1,108 @@
+{
+  "kinds": {
+    "receipt": "Meeshaa fudhachuu",
+    "issue_production": "Oomishaaf kennuu",
+    "production_output": "Oomisha irraa argame",
+    "dispatch": "Erguu",
+    "adjustment_in": "Sirreeffama (dabaluu)",
+    "adjustment_out": "Sirreeffama (hir'isuu)",
+    "count_adjustment": "Sirreeffama lakkaa'insa kuusaa",
+    "reversal": "Galmee deebisuu"
+  },
+  "types": {
+    "raw_material": "Meeshaa ka'umsaa",
+    "scrap": "Sibiila kosii",
+    "finished_product": "Oomisha xumurame",
+    "consumable": "Meeshaa itti fayyadamamu"
+  },
+  "stockStatus": {
+    "ok": "Kuusaa keessa jira",
+    "low": "Xiqqaateera",
+    "out": "Kuusaan dhumeera"
+  },
+  "lotStatus": {
+    "open": "Banaa",
+    "closed": "Cufaa"
+  },
+  "reports": {
+    "currentStock": {
+      "title": "Kuusaa ammaa"
+    },
+    "movementHistory": {
+      "title": "Seenaa sochii kuusaa"
+    },
+    "lotRegister": {
+      "title": "Galmee lootii"
+    },
+    "countVariance": {
+      "title": "Garaagarummaa lakkaa'insa kuusaa"
+    },
+    "lowStock": {
+      "title": "Tarree kuusaa xiqqaate"
+    },
+    "col": {
+      "code": "Koodii",
+      "name": "Meeshaa",
+      "type": "Gosa",
+      "unit": "Safartuu",
+      "onHand": "Hanga jiru",
+      "minStock": "Kuusaa isa xiqqaa",
+      "status": "Haala",
+      "number": "Lakkoofsa",
+      "occurredAt": "Guyyaa fi yeroo",
+      "kind": "Gosa sochii",
+      "quantity": "Hanga",
+      "party": "Dhiyeessaa / maamila",
+      "lotNo": "Lakkoofsa lootii",
+      "supplierLotNo": "Lakkoofsa lootii dhiyeessaa",
+      "reason": "Sababa",
+      "notes": "Yaadannoo",
+      "user": "Kan galmeesse",
+      "receivedAt": "Guyyaa fudhatame",
+      "supplier": "Dhiyeessaa",
+      "received": "Hanga fudhatame",
+      "remaining": "Hafaa",
+      "session": "Lakkoofsa lakkaa'insaa",
+      "snapshot": "Hanga sirna keessa jiru",
+      "counted": "Hanga lakkaa'ame",
+      "variance": "Garaagarummaa",
+      "shortfall": "Hanqina"
+    }
+  },
+  "alerts": {
+    "lowStockTitle": "Kuusaan xiqqaateera",
+    "lowStockBody": "{name} gara {onHand} {unit} gadi bu'eera; kunis kuusaa xiqqaa {min} {unit} gadi."
+  },
+  "warnings": {
+    "negative_stock": "Kuusaan meeshaa kanaa amma zeeroo gadi jira."
+  },
+  "errors": {
+    "invalid_input": "Gatiiwwan tokko tokko sirrii miti.",
+    "item_not_found": "Meeshaan hin argamne.",
+    "item_inactive": "Meeshaan kun hojii irra hin jiru; itti fayyadamuun hin danda'amu.",
+    "unit_not_allowed": "Safartuun kun meeshaa kanaaf hin hayyamamne.",
+    "no_conversion": "Meeshaa kanaaf safartuu kana jijjiiruun hin danda'amu. Meeshaa irratti ulfaatina meetira tokkoo ykn cittuu tokkoo galchi.",
+    "too_many_decimals": "Iddoo kurmaanaa sadii caalaa hin fayyadamin.",
+    "quantity_too_small": "Hanguun safartuu bu'uuraatiin galmeessuuf baay'ee xiqqaadha.",
+    "insufficient_stock": "Kuusaan gahaa miti. Kan jiru: {available} {unit}, kan gaafatame: {requested} {unit}.",
+    "reason_required": "Sababa filadhu.",
+    "note_required": "Jijjiirama sana ibsu yaadannoo barreessi.",
+    "scrap_requires_weighbridge": "Sibiilli kosii bitame gabaasa madaallii konkolaataa irraa fudhatamuu qaba. Harkaan fudhachuuf fayyadamaan hayyama qabuu fi sababni barbaachisa.",
+    "permission_denied": "Hojii kanaaf hayyama hin qabdu.",
+    "lot_not_found": "Meeshaa kanaaf lootiin hin argamne.",
+    "lot_insufficient": "Lootii keessa {available} {unit} qofatu hafe.",
+    "picks_mismatch": "Hangi lootiiwwanii waliigalaan hanga galfame wajjin wal-qixa ta'uu qaba.",
+    "lot_pick_required": "Lootiiwwan kuusaan irraa fudhatamu filadhu.",
+    "movement_not_found": "Sochiin hin argamne.",
+    "already_reversed": "Sochiin kun duraan deebifameera.",
+    "cannot_reverse_reversal": "Deebisuun deebifamuu hin danda'u. Sochii haaraa galmeessi.",
+    "lot_partly_used": "Kutaan lootii kanaa duraan itti fayyadamameera. Dura baasii itti aanu deebisi.",
+    "reversal_reason_required": "Sababa deebisuu barreessi.",
+    "dispatch_blocked": "Erguun kun itti fufuu hin danda'u. Meeshaalee mallattoo qaban ilaali.",
+    "count_not_found": "Lakkaa'insi kuusaa hin argamne.",
+    "count_invalid_state": "Lakkaa'insi \"{status}\" yeroo ta'u kun hin danda'amu.",
+    "count_incomplete": "Lakkaa'insa ilaalchaaf erguun dura sarara hundaaf hanga galchi.",
+    "count_no_lines": "Lakkaa'uuf yoo xiqqaate meeshaa tokko filadhu.",
+    "reason_code_missing": "Koodiin sababa lakkaa'insa kuusaa hin qophaa'ine."
+  }
+}

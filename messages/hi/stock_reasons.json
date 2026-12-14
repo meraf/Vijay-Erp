@@ -1,0 +1,14 @@
+{
+  "opening_balance": "प्रारंभिक शेष",
+  "found_stock": "मिला हुआ स्टॉक",
+  "customer_return": "ग्राहक द्वारा वापसी",
+  "damage": "क्षतिग्रस्त माल",
+  "loss_theft": "हानि या चोरी",
+  "process_loss": "प्रक्रिया में क्षय",
+  "supplier_return": "आपूर्तिकर्ता को वापसी",
+  "measurement_correction": "माप सुधार",
+  "count_correction": "स्टॉक गणना सुधार",
+  "entry_error": "प्रविष्टि में त्रुटि",
+  "duplicate_entry": "दोहरी प्रविष्टि",
+  "wrong_item": "गलत सामग्री या मात्रा"
+}

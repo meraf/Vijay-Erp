@@ -1,0 +1,14 @@
+{
+  "status": {
+    "draft": "Barreeffama duraa",
+    "counting": "Lakkaa'amaa jira",
+    "review": "Ilaalamaa jira",
+    "approved": "Raggaasifameera",
+    "cancelled": "Haqameera"
+  },
+  "variance": {
+    "over": "Caalaa",
+    "short": "Hir'ate",
+    "match": "Wal gita"
+  }
+}

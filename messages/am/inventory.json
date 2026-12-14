@@ -1,0 +1,108 @@
+{
+  "kinds": {
+    "receipt": "ዕቃ መቀበል",
+    "issue_production": "ለምርት መስጠት",
+    "production_output": "ከምርት የተገኘ",
+    "dispatch": "ዕቃ ማስወጣት",
+    "adjustment_in": "ማስተካከያ (መጨመር)",
+    "adjustment_out": "ማስተካከያ (መቀነስ)",
+    "count_adjustment": "የክምችት ቆጠራ ማስተካከያ",
+    "reversal": "የመዝገብ መሻር"
+  },
+  "types": {
+    "raw_material": "ጥሬ ዕቃ",
+    "scrap": "ጥራጊ ብረት",
+    "finished_product": "የተጠናቀቀ ምርት",
+    "consumable": "ፍጆታ ዕቃ"
+  },
+  "stockStatus": {
+    "ok": "በክምችት ያለ",
+    "low": "አነስተኛ",
+    "out": "ክምችት አልቋል"
+  },
+  "lotStatus": {
+    "open": "ክፍት",
+    "closed": "ዝግ"
+  },
+  "reports": {
+    "currentStock": {
+      "title": "የአሁኑ ክምችት"
+    },
+    "movementHistory": {
+      "title": "የክምችት እንቅስቃሴ ታሪክ"
+    },
+    "lotRegister": {
+      "title": "የሎት መዝገብ"
+    },
+    "countVariance": {
+      "title": "የክምችት ቆጠራ ልዩነት"
+    },
+    "lowStock": {
+      "title": "አነስተኛ ክምችት ዝርዝር"
+    },
+    "col": {
+      "code": "ኮድ",
+      "name": "ዕቃ",
+      "type": "ዓይነት",
+      "unit": "መለኪያ",
+      "onHand": "ያለው መጠን",
+      "minStock": "ዝቅተኛ ክምችት",
+      "status": "ሁኔታ",
+      "number": "ቁጥር",
+      "occurredAt": "ቀን እና ሰዓት",
+      "kind": "የእንቅስቃሴ ዓይነት",
+      "quantity": "መጠን",
+      "party": "አቅራቢ / ደንበኛ",
+      "lotNo": "የሎት ቁጥር",
+      "supplierLotNo": "የአቅራቢው የሎት ቁጥር",
+      "reason": "ምክንያት",
+      "notes": "ማስታወሻ",
+      "user": "ያስገባው",
+      "receivedAt": "የተቀበለበት ቀን",
+      "supplier": "አቅራቢ",
+      "received": "የተቀበለው መጠን",
+      "remaining": "ቀሪ",
+      "session": "የቆጠራ ቁጥር",
+      "snapshot": "በስርዓቱ ውስጥ ያለ መጠን",
+      "counted": "የተቆጠረ መጠን",
+      "variance": "ልዩነት",
+      "shortfall": "እጥረት"
+    }
+  },
+  "alerts": {
+    "lowStockTitle": "አነስተኛ ክምችት",
+    "lowStockBody": "{name} ወደ {onHand} {unit} ወርዷል፤ ይህም ከዝቅተኛው {min} {unit} በታች ነው።"
+  },
+  "warnings": {
+    "negative_stock": "የዚህ ዕቃ ክምችት አሁን ከዜሮ በታች ነው።"
+  },
+  "errors": {
+    "invalid_input": "አንዳንድ እሴቶች ትክክል አይደሉም።",
+    "item_not_found": "ዕቃው አልተገኘም።",
+    "item_inactive": "ይህ ዕቃ ንቁ አይደለም፤ ጥቅም ላይ ሊውል አይችልም።",
+    "unit_not_allowed": "ይህ መለኪያ ለዚህ ዕቃ አይፈቀድም።",
+    "no_conversion": "ለዚህ ዕቃ ይህን መለኪያ መቀየር አይቻልም። በዕቃው ላይ የአንድ ሜትር ወይም የአንድ ቁራጭ ክብደት ያስገቡ።",
+    "too_many_decimals": "ከሦስት የአስርዮሽ ቦታዎች በላይ አይጠቀሙ።",
+    "quantity_too_small": "መጠኑ በመሠረታዊ መለኪያ ለመመዝገብ በጣም ትንሽ ነው።",
+    "insufficient_stock": "በቂ ክምችት የለም። ያለው፡ {available} {unit}፣ የተጠየቀው፡ {requested} {unit}።",
+    "reason_required": "ምክንያት ይምረጡ።",
+    "note_required": "ለውጡን የሚያብራራ ማስታወሻ ይጻፉ።",
+    "scrap_requires_weighbridge": "የተገዛ ጥራጊ ብረት ከተሽከርካሪ ሚዛን ሪፖርቱ መቀበል አለበት። በእጅ ለመቀበል ፈቃድ ያለው ተጠቃሚ እና ምክንያት ያስፈልጋል።",
+    "permission_denied": "ለዚህ ተግባር ፈቃድ የለዎትም።",
+    "lot_not_found": "ለዚህ ዕቃ ሎቱ አልተገኘም።",
+    "lot_insufficient": "በሎቱ ውስጥ {available} {unit} ብቻ ቀርቷል።",
+    "picks_mismatch": "የሎቶቹ መጠኖች ድምር ከገባው መጠን ጋር እኩል መሆን አለበት።",
+    "lot_pick_required": "ክምችቱ የሚወሰድባቸውን ሎቶች ይምረጡ።",
+    "movement_not_found": "እንቅስቃሴው አልተገኘም።",
+    "already_reversed": "ይህ እንቅስቃሴ ቀድሞ ተሽሯል።",
+    "cannot_reverse_reversal": "መሻርን መሻር አይቻልም። በምትኩ አዲስ እንቅስቃሴ ይመዝግቡ።",
+    "lot_partly_used": "የዚህ ሎት የተወሰነ ክፍል ጥቅም ላይ ውሏል። መጀመሪያ ከዚያ በኋላ የተደረጉ ወጪዎችን ይሽሩ።",
+    "reversal_reason_required": "የመሻሩን ምክንያት ይጻፉ።",
+    "dispatch_blocked": "ይህ ማስወጣት መቀጠል አይችልም። ምልክት የተደረገባቸውን ዕቃዎች ይመልከቱ።",
+    "count_not_found": "የክምችት ቆጠራው አልተገኘም።",
+    "count_invalid_state": "ቆጠራው \"{status}\" በሆነበት ጊዜ ይህ አይቻልም።",
+    "count_incomplete": "ቆጠራውን ለግምገማ ከመላክዎ በፊት በእያንዳንዱ መስመር መጠን ያስገቡ።",
+    "count_no_lines": "ለመቁጠር ቢያንስ አንድ ዕቃ ይምረጡ።",
+    "reason_code_missing": "ለክምችት ቆጠራ የምክንያት ኮድ አልተዘጋጀም።"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "opening_balance": "Opening balance",
+  "found_stock": "Stock found",
+  "customer_return": "Returned by customer",
+  "damage": "Damaged material",
+  "loss_theft": "Loss or theft",
+  "process_loss": "Process loss",
+  "supplier_return": "Returned to supplier",
+  "measurement_correction": "Measurement correction",
+  "count_correction": "Stock count correction",
+  "entry_error": "Entry error",
+  "duplicate_entry": "Duplicate entry",
+  "wrong_item": "Wrong item or quantity"
+}

@@ -35,3 +35,12 @@ RESUME POINT (after Chapters 1-3 exist): next file = `src/modules/print/componen
 5. `src/modules/reports/components/report-viewer.tsx` (+ saved filter presets) and `src/app/api/reports/[reportId]/route.ts`
 6. `src/modules/print/nav.ts`, `permissions.ts` (`print.use`, `reports.view`, `reports.export`, `system.diagnostics`), `settings.ts` (paper, margins, copy names)
 7. `messages/{en,hi,am,om}/print.json`: dialog text
+
+## Chapter 6: Inventory (PARTIAL: ledger engine, counts, alerts, reports, permissions, translations)
+Done: migration 0600, schema, `postStockMovement` and the rest of the server exports, dispatch guard, stock counts, low-stock alerts, five reports, permissions, 3 namespaces x 4 languages, 59 tests (45 pure, 14 on PostgreSQL). Chapters 1 and 2 (Next.js app, `apiRoute`, UI kit) are not in the project, so nothing that needs them was built.
+RESUME POINT (after Chapters 1-2 exist): next file = `src/app/api/inventory/movements/route.ts`
+1. `src/app/api/inventory/**/route.ts` through `apiRoute`: stock, movements (list, detail, post for receive/dispatch/adjust), reverse, lots, counts (create/start/record/submit/reopen/approve/cancel), alert rules; pass `actor.can` from the session, one `withTx` per request, `clientMutationId` from `X-Client-Mutation-Id`
+2. `src/modules/inventory/components/*` and pages under `src/app/[locale]/(app)/inventory/`: stock overview, item ledger (running balance), receive, dispatch, adjustments, counts (fast grid, blind mode, variance review), alerts, movement detail (audit trail, reversal); all with `useOfflineMutation`
+3. `src/modules/inventory/nav.ts` (Operations group), `settings.ts` (the 4 settings keys above), `dashboard.ts` (stock by type, low-stock count), `search.ts` (items, lots, movements)
+4. Screen strings: append keys to `messages/*/inventory.json` and `stock_counts.json` in all four languages
+5. Seed `stock_alert_rules` default row from the alerts screen; link notification `/inventory/stock?item=<id>` must exist

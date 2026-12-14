@@ -1,0 +1,11 @@
+export { postStockMovement, postStockMovements, getStockOnHand, listLots, reverseMovement } from './ledger';
+export type { StockMovement, StockLot, PostMovementInput, PostResult, ReverseContext } from './ledger';
+export { assertDispatchable, dispatchGuards } from './dispatch-guard';
+export type { DispatchGuard, DispatchLine, DispatchViolation, NormalizedDispatchLine } from './dispatch-guard';
+export { createCountSession, startCount, recordCounts, submitCount, reopenCount, approveCount, cancelCount, getCountSession } from './counts';
+export type { CountContext, CountSession, CountLine, CountDrift } from './counts';
+export { refreshLowStock } from './alerts';
+export { sqlPorts } from './ports';
+export type { LedgerPorts, AuditEntry, RoleNotification } from './ports';
+export { loadSettings } from './context';
+export { InventoryError } from '../lib/types';

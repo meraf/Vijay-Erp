@@ -1,0 +1,14 @@
+{
+  "status": {
+    "draft": "Draft",
+    "counting": "Counting",
+    "review": "In review",
+    "approved": "Approved",
+    "cancelled": "Cancelled"
+  },
+  "variance": {
+    "over": "Over",
+    "short": "Short",
+    "match": "Matches"
+  }
+}

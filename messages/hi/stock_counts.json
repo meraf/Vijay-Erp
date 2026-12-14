@@ -1,0 +1,14 @@
+{
+  "status": {
+    "draft": "मसौदा",
+    "counting": "गणना जारी",
+    "review": "समीक्षा में",
+    "approved": "स्वीकृत",
+    "cancelled": "रद्द"
+  },
+  "variance": {
+    "over": "अधिक",
+    "short": "कम",
+    "match": "मेल खाता है"
+  }
+}

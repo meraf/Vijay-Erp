@@ -1,0 +1,14 @@
+{
+  "opening_balance": "የመነሻ ቀሪ ሂሳብ",
+  "found_stock": "የተገኘ ክምችት",
+  "customer_return": "ከደንበኛ የተመለሰ",
+  "damage": "የተበላሸ ዕቃ",
+  "loss_theft": "ኪሳራ ወይም ስርቆት",
+  "process_loss": "የሂደት ብክነት",
+  "supplier_return": "ለአቅራቢ የተመለሰ",
+  "measurement_correction": "የልኬት ማስተካከያ",
+  "count_correction": "የክምችት ቆጠራ ማስተካከያ",
+  "entry_error": "የመግቢያ ስህተት",
+  "duplicate_entry": "ተደራራቢ መግቢያ",
+  "wrong_item": "የተሳሳተ ዕቃ ወይም መጠን"
+}

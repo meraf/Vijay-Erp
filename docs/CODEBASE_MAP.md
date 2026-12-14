@@ -71,3 +71,31 @@ Decisions:
 - Printed reports stop at 500 rows (totals cover all rows): 1,000 rows took 19 s.
 - Excel number cells above 15 significant digits are written as text.
 - Calendar dates are never shifted by time zone; instants are shown in plant time.
+
+## Chapter 6 (PARTIAL: ledger engine, counts, alerts, reports, permissions and translations done; API routes, screens, nav, settings, dashboard and search not built)
+Built on the Chapter 2/3/5 tables and libraries that exist in the project. It needs no Next.js code, so it runs and is tested today. Migration `0600_inventory.sql`; schema `src/db/schema/inventory.ts`.
+
+Tables: `stock_movements` (immutable: trigger `forbid_change`), `stock_lots`, `stock_balances` (PK item + `batch_key`; `batch_id` NULL = unbatched stock), `stock_reason_codes` (12 seeded, 4 languages), `stock_count_sessions`, `stock_count_lines`, `stock_alert_rules` (item_id NULL = default rule), `stock_alert_state`. Also adds number format `stock_lot` (LOT-YYYY-NNNNNN). Movement numbers use the existing `stock_movement` format, counts use `stock_count`.
+
+Exports (`@/modules/inventory/server`):
+- `postStockMovement(tx, input, ports?) -> { movements, warnings, replayed }`; `postStockMovements(tx, inputs[])` (fixed item order, no deadlocks). Input: `{ kind, itemId, quantity, unit?, direction? (count_adjustment only), partyId, supplierLotNo, lotPicks, batchId, sourceType, sourceId, reasonCodeId, notes, attachments, weighbridgeOverrideReason, actor, occurredAt, clientMutationId, now }`. `actor = { userId, label, can?(permission) }`.
+- `getStockOnHand(itemId, { batchId?, tx? })`: `batchId` omitted = all batches; `null` = unbatched only. `listLots(itemId, { onlyOpen = true, batchId?, tx? })`.
+- `reverseMovement(tx, movementId, reason, { actor, reasonCodeId?, clientMutationId?, now? })`.
+- `assertDispatchable(tx, lines)`, `dispatchGuards` (`dispatch-guard.ts`; Chapter 7 appends the batch-release guard). Throws `InventoryError('dispatch_blocked', { violations })`.
+- Counts: `createCountSession, startCount, recordCounts, submitCount, reopenCount, approveCount, cancelCount, getCountSession`.
+- `refreshLowStock`, `loadSettings`, `sqlPorts`/`LedgerPorts`, `InventoryError { code, params, status }` (codes translated as `inventory.errors.<code>`).
+- Reports (`reports.ts`, exported as `reports` and default): `inventory.current_stock, inventory.movement_history, inventory.lot_register, inventory.count_variance, inventory.low_stock`. Row sources in `server/report-queries.ts`.
+- Pure logic in `lib/`: `allocate.ts` (FIFO/explicit), `policy.ts`, `count.ts`, `alerts.ts`, `units.ts` (`toBaseQuantity`), `schema.ts` (zod for forms and routes), `types.ts`, `constants.ts`.
+
+Rules and decisions:
+- Every positive movement creates a lot (lot_no from `stock_lot`); every negative one takes from lots FIFO, or from `lotPicks`. A deficit created under policy `warn`/`allow` is covered first by the next receipt, so with policy `deny` the sum of lot remainders always equals the balance.
+- An issue spanning several lots becomes one movement per lot (same `group_id`; `client_mutation_id` sits on the first). Split movements are entered in the base unit.
+- Settings (table `app_settings`, scope `global`): `inventory.negative_stock_policy` deny|warn|allow (default deny), `inventory.lot_strategy` fifo|explicit, `inventory.scrap_requires_weighbridge` (default true), `inventory.quantity_decimals` 0-3. Missing values fall back to defaults. Scrap receipts need `sourceType: 'weighbridge_transaction'` (Chapter 11 passes it) or `weighbridgeOverrideReason` plus `actor.can('inventory.override_weighbridge')`; the override is audited.
+- Count adjustment = counted minus the quantity frozen at start, so movements posted while counting stay in force; `approveCount` returns `drift` for lines whose balance moved. Count adjustments never fail on negative stock (policy `warn`).
+- Low-stock alerts: one notification per role per breach (`low_stock:<item>:<episode>:<role>`), minimum = item rule, else item `min_stock`, else default rule; an inactive item rule mutes the item. Notification keys `inventory.alerts.lowStockTitle/Body`, link `/inventory/stock?item=<id>`.
+- `server/ports.ts` writes numbers, audit rows (hash chain, advisory lock 727275) and notifications straight into the Chapter 2 tables. Pass other `ports` to use the platform helpers once they exist.
+- SQL dates are passed as ISO strings (`${d.toISOString()}::timestamptz`); the shared drizzle client rejects `Date` parameters.
+- Tests: `inventory.test.ts` (pure logic, messages), `ledger.db.test.ts` (PostgreSQL, set `PG_TEST_URL`; uses its own schema and drops it).
+
+Namespaces: `inventory` (kinds, types, stockStatus, lotStatus, reports.*, alerts.*, warnings.*, errors.*), `stock_counts` (status, variance), `stock_reasons` (by reason code).
+Permissions: `inventory.view, receive, dispatch, adjust, count, count_approve, alerts, reverse, override_weighbridge, settings`. Grants: store_keeper (view, receive, dispatch, count), supervisor (+ adjust, alerts), manager (all), auditor (view).

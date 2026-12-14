@@ -1,0 +1,108 @@
+{
+  "kinds": {
+    "receipt": "Goods receipt",
+    "issue_production": "Issue to production",
+    "production_output": "Production output",
+    "dispatch": "Dispatch",
+    "adjustment_in": "Adjustment (increase)",
+    "adjustment_out": "Adjustment (decrease)",
+    "count_adjustment": "Stock count adjustment",
+    "reversal": "Reversal"
+  },
+  "types": {
+    "raw_material": "Raw material",
+    "scrap": "Scrap metal",
+    "finished_product": "Finished product",
+    "consumable": "Consumable"
+  },
+  "stockStatus": {
+    "ok": "In stock",
+    "low": "Low",
+    "out": "Out of stock"
+  },
+  "lotStatus": {
+    "open": "Open",
+    "closed": "Closed"
+  },
+  "reports": {
+    "currentStock": {
+      "title": "Current stock"
+    },
+    "movementHistory": {
+      "title": "Stock movement history"
+    },
+    "lotRegister": {
+      "title": "Lot register"
+    },
+    "countVariance": {
+      "title": "Stock count variance"
+    },
+    "lowStock": {
+      "title": "Low-stock list"
+    },
+    "col": {
+      "code": "Code",
+      "name": "Item",
+      "type": "Type",
+      "unit": "Unit",
+      "onHand": "On hand",
+      "minStock": "Minimum stock",
+      "status": "Status",
+      "number": "Number",
+      "occurredAt": "Date and time",
+      "kind": "Movement type",
+      "quantity": "Quantity",
+      "party": "Supplier / customer",
+      "lotNo": "Lot number",
+      "supplierLotNo": "Supplier lot number",
+      "reason": "Reason",
+      "notes": "Notes",
+      "user": "Entered by",
+      "receivedAt": "Received on",
+      "supplier": "Supplier",
+      "received": "Quantity received",
+      "remaining": "Remaining",
+      "session": "Count number",
+      "snapshot": "Quantity in the system",
+      "counted": "Counted quantity",
+      "variance": "Variance",
+      "shortfall": "Shortfall"
+    }
+  },
+  "alerts": {
+    "lowStockTitle": "Low stock",
+    "lowStockBody": "{name} is down to {onHand} {unit}, below the minimum of {min} {unit}."
+  },
+  "warnings": {
+    "negative_stock": "Stock for this item is now below zero."
+  },
+  "errors": {
+    "invalid_input": "Some of the values are not valid.",
+    "item_not_found": "Item not found.",
+    "item_inactive": "This item is inactive and cannot be used.",
+    "unit_not_allowed": "This unit is not allowed for this item.",
+    "no_conversion": "This unit cannot be converted for this item. Set the weight per metre or per piece on the item.",
+    "too_many_decimals": "Use at most 3 decimal places.",
+    "quantity_too_small": "The quantity is too small to record in the base unit.",
+    "insufficient_stock": "Not enough stock. Available: {available} {unit}, requested: {requested} {unit}.",
+    "reason_required": "Choose a reason.",
+    "note_required": "Write a note explaining the change.",
+    "scrap_requires_weighbridge": "Purchased scrap must be received from its weighbridge report. Receiving it by hand needs an authorised user and a reason.",
+    "permission_denied": "You do not have permission for this action.",
+    "lot_not_found": "Lot not found for this item.",
+    "lot_insufficient": "The lot has only {available} {unit} left.",
+    "picks_mismatch": "The lot quantities must add up to the quantity entered.",
+    "lot_pick_required": "Choose the lots to take the stock from.",
+    "movement_not_found": "Movement not found.",
+    "already_reversed": "This movement has already been reversed.",
+    "cannot_reverse_reversal": "A reversal cannot be reversed. Record a new movement instead.",
+    "lot_partly_used": "Part of this lot has already been used. Reverse the later issues first.",
+    "reversal_reason_required": "Write the reason for the reversal.",
+    "dispatch_blocked": "This dispatch cannot go ahead. Check the items marked.",
+    "count_not_found": "Stock count not found.",
+    "count_invalid_state": "This is not possible while the count is {status}.",
+    "count_incomplete": "Enter a quantity for every line before sending the count for review.",
+    "count_no_lines": "Choose at least one item to count.",
+    "reason_code_missing": "The reason code for stock counts is not set up."
+  }
+}

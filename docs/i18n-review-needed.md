@@ -11,3 +11,10 @@
 - `pdf.watermark.duplicate`: hi "दूसरी प्रति", am "ተጨማሪ ቅጂ", om "GARAGALCHA LAMMAFFAA".
 - `pdf.watermark.reprint`: am "በድጋሚ የታተመ", om "IRRA DEEBIIN MAXXANFAME".
 - `pdf.selftest.hold`: hi "रोका गया", am "ታግዷል", om "Qabameera": Chapter 8 must reuse the agreed QC term.
+- Ch6 `inventory.errors.scrap_requires_weighbridge`, `inventory.errors.dispatch_blocked`: "weighbridge" is hi "वेब्रिज" (loanword), am "የተሽከርካሪ ሚዛን", om "madaallii konkolaataa"; confirm trade usage.
+- Ch6 `inventory.kinds.*`: am "ዕቃ ማስወጣት" (dispatch), om "Erguu"; om "Meeshaa fudhachuu" (goods receipt); am "የመዝገብ መሻር" and om "Galmee deebisuu" (reversal); om "Sirreeffama" (adjustment).
+- Ch6 `inventory.types`: am "ጥራጊ ብረት" and om "Sibiila kosii" (scrap metal); om "Meeshaa ka'umsaa" (raw material); am "ፍጆታ ዕቃ", om "Meeshaa itti fayyadamamu" (consumable).
+- Ch6 `inventory.reports.lotRegister.title`: "lot" is hi "लॉट", am "ሎት", om "lootii"; check against what the plant says.
+- Ch6 `inventory.stockStatus.low` om "Xiqqaateera", `reports.col.snapshot` am "በስርዓቱ ውስጥ ያለ መጠን", om "Hanga sirna keessa jiru".
+- Ch6 `stock_counts.status.draft`: om "Barreeffama duraa", am "ረቂቅ"; `status.approved` om "Raggaasifameera".
+- Ch6 `stock_reasons.process_loss`: hi "प्रक्रिया में क्षय", am "የሂደት ብክነት", om "Balleessaa adeemsaa" (rust, scale and cutting waste); `damage` om "Meeshaa miidhame"; `loss_theft` om "Dhabamuu ykn hannaa".

@@ -13,3 +13,15 @@
 | report | रिपोर्ट | ሪፖርት | gabaasa |
 | total | कुल | ጠቅላላ | waliigala |
 | signature | हस्ताक्षर | ፊርማ | mallattoo |
+| stock | स्टॉक | ክምችት | kuusaa |
+| movement | संचलन | እንቅስቃሴ | sochii |
+| lot | लॉट | ሎት | lootii |
+| goods receipt | माल की प्राप्ति | ዕቃ መቀበል | meeshaa fudhachuu |
+| dispatch | प्रेषण | ዕቃ ማስወጣት | erguu |
+| adjustment | समायोजन | ማስተካከያ | sirreeffama |
+| reversal | उलटाव | መሻር | deebisuu |
+| stock count | स्टॉक गणना | የክምችት ቆጠራ | lakkaa'insa kuusaa |
+| weighbridge | वेब्रिज | የተሽከርካሪ ሚዛን | madaallii konkolaataa |
+| supplier | आपूर्तिकर्ता | አቅራቢ | dhiyeessaa |
+| customer | ग्राहक | ደንበኛ | maamila |
+| scrap metal | कबाड़ धातु | ጥራጊ ብረት | sibiila kosii |
