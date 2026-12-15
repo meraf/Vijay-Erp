@@ -1,0 +1,152 @@
+{
+  "status": {
+    "draft": "ረቂቅ",
+    "in_production": "በምርት ላይ",
+    "awaiting_qc": "የጥራት ምርመራ በመጠበቅ ላይ",
+    "on_hold": "ታግዷል",
+    "released": "ለመላክ የተለቀቀ",
+    "partially_dispatched": "በከፊል ተልኳል",
+    "dispatched": "ተልኳል",
+    "rejected": "ውድቅ ተደርጓል"
+  },
+  "eventSource": {
+    "user": "በሰው የተመዘገበ",
+    "system": "በራስ-ሰር"
+  },
+  "errors": {
+    "batch_not_found": "ባቹ አልተገኘም።",
+    "product_not_found": "ምርቱ አልተገኘም።",
+    "product_not_finished": "ባች መፍጠር የሚቻለው ለተጠናቀቁ ምርቶች ብቻ ነው።",
+    "product_inactive": "ይህ ምርት ንቁ አይደለም።",
+    "shift_not_found": "ይህ ፈረቃ በቅንብሮች ውስጥ አልተገለጸም።",
+    "shift_required": "አሁን ያለው ሰዓት ከማንኛውም ፈረቃ ውጭ ነው። ፈረቃ ይምረጡ።",
+    "custom_field_invalid": "አንዳንድ ተጨማሪ የባች መስኮች ጎድለዋል ወይም ልክ አይደሉም።",
+    "invalid_input": "ከገቡት እሴቶች መካከል አንዳንዶቹ ልክ አይደሉም።",
+    "illegal_transition": "ባቹ አሁን ካለበት ሁኔታ ወደዚህ ሁኔታ መለወጥ አይችልም።",
+    "system_only": "ይህ ሁኔታ ከዕቃ ማስወጣት በራስ-ሰር የሚመጣ ነው፤ በእጅ ሊቀየር አይችልም።",
+    "override_required": "የባች ሁኔታን በእጅ ለመቀየር ፈቃድ ያስፈልግዎታል።",
+    "reason_required": "ለዚህ የሁኔታ ለውጥ ምክንያት ያስገቡ።",
+    "batch_not_open": "ይህ ባች ለዚህ ተግባር ክፍት አይደለም።",
+    "batch_not_correctable": "ይህ ባች ስለተለቀቀ ወይም ስለተላከ ከዚህ በኋላ ማስተካከል አይቻልም።",
+    "item_not_issuable": "ይህ ዕቃ ለባች ሊሰጥ አይችልም። ጥሬ ዕቃ፣ ጥራጊ ብረት ወይም ፍጆታ ዕቃ ይምረጡ።",
+    "manual_lots_disabled": "ሎቶች በራስ-ሰር ይመረጣሉ፤ መጀመሪያ ጥንታዊው። ሎትን በእጅ መምረጥ በቅንብሮች ውስጥ ጠፍቷል።",
+    "stock_not_traceable": "ለዚህ ወጪ የሚሆነው ክምችት በማንኛውም ሎት ውስጥ ስለሌለ መከታተል አይቻልም። መጀመሪያ ዕቃውን ይቀበሉ።",
+    "no_consumption": "ምርት ከመመዝገብዎ በፊት ለዚህ ባች ዕቃ ይስጡ።",
+    "output_unit_invalid": "የምርቱን ክብደት በኪሎግራም ወይም በሌላ የክብደት አሃድ ያስገቡ።",
+    "bundle_plan_invalid": "የእስር እቅዱ ልክ አይደለም።",
+    "bundle_pieces_mismatch": "እስሮቹ {got} ቁራጭ ይይዛሉ፤ ምርቱ ግን {expected} ቁራጭ ነው።",
+    "bundle_weight_mismatch": "የእስሮቹ ክብደት ድምር {got} kg ነው፤ ምርቱ ግን {expected} kg ነው።",
+    "bundle_weight_too_small": "አንድ እስር በጣም ቀላል ይሆናል። ቁራጮቹን እና ክብደቶቹን ያረጋግጡ።",
+    "reversal_reason_required": "ለማስተካከያው ምክንያት ያስገቡ።",
+    "already_reversed": "ይህ መግቢያ አስቀድሞ ተሽሯል።",
+    "consumption_not_found": "የዕቃ ወጪ መግቢያው አልተገኘም።",
+    "output_not_found": "የምርት መግቢያው አልተገኘም።",
+    "nothing_to_print": "ለዚህ ምርጫ የሚታተም ነገር የለም።",
+    "bundle_not_found": "ከተመረጡት እስሮች አንዱ አልተገኘም።",
+    "label_size_invalid": "የመለያው ስፋትና ቁመት ከ40 እስከ 210 mm መካከል መሆን አለበት።",
+    "shifts_required": "ቢያንስ አንድ ፈረቃ ይግለጹ።",
+    "shift_key_invalid": "የፈረቃ ኮድ ከ1 እስከ 4 ትልልቅ ፊደላት ወይም አሃዞች መሆን አለበት።",
+    "shift_key_duplicate": "ሁለት ፈረቃዎች ተመሳሳይ ኮድ አላቸው።",
+    "shift_time_invalid": "የፈረቃ ሰዓት በሰዓትና በደቂቃ መሆን አለበት፤ ለምሳሌ 06:00።",
+    "shift_name_required": "እያንዳንዱ ፈረቃ የእንግሊዝኛ ስም ያስፈልገዋል።",
+    "shift_overlap": "ፈረቃዎች እርስ በርስ መደራረብ የለባቸውም።",
+    "field_key_invalid": "የመስክ ኮድ በትንሽ ፊደል መጀመር አለበት፤ ትንንሽ ፊደላትን፣ አሃዞችንና የታች ሰረዝን ብቻ መያዝ ይችላል።",
+    "field_key_duplicate": "ሁለት ተጨማሪ መስኮች ተመሳሳይ ኮድ አላቸው።",
+    "field_name_required": "እያንዳንዱ ተጨማሪ መስክ የእንግሊዝኛ ስም ያስፈልገዋል።",
+    "too_many_fields": "ለአንድ ምርት ቢበዛ 12 ተጨማሪ መስኮች ይፈቀዳሉ።",
+    "batch_not_released": "ባች {batchNo} አልተለቀቀም፤ ስለዚህ ሊላክ አይችልም።",
+    "batch_required": "ይህ ምርት ከባች ብቻ ነው መላክ የሚችለው። ባቹን ይምረጡ።",
+    "batch_item_mismatch": "ባች {batchNo} የሌላ ምርት ነው።"
+  },
+  "customField": {
+    "required": "ይህ መስክ ያስፈልጋል።",
+    "unknown_field": "ይህ መስክ ለምርቱ አልተገለጸም።",
+    "invalid_number": "ቁጥር ያስገቡ።",
+    "invalid_date": "ትክክለኛ ቀን ያስገቡ።",
+    "too_long": "ጽሑፉ በጣም ረጅም ነው (ቢበዛ 200 ቁምፊዎች)።"
+  },
+  "settings": {
+    "shifts": {
+      "title": "ፈረቃዎች",
+      "description": "የፋብሪካው ፈረቃዎች ስምና ሰዓት። በባች ቁጥሮችና በዕለታዊ የምርት ሪፖርት ውስጥ ይታያሉ።"
+    },
+    "label": {
+      "title": "የመለያ መጠን",
+      "description": "የባች እና የእስር መለያዎች ስፋትና ቁመት፣ በ mm።"
+    },
+    "customFields": {
+      "title": "ተጨማሪ የባች መስኮች",
+      "description": "ለእያንዳንዱ የተጠናቀቀ ምርት የሚመዘገቡ ተጨማሪ ዝርዝሮች፤ ለምሳሌ ወፍጮ ወይም ምድጃ።"
+    },
+    "allowManualLots": {
+      "title": "ሎትን በእጅ መምረጥ ፍቀድ",
+      "description": "ሲጠፋ፣ ዕቃ ሁልጊዜ መጀመሪያ ከጥንታዊው ሎት ይሰጣል።"
+    },
+    "requireConsumption": {
+      "title": "ከምርት በፊት የተሰጠ ዕቃ ይጠይቅ",
+      "description": "ምርት መመዝገብ የሚቻለው ለባቹ ዕቃ ከተሰጠ በኋላ ብቻ ነው።"
+    }
+  },
+  "dashboard": {
+    "todayOutput": "የዛሬ ምርት",
+    "onHold": "የታገዱ ባቾች"
+  },
+  "search": {
+    "batch": "ባች",
+    "bundle": "እስር"
+  },
+  "reports": {
+    "dailyOutput": {
+      "title": "ዕለታዊ ምርት"
+    },
+    "stockByBatch": {
+      "title": "በባች የክምችት ሪፖርት"
+    },
+    "register": {
+      "title": "የባች መዝገብ"
+    },
+    "consumption": {
+      "title": "በባች የዕቃ ፍጆታ"
+    },
+    "yield": {
+      "title": "የምርት ውጤታማነት"
+    },
+    "col": {
+      "date": "ቀን",
+      "shift": "ፈረቃ",
+      "code": "ኮድ",
+      "name": "ምርት",
+      "sizeMm": "መጠን (mm)",
+      "batches": "ባቾች",
+      "weight": "ክብደት",
+      "unit": "አሃድ",
+      "pieces": "ቁራጭ",
+      "bundles": "እስሮች",
+      "batchNo": "የባች ቁጥር",
+      "product": "ምርት",
+      "heat": "የሂት ቁጥር",
+      "status": "ሁኔታ",
+      "produced": "የተመረተ",
+      "shipped": "የተላከ",
+      "onHand": "በክምችት ያለ",
+      "rolling": "የሮሊንግ ማጣቀሻ",
+      "line": "መስመር",
+      "started": "የተጀመረበት",
+      "completed": "የተጠናቀቀበት",
+      "user": "የፈጠረው",
+      "item": "ዕቃ",
+      "lotNo": "የሎት ቁጥር",
+      "supplierLotNo": "የአቅራቢ ሎት",
+      "supplier": "አቅራቢ",
+      "quantity": "መጠን",
+      "kg": "ክብደት (kg)",
+      "source": "የምንጭ መዝገብ",
+      "reversed": "የተሻረ",
+      "consumedKg": "የተፈጀ (kg)",
+      "outputKg": "ምርት (kg)",
+      "lossKg": "ብክነት (kg)",
+      "yieldPercent": "የምርት ውጤታማነት (%)",
+      "unconverted": "ክብደት የሌላቸው መግቢያዎች"
+    }
+  }
+}

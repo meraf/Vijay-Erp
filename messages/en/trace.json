@@ -1,0 +1,21 @@
+{
+  "groups": {
+    "backward": "Where it came from",
+    "forward": "Where it went"
+  },
+  "nodes": {
+    "batch": "Batch",
+    "lot": "Lot",
+    "receipt": "Goods receipt",
+    "supplier": "Supplier",
+    "customer": "Customer",
+    "dispatch": "Dispatch",
+    "consumption": "Issued to batch"
+  },
+  "sources": {
+    "weighbridge_transaction": "Weighbridge report",
+    "production_batch": "Production batch",
+    "stock_count": "Stock count"
+  },
+  "reversed": "Reversed"
+}

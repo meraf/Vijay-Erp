@@ -1,0 +1,21 @@
+{
+  "groups": {
+    "backward": "ከየት እንደመጣ",
+    "forward": "ወዴት እንደሄደ"
+  },
+  "nodes": {
+    "batch": "ባች",
+    "lot": "ሎት",
+    "receipt": "ዕቃ መቀበል",
+    "supplier": "አቅራቢ",
+    "customer": "ደንበኛ",
+    "dispatch": "ዕቃ ማስወጣት",
+    "consumption": "ለባች የተሰጠ"
+  },
+  "sources": {
+    "weighbridge_transaction": "የተሽከርካሪ ሚዛን ሪፖርት",
+    "production_batch": "የምርት ባች",
+    "stock_count": "የክምችት ቆጠራ"
+  },
+  "reversed": "የተሻረ"
+}

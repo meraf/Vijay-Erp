@@ -3,11 +3,14 @@
  *
  * Designed integration point. A guard is `{ key, check }`; `check` returns the violations it finds (empty = fine).
  * `assertDispatchable` runs every guard in `dispatchGuards` and throws one `dispatch_blocked` error that lists all violations.
- * Chapter 6 registers only the availability guard. Chapter 7 adds the batch-release guard by appending to `dispatchGuards`.
- * Weighbridge dispatch (Chapter 11) and the dispatch screen call `assertDispatchable` before `postStockMovement`.
+ * Chapter 6 registers the availability guard; Chapter 7 adds the batch-release guard (finished product leaves only from a released batch).
+ * Weighbridge dispatch (Chapter 11) and the dispatch screen call `assertDispatchable` before `postStockMovement`,
+ * and `afterDispatch` after it, in the same transaction, so batch statuses follow what was shipped.
  */
 import { cmp, dec, toDb } from '@/lib/decimal';
-import { InventoryError, type InventorySettings } from '../lib/types';
+import { syncDispatchStatus } from '@/modules/batches/server/dispatch-sync';
+import { batchReleaseGuard } from '@/modules/batches/server/guard';
+import { InventoryError, type Actor, type InventorySettings } from '../lib/types';
 import { loadItem, loadSettings, resolveBase } from './context';
 import { getStockOnHand } from './ledger';
 import type { Executor } from './sql';
@@ -42,7 +45,7 @@ const availability: DispatchGuard = {
   },
 };
 
-export const dispatchGuards: DispatchGuard[] = [availability];
+export const dispatchGuards: DispatchGuard[] = [availability, batchReleaseGuard];
 
 export async function assertDispatchable(tx: Executor, lines: DispatchLine[]): Promise<void> {
   const settings = await loadSettings(tx);
@@ -55,4 +58,16 @@ export async function assertDispatchable(tx: Executor, lines: DispatchLine[]): P
   const violations: DispatchViolation[] = [];
   for (const guard of dispatchGuards) violations.push(...(await guard.check(tx, normalized, settings)));
   if (violations.length > 0) throw new InventoryError('dispatch_blocked', { violations }, 409);
+}
+
+/** What `afterDispatch` needs to know about a posted movement (a `StockMovement` fits). */
+export interface PostedMovementRef { kind: string; batchId: string | null }
+
+/**
+ * Call after posting dispatch movements (or reversing one), inside the same transaction.
+ * Moves each affected batch to `partially_dispatched`, `dispatched`, or back to `released`, from what was really shipped.
+ */
+export async function afterDispatch(tx: Executor, movements: readonly PostedMovementRef[], ctx: { actor: Actor; now?: Date }): Promise<void> {
+  const batchIds = movements.filter((m) => m.batchId && (m.kind === 'dispatch' || m.kind === 'reversal')).map((m) => m.batchId!);
+  await syncDispatchStatus(tx, batchIds, ctx);
 }

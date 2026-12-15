@@ -1,0 +1,152 @@
+{
+  "status": {
+    "draft": "Barreeffama duraa",
+    "in_production": "Oomishaa irra",
+    "awaiting_qc": "Qorannoo qulqullinaa eegaa jira",
+    "on_hold": "Qabameera",
+    "released": "Erguuf gadi lakkifame",
+    "partially_dispatched": "Gartokkeen ergameera",
+    "dispatched": "Ergameera",
+    "rejected": "Didameera"
+  },
+  "eventSource": {
+    "user": "Nama tokkoon galmaa'e",
+    "system": "Ofumaan"
+  },
+  "errors": {
+    "batch_not_found": "Baachiin hin argamne.",
+    "product_not_found": "Oomishni hin argamne.",
+    "product_not_finished": "Baachiin oomishawwan xumuraman qofaaf uumama.",
+    "product_inactive": "Oomishni kun hojii irra hin jiru.",
+    "shift_not_found": "Jijjiirraan kun Qindaa'inaa keessatti hin ibsamne.",
+    "shift_required": "Yeroon amma jiru jijjiirraa kamittuu alatti argama. Jijjiirraa filadhu.",
+    "custom_field_invalid": "Dirreewwan baachii dabalataa tokko tokko hin guutamne ykn sirrii miti.",
+    "invalid_input": "Gatiiwwan galfaman keessaa tokko tokko sirrii miti.",
+    "illegal_transition": "Baachiin haala amma irra jiru irraa gara haala kanaatti jijjiiramuu hin danda'u.",
+    "system_only": "Haalli kun erguu irraa ofumaan dhufa; harkaan kaa'amuu hin danda'u.",
+    "override_required": "Haala baachii harkaan jijjiiruuf eeyyama qabaachuun barbaachisaadha.",
+    "reason_required": "Sababa jijjiirama haala kanaa galchi.",
+    "batch_not_open": "Baachiin kun hojii kanaaf banaa miti.",
+    "batch_not_correctable": "Baachiin kun gadi lakkifameera ykn ergameera; kanaaf deebi'ee sirreessuun hin danda'amu.",
+    "item_not_issuable": "Meeshaan kun baachiif kennamuu hin danda'u. Meeshaa ka'umsaa, sibiila kosii ykn meeshaa itti fayyadamamu filadhu.",
+    "manual_lots_disabled": "Lootiiwwan ofumaan filatamu; durummaan kan dulloomaa. Lootii harkaan filachuun Qindaa'ina keessatti cufameera.",
+    "stock_not_traceable": "Kuusaan ba'umsa kanaa lootii kamiyyuu keessatti hin galmoofne; kanaaf hordofuun hin danda'amu. Duraan meeshaa fudhadhu.",
+    "no_consumption": "Oomishni galmeessuu dura baachii kanaaf meeshaa kenni.",
+    "output_unit_invalid": "Ulfaatina oomishaa kiiloogiraamiin ykn yuunitii ulfaatinaa biraatiin galchi.",
+    "bundle_plan_invalid": "Karoorri hidhaa sirrii miti.",
+    "bundle_pieces_mismatch": "Hidhaawwan cittuu {got} qabu; oomishni garuu cittuu {expected} dha.",
+    "bundle_weight_mismatch": "Ulfaatinni hidhaawwanii waliigalaan {got} kg dha; oomishni garuu {expected} kg dha.",
+    "bundle_weight_too_small": "Hidhaan tokko baay'ee salphaa ta'a. Cittuu fi ulfaatina ilaali.",
+    "reversal_reason_required": "Sababa sirreeffamaa galchi.",
+    "already_reversed": "Galmeen kun duraan deebifameera.",
+    "consumption_not_found": "Galmeen ba'umsaa hin argamne.",
+    "output_not_found": "Galmeen oomishaa hin argamne.",
+    "nothing_to_print": "Filannoo kanaaf maxxansuuf waan jiru hin jiru.",
+    "bundle_not_found": "Hidhaan filatame tokko hin argamne.",
+    "label_size_invalid": "Bal'inni fi dheerinni mallattoo 40 hanga 210 mm gidduu ta'uu qaba.",
+    "shifts_required": "Yoo xiqqaate jijjiirraa tokko ibsi.",
+    "shift_key_invalid": "Koodiin jijjiirraa mallattoo guguddaa ykn lakkoofsa 1 hanga 4 ta'uu qaba.",
+    "shift_key_duplicate": "Jijjiirraawwan lama koodii wal fakkaataa qabu.",
+    "shift_time_invalid": "Yeroon jijjiirraa sa'aatii fi daqiiqaan ta'uu qaba, fakkeenyaaf 06:00.",
+    "shift_name_required": "Jijjiirraan hundi maqaa Afaan Ingiliffaa barbaada.",
+    "shift_overlap": "Jijjiirraawwan wal irra bu'uu hin qaban.",
+    "field_key_invalid": "Koodiin dirreeti qubee xiqqaadhaan jalqabuu qaba; qubee xiqqaa, lakkoofsa fi sarara gadii qofa fayyadama.",
+    "field_key_duplicate": "Dirreewwan dabalataa lama koodii wal fakkaataa qabu.",
+    "field_name_required": "Dirreen dabalataa hundi maqaa Afaan Ingiliffaa barbaada.",
+    "too_many_fields": "Oomisha tokkoof dirreewwan dabalataa baay'ee ta'e 12 eeyyamamu.",
+    "batch_not_released": "Baachiin {batchNo} gadi hin lakkifamne; kanaaf ergamuu hin danda'u.",
+    "batch_required": "Oomishni kun baachii irraa qofa ergamuu danda'a. Baachii filadhu.",
+    "batch_item_mismatch": "Baachiin {batchNo} oomisha biraa ti."
+  },
+  "customField": {
+    "required": "Dirreen kun barbaachisaadha.",
+    "unknown_field": "Dirreen kun oomishaaf hin ibsamne.",
+    "invalid_number": "Lakkoofsa galchi.",
+    "invalid_date": "Guyyaa sirrii galchi.",
+    "too_long": "Barreeffamni baay'ee dheeraadha (qubee 200 caalu hin danda'u)."
+  },
+  "settings": {
+    "shifts": {
+      "title": "Jijjiirraawwan",
+      "description": "Maqaa fi yeroo jijjiirraawwan warshaa. Lakkoofsa baachii fi gabaasa oomishaa guyyaa keessatti mul'atu."
+    },
+    "label": {
+      "title": "Guddina mallattoo",
+      "description": "Bal'ina fi dheerina mallattoo baachii fi hidhaa, mm'n."
+    },
+    "customFields": {
+      "title": "Dirreewwan baachii dabalataa",
+      "description": "Odeeffannoo dabalataa oomisha xumurame hundaaf galmaa'u, fakkeenyaaf maashiinii ykn ibsaa."
+    },
+    "allowManualLots": {
+      "title": "Lootii harkaan filachuu eeyyami",
+      "description": "Yoo cufame, meeshaan yeroo hundaa lootii dulloomaa irraa duraan kennama."
+    },
+    "requireConsumption": {
+      "title": "Oomishaa dura meeshaan kennamuu qaba",
+      "description": "Oomishni galmaa'uu kan danda'u erga baachiif meeshaan kennamee booda qofa."
+    }
+  },
+  "dashboard": {
+    "todayOutput": "Oomishni har'aa",
+    "onHold": "Baachiiwwan qabaman"
+  },
+  "search": {
+    "batch": "Baachii",
+    "bundle": "Hidhaa"
+  },
+  "reports": {
+    "dailyOutput": {
+      "title": "Oomisha guyyaa"
+    },
+    "stockByBatch": {
+      "title": "Kuusaa baachiin"
+    },
+    "register": {
+      "title": "Galmee baachii"
+    },
+    "consumption": {
+      "title": "Itti fayyadama baachiin"
+    },
+    "yield": {
+      "title": "Bu'aa oomishaa"
+    },
+    "col": {
+      "date": "Guyyaa",
+      "shift": "Jijjiirraa",
+      "code": "Koodii",
+      "name": "Oomisha",
+      "sizeMm": "Guddina (mm)",
+      "batches": "Baachiiwwan",
+      "weight": "Ulfaatina",
+      "unit": "Yuunitii",
+      "pieces": "Cittuu",
+      "bundles": "Hidhaawwan",
+      "batchNo": "Lakkoofsa baachii",
+      "product": "Oomisha",
+      "heat": "Lakkoofsa hiitii",
+      "status": "Haala",
+      "produced": "Kan oomishame",
+      "shipped": "Kan ergame",
+      "onHand": "Kuusaa keessa jiru",
+      "rolling": "Wabii rooliingii",
+      "line": "Sarara",
+      "started": "Kan jalqabame",
+      "completed": "Kan xumurame",
+      "user": "Kan uume",
+      "item": "Meeshaa",
+      "lotNo": "Lakkoofsa lootii",
+      "supplierLotNo": "Lootii dhiyeessaa",
+      "supplier": "Dhiyeessaa",
+      "quantity": "Hanga",
+      "kg": "Ulfaatina (kg)",
+      "source": "Galmee madda",
+      "reversed": "Kan deebifame",
+      "consumedKg": "Kan itti fayyadame (kg)",
+      "outputKg": "Oomisha (kg)",
+      "lossKg": "Balleessaa (kg)",
+      "yieldPercent": "Bu'aa oomishaa (%)",
+      "unconverted": "Galmeewwan ulfaatina hin qabne"
+    }
+  }
+}

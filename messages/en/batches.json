@@ -1,0 +1,152 @@
+{
+  "status": {
+    "draft": "Draft",
+    "in_production": "In production",
+    "awaiting_qc": "Awaiting quality check",
+    "on_hold": "On hold",
+    "released": "Released for dispatch",
+    "partially_dispatched": "Partly dispatched",
+    "dispatched": "Dispatched",
+    "rejected": "Rejected"
+  },
+  "eventSource": {
+    "user": "Entered by a person",
+    "system": "Automatic"
+  },
+  "errors": {
+    "batch_not_found": "Batch not found.",
+    "product_not_found": "Product not found.",
+    "product_not_finished": "Batches can only be made for finished products.",
+    "product_inactive": "This product is inactive.",
+    "shift_not_found": "This shift is not defined in Settings.",
+    "shift_required": "The current time is outside every shift. Choose a shift.",
+    "custom_field_invalid": "Some extra batch fields are missing or invalid.",
+    "invalid_input": "Some of the entered values are not valid.",
+    "illegal_transition": "The batch cannot change to this status from its current status.",
+    "system_only": "This status follows automatically from dispatch and cannot be set by hand.",
+    "override_required": "You need permission to change a batch status by hand.",
+    "reason_required": "Enter a reason for this status change.",
+    "batch_not_open": "This batch is not open for this action.",
+    "batch_not_correctable": "This batch can no longer be corrected because it has been released or shipped.",
+    "item_not_issuable": "This item cannot be issued to a batch. Choose raw material, scrap or a consumable.",
+    "manual_lots_disabled": "Lots are chosen automatically, oldest first. Choosing lots by hand is turned off in Settings.",
+    "stock_not_traceable": "The stock for this issue is not covered by a lot, so it cannot be traced. Receive the material first.",
+    "no_consumption": "Issue material to this batch before recording output.",
+    "output_unit_invalid": "Enter the output weight in kg or another weight unit.",
+    "bundle_plan_invalid": "The bundle plan is not valid.",
+    "bundle_pieces_mismatch": "The bundles hold {got} pieces, but the output is {expected} pieces.",
+    "bundle_weight_mismatch": "The bundle weights add up to {got} kg, but the output is {expected} kg.",
+    "bundle_weight_too_small": "A bundle would weigh too little. Check the pieces and weights.",
+    "reversal_reason_required": "Enter a reason for the correction.",
+    "already_reversed": "This entry has already been reversed.",
+    "consumption_not_found": "Issue entry not found.",
+    "output_not_found": "Output entry not found.",
+    "nothing_to_print": "There is nothing to print for this selection.",
+    "bundle_not_found": "A selected bundle was not found.",
+    "label_size_invalid": "The label must be between 40 and 210 mm in width and height.",
+    "shifts_required": "Define at least one shift.",
+    "shift_key_invalid": "A shift code must be 1 to 4 capital letters or digits.",
+    "shift_key_duplicate": "Two shifts have the same code.",
+    "shift_time_invalid": "A shift time must be in hours and minutes, for example 06:00.",
+    "shift_name_required": "Every shift needs an English name.",
+    "shift_overlap": "Shifts must not overlap.",
+    "field_key_invalid": "A field code must start with a lowercase letter and use only lowercase letters, digits and underscores.",
+    "field_key_duplicate": "Two extra fields have the same code.",
+    "field_name_required": "Every extra field needs an English name.",
+    "too_many_fields": "At most 12 extra fields are allowed per product.",
+    "batch_not_released": "Batch {batchNo} has not been released, so it cannot be dispatched.",
+    "batch_required": "This product must be dispatched from a batch. Choose the batch.",
+    "batch_item_mismatch": "Batch {batchNo} belongs to a different product."
+  },
+  "customField": {
+    "required": "This field is required.",
+    "unknown_field": "This field is not defined for the product.",
+    "invalid_number": "Enter a number.",
+    "invalid_date": "Enter a valid date.",
+    "too_long": "The text is too long (200 characters at most)."
+  },
+  "settings": {
+    "shifts": {
+      "title": "Shifts",
+      "description": "Names and times of the plant's shifts. They appear in batch numbers and in the daily output report."
+    },
+    "label": {
+      "title": "Label size",
+      "description": "Width and height of batch and bundle labels, in mm."
+    },
+    "customFields": {
+      "title": "Extra batch fields",
+      "description": "Additional details to record for each finished product, for example the mill or the furnace."
+    },
+    "allowManualLots": {
+      "title": "Allow choosing lots by hand",
+      "description": "When off, material is always issued from the oldest lot first."
+    },
+    "requireConsumption": {
+      "title": "Require issued material before output",
+      "description": "Output can be recorded only after material has been issued to the batch."
+    }
+  },
+  "dashboard": {
+    "todayOutput": "Output today",
+    "onHold": "Batches on hold"
+  },
+  "search": {
+    "batch": "Batch",
+    "bundle": "Bundle"
+  },
+  "reports": {
+    "dailyOutput": {
+      "title": "Daily output"
+    },
+    "stockByBatch": {
+      "title": "Stock by batch"
+    },
+    "register": {
+      "title": "Batch register"
+    },
+    "consumption": {
+      "title": "Consumption by batch"
+    },
+    "yield": {
+      "title": "Yield"
+    },
+    "col": {
+      "date": "Date",
+      "shift": "Shift",
+      "code": "Code",
+      "name": "Product",
+      "sizeMm": "Size (mm)",
+      "batches": "Batches",
+      "weight": "Weight",
+      "unit": "Unit",
+      "pieces": "Pieces",
+      "bundles": "Bundles",
+      "batchNo": "Batch no.",
+      "product": "Product",
+      "heat": "Heat no.",
+      "status": "Status",
+      "produced": "Produced",
+      "shipped": "Shipped",
+      "onHand": "In stock",
+      "rolling": "Rolling ref.",
+      "line": "Line",
+      "started": "Started",
+      "completed": "Completed",
+      "user": "Created by",
+      "item": "Material",
+      "lotNo": "Lot no.",
+      "supplierLotNo": "Supplier lot",
+      "supplier": "Supplier",
+      "quantity": "Quantity",
+      "kg": "Weight (kg)",
+      "source": "Source record",
+      "reversed": "Reversed",
+      "consumedKg": "Consumed (kg)",
+      "outputKg": "Output (kg)",
+      "lossKg": "Loss (kg)",
+      "yieldPercent": "Yield (%)",
+      "unconverted": "Entries without weight"
+    }
+  }
+}

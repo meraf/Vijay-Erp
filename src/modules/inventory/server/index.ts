@@ -1,7 +1,7 @@
 export { postStockMovement, postStockMovements, getStockOnHand, listLots, reverseMovement } from './ledger';
 export type { StockMovement, StockLot, PostMovementInput, PostResult, ReverseContext } from './ledger';
-export { assertDispatchable, dispatchGuards } from './dispatch-guard';
-export type { DispatchGuard, DispatchLine, DispatchViolation, NormalizedDispatchLine } from './dispatch-guard';
+export { assertDispatchable, afterDispatch, dispatchGuards } from './dispatch-guard';
+export type { DispatchGuard, DispatchLine, DispatchViolation, NormalizedDispatchLine, PostedMovementRef } from './dispatch-guard';
 export { createCountSession, startCount, recordCounts, submitCount, reopenCount, approveCount, cancelCount, getCountSession } from './counts';
 export type { CountContext, CountSession, CountLine, CountDrift } from './counts';
 export { refreshLowStock } from './alerts';

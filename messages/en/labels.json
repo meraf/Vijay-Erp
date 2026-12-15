@@ -1,0 +1,20 @@
+{
+  "title": {
+    "batch": "Batch label",
+    "bundle": "Bundle label"
+  },
+  "fields": {
+    "batchNo": "Batch no.",
+    "heatNo": "Heat no.",
+    "bundleNo": "Bundle no.",
+    "weight": "Weight",
+    "pieces": "Pieces",
+    "length": "Length",
+    "date": "Date"
+  },
+  "formats": {
+    "pdf": "PDF label (all languages)",
+    "zpl": "ZPL file for label printers"
+  },
+  "zplNote": "A ZPL file prints plain Latin letters and digits only. Hindi and Amharic text shows as ?, so use the PDF label for those languages."
+}

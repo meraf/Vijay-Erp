@@ -1,0 +1,20 @@
+{
+  "title": {
+    "batch": "Mallattoo baachii",
+    "bundle": "Mallattoo hidhaa"
+  },
+  "fields": {
+    "batchNo": "Lakkoofsa baachii",
+    "heatNo": "Lakkoofsa hiitii",
+    "bundleNo": "Lakkoofsa hidhaa",
+    "weight": "Ulfaatina",
+    "pieces": "Cittuu",
+    "length": "Dheerina",
+    "date": "Guyyaa"
+  },
+  "formats": {
+    "pdf": "Mallattoo PDF (afaanota hundaa)",
+    "zpl": "Faayilii ZPL maxxansaa mallattoof"
+  },
+  "zplNote": "Faayiliin ZPL qubee Laatiinii fi lakkoofsa salphaa qofa maxxansa. Barreeffamni Hindii fi Amaaraa akka ? mul'ata; kanaaf afaan kanneeniif mallattoo PDF fayyadami."
+}

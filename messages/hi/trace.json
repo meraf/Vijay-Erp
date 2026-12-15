@@ -1,0 +1,21 @@
+{
+  "groups": {
+    "backward": "कहाँ से आया",
+    "forward": "कहाँ गया"
+  },
+  "nodes": {
+    "batch": "बैच",
+    "lot": "लॉट",
+    "receipt": "माल की प्राप्ति",
+    "supplier": "आपूर्तिकर्ता",
+    "customer": "ग्राहक",
+    "dispatch": "प्रेषण",
+    "consumption": "बैच को जारी"
+  },
+  "sources": {
+    "weighbridge_transaction": "वेब्रिज रिपोर्ट",
+    "production_batch": "उत्पादन बैच",
+    "stock_count": "स्टॉक गणना"
+  },
+  "reversed": "उलटा गया"
+}

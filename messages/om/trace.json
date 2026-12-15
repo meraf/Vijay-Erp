@@ -1,0 +1,21 @@
+{
+  "groups": {
+    "backward": "Eessaa akka dhufe",
+    "forward": "Eessa akka deeme"
+  },
+  "nodes": {
+    "batch": "Baachii",
+    "lot": "Lootii",
+    "receipt": "Meeshaa fudhachuu",
+    "supplier": "Dhiyeessaa",
+    "customer": "Maamila",
+    "dispatch": "Erguu",
+    "consumption": "Baachiif kenname"
+  },
+  "sources": {
+    "weighbridge_transaction": "Gabaasa madaallii konkolaataa",
+    "production_batch": "Baachii oomishaa",
+    "stock_count": "Lakkaa'insa kuusaa"
+  },
+  "reversed": "Kan deebifame"
+}

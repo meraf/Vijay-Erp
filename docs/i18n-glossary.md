@@ -25,3 +25,13 @@
 | supplier | आपूर्तिकर्ता | አቅራቢ | dhiyeessaa |
 | customer | ग्राहक | ደንበኛ | maamila |
 | scrap metal | कबाड़ धातु | ጥራጊ ብረት | sibiila kosii |
+| batch | बैच | ባች | baachii |
+| heat number | हीट नंबर | ሂት ቁጥር | lakkoofsa hiitii |
+| bundle | बंडल | እስር | hidhaa |
+| lot | लॉट | ሎት | lootii |
+| shift | पाली | ፈረቃ | jijjiirraa |
+| yield (output / material used) | उपज | የምርት ውጤታማነት | bu'aa oomishaa |
+| released for dispatch | भेजने हेतु जारी | ለመላክ የተለቀቀ | erguuf gadi lakkifame |
+| on hold | रोका गया | ታግዷል | qabameera |
+| awaiting quality check | गुणवत्ता जांच की प्रतीक्षा में | የጥራት ምርመራ በመጠበቅ ላይ | qorannoo qulqullinaa eegaa jira |
+| traceability: where it came from / where it went | कहाँ से आया / कहाँ गया | ከየት እንደመጣ / ወዴት እንደሄደ | eessaa akka dhufe / eessa akka deeme |

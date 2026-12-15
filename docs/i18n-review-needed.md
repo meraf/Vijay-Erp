@@ -18,3 +18,9 @@
 - Ch6 `inventory.stockStatus.low` om "Xiqqaateera", `reports.col.snapshot` am "በስርዓቱ ውስጥ ያለ መጠን", om "Hanga sirna keessa jiru".
 - Ch6 `stock_counts.status.draft`: om "Barreeffama duraa", am "ረቂቅ"; `status.approved` om "Raggaasifameera".
 - Ch6 `stock_reasons.process_loss`: hi "प्रक्रिया में क्षय", am "የሂደት ብክነት", om "Balleessaa adeemsaa" (rust, scale and cutting waste); `damage` om "Meeshaa miidhame"; `loss_theft` om "Dhabamuu ykn hannaa".
+- Ch7 `batches.*`, `labels.*`, `trace.*` terms: batch (am "ባች", om "baachii" are loan words; om alternative "gartuu oomishaa"), heat number (am "ሂት ቁጥር", om "lakkoofsa hiitii"), bundle (am "እስር", om "hidhaa").
+- Ch7 `batches.status.released` hi "भेजने हेतु जारी", am "ለመላክ የተለቀቀ", om "Erguuf gadi lakkifame"; `status.on_hold` om "Qabameera"; `status.awaiting_qc` om "Qorannoo qulqullinaa eegaa jira".
+- Ch7 `batches.reports.yield.title` / `reports.col.yieldPercent`: hi "उपज", am "የምርት ውጤታማነት", om "Bu'aa oomishaa"; `reports.col.lossKg` om "Balleessaa".
+- Ch7 `batches.settings.*` om uses "Qindaa'ina" for Settings; check against the term used in the Chapter 1 shell.
+- Ch7 `trace.sources.weighbridge_transaction` am "የተሽከርካሪ ሚዛን ሪፖርት", om "Gabaasa madaallii konkolaataa"; `trace.nodes.dispatch` am "ዕቃ ማስወጣት", om "Erguu".
+- Ch7 `labels.zplNote`: the sentence names Hindi and Amharic as the scripts a ZPL printer cannot draw; check wording in all three languages.
