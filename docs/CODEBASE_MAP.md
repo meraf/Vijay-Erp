@@ -132,3 +132,8 @@ Rules and decisions:
 Namespaces: `batches` (status, eventSource, errors, customField, settings, dashboard, search, reports.*), `labels` (title, fields, formats, zplNote), `trace` (groups, nodes, sources, reversed).
 Permissions: `batches.view, create, issue, output, labels, trace, status_override`. Grants: store_keeper (view, issue), supervisor (view, create, issue, output, labels, trace), manager (all), auditor (view, trace).
 Reports (`reports.ts`): `batches.daily_output, batches.stock_by_batch, batches.register, batches.consumption, batches.yield`.
+
+## Chapter 10: OCR and evidence (PARTIAL: data model and pure logic)
+- Migration 1000_ocr.sql, `db/schema/ocr.ts`: evidence_images, ocr_readings, ocr_confirmations (append-only).
+- `@/modules/ocr/lib`: PLATE_PRESETS, cleanPlate, normalizePlate, rankPlateCandidates, platesAgree, checkPlatesAgree, checkWeightPlausible, checkNetWeight, needsVerification.
+- Decision: a plate pattern's `examples` define which positions are letters or digits.

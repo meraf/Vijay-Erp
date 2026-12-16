@@ -54,3 +54,6 @@ RESUME POINT (after Chapters 1-2 exist): next file = `src/app/api/batches/route.
 3. Convention files: `nav.ts` (Production: Batches, Issue to production, Output, Traceability), `settings.ts` (the 5 setting keys, schema `batchSettingsSchema`), `dashboard.ts` (`getTodayOutput`, `getHeldBatches`), `search.ts` (`searchBatches`)
 4. Screen strings: append keys to `messages/*/batches.json`, `labels.json`, `trace.json` in all four languages
 5. Wherever dispatch is posted (dispatch screen, Chapter 11): call `assertDispatchable` before and `afterDispatch` after, in the same transaction
+
+## Chapter 10 (partial)
+Migration, schema, plate and sanity-check libraries with tests. Server, API, drivers, worker, UI, translations pending.
