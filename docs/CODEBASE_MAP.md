@@ -154,3 +154,7 @@ Reports (`reports.ts`): `batches.daily_output, batches.stock_by_batch, batches.r
 - Edited existing file: `inventory/server/ledger.ts` gained optional `lotNo` on `PostMovementInput` (receipts only; used instead of drawing a `stock_lot` number, so there is no gap in that sequence).
 - Tests: `weighbridge.test.ts` (pure), `messages.test.ts` (parity, placeholders, ICU, every error code translated), `weighbridge.db.test.ts` (PostgreSQL, `PG_TEST_URL`).
 Namespaces: `weighbridge` (nav, type, status, kind, slot, camera, source, verification, weight, formula, steps, actions, fields, hints, match, onSite, flags, allocations, review, cancel, list, columns, detail, events, summary, dashboard, search, settings, errors), `vehicles` (vehicle fields, types, drivers).
+
+## Chapter 12: Weighbridge reports, print, history, integrity (PARTIAL: integrity check only)
+- `verifyEvidenceIntegrity(scope, { actor, storage, tx? })` from `@/modules/weighbridge/server`; scope is `{ transactionId }` or `{ from, to }` on `opened_at`. Pure check: `checkEvidence` in `lib/integrity.ts`.
+- Decision: the caller passes the storage adapter (no adapter factory exists yet). New permission `weighbridge.integrity` (manager, auditor). No migration.

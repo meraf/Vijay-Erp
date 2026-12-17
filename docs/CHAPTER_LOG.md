@@ -69,3 +69,6 @@ RESUME POINT (after Chapters 1-4, 9 and 10 exist): next file = `src/app/api/weig
 4. Offline: register the Chapter 4 mutations with a per-visit order key so replay runs open -> arrival -> departure -> close; pass ids and transaction ids come from `newId()` on the device; show `weighbridge.pendingNumber` until the server returns `reportNo`
 5. Chapter 10 hand-over: build `passSchema` payloads from the evidence and readings (`images[].evidenceId/plateReadingId/weightReadingId/textReadingId`, `scaleReadingId`, `confirmations`). When the Chapter 10 server exists, make `writeConfirmations` in `weighbridge/server/passes.ts` call its confirm function instead of inserting into `ocr_confirmations` itself
 6. Component tests for the stepper screens; Chapter 12 adds its report hook to `afterCloseHooks` in `weighbridge/server/hooks.ts`
+
+## Chapter 12 (partial)
+Evidence integrity check and tests. PDFs, hooks, archive, exports and screens remain.

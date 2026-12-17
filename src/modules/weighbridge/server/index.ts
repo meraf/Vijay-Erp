@@ -12,6 +12,8 @@ export { loadWeighbridgeSettings, saveWeighbridgeSettings } from './settings';
 export { listVehicles, getVehicle, saveVehicle, listDrivers, saveDriver, ensureVehicle } from './vehicles';
 export type { VehicleRow, DriverRow } from './vehicles';
 export { getTodaySummary, searchWeighbridge } from './summary';
+export { verifyEvidenceIntegrity, type IntegrityScope } from './integrity';
+export type { IntegrityResult, IntegrityStatus, IntegritySummary } from '../lib/integrity';
 export type { TodaySummary, WeighbridgeSearchHit } from './summary';
 export type { TransactionRow, PassRow } from './common';
 export { WeighbridgeError } from '../lib/constants';
