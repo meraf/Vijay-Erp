@@ -169,3 +169,6 @@ Namespaces: `weighbridge` (nav, type, status, kind, slot, camera, source, verifi
 
 ## Chapter 16 exports
 `scripts/lib/backup-core.mjs`: encryptFile, decryptFile, manifest, selectExpired, pgEnv, run.
+
+## Chapter 17 exports
+`@/modules/dashboard/lib/compose`: composeWidgets, Layout. `@/modules/dashboard/lib/search`: rankHits, searchAll, SearchHit. `@/modules/notifications/lib/preferences`: isQuiet, isListed, showsDesktop, NotificationPreferences.

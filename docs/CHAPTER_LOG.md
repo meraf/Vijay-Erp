@@ -82,3 +82,6 @@ Pay engine, tests, migration. Server, screens, outputs, translations outstanding
 ## Chapter 16 (partial)
 - Done: encrypted backup and restore scripts for local storage, retention, tests. Needs pg_dump, pg_restore and tar on PATH.
 - Restore drill: `npm run restore -- <file> --dry-run`, then restore into an empty database and folder.
+
+## Chapter 17 (partial)
+- Done: dashboard composition, search ranking/merge, notification preference logic, with tests. No screens: the app shell is not in the repository.
