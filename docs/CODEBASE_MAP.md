@@ -162,3 +162,7 @@ Namespaces: `weighbridge` (nav, type, status, kind, slot, camera, source, verifi
 ## Chapter 13 (partial)
 - `@/modules/attendance/lib/engine`: computeDay, Punch, Rules, DayInput, Flag. Pure; caller supplies shift and night windows as epoch ms and assigns punches to work dates.
 - `db/migrations/1300_attendance.sql`: append-only `attendance_punches` (trigger; only approval fields and a first-time employee_id may change).
+
+## Chapter 14 (partial)
+- `@/modules/payroll/lib/engine`: computePay, pickEffective, blockingDays, PayrollError, PayInput, PayComponent.
+- `db/migrations/1400_payroll.sql`: payroll tables and lock triggers. Not yet run against Postgres.

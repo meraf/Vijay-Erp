@@ -75,3 +75,6 @@ Evidence integrity check and tests. PDFs, hooks, archive, exports and screens re
 
 ## Chapter 13 (PARTIAL: migration 1300 and pure engine with tests)
 No Drizzle schema, services, API, screens, gateway module or translations yet.
+
+## Chapter 14 (partial)
+Pay engine, tests, migration. Server, screens, outputs, translations outstanding.
