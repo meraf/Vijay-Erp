@@ -78,3 +78,7 @@ No Drizzle schema, services, API, screens, gateway module or translations yet.
 
 ## Chapter 14 (partial)
 Pay engine, tests, migration. Server, screens, outputs, translations outstanding.
+
+## Chapter 16 (partial)
+- Done: encrypted backup and restore scripts for local storage, retention, tests. Needs pg_dump, pg_restore and tar on PATH.
+- Restore drill: `npm run restore -- <file> --dry-run`, then restore into an empty database and folder.

@@ -166,3 +166,6 @@ Namespaces: `weighbridge` (nav, type, status, kind, slot, camera, source, verifi
 ## Chapter 14 (partial)
 - `@/modules/payroll/lib/engine`: computePay, pickEffective, blockingDays, PayrollError, PayInput, PayComponent.
 - `db/migrations/1400_payroll.sql`: payroll tables and lock triggers. Not yet run against Postgres.
+
+## Chapter 16 exports
+`scripts/lib/backup-core.mjs`: encryptFile, decryptFile, manifest, selectExpired, pgEnv, run.

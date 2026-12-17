@@ -13,7 +13,9 @@
     "test": "vitest run",
     "db:migrate": "node scripts/migrate.mjs",
     "db:status": "node scripts/migrate.mjs --status",
-    "pdf:selftest": "tsx --tsconfig tsconfig.scripts.json scripts/pdf-selftest.tsx"
+    "pdf:selftest": "tsx --tsconfig tsconfig.scripts.json scripts/pdf-selftest.tsx",
+    "backup": "node --env-file=.env scripts/backup.mjs",
+    "restore": "node --env-file=.env scripts/restore.mjs"
   },
   "dependencies": {
     "@expo-google-fonts/noto-sans": "0.4.2",
