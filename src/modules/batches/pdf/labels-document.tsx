@@ -25,7 +25,7 @@ function LabelPage({ label, size }: { label: LabelData; size: LabelSize }) {
   const bundle = label.kind === 'bundle';
   const code = labelCode(label);
   return (
-    <Page size={[size.widthMm * MM, size.heightMm * MM]} wrap={false} style={{ fontFamily: FAMILY.latin, color: color.ink, padding: 4 * MM * Math.min(scale, 1.2) }}>
+    <Page size={[size.widthMm * MM, size.heightMm * MM]} style={{ fontFamily: FAMILY.latin, color: color.ink, padding: 4 * MM * Math.min(scale, 1.2) }}>
       <View style={{ borderBottomWidth: 1.5, borderBottomColor: color.ink, paddingBottom: 3, marginBottom: 4 }}>
         <ScriptText style={{ fontSize: base * 0.95, fontWeight: 700 }}>{fit(label.company, 60)}</ScriptText>
         <ScriptText style={{ fontSize: base * 0.8, color: color.muted }}>{bundle ? t('labels.title.bundle') : t('labels.title.batch')}</ScriptText>
