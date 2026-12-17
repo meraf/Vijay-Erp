@@ -24,3 +24,10 @@
 - Ch7 `batches.settings.*` om uses "Qindaa'ina" for Settings; check against the term used in the Chapter 1 shell.
 - Ch7 `trace.sources.weighbridge_transaction` am "የተሽከርካሪ ሚዛን ሪፖርት", om "Gabaasa madaallii konkolaataa"; `trace.nodes.dispatch` am "ዕቃ ማስወጣት", om "Erguu".
 - Ch7 `labels.zplNote`: the sentence names Hindi and Amharic as the scripts a ZPL printer cannot draw; check wording in all three languages.
+
+- Ch11 `weighbridge.*` hi: "फेरा" for one vehicle visit and "कैप्चर करें" (loan word) for the Capture button; check against what the gate staff say. am: "ጉዞ" for visit, "የተሽከርካሪ ሚዛን" for weighbridge, "ፎቶ አንሳ" for Capture. om: "imala" for visit, "Suuraa kaasi" for Capture.
+- Ch11 `weighbridge.type.*` om "Bituu / Gurguruu", `weighbridge.kind.*` om "Seenuu / Ba'uu"; `weighbridge.nav.console` om "To'annoo balbalaa" (gate control panel) and `nav.onSite` om "Bakka hojii keessa" (at the workplace): the Chapter 1 shell may already use other words for these.
+- Ch11 `weighbridge.weight.tare` am "የባዶ ተሽከርካሪ ክብደት" (empty-vehicle weight), om "Ulfaatina duwwaa", hi "टेयर वज़न": check what the Indian and Ethiopian weighbridge slips call it.
+- Ch11 `weighbridge.settings.plateThresholdHelp` (all languages): the sentence explains a share of differing characters; check it is understandable to a supervisor.
+- Ch11 `weighbridge.flags.*` and `errors.*` om use "fi" and "kan" forms; native review of the longer sentences (`errors.allocation_mismatch`, `errors.party_type_mismatch`, `hints.arrival`) is advised.
+- Ch11 `vehicles.types.*` om "Konkolaataa fe'umsaa" (truck), "Tippera", "Tiraayleraa": loan words in Qubee; am "ገልባጭ" (tipper), "ተጎታች" (trailer).

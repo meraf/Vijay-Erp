@@ -1,0 +1,36 @@
+{
+  "title": "Konkolaattonni",
+  "search": "Gabatee barbaadi",
+  "empty": "Ammaaf konkolaataan hin jiru.",
+  "add": "Konkolaataa dabali",
+  "edit": "Konkolaataa gulaali",
+  "plate": "Gabatee",
+  "type": "Gosa konkolaataa",
+  "defaultParty": "Gartuu idilee",
+  "notes": "Yaadannoo",
+  "lastSeen": "Yeroo dhumaa argame",
+  "visits": "Imala xumuraman",
+  "save": "Konkolaataa olkaa'i",
+  "saved": "Konkolaatichi olkaa'ameera",
+  "types": {
+    "truck": "Konkolaataa fe'umsaa",
+    "trailer": "Tiraayleraa",
+    "tipper": "Tippera",
+    "tractor": "Tiraaktara",
+    "van": "Vaanii",
+    "car": "Konkolaataa xixiqqaa",
+    "other": "Kan biraa"
+  },
+  "drivers": {
+    "title": "Konkolaachistonni",
+    "name": "Maqaa",
+    "phone": "Bilbila",
+    "idNote": "Yaadannoo eenyummaa",
+    "active": "Hojii irra",
+    "add": "Konkolaachisaa dabali",
+    "empty": "Ammaaf konkolaachisaan hin jiru.",
+    "save": "Konkolaachisaa olkaa'i",
+    "saved": "Konkolaachisaan olkaa'ameera",
+    "search": "Maqaa ykn bilbila barbaadi"
+  }
+}

@@ -1,0 +1,304 @@
+{
+  "title": "Weighbridge",
+  "nav": {
+    "group": "Operations",
+    "console": "Gate console",
+    "onSite": "On site",
+    "transactions": "Transactions",
+    "vehicles": "Vehicles"
+  },
+  "type": {
+    "buy": "Buying",
+    "sell": "Selling"
+  },
+  "typeHint": {
+    "buy": "Material comes in",
+    "sell": "Material goes out"
+  },
+  "status": {
+    "open": "Started",
+    "arrival_done": "On site",
+    "departure_done": "Ready to close",
+    "closed": "Closed",
+    "cancelled": "Cancelled"
+  },
+  "kind": {
+    "arrival": "Arrival",
+    "departure": "Departure"
+  },
+  "slot": {
+    "front": "Front camera",
+    "rear": "Rear camera",
+    "middle": "Middle camera",
+    "fourth": "Fourth camera"
+  },
+  "camera": {
+    "live": "Live",
+    "offline": "Offline",
+    "failed": "Camera failed",
+    "missing": "No picture"
+  },
+  "source": {
+    "ocr": "Read from the scale display",
+    "ocr_corrected": "Read and corrected",
+    "manual": "Typed by hand"
+  },
+  "verification": {
+    "pending": "Waiting for confirmation",
+    "verified": "Confirmed",
+    "overridden": "Accepted with a reason"
+  },
+  "weight": {
+    "gross": "Gross weight",
+    "tare": "Tare weight",
+    "net": "Net weight"
+  },
+  "formula": {
+    "buy": "Net {net} kg = gross {gross} kg (arrival, loaded) − tare {tare} kg (departure, empty)",
+    "sell": "Net {net} kg = gross {gross} kg (departure, loaded) − tare {tare} kg (arrival, empty)"
+  },
+  "steps": {
+    "start": "Start",
+    "arrival": "Arrival weighing",
+    "verify": "Verify",
+    "loading": "Loading or unloading",
+    "departure": "Departure weighing",
+    "review": "Review and close",
+    "progress": "Step {number} of {total}"
+  },
+  "actions": {
+    "startBuying": "Buying",
+    "startSelling": "Selling",
+    "capture": "Capture",
+    "captureDeparture": "Capture departure",
+    "recapture": "Capture again",
+    "confirm": "Confirm",
+    "correct": "Correct",
+    "close": "Close visit",
+    "cancel": "Cancel visit",
+    "continue": "Continue",
+    "back": "Back",
+    "fullscreen": "Full screen",
+    "exitFullscreen": "Exit full screen",
+    "manualWeight": "Type the weight",
+    "useManual": "Use typed weight",
+    "continueWithout": "Continue without this picture",
+    "pickVehicle": "Choose the vehicle",
+    "override": "Accept with a reason",
+    "newVisit": "New visit",
+    "open": "Open",
+    "save": "Save",
+    "edit": "Edit"
+  },
+  "fields": {
+    "party": "Party",
+    "supplier": "Supplier",
+    "customer": "Customer",
+    "material": "Material",
+    "batch": "Batch",
+    "reference": "Delivery note or reference number",
+    "driver": "Driver",
+    "driverPhone": "Driver phone",
+    "notes": "Notes",
+    "plateFront": "Front plate",
+    "plateRear": "Rear plate",
+    "plate": "Plate",
+    "weight": "Weight (kg)",
+    "reason": "Reason",
+    "vehicle": "Vehicle",
+    "reportNo": "Report number",
+    "onSiteSince": "On site since",
+    "weighedAt": "Weighed at",
+    "operator": "Operator"
+  },
+  "pendingNumber": "Pending number",
+  "pendingNumberHelp": "The report number is given when this device reaches the server.",
+  "hints": {
+    "start": "Choose buying or selling, then the party and the material.",
+    "arrival": "Drive the vehicle onto the scale and tap Capture once. All cameras take their picture at the same moment.",
+    "verify": "Compare each reading with its photo. Confirm it, or correct it.",
+    "loading": "The vehicle is on site. When it is ready to leave, weigh it again.",
+    "departure": "Drive the vehicle onto the scale and tap Capture. The vehicle is found by its plate.",
+    "review": "Check the weights and the flags, then close the visit.",
+    "cameraFailed": "One camera did not give a picture. You can continue, but say why.",
+    "offline": "No connection. Everything is saved on this device and will be sent in order.",
+    "scaleUnreadable": "The scale display could not be read. Type the weight and say why.",
+    "noCameras": "No camera is connected. You can continue with a reason."
+  },
+  "match": {
+    "exact": "Plate recognised: {report}",
+    "close": "Plate looks like {report}. Please check.",
+    "ambiguous": "Several vehicles look alike. Choose the right one.",
+    "none": "Vehicle not recognised. Choose it from the list."
+  },
+  "onSite": {
+    "title": "Vehicles on site",
+    "empty": "No vehicle is on site.",
+    "elapsed": "On site for {time}",
+    "count": "{count, plural, one {# vehicle on site} other {# vehicles on site}}"
+  },
+  "flags": {
+    "title": "Flags",
+    "none": "No flags",
+    "blocking": "Must be settled before closing",
+    "info": "For information",
+    "overriddenBy": "Accepted by {name}: {reason}",
+    "plates_disagree": "Front plate {front} and rear plate {rear} do not agree.",
+    "plate_changed": "The departure plate {departure} is not the arrival plate {arrival}.",
+    "weight_implausible": "{weightKg} kg is outside the allowed range of {min} to {max} kg.",
+    "net_zero": "The net weight is zero.",
+    "gross_below_tare": "The gross weight {grossKg} kg is lower than the tare weight {tareKg} kg. Correct a weight.",
+    "missing_image": "No picture from: {slots}.",
+    "manual_weight": "Weight typed by hand. Reason: {reason}",
+    "weight_corrected": "The weight was corrected by the operator."
+  },
+  "allocations": {
+    "title": "Batches shipped",
+    "add": "Add batch",
+    "batch": "Batch",
+    "weight": "Weight (kg)",
+    "remove": "Remove",
+    "sum": "Allocated {sum} kg of {net} kg",
+    "difference": "Difference {diff} kg (allowed {tolerance} kg)",
+    "help": "Split the net weight between the batches that were loaded."
+  },
+  "review": {
+    "title": "Review",
+    "noFlags": "Nothing blocks closing.",
+    "closed": "Visit closed. Stock has been updated.",
+    "stock": "Stock movements"
+  },
+  "cancel": {
+    "title": "Cancel this visit?",
+    "help": "Nothing is posted to stock. The visit stays in the list as cancelled.",
+    "reason": "Why is it cancelled?"
+  },
+  "list": {
+    "title": "Transactions",
+    "search": "Search plate, party, report number or driver",
+    "all": "All",
+    "from": "From",
+    "to": "To",
+    "empty": "No visits match.",
+    "count": "{count, plural, one {# visit} other {# visits}}",
+    "sort": "Sort by"
+  },
+  "columns": {
+    "reportNo": "Report",
+    "date": "Date",
+    "party": "Party",
+    "material": "Material",
+    "plate": "Plate",
+    "net": "Net weight",
+    "status": "Status",
+    "type": "Direction"
+  },
+  "detail": {
+    "title": "Visit {report}",
+    "timeline": "Timeline",
+    "photos": "Pictures",
+    "readings": "Readings",
+    "passes": "Weighings",
+    "allocations": "Batches",
+    "stock": "Stock",
+    "pictureMissing": "No picture: {reason}",
+    "readingAs": "Read as {value}",
+    "confirmedAs": "Confirmed as {value}",
+    "audit": "Audit trail",
+    "noEvents": "Nothing recorded yet."
+  },
+  "events": {
+    "opened": "Visit started",
+    "arrival_recorded": "Arrival weighed",
+    "departure_recorded": "Departure weighed",
+    "pass_verified": "Weighing confirmed",
+    "weight_corrected": "Weight corrected",
+    "flag_overridden": "Flags accepted",
+    "cancelled": "Visit cancelled",
+    "closed": "Visit closed",
+    "stock_posted": "Stock updated",
+    "details_changed": "Details changed"
+  },
+  "summary": {
+    "vehiclesIn": "Vehicles in today",
+    "vehiclesOut": "Vehicles out today",
+    "onSite": "On site now",
+    "bought": "Bought today",
+    "sold": "Sold today"
+  },
+  "dashboard": {
+    "onSite": "Vehicles on site",
+    "tonnesIn": "Tonnes in today",
+    "tonnesOut": "Tonnes out today"
+  },
+  "search": {
+    "transaction": "Weighbridge visits",
+    "vehicle": "Vehicles"
+  },
+  "settings": {
+    "title": "Weighbridge",
+    "requireAllSlots": "Require all four pictures",
+    "requireAllSlotsHelp": "When off, the scale display and at least one plate picture are enough.",
+    "requireMinimumSlots": "Require scale display and one plate picture",
+    "requireMinimumSlotsHelp": "A missing picture can still be skipped with a reason.",
+    "allocationToleranceKg": "Allocation tolerance (kg)",
+    "allocationToleranceKgHelp": "How far the batches shipped may differ from the net weight.",
+    "allowManualWeight": "Allow typing the weight when the scale cannot be read",
+    "minWeightKg": "Lowest believable weight (kg)",
+    "maxWeightKg": "Highest believable weight (kg)",
+    "plateThreshold": "Plate matching strictness",
+    "plateThresholdHelp": "Share of characters that may differ for two plates to count as the same. 0 means identical.",
+    "blockClose": {
+      "title": "What stops a visit from closing",
+      "plateDisagree": "Front and rear plate disagree",
+      "plateChanged": "Departure plate differs from arrival",
+      "implausible": "Implausible weight",
+      "netNotPositive": "Net weight is zero",
+      "missingImage": "A required picture is missing"
+    },
+    "autoFullscreen": "Open the gate console in full screen"
+  },
+  "errors": {
+    "permission_denied": "You are not allowed to do this.",
+    "invalid_input": "Some of the information is not valid.",
+    "transaction_not_found": "This visit does not exist.",
+    "party_not_found": "This party does not exist.",
+    "party_inactive": "This party is switched off.",
+    "party_type_mismatch": "This party cannot be used for this direction. Buying needs a supplier, selling needs a customer.",
+    "item_not_found": "This material does not exist.",
+    "item_inactive": "This material is switched off.",
+    "item_not_allowed": "This material cannot be bought or sold here.",
+    "station_not_found": "This weighbridge station does not exist.",
+    "driver_not_found": "This driver does not exist.",
+    "driver_exists": "A driver with this name and phone is already in the list.",
+    "transaction_final": "This visit is already closed or cancelled.",
+    "arrival_required": "The arrival weighing must be done first.",
+    "pass_exists": "This weighing has already been saved.",
+    "pass_not_found": "This weighing does not exist.",
+    "plate_required": "Enter at least one plate.",
+    "plate_invalid": "The plate is not valid.",
+    "vehicle_already_on_site": "Vehicle {plate} is already on site under report {reportNo}.",
+    "reading_required": "A weight read from the scale needs its reading. Otherwise type the weight by hand.",
+    "reading_not_found": "A reading was not found.",
+    "evidence_not_found": "A picture was not found. Capture again.",
+    "image_slot_mismatch": "A picture belongs to a different camera.",
+    "duplicate_slot": "The same camera appears twice.",
+    "missing_image_reason": "Give a reason for the missing pictures: {slots}.",
+    "manual_weight_not_allowed": "Typing the weight is switched off.",
+    "reason_required": "A reason is required.",
+    "pass_unverified": "Confirm every weighing before closing.",
+    "blocking_flags": "Settle the flags before closing: {codes}.",
+    "override_not_allowed": "These flags cannot be accepted. Correct the weights instead.",
+    "nothing_to_override": "There is nothing to accept.",
+    "net_negative": "The net weight is negative. Correct a weight.",
+    "allocation_required": "Choose the batches that were shipped.",
+    "allocation_not_allowed": "Batches apply only to finished product that is sold.",
+    "allocation_invalid": "The batch list is not valid.",
+    "allocation_mismatch": "The batches add up to {sumKg} kg but the net weight is {netKg} kg. The difference is more than {toleranceKg} kg.",
+    "batch_not_found": "This batch does not exist.",
+    "batch_item_mismatch": "This batch is of a different product.",
+    "departure_required": "The departure weighing must be done first.",
+    "cancel_not_allowed": "A closed visit cannot be cancelled.",
+    "weight_limits_invalid": "The lowest weight must be lower than the highest."
+  }
+}

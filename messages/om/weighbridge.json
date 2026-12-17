@@ -1,0 +1,304 @@
+{
+  "title": "Madaallii konkolaataa",
+  "nav": {
+    "group": "Hojii",
+    "console": "To'annoo balbalaa",
+    "onSite": "Bakka hojii keessa",
+    "transactions": "Daldalawwan",
+    "vehicles": "Konkolaattonni"
+  },
+  "type": {
+    "buy": "Bituu",
+    "sell": "Gurguruu"
+  },
+  "typeHint": {
+    "buy": "Meeshaan ni seena",
+    "sell": "Meeshaan ni ba'a"
+  },
+  "status": {
+    "open": "Jalqabame",
+    "arrival_done": "Bakka hojii keessa",
+    "departure_done": "Cufuuf qophaa'e",
+    "closed": "Cufame",
+    "cancelled": "Haqame"
+  },
+  "kind": {
+    "arrival": "Seenuu",
+    "departure": "Ba'uu"
+  },
+  "slot": {
+    "front": "Kaameraa fuulduraa",
+    "rear": "Kaameraa duubaa",
+    "middle": "Kaameraa gidduu",
+    "fourth": "Kaameraa afraffaa"
+  },
+  "camera": {
+    "live": "Kallattiin",
+    "offline": "Cufaa",
+    "failed": "Kaameraan hin hojjenne",
+    "missing": "Suuraan hin jiru"
+  },
+  "source": {
+    "ocr": "Agarsiisa madaallii irraa dubbifame",
+    "ocr_corrected": "Dubbifamee sirraa'e",
+    "manual": "Harkaan barreeffame"
+  },
+  "verification": {
+    "pending": "Mirkaneessuu eegaa jira",
+    "verified": "Mirkanaa'e",
+    "overridden": "Sababaan fudhatame"
+  },
+  "weight": {
+    "gross": "Ulfaatina waliigalaa",
+    "tare": "Ulfaatina duwwaa",
+    "net": "Ulfaatina qulqulluu"
+  },
+  "formula": {
+    "buy": "Qulqulluu {net} kg = waliigala {gross} kg (seenuu, fe'ame) − duwwaa {tare} kg (ba'uu, duwwaa)",
+    "sell": "Qulqulluu {net} kg = waliigala {gross} kg (ba'uu, fe'ame) − duwwaa {tare} kg (seenuu, duwwaa)"
+  },
+  "steps": {
+    "start": "Jalqabuu",
+    "arrival": "Madaaluu seenuu",
+    "verify": "Mirkaneessuu",
+    "loading": "Fe'uu ykn buusuu",
+    "departure": "Madaaluu ba'uu",
+    "review": "Sakatta'uu fi cufuu",
+    "progress": "Tarkaanfii {number} kan {total}"
+  },
+  "actions": {
+    "startBuying": "Bituu",
+    "startSelling": "Gurguruu",
+    "capture": "Suuraa kaasi",
+    "captureDeparture": "Suuraa ba'uu kaasi",
+    "recapture": "Irra deebi'ii suuraa kaasi",
+    "confirm": "Mirkaneessi",
+    "correct": "Sirreessi",
+    "close": "Imala cufi",
+    "cancel": "Imala haqi",
+    "continue": "Itti fufi",
+    "back": "Duubatti",
+    "fullscreen": "Fuula guutuu",
+    "exitFullscreen": "Fuula guutuu keessaa ba'i",
+    "manualWeight": "Ulfaatina barreessi",
+    "useManual": "Ulfaatina barreeffame fayyadami",
+    "continueWithout": "Suuraa kana malee itti fufi",
+    "pickVehicle": "Konkolaataa filadhu",
+    "override": "Sababaan fudhadhu",
+    "newVisit": "Imala haaraa",
+    "open": "Bani",
+    "save": "Olkaa'i",
+    "edit": "Gulaali"
+  },
+  "fields": {
+    "party": "Gartuu",
+    "supplier": "Dhiyeessaa",
+    "customer": "Maamila",
+    "material": "Meeshaa",
+    "batch": "Baachii",
+    "reference": "Ragaa dhiyeessaa ykn lakkoofsa wabii",
+    "driver": "Konkolaachisaa",
+    "driverPhone": "Bilbila konkolaachisaa",
+    "notes": "Yaadannoo",
+    "plateFront": "Gabatee fuulduraa",
+    "plateRear": "Gabatee duubaa",
+    "plate": "Gabatee",
+    "weight": "Ulfaatina (kg)",
+    "reason": "Sababa",
+    "vehicle": "Konkolaataa",
+    "reportNo": "Lakkoofsa gabaasaa",
+    "onSiteSince": "Yeroo seene",
+    "weighedAt": "Yeroo madaalame",
+    "operator": "Hojjetaa"
+  },
+  "pendingNumber": "Lakkoofsi eegaa jira",
+  "pendingNumberHelp": "Meeshaan kun sarvarii wal qabatee yeroo ta'u lakkoofsi gabaasaa ni kennama.",
+  "hints": {
+    "start": "Bituu ykn gurguruu filadhu, itti aansuun gartuu fi meeshaa filadhu.",
+    "arrival": "Konkolaataa madaallii irra dhaabsisii al tokko suuraa kaasi tuqi. Kaameraan hundi yeroo tokkoon suuraa kaasa.",
+    "verify": "Dubbisa hunda suuraa isaa waliin madaali. Mirkaneessi ykn sirreessi.",
+    "loading": "Konkolaatichi bakka hojii keessa jira. Yeroo ba'uuf qophaa'u deebi'ii madaali.",
+    "departure": "Konkolaataa madaallii irra dhaabsisii suuraa kaasi tuqi. Konkolaatichi gabateen isaa argama.",
+    "review": "Ulfaatina fi mallattoowwan ilaali, itti aansuun imala cufi.",
+    "cameraFailed": "Kaameraan tokko suuraa hin kennine. Itti fufuu dandeessa, garuu sababa barreessi.",
+    "offline": "Wal qabatiinsi hin jiru. Wanti hundi meeshaa kana irratti olkaa'ameera; tartiiba isaatiin ni ergama.",
+    "scaleUnreadable": "Agarsiisni madaallii hin dubbifamne. Ulfaatina barreessi, sababas ibsi.",
+    "noCameras": "Kaameraan hin qabatamne. Sababa barreessitee itti fufuu dandeessa."
+  },
+  "match": {
+    "exact": "Gabateen adda baafameera: {report}",
+    "close": "Gabateen {report} fakkaata. Maaloo mirkaneessi.",
+    "ambiguous": "Konkolaattonni hedduun wal fakkaatu. Isa sirrii filadhu.",
+    "none": "Konkolaatichi hin beekamne. Tarree irraa filadhu."
+  },
+  "onSite": {
+    "title": "Konkolaattonni bakka hojii keessa jiran",
+    "empty": "Konkolaataan bakka hojii keessa hin jiru.",
+    "elapsed": "Bakka hojii keessa turtii: {time}",
+    "count": "{count, plural, one {Konkolaataan # bakka hojii keessa jira} other {Konkolaattonni # bakka hojii keessa jiru}}"
+  },
+  "flags": {
+    "title": "Mallattoowwan",
+    "none": "Mallattoon hin jiru",
+    "blocking": "Utuu hin cufin furamuu qaba",
+    "info": "Odeeffannoof",
+    "overriddenBy": "{name} fudhateera: {reason}",
+    "plates_disagree": "Gabateen fuulduraa {front} fi gabateen duubaa {rear} wal hin simatan.",
+    "plate_changed": "Gabateen ba'uu {departure} gabatee seenuu {arrival} irraa adda.",
+    "weight_implausible": "{weightKg} kg daangaa eeyyamame {min} hanga {max} kg ala jira.",
+    "net_zero": "Ulfaatinni qulqulluun zeeroo dha.",
+    "gross_below_tare": "Ulfaatinni waliigalaa {grossKg} kg ulfaatina duwwaa {tareKg} kg gadi. Ulfaatina tokko sirreessi.",
+    "missing_image": "Suuraan kana irraa hin argamne: {slots}.",
+    "manual_weight": "Ulfaatinni harkaan barreeffameera. Sababa: {reason}",
+    "weight_corrected": "Ulfaatinni hojjettaan sirraa'eera."
+  },
+  "allocations": {
+    "title": "Baachiiwwan ergaman",
+    "add": "Baachii dabali",
+    "batch": "Baachii",
+    "weight": "Ulfaatina (kg)",
+    "remove": "Balleessi",
+    "sum": "{net} kg keessaa {sum} kg hiruu",
+    "difference": "Garaagarummaan {diff} kg (eeyyamame {tolerance} kg)",
+    "help": "Ulfaatina qulqulluu baachiiwwan fe'aman gidduutti hiri."
+  },
+  "review": {
+    "title": "Sakatta'iinsa",
+    "noFlags": "Cufuu kan dhorku hin jiru.",
+    "closed": "Imalli cufameera. Kuusaan haaromfameera.",
+    "stock": "Sochii kuusaa"
+  },
+  "cancel": {
+    "title": "Imala kana haquu?",
+    "help": "Kuusaatti homtu hin galmaa'u. Imalli tarree keessatti kan haqame ta'ee ni hafa.",
+    "reason": "Maaliif haqame?"
+  },
+  "list": {
+    "title": "Daldalawwan",
+    "search": "Gabatee, gartuu, lakkoofsa gabaasaa ykn konkolaachisaa barbaadi",
+    "all": "Hunda",
+    "from": "Irraa",
+    "to": "Hanga",
+    "empty": "Imalli wal fakkaatu hin jiru.",
+    "count": "{count, plural, one {Imala #} other {Imala #}}",
+    "sort": "Tartiiba"
+  },
+  "columns": {
+    "reportNo": "Gabaasa",
+    "date": "Guyyaa",
+    "party": "Gartuu",
+    "material": "Meeshaa",
+    "plate": "Gabatee",
+    "net": "Ulfaatina qulqulluu",
+    "status": "Haala",
+    "type": "Kallattii"
+  },
+  "detail": {
+    "title": "Imala {report}",
+    "timeline": "Tartiiba taateewwanii",
+    "photos": "Suuraalee",
+    "readings": "Dubbisa",
+    "passes": "Madaalii",
+    "allocations": "Baachiiwwan",
+    "stock": "Kuusaa",
+    "pictureMissing": "Suuraan hin jiru: {reason}",
+    "readingAs": "{value} jedhamee dubbifame",
+    "confirmedAs": "{value} jedhamee mirkanaa'e",
+    "audit": "Galmee odiitii",
+    "noEvents": "Ammaaf homtuu hin galmaa'in."
+  },
+  "events": {
+    "opened": "Imalli jalqabame",
+    "arrival_recorded": "Ulfaatinni seenuu madaalame",
+    "departure_recorded": "Ulfaatinni ba'uu madaalame",
+    "pass_verified": "Madaaliin mirkanaa'e",
+    "weight_corrected": "Ulfaatinni sirraa'e",
+    "flag_overridden": "Mallattoowwan fudhatamani",
+    "cancelled": "Imalli haqame",
+    "closed": "Imalli cufame",
+    "stock_posted": "Kuusaan haaromfame",
+    "details_changed": "Ibsi jijjiirame"
+  },
+  "summary": {
+    "vehiclesIn": "Konkolaattonni har'a seenan",
+    "vehiclesOut": "Konkolaattonni har'a ba'an",
+    "onSite": "Amma bakka hojii keessa",
+    "bought": "Kan har'a bitame",
+    "sold": "Kan har'a gurgurame"
+  },
+  "dashboard": {
+    "onSite": "Konkolaattonni bakka hojii keessa jiran",
+    "tonnesIn": "Tonii har'a seene",
+    "tonnesOut": "Tonii har'a ba'e"
+  },
+  "search": {
+    "transaction": "Imala madaallii",
+    "vehicle": "Konkolaattonni"
+  },
+  "settings": {
+    "title": "Madaallii konkolaataa",
+    "requireAllSlots": "Suuraalee afran hunda dirqama godhi",
+    "requireAllSlotsHelp": "Yoo kun hin filatamne, agarsiisa madaallii fi yoo xiqqaate suuraa gabatee tokko ni gaha.",
+    "requireMinimumSlots": "Agarsiisa madaallii fi suuraa gabatee tokko dirqama godhi",
+    "requireMinimumSlotsHelp": "Suuraan hir'ate sababaan darbamuu danda'a.",
+    "allocationToleranceKg": "Daangaa hiruu (kg)",
+    "allocationToleranceKgHelp": "Walitti qabeen baachiiwwan ergamanii ulfaatina qulqulluu irraa hangam adda ta'uu danda'a.",
+    "allowManualWeight": "Madaalliin yoo hin dubbifamne ulfaatina harkaan barreessuuf eeyyami",
+    "minWeightKg": "Ulfaatina amanamaa isa gadi aanaa (kg)",
+    "maxWeightKg": "Ulfaatina amanamaa isa olaanaa (kg)",
+    "plateThreshold": "Cimina wal bira qabuu gabatee",
+    "plateThresholdHelp": "Gabateen lama tokko akka ta'aniif qubeen hangam adda ta'uu danda'a (gartokkee). 0 guutummaatti wal fakkaata jechuu dha.",
+    "blockClose": {
+      "title": "Imala cufuu kan dhorku",
+      "plateDisagree": "Gabateen fuulduraa fi duubaa wal hin simatu",
+      "plateChanged": "Gabateen ba'uu kan seenuu irraa adda",
+      "implausible": "Ulfaatina kan hin amanamne",
+      "netNotPositive": "Ulfaatinni qulqulluun zeeroo dha",
+      "missingImage": "Suuraan barbaachisaan hin jiru"
+    },
+    "autoFullscreen": "To'annoo balbalaa fuula guutuun bani"
+  },
+  "errors": {
+    "permission_denied": "Kana gochuuf hayyama hin qabdu.",
+    "invalid_input": "Odeeffannoon tokko tokko sirrii miti.",
+    "transaction_not_found": "Imalli kun hin jiru.",
+    "party_not_found": "Gartuun kun hin jiru.",
+    "party_inactive": "Gartuun kun cufameera.",
+    "party_type_mismatch": "Gartuun kun kallattii kanaaf hin ta'u. Bituuf dhiyeessaa, gurguruuf maamila barbaachisa.",
+    "item_not_found": "Meeshaan kun hin jiru.",
+    "item_inactive": "Meeshaan kun cufameera.",
+    "item_not_allowed": "Meeshaan kun as keessatti bitamuu ykn gurguramuu hin danda'u.",
+    "station_not_found": "Buufanni madaallii kun hin jiru.",
+    "driver_not_found": "Konkolaachisaan kun hin jiru.",
+    "driver_exists": "Konkolaachisaan maqaa fi bilbila kanaan tarree keessa jira.",
+    "transaction_final": "Imalli kun duraanuu cufameera ykn haqameera.",
+    "arrival_required": "Dura ulfaatina seenuu madaaluu qabda.",
+    "pass_exists": "Madaaliin kun duraanuu olkaa'ameera.",
+    "pass_not_found": "Madaaliin kun hin jiru.",
+    "plate_required": "Yoo xiqqaate gabatee tokko galchi.",
+    "plate_invalid": "Gabateen sirrii miti.",
+    "vehicle_already_on_site": "Konkolaataan {plate} gabaasa {reportNo} jalatti duraanuu bakka hojii keessa jira.",
+    "reading_required": "Ulfaatina madaallii irraa dubbifame dubbisni isaa barbaachisa. Yoo kanaa achi ta'e ulfaatina harkaan barreessi.",
+    "reading_not_found": "Dubbisni tokko hin argamne.",
+    "evidence_not_found": "Suuraan tokko hin argamne. Irra deebi'ii kaasi.",
+    "image_slot_mismatch": "Suuraan tokko kaameraa biraa dha.",
+    "duplicate_slot": "Kaameraan wal fakkaatu al tokko ol ta'eera.",
+    "missing_image_reason": "Suuraalee hir'ataniif sababa barreessi: {slots}.",
+    "manual_weight_not_allowed": "Ulfaatina harkaan barreessuun cufameera.",
+    "reason_required": "Sababni barbaachisaa dha.",
+    "pass_unverified": "Utuu hin cufin madaalii hunda mirkaneessi.",
+    "blocking_flags": "Utuu hin cufin mallattoowwan furi: {codes}.",
+    "override_not_allowed": "Mallattoowwan kun fudhatamuu hin danda'an. Dhiisii ulfaatina sirreessi.",
+    "nothing_to_override": "Kan fudhatamu homtu hin jiru.",
+    "net_negative": "Ulfaatinni qulqulluun zeeroo gadi. Ulfaatina tokko sirreessi.",
+    "allocation_required": "Baachiiwwan ergaman filadhu.",
+    "allocation_not_allowed": "Baachiin oomisha xumurame kan gurguramu qofaaf ooluu danda'a.",
+    "allocation_invalid": "Tarreen baachii sirrii miti.",
+    "allocation_mismatch": "Walitti qabeen baachiiwwanii {sumKg} kg yoo ta'u, ulfaatinni qulqulluun {netKg} kg dha. Garaagarummaan daangaa {toleranceKg} kg caalaa dha.",
+    "batch_not_found": "Baachiin kun hin jiru.",
+    "batch_item_mismatch": "Baachiin kun oomisha biraa dha.",
+    "departure_required": "Dura ulfaatina ba'uu madaaluu qabda.",
+    "cancel_not_allowed": "Imalli cufame haquu hin danda'amu.",
+    "weight_limits_invalid": "Ulfaatinni gadi aanaan isa olaanaa irra xiqqaa ta'uu qaba."
+  }
+}

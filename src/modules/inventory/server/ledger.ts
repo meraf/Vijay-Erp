@@ -29,6 +29,11 @@ export interface PostMovementInput extends PostMovementValues {
   /** Same id again returns the movements already posted (offline replays). */
   clientMutationId?: string | null;
   now?: Date;
+  /**
+   * Receipts only: use this lot number instead of drawing one from the `stock_lot` sequence.
+   * The weighbridge passes its report number so the lot and the report carry the same number.
+   */
+  lotNo?: string | null;
 }
 export interface PostResult { movements: StockMovement[]; warnings: StockWarning[]; replayed: boolean }
 
@@ -90,7 +95,7 @@ async function openLots(tx: Executor, itemId: string, batchId: string | null): P
  * One call can return several movements: an issue that spans lots is split into one movement per lot.
  */
 export async function postStockMovement(tx: Tx | Executor, raw: PostMovementInput, ports: LedgerPorts = sqlPorts): Promise<PostResult> {
-  const { actor, occurredAt, clientMutationId = null, now = new Date(), ...values } = raw;
+  const { actor, occurredAt, clientMutationId = null, now = new Date(), lotNo: fixedLotNo = null, ...values } = raw;
   const parsed = postMovementSchema.safeParse(values);
   if (!parsed.success) throw new InventoryError('invalid_input', { issues: parsed.error.issues.map((i) => i.path.join('.')) });
   const input = parsed.data;
@@ -157,7 +162,7 @@ export async function postStockMovement(tx: Tx | Executor, raw: PostMovementInpu
     let lotId = piece.lotId;
     if (direction === 1) {
       lotId = newId();
-      const lotNo = await ports.allocateNumber(tx, 'stock_lot', when);
+      const lotNo = fixedLotNo?.trim() || await ports.allocateNumber(tx, 'stock_lot', when);
       await tx.execute(sql`
         INSERT INTO stock_lots (id, item_id, lot_no, batch_id, receipt_movement_id, source_type, source_id, supplier_id, supplier_lot_no, received_at, qty_received, qty_remaining, closed, created_at)
         VALUES (${lotId}::uuid, ${item.id}::uuid, ${lotNo}, ${batchId}::uuid, ${id}::uuid, ${input.sourceType ?? null}, ${input.sourceId ?? null}, ${input.partyId ?? null}::uuid,

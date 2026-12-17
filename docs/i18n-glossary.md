@@ -35,3 +35,13 @@
 | on hold | रोका गया | ታግዷል | qabameera |
 | awaiting quality check | गुणवत्ता जांच की प्रतीक्षा में | የጥራት ምርመራ በመጠበቅ ላይ | qorannoo qulqullinaa eegaa jira |
 | traceability: where it came from / where it went | कहाँ से आया / कहाँ गया | ከየት እንደመጣ / ወዴት እንደሄደ | eessaa akka dhufe / eessa akka deeme |
+| gross weight | सकल वज़न | ጠቅላላ ክብደት | ulfaatina waliigalaa |
+| tare weight | टेयर वज़न | የባዶ ተሽከርካሪ ክብደት | ulfaatina duwwaa |
+| net weight | शुद्ध वज़न | የተጣራ ክብደት | ulfaatina qulqulluu |
+| arrival / departure (weighing) | आगमन / प्रस्थान | መግቢያ / መውጫ | seenuu / ba'uu |
+| vehicle | वाहन | ተሽከርካሪ | konkolaataa |
+| number plate | नंबर प्लेट | ታርጋ | gabatee |
+| driver | ड्राइवर | አሽከርካሪ | konkolaachisaa |
+| on site | परिसर में | በግቢ ውስጥ | bakka hojii keessa |
+| visit (one vehicle's weighbridge transaction) | फेरा | ጉዞ | imala |
+| buying / selling | खरीद / बिक्री | ግዢ / ሽያጭ | bituu / gurguruu |

@@ -1,0 +1,304 @@
+{
+  "title": "የተሽከርካሪ ሚዛን",
+  "nav": {
+    "group": "ሥራዎች",
+    "console": "የመግቢያ በር መቆጣጠሪያ",
+    "onSite": "በግቢ ውስጥ",
+    "transactions": "ግብይቶች",
+    "vehicles": "ተሽከርካሪዎች"
+  },
+  "type": {
+    "buy": "ግዢ",
+    "sell": "ሽያጭ"
+  },
+  "typeHint": {
+    "buy": "ዕቃ እየገባ ነው",
+    "sell": "ዕቃ እየወጣ ነው"
+  },
+  "status": {
+    "open": "ተጀምሯል",
+    "arrival_done": "በግቢ ውስጥ",
+    "departure_done": "ለመዝጋት ዝግጁ",
+    "closed": "ተዘግቷል",
+    "cancelled": "ተሰርዟል"
+  },
+  "kind": {
+    "arrival": "መግቢያ",
+    "departure": "መውጫ"
+  },
+  "slot": {
+    "front": "የፊት ካሜራ",
+    "rear": "የኋላ ካሜራ",
+    "middle": "የመሃል ካሜራ",
+    "fourth": "አራተኛ ካሜራ"
+  },
+  "camera": {
+    "live": "በቀጥታ",
+    "offline": "ከመስመር ውጭ",
+    "failed": "ካሜራው አልሠራም",
+    "missing": "ፎቶ የለም"
+  },
+  "source": {
+    "ocr": "ከሚዛኑ ማሳያ የተነበበ",
+    "ocr_corrected": "ተነብቦ የተስተካከለ",
+    "manual": "በእጅ የተጻፈ"
+  },
+  "verification": {
+    "pending": "ማረጋገጫ በመጠበቅ ላይ",
+    "verified": "ተረጋግጧል",
+    "overridden": "በምክንያት ተቀባይነት አግኝቷል"
+  },
+  "weight": {
+    "gross": "ጠቅላላ ክብደት",
+    "tare": "የባዶ ተሽከርካሪ ክብደት",
+    "net": "የተጣራ ክብደት"
+  },
+  "formula": {
+    "buy": "የተጣራ {net} kg = ጠቅላላ {gross} kg (መግቢያ፣ የተጫነ) − የባዶ ክብደት {tare} kg (መውጫ፣ ባዶ)",
+    "sell": "የተጣራ {net} kg = ጠቅላላ {gross} kg (መውጫ፣ የተጫነ) − የባዶ ክብደት {tare} kg (መግቢያ፣ ባዶ)"
+  },
+  "steps": {
+    "start": "መጀመር",
+    "arrival": "የመግቢያ ክብደት",
+    "verify": "ማረጋገጥ",
+    "loading": "መጫን ወይም ማውረድ",
+    "departure": "የመውጫ ክብደት",
+    "review": "መገምገም እና መዝጋት",
+    "progress": "ደረጃ {number} ከ{total}"
+  },
+  "actions": {
+    "startBuying": "ግዢ",
+    "startSelling": "ሽያጭ",
+    "capture": "ፎቶ አንሳ",
+    "captureDeparture": "የመውጫ ፎቶ አንሳ",
+    "recapture": "እንደገና ፎቶ አንሳ",
+    "confirm": "አረጋግጥ",
+    "correct": "አስተካክል",
+    "close": "ጉዞውን ዝጋ",
+    "cancel": "ጉዞውን ሰርዝ",
+    "continue": "ቀጥል",
+    "back": "ተመለስ",
+    "fullscreen": "ሙሉ ማያ",
+    "exitFullscreen": "ከሙሉ ማያ ውጣ",
+    "manualWeight": "ክብደቱን ጻፍ",
+    "useManual": "የተጻፈውን ክብደት ተጠቀም",
+    "continueWithout": "ያለዚህ ፎቶ ቀጥል",
+    "pickVehicle": "ተሽከርካሪውን ምረጥ",
+    "override": "በምክንያት ተቀበል",
+    "newVisit": "አዲስ ጉዞ",
+    "open": "ክፈት",
+    "save": "አስቀምጥ",
+    "edit": "አርም"
+  },
+  "fields": {
+    "party": "ወገን",
+    "supplier": "አቅራቢ",
+    "customer": "ደንበኛ",
+    "material": "ዕቃ",
+    "batch": "ባች",
+    "reference": "የማስረከቢያ ሰነድ ወይም ማጣቀሻ ቁጥር",
+    "driver": "አሽከርካሪ",
+    "driverPhone": "የአሽከርካሪ ስልክ",
+    "notes": "ማስታወሻዎች",
+    "plateFront": "የፊት ታርጋ",
+    "plateRear": "የኋላ ታርጋ",
+    "plate": "ታርጋ",
+    "weight": "ክብደት (kg)",
+    "reason": "ምክንያት",
+    "vehicle": "ተሽከርካሪ",
+    "reportNo": "የሪፖርት ቁጥር",
+    "onSiteSince": "ግቢ የገባበት ጊዜ",
+    "weighedAt": "የተመዘነበት ጊዜ",
+    "operator": "ኦፕሬተር"
+  },
+  "pendingNumber": "ቁጥር በመጠባበቅ ላይ",
+  "pendingNumberHelp": "መሣሪያው ከሰርቨሩ ጋር ሲገናኝ የሪፖርት ቁጥሩ ይሰጣል።",
+  "hints": {
+    "start": "ግዢ ወይም ሽያጭ ይምረጡ፣ ከዚያ ወገኑን እና ዕቃውን ይምረጡ።",
+    "arrival": "ተሽከርካሪውን ሚዛኑ ላይ ያቁሙና አንድ ጊዜ ፎቶ አንሳ ይንኩ። ሁሉም ካሜራዎች በአንድ ጊዜ ፎቶ ያነሳሉ።",
+    "verify": "እያንዳንዱን ንባብ ከፎቶው ጋር ያወዳድሩ። ያረጋግጡት ወይም ያስተካክሉት።",
+    "loading": "ተሽከርካሪው በግቢ ውስጥ ነው። ለመውጣት ሲዘጋጅ እንደገና ይመዝኑት።",
+    "departure": "ተሽከርካሪውን ሚዛኑ ላይ ያቁሙና ፎቶ አንሳ ይንኩ። ተሽከርካሪው በታርጋው ይገኛል።",
+    "review": "ክብደቶችን እና ምልክቶችን ይመልከቱ፣ ከዚያ ጉዞውን ይዝጉ።",
+    "cameraFailed": "አንድ ካሜራ ፎቶ አልሰጠም። መቀጠል ይችላሉ፣ ግን ምክንያቱን ይጻፉ።",
+    "offline": "ግንኙነት የለም። ሁሉም ነገር በዚህ መሣሪያ ላይ ተቀምጧል፤ በቅደም ተከተል ይላካል።",
+    "scaleUnreadable": "የሚዛኑ ማሳያ ሊነበብ አልቻለም። ክብደቱን ጽፈው ምክንያቱን ይግለጹ።",
+    "noCameras": "ምንም ካሜራ አልተገናኘም። ምክንያት ጽፈው መቀጠል ይችላሉ።"
+  },
+  "match": {
+    "exact": "ታርጋው ተለይቷል፦ {report}",
+    "close": "ታርጋው {report} ይመስላል። እባክዎ ያረጋግጡ።",
+    "ambiguous": "በርካታ ተሽከርካሪዎች ይመሳሰላሉ። ትክክለኛውን ይምረጡ።",
+    "none": "ተሽከርካሪው አልታወቀም። ከዝርዝሩ ይምረጡት።"
+  },
+  "onSite": {
+    "title": "በግቢ ውስጥ ያሉ ተሽከርካሪዎች",
+    "empty": "በግቢ ውስጥ ምንም ተሽከርካሪ የለም።",
+    "elapsed": "በግቢ ውስጥ የቆየው፦ {time}",
+    "count": "{count, plural, one {በግቢ ውስጥ # ተሽከርካሪ} other {በግቢ ውስጥ # ተሽከርካሪዎች}}"
+  },
+  "flags": {
+    "title": "ምልክቶች",
+    "none": "ምንም ምልክት የለም",
+    "blocking": "ከመዝጋት በፊት መፈታት አለበት",
+    "info": "ለመረጃ",
+    "overriddenBy": "{name} ተቀብለዋል፦ {reason}",
+    "plates_disagree": "የፊት ታርጋ {front} እና የኋላ ታርጋ {rear} አይመሳሰሉም።",
+    "plate_changed": "የመውጫ ታርጋ {departure} ከመግቢያ ታርጋ {arrival} የተለየ ነው።",
+    "weight_implausible": "{weightKg} kg ከተፈቀደው ከ{min} እስከ {max} kg ክልል ውጭ ነው።",
+    "net_zero": "የተጣራው ክብደት ዜሮ ነው።",
+    "gross_below_tare": "ጠቅላላ ክብደት {grossKg} kg ከባዶ ክብደት {tareKg} kg ያንሳል። አንዱን ክብደት ያስተካክሉ።",
+    "missing_image": "ከእነዚህ ፎቶ አልተገኘም፦ {slots}።",
+    "manual_weight": "ክብደቱ በእጅ ተጽፏል። ምክንያት፦ {reason}",
+    "weight_corrected": "ክብደቱ በኦፕሬተሩ ተስተካክሏል።"
+  },
+  "allocations": {
+    "title": "የተላኩ ባችዎች",
+    "add": "ባች ጨምር",
+    "batch": "ባች",
+    "weight": "ክብደት (kg)",
+    "remove": "አስወግድ",
+    "sum": "ከ{net} kg ውስጥ {sum} kg ተከፍሏል",
+    "difference": "ልዩነት {diff} kg (የሚፈቀደው {tolerance} kg)",
+    "help": "የተጣራውን ክብደት በተጫኑት ባችዎች መካከል ይከፋፍሉ።"
+  },
+  "review": {
+    "title": "ግምገማ",
+    "noFlags": "መዝጋትን የሚከለክል ነገር የለም።",
+    "closed": "ጉዞው ተዘግቷል። ክምችቱ ተሻሽሏል።",
+    "stock": "የክምችት እንቅስቃሴዎች"
+  },
+  "cancel": {
+    "title": "ይህ ጉዞ ይሰረዝ?",
+    "help": "ወደ ክምችት ምንም አይመዘገብም። ጉዞው በዝርዝሩ ውስጥ እንደተሰረዘ ይቆያል።",
+    "reason": "ለምን ተሰረዘ?"
+  },
+  "list": {
+    "title": "ግብይቶች",
+    "search": "ታርጋ፣ ወገን፣ የሪፖርት ቁጥር ወይም አሽከርካሪ ይፈልጉ",
+    "all": "ሁሉም",
+    "from": "ከ",
+    "to": "እስከ",
+    "empty": "የሚመሳሰል ጉዞ የለም።",
+    "count": "{count, plural, one {# ጉዞ} other {# ጉዞዎች}}",
+    "sort": "ደርድር በ"
+  },
+  "columns": {
+    "reportNo": "ሪፖርት",
+    "date": "ቀን",
+    "party": "ወገን",
+    "material": "ዕቃ",
+    "plate": "ታርጋ",
+    "net": "የተጣራ ክብደት",
+    "status": "ሁኔታ",
+    "type": "አቅጣጫ"
+  },
+  "detail": {
+    "title": "ጉዞ {report}",
+    "timeline": "የሂደት ቅደም ተከተል",
+    "photos": "ፎቶዎች",
+    "readings": "ንባቦች",
+    "passes": "ምዘናዎች",
+    "allocations": "ባችዎች",
+    "stock": "ክምችት",
+    "pictureMissing": "ፎቶ የለም፦ {reason}",
+    "readingAs": "{value} ተብሎ ተነብቧል",
+    "confirmedAs": "{value} ተብሎ ተረጋግጧል",
+    "audit": "የኦዲት መዝገብ",
+    "noEvents": "እስካሁን ምንም አልተመዘገበም።"
+  },
+  "events": {
+    "opened": "ጉዞ ተጀመረ",
+    "arrival_recorded": "የመግቢያ ክብደት ተመዘነ",
+    "departure_recorded": "የመውጫ ክብደት ተመዘነ",
+    "pass_verified": "ምዘና ተረጋገጠ",
+    "weight_corrected": "ክብደት ተስተካከለ",
+    "flag_overridden": "ምልክቶች ተቀባይነት አገኙ",
+    "cancelled": "ጉዞ ተሰረዘ",
+    "closed": "ጉዞ ተዘጋ",
+    "stock_posted": "ክምችት ተሻሻለ",
+    "details_changed": "ዝርዝሮች ተቀየሩ"
+  },
+  "summary": {
+    "vehiclesIn": "ዛሬ የገቡ ተሽከርካሪዎች",
+    "vehiclesOut": "ዛሬ የወጡ ተሽከርካሪዎች",
+    "onSite": "አሁን በግቢ ውስጥ",
+    "bought": "ዛሬ የተገዛ",
+    "sold": "ዛሬ የተሸጠ"
+  },
+  "dashboard": {
+    "onSite": "በግቢ ውስጥ ያሉ ተሽከርካሪዎች",
+    "tonnesIn": "ዛሬ የገባ ቶን",
+    "tonnesOut": "ዛሬ የወጣ ቶን"
+  },
+  "search": {
+    "transaction": "የሚዛን ጉዞዎች",
+    "vehicle": "ተሽከርካሪዎች"
+  },
+  "settings": {
+    "title": "የተሽከርካሪ ሚዛን",
+    "requireAllSlots": "አራቱም ፎቶዎች ግዴታ ይሁኑ",
+    "requireAllSlotsHelp": "ሲጠፋ፣ የሚዛኑ ማሳያ እና ቢያንስ አንድ የታርጋ ፎቶ በቂ ነው።",
+    "requireMinimumSlots": "የሚዛኑ ማሳያ እና አንድ የታርጋ ፎቶ ግዴታ ይሁኑ",
+    "requireMinimumSlotsHelp": "የጎደለ ፎቶ በምክንያት ሊታለፍ ይችላል።",
+    "allocationToleranceKg": "የድልድል መቻቻል (kg)",
+    "allocationToleranceKgHelp": "የተላኩት ባችዎች ድምር ከተጣራው ክብደት ምን ያህል ሊለይ ይችላል።",
+    "allowManualWeight": "ሚዛኑ ሲነበብ ካልቻለ ክብደት በእጅ መጻፍ ይፈቀድ",
+    "minWeightKg": "ዝቅተኛው ተአማኒ ክብደት (kg)",
+    "maxWeightKg": "ከፍተኛው ተአማኒ ክብደት (kg)",
+    "plateThreshold": "የታርጋ ማመሳሰል ጥብቅነት",
+    "plateThresholdHelp": "ሁለት ታርጋዎች አንድ ናቸው ለመባል ምን ያህል ፊደላት ሊለያዩ ይችላሉ (ድርሻ)። 0 ማለት ፍጹም ተመሳሳይ ማለት ነው።",
+    "blockClose": {
+      "title": "ጉዞ እንዳይዘጋ የሚከለክለው",
+      "plateDisagree": "የፊትና የኋላ ታርጋ አይመሳሰሉም",
+      "plateChanged": "የመውጫ ታርጋ ከመግቢያው ይለያል",
+      "implausible": "የማይታመን ክብደት",
+      "netNotPositive": "የተጣራው ክብደት ዜሮ ነው",
+      "missingImage": "አስፈላጊ ፎቶ ጎድሏል"
+    },
+    "autoFullscreen": "የበር መቆጣጠሪያውን በሙሉ ማያ ክፈት"
+  },
+  "errors": {
+    "permission_denied": "ይህን ለማድረግ ፈቃድ የለዎትም።",
+    "invalid_input": "አንዳንድ መረጃዎች ትክክል አይደሉም።",
+    "transaction_not_found": "ይህ ጉዞ የለም።",
+    "party_not_found": "ይህ ወገን የለም።",
+    "party_inactive": "ይህ ወገን ተዘግቷል።",
+    "party_type_mismatch": "ይህ ወገን ለዚህ አቅጣጫ አይሆንም። ለግዢ አቅራቢ፣ ለሽያጭ ደንበኛ ያስፈልጋል።",
+    "item_not_found": "ይህ ዕቃ የለም።",
+    "item_inactive": "ይህ ዕቃ ተዘግቷል።",
+    "item_not_allowed": "ይህ ዕቃ እዚህ መገዛት ወይም መሸጥ አይችልም።",
+    "station_not_found": "ይህ የሚዛን ጣቢያ የለም።",
+    "driver_not_found": "ይህ አሽከርካሪ የለም።",
+    "driver_exists": "በዚህ ስምና ስልክ አሽከርካሪ በዝርዝሩ ውስጥ አለ።",
+    "transaction_final": "ይህ ጉዞ ቀድሞ ተዘግቷል ወይም ተሰርዟል።",
+    "arrival_required": "መጀመሪያ የመግቢያ ክብደት መመዘን አለበት።",
+    "pass_exists": "ይህ ምዘና ቀድሞ ተቀምጧል።",
+    "pass_not_found": "ይህ ምዘና የለም።",
+    "plate_required": "ቢያንስ አንድ ታርጋ ያስገቡ።",
+    "plate_invalid": "ታርጋው ትክክል አይደለም።",
+    "vehicle_already_on_site": "ተሽከርካሪ {plate} በሪፖርት {reportNo} ቀድሞ በግቢ ውስጥ አለ።",
+    "reading_required": "ከሚዛኑ ለተነበበ ክብደት ንባቡ ያስፈልጋል። አለበለዚያ ክብደቱን በእጅ ይጻፉ።",
+    "reading_not_found": "አንድ ንባብ አልተገኘም።",
+    "evidence_not_found": "አንድ ፎቶ አልተገኘም። እንደገና ፎቶ ያንሱ።",
+    "image_slot_mismatch": "አንድ ፎቶ የሌላ ካሜራ ነው።",
+    "duplicate_slot": "ተመሳሳይ ካሜራ ሁለት ጊዜ ተገኝቷል።",
+    "missing_image_reason": "ለጎደሉት ፎቶዎች ምክንያት ይጻፉ፦ {slots}።",
+    "manual_weight_not_allowed": "ክብደትን በእጅ መጻፍ ተዘግቷል።",
+    "reason_required": "ምክንያት ያስፈልጋል።",
+    "pass_unverified": "ከመዝጋት በፊት እያንዳንዱን ምዘና ያረጋግጡ።",
+    "blocking_flags": "ከመዝጋት በፊት ምልክቶቹን ይፍቱ፦ {codes}።",
+    "override_not_allowed": "እነዚህ ምልክቶች ተቀባይነት ሊያገኙ አይችሉም። በምትኩ ክብደቶችን ያስተካክሉ።",
+    "nothing_to_override": "የሚቀበሉት ምንም ነገር የለም።",
+    "net_negative": "የተጣራው ክብደት ከዜሮ በታች ነው። አንዱን ክብደት ያስተካክሉ።",
+    "allocation_required": "የተላኩትን ባችዎች ይምረጡ።",
+    "allocation_not_allowed": "ባችዎች ለሚሸጥ የተጠናቀቀ ምርት ብቻ ይሠራሉ።",
+    "allocation_invalid": "የባች ዝርዝሩ ትክክል አይደለም።",
+    "allocation_mismatch": "የባችዎቹ ድምር {sumKg} kg ሲሆን የተጣራው ክብደት {netKg} kg ነው። ልዩነቱ ከ{toleranceKg} kg መቻቻል በላይ ነው።",
+    "batch_not_found": "ይህ ባች የለም።",
+    "batch_item_mismatch": "ይህ ባች የሌላ ምርት ነው።",
+    "departure_required": "መጀመሪያ የመውጫ ክብደት መመዘን አለበት።",
+    "cancel_not_allowed": "የተዘጋ ጉዞ መሰረዝ አይቻልም።",
+    "weight_limits_invalid": "ዝቅተኛው ክብደት ከከፍተኛው ክብደት ያነሰ መሆን አለበት።"
+  }
+}

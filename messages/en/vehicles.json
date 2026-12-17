@@ -1,0 +1,36 @@
+{
+  "title": "Vehicles",
+  "search": "Search plate",
+  "empty": "No vehicles yet.",
+  "add": "Add vehicle",
+  "edit": "Edit vehicle",
+  "plate": "Plate",
+  "type": "Vehicle type",
+  "defaultParty": "Usual party",
+  "notes": "Notes",
+  "lastSeen": "Last seen",
+  "visits": "Completed visits",
+  "save": "Save vehicle",
+  "saved": "Vehicle saved",
+  "types": {
+    "truck": "Truck",
+    "trailer": "Trailer",
+    "tipper": "Tipper",
+    "tractor": "Tractor",
+    "van": "Van",
+    "car": "Car",
+    "other": "Other"
+  },
+  "drivers": {
+    "title": "Drivers",
+    "name": "Name",
+    "phone": "Phone",
+    "idNote": "ID note",
+    "active": "Active",
+    "add": "Add driver",
+    "empty": "No drivers yet.",
+    "save": "Save driver",
+    "saved": "Driver saved",
+    "search": "Search name or phone"
+  }
+}
