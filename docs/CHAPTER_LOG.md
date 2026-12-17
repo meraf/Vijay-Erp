@@ -72,3 +72,6 @@ RESUME POINT (after Chapters 1-4, 9 and 10 exist): next file = `src/app/api/weig
 
 ## Chapter 12 (partial)
 Evidence integrity check and tests. PDFs, hooks, archive, exports and screens remain.
+
+## Chapter 13 (PARTIAL: migration 1300 and pure engine with tests)
+No Drizzle schema, services, API, screens, gateway module or translations yet.

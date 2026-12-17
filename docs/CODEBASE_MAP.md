@@ -158,3 +158,7 @@ Namespaces: `weighbridge` (nav, type, status, kind, slot, camera, source, verifi
 ## Chapter 12: Weighbridge reports, print, history, integrity (PARTIAL: integrity check only)
 - `verifyEvidenceIntegrity(scope, { actor, storage, tx? })` from `@/modules/weighbridge/server`; scope is `{ transactionId }` or `{ from, to }` on `opened_at`. Pure check: `checkEvidence` in `lib/integrity.ts`.
 - Decision: the caller passes the storage adapter (no adapter factory exists yet). New permission `weighbridge.integrity` (manager, auditor). No migration.
+
+## Chapter 13 (partial)
+- `@/modules/attendance/lib/engine`: computeDay, Punch, Rules, DayInput, Flag. Pure; caller supplies shift and night windows as epoch ms and assigns punches to work dates.
+- `db/migrations/1300_attendance.sql`: append-only `attendance_punches` (trigger; only approval fields and a first-time employee_id may change).
