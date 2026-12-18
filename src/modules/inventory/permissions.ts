@@ -13,12 +13,13 @@ export const permissions = [
 ];
 
 export const roleGrants: Record<string, string[]> = {
-  store_keeper: ['inventory.view', 'inventory.receive', 'inventory.dispatch', 'inventory.count'],
+  manager: permissions.map((p) => p.key),
   supervisor: ['inventory.view', 'inventory.receive', 'inventory.dispatch', 'inventory.adjust', 'inventory.count', 'inventory.alerts'],
-  manager: permissionsKeys(),
+  store_keeper: ['inventory.view', 'inventory.receive', 'inventory.dispatch', 'inventory.count'],
+  weighbridge_operator: ['inventory.view'],
+  production: ['inventory.view'],
+  quality_technician: [],
+  qc_manager: [],
+  hr: [],
   auditor: ['inventory.view'],
 };
-
-function permissionsKeys() {
-  return permissions.map((p) => p.key);
-}

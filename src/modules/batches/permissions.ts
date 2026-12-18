@@ -10,8 +10,13 @@ export const permissions = [
 ];
 
 export const roleGrants: Record<string, string[]> = {
-  store_keeper: ['batches.view', 'batches.issue'],
-  supervisor: ['batches.view', 'batches.create', 'batches.issue', 'batches.output', 'batches.labels', 'batches.trace'],
   manager: permissions.map((p) => p.key),
+  supervisor: ['batches.view', 'batches.create', 'batches.issue', 'batches.output', 'batches.labels', 'batches.trace'],
+  store_keeper: ['batches.view', 'batches.issue'],
+  weighbridge_operator: [],
+  production: ['batches.view', 'batches.create', 'batches.issue', 'batches.output', 'batches.labels', 'batches.trace'],
+  quality_technician: ['batches.view', 'batches.trace'],
+  qc_manager: ['batches.view', 'batches.trace', 'batches.status_override'],
+  hr: [],
   auditor: ['batches.view', 'batches.trace'],
 };
