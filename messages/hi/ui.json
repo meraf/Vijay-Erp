@@ -1,0 +1,25 @@
+{
+  "field": {
+    "required": "आवश्यक",
+    "optional": "वैकल्पिक"
+  },
+  "combobox": {
+    "noResults": "कोई परिणाम नहीं",
+    "loading": "लोड हो रहा है…",
+    "clear": "चयन हटाएँ",
+    "toggle": "विकल्प दिखाएँ"
+  },
+  "button": {
+    "loading": "कृपया प्रतीक्षा करें"
+  },
+  "translatable": {
+    "tabsLabel": "नाम की भाषा",
+    "requiredHint": "अंग्रेज़ी नाम आवश्यक है"
+  },
+  "validation": {
+    "required": "यह फ़ील्ड आवश्यक है",
+    "invalid_number": "मान्य संख्या दर्ज करें",
+    "too_many_decimals": "दशमलव के बाद बहुत अधिक अंक (अधिकतम {max})",
+    "negative_not_allowed": "ऋणात्मक मान की अनुमति नहीं है"
+  }
+}

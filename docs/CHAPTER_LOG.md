@@ -88,3 +88,6 @@ Pay engine, tests, migration. Server, screens, outputs, translations outstanding
 
 ## Step 01a (Fix 01 part 1 of 3)
 Files written: toolchain and config, i18n routing and scripts, fonts, global CSS, first pages, five foundation namespaces x 4 languages, tests, docs. In the authoring environment there was no network, so `npm install`, `tsc`, `lint` and `next build` were NOT run; only the i18n build/check scripts were run (with a stand-in ICU parser; the real `intl-messageformat` check runs on `npm run i18n:check`). Package versions were chosen from memory and are not verified against the registry. Still to do for the user: run the acceptance commands and fix anything they report. Next: Step 01b (design tokens, registries collector, app shell).
+
+## Step 01b (Fix 01 part 2 of 3)
+Done and seen passing in the authoring environment: `npx tsc --noEmit`, `npm test` (322 passed, DB tests skipped), `npm run lint` (0 errors), `npm run i18n:check`. Registry generator verified on temp trees and the real tree, and with a throw-away module nav (added, collected, removed). Edited existing `src/modules/print/pdf/PdfPage.tsx` only to fix a `react/jsx-no-literals` lint error. NOT done: visual check in a browser (dark mode classes are in place but not eyeballed); Combobox has no automated test. Next: Step 01c (UI kit B and app shell).

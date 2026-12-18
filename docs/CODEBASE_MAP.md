@@ -183,3 +183,10 @@ Namespaces: `weighbridge` (nav, type, status, kind, slot, camera, source, verifi
 - App: `src/app/layout.tsx` (pass-through), `src/app/[locale]/layout.tsx` (html lang, theme class from the `theme` cookie, `NextIntlClientProvider`, TanStack `Providers`), `[locale]/page.tsx` (product name, language, `APP_ROLE`, `BUILD_TARGET`, language links), `[locale]/not-found.tsx` + `[...rest]` catch-all, `src/app/not-found.tsx`. Helper `@/lib/cn`.
 - Namespaces added in 4 languages: `common` (184 keys: actions, states, validation, pagination, empty, loading, errorState, table, units, time, fields, confirm, misc), `nav` (`groups.*`), `errors` (nine generic API codes), `shell`, `lang`.
 - Tests: `scripts/lib/i18n-core.test.mjs`, `src/i18n/routing.test.ts`.
+
+## Step 01b (Fix 01 part 2 of 3): registries, design tokens, UI kit A
+- `scripts/build-registries.mjs` + `scripts/lib/registries-core.mjs`: collect `src/modules/*/{nav,header,settings,dashboard,reports,search,permissions}.ts` into `src/generated/*.gen.ts` (`navEntries`, `headerEntries`, `settingsEntries`, `dashboardEntries`, `reportsEntries`, `searchEntries`, `permissionsEntries`, `roleGrantEntries`). A module exports a named array (`nav`, `header`, ...) or a default.
+- `src/lib/registry-types.ts`: added `NavItem`, `HeaderWidgetDef`, `SettingDef`, `DashboardWidgetDef`, `DashboardContext`, `SearchProvider`, `SearchHit`, `PermissionDef` (existing report types unchanged).
+- Tokens: CSS variables in `src/styles/globals.css` (light, dark, `[data-density='compact']`), mapped in `tailwind.config.ts` (`primary`, `accent`, `success`, `warning`, `danger`, `surface`, `h-control`, `min-h-touch`).
+- `src/components/ui/`: Button, IconButton, Input, Textarea, NumberField, Select, Combobox, Checkbox, Switch, RadioGroup, SegmentedControl, FormField, TranslatableInput (barrel `index.ts`). FormField error = i18n code (`ui.validation.required` full key, or bare code under `errors.`). `src/lib/number-input.ts` holds the decimal string logic.
+- Tests: component tests use `// @vitest-environment jsdom` and `renderWithIntl` from `src/test/render.tsx`.

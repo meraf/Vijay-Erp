@@ -1,0 +1,25 @@
+{
+  "field": {
+    "required": "ያስፈልጋል",
+    "optional": "አማራጭ"
+  },
+  "combobox": {
+    "noResults": "ምንም ውጤት የለም",
+    "loading": "በመጫን ላይ…",
+    "clear": "ምርጫውን አጽዳ",
+    "toggle": "አማራጮችን አሳይ"
+  },
+  "button": {
+    "loading": "እባክዎ ይጠብቁ"
+  },
+  "translatable": {
+    "tabsLabel": "የስሙ ቋንቋ",
+    "requiredHint": "የእንግሊዝኛ ስም ያስፈልጋል"
+  },
+  "validation": {
+    "required": "ይህ መስክ ያስፈልጋል",
+    "invalid_number": "ትክክለኛ ቁጥር ያስገቡ",
+    "too_many_decimals": "ከነጥቡ በኋላ ብዙ አኃዞች (ቢበዛ {max})",
+    "negative_not_allowed": "አሉታዊ እሴት አይፈቀድም"
+  }
+}

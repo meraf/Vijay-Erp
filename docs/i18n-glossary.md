@@ -60,3 +60,7 @@
 | administration | प्रशासन | አስተዳደር | bulchiinsa |
 | session | सत्र | ክፍለ ጊዜ | yeroo hojii |
 | permission | अनुमति | ፈቃድ | hayyama |
+| required (field) | आवश्यक | ያስፈልጋል | barbaachisaa |
+| optional | वैकल्पिक | አማራጭ | filannoo |
+| no results | कोई परिणाम नहीं | ምንም ውጤት የለም | bu'aan hin jiru |
+| please wait | कृपया प्रतीक्षा करें | እባክዎ ይጠብቁ | maaloo eegi |

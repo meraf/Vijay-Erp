@@ -1,0 +1,25 @@
+{
+  "field": {
+    "required": "barbaachisaa",
+    "optional": "filannoo"
+  },
+  "combobox": {
+    "noResults": "bu'aan hin jiru",
+    "loading": "fe'aa jira…",
+    "clear": "filannoo haqi",
+    "toggle": "filannoowwan agarsiisi"
+  },
+  "button": {
+    "loading": "maaloo eegi"
+  },
+  "translatable": {
+    "tabsLabel": "Afaan maqaa",
+    "requiredHint": "Maqaan Afaan Ingiliffaa barbaachisaa dha"
+  },
+  "validation": {
+    "required": "Dirreen kun barbaachisaa dha",
+    "invalid_number": "Lakkoofsa sirrii galchi",
+    "too_many_decimals": "Lakkoofsi aaduun booda baay'ee dha (olaanaa {max})",
+    "negative_not_allowed": "Gatiin negaatiivii hin hayyamamu"
+  }
+}

@@ -39,7 +39,14 @@ function PageHeader() {
         {address ? <ScriptText style={styles.muted}>{address}</ScriptText> : null}
         {company.taxIds?.length ? (
           <View style={styles.taxRow}>
-            {company.taxIds.map((tax) => <ScriptText key={tax.label} style={styles.muted}>{`${tax.label}: ${tax.value}`}</ScriptText>)}
+            {company.taxIds.map((tax) => {
+              const text = `${tax.label}: ${tax.value}`;
+              return (
+                <ScriptText key={tax.label} style={styles.muted}>
+                  {text}
+                </ScriptText>
+              );
+            })}
           </View>
         ) : null}
       </View>

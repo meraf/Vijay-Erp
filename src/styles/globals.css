@@ -4,14 +4,52 @@
 
 @layer base {
   :root {
-    --background: 248 250 252;
+    /* Calm industrial palette. Channels are "R G B" so Tailwind opacity modifiers work. */
+    --background: 244 246 249;
     --foreground: 15 23 42;
     --card: 255 255 255;
-    --muted: 241 245 249;
+    --card-foreground: 15 23 42;
+    --popover: 255 255 255;
+    --popover-foreground: 15 23 42;
+    --surface-raised: 255 255 255;
+    --surface-sunken: 236 240 245;
+    --muted: 238 242 247;
     --muted-foreground: 71 85 105;
-    --border: 203 213 225;
-    --primary: 194 65 12;
+    --border: 208 216 227;
+    --border-strong: 148 163 184;
+    --input: 148 163 184;
+    --ring: 29 78 216;
+
+    /* Steel blue primary, safety orange accent. */
+    --primary: 30 77 140;
     --primary-foreground: 255 255 255;
+    --primary-soft: 224 234 247;
+    --accent: 217 95 14;
+    --accent-foreground: 255 255 255;
+    --accent-soft: 254 235 217;
+    --success: 21 128 61;
+    --success-foreground: 255 255 255;
+    --success-soft: 220 243 227;
+    --warning: 180 110 0;
+    --warning-foreground: 255 255 255;
+    --warning-soft: 254 243 205;
+    --danger: 190 30 45;
+    --danger-foreground: 255 255 255;
+    --danger-soft: 253 226 228;
+
+    --radius-sm: 0.375rem;
+    --radius-md: 0.625rem;
+    --radius-lg: 0.875rem;
+    --radius-xl: 1.25rem;
+    --shadow-sm: 0 1px 2px 0 rgb(15 23 42 / 0.08);
+    --shadow-md: 0 4px 12px -2px rgb(15 23 42 / 0.12), 0 2px 4px -2px rgb(15 23 42 / 0.08);
+    --shadow-lg: 0 16px 32px -8px rgb(15 23 42 / 0.2), 0 4px 8px -4px rgb(15 23 42 / 0.1);
+
+    /* Density: comfortable (default). Controls never drop below 44 px (2.75rem) in any density. */
+    --control-h: 3rem;
+    --control-h-lg: 3.5rem;
+    --gutter: 1rem;
+    --field-gap: 1.25rem;
     color-scheme: light;
 
     /* Latin fallback is always part of the stack: digits, units and codes stay Latin in every language. */
@@ -20,15 +58,49 @@
   }
 
   .dark {
-    --background: 10 15 26;
+    --background: 9 14 24;
     --foreground: 226 232 240;
-    --card: 17 24 39;
-    --muted: 30 41 59;
-    --muted-foreground: 148 163 184;
-    --border: 51 65 85;
-    --primary: 251 146 60;
-    --primary-foreground: 17 24 39;
+    --card: 16 24 38;
+    --card-foreground: 226 232 240;
+    --popover: 20 30 46;
+    --popover-foreground: 226 232 240;
+    --surface-raised: 24 35 53;
+    --surface-sunken: 6 10 18;
+    --muted: 28 40 59;
+    --muted-foreground: 152 166 186;
+    --border: 48 63 86;
+    --border-strong: 100 116 139;
+    --input: 100 116 139;
+    --ring: 125 170 245;
+
+    --primary: 96 150 230;
+    --primary-foreground: 8 16 30;
+    --primary-soft: 24 44 76;
+    --accent: 251 146 60;
+    --accent-foreground: 30 14 2;
+    --accent-soft: 61 34 10;
+    --success: 74 200 120;
+    --success-foreground: 4 24 12;
+    --success-soft: 15 50 30;
+    --warning: 245 190 60;
+    --warning-foreground: 36 24 0;
+    --warning-soft: 58 44 8;
+    --danger: 248 113 113;
+    --danger-foreground: 40 6 8;
+    --danger-soft: 66 18 22;
+
+    --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.5);
+    --shadow-md: 0 4px 12px -2px rgb(0 0 0 / 0.55);
+    --shadow-lg: 0 16px 32px -8px rgb(0 0 0 / 0.7);
     color-scheme: dark;
+  }
+
+  /* Compact density for desk work on large monitors. Touch targets stay >= 2.75rem (44 px). */
+  [data-density='compact'] {
+    --control-h: 2.75rem;
+    --control-h-lg: 3rem;
+    --gutter: 0.75rem;
+    --field-gap: 0.875rem;
   }
 
   html[lang='hi'] {
@@ -45,6 +117,8 @@
   }
 
   body {
+    background-color: rgb(var(--background));
+    color: rgb(var(--foreground));
     font-family: var(--font-script);
     /* Devanagari and Ethiopic need more line height than Latin. */
     line-height: 1.6;
@@ -52,7 +126,7 @@
   }
 
   :focus-visible {
-    outline: 3px solid rgb(var(--primary));
+    outline: 3px solid rgb(var(--ring));
     outline-offset: 2px;
   }
 

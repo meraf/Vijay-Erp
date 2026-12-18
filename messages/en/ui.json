@@ -1,0 +1,25 @@
+{
+  "field": {
+    "required": "required",
+    "optional": "optional"
+  },
+  "combobox": {
+    "noResults": "No results",
+    "loading": "Loading…",
+    "clear": "Clear selection",
+    "toggle": "Show options"
+  },
+  "button": {
+    "loading": "Please wait"
+  },
+  "translatable": {
+    "tabsLabel": "Name language",
+    "requiredHint": "English name is required"
+  },
+  "validation": {
+    "required": "This field is required",
+    "invalid_number": "Enter a valid number",
+    "too_many_decimals": "Too many decimal places (maximum {max})",
+    "negative_not_allowed": "Negative values are not allowed"
+  }
+}
