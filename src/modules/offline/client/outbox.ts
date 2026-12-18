@@ -55,22 +55,28 @@ export function createOutbox(deps: OutboxDeps) {
   const exclusive = deps.exclusive ?? createExclusive(`rebar-outbox:${dbName ?? 'default'}`, open);
   const waiting = new Set<string>();
   const delivered = new Map<string, unknown>();
-  let queued: Promise<void> | null = null;
+  let queued: { started: boolean; promise: Promise<void> } | null = null;
 
   const changed = () => onEvent({ type: 'changed' });
   const getKv = async <T>(key: string) => (await (await open()).get('kv', key)) as T | undefined;
   const currentUser = async () => (await getKv<string | null>('owner')) ?? null;
 
-  /** Calls made before a run starts share it; later calls get a new run. */
+  /**
+   * Calls made before a run starts share it; later calls get a new run. The `started` flag (not a null reset inside the
+   * callback) keeps this correct when the lock is granted synchronously, as Web Locks in recent Node versions do.
+   */
   function flush(): Promise<void> {
-    queued ??= exclusive(() => {
-      queued = null;
+    if (queued && !queued.started) return queued.promise;
+    const run: { started: boolean; promise: Promise<void> } = { started: false, promise: Promise.resolve() };
+    run.promise = exclusive(() => {
+      run.started = true;
       return drain();
     }).catch((error: unknown) => {
-      queued = null;
+      run.started = true; // a failed run must not be shared with later callers
       throw error;
     });
-    return queued;
+    queued = run;
+    return run.promise;
   }
 
   /** Only the lock holder sends, so a 'sending' item found here was left by a closed tab. */

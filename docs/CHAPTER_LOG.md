@@ -95,3 +95,7 @@ Done and seen passing in the authoring environment: `npx tsc --noEmit`, `npm tes
 ## Step 01c (Fix 01 part 3 of 3)
 Written: UI kit A (Dialog, Sheet, Popover, Tooltip, Tabs, Badge, StatusPill, Card, Toast/Toaster/useToast, Skeleton, Spinner, ProgressBar, EmptyState, ConfirmDialog/useConfirm), four component test files, the dev gallery, `gallery` namespace and `ui` additions in 4 languages, ARCHITECTURE.md, README.md, CONVENTIONS.md additions, glossary extended to about 195 terms.
 NOT run in the authoring environment (no network, `node_modules` absent): `npm install`, `npx tsc --noEmit`, `npm test`, `npm run lint`, `npm run build`, and nothing was looked at in a browser. Only the i18n key checks were run, with a stand-in ICU parser. Run the full acceptance list (`npm install`, `npx tsc --noEmit`, `npm test`, `npm run lint`, `npm run i18n:check`, `npm run build`) and fix whatever it reports; likely spots are Radix prop typing in `Toast.tsx` and jsdom timing in `Toast.test.tsx`.
+
+## Step 01c fixes
+- `src/app/fonts.ts`: `next/font/local` needs literal `src` arrays; the `...weights()` spread broke the Vercel webpack build. Paths are now written out. `next build` verified to complete.
+- `src/modules/offline/client/outbox.ts`: `flush()` cleared its shared-run marker inside the lock callback. With Web Locks granted synchronously (Node 24 has `navigator.locks`), the marker was set after the run had finished, so later flushes returned a stale promise and nothing was sent. It now tracks a `started` flag. Offline tests pass on Node 22 and 24.
