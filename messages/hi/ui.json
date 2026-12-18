@@ -21,5 +21,20 @@
     "invalid_number": "मान्य संख्या दर्ज करें",
     "too_many_decimals": "दशमलव के बाद बहुत अधिक अंक (अधिकतम {max})",
     "negative_not_allowed": "ऋणात्मक मान की अनुमति नहीं है"
+  },
+  "overlay": {
+    "close": "बंद करें"
+  },
+  "toast": {
+    "dismiss": "खारिज करें",
+    "region": "सूचनाएँ"
+  },
+  "confirm": {
+    "title": "क्या आप निश्चित हैं?",
+    "confirm": "पुष्टि करें",
+    "cancel": "रद्द करें"
+  },
+  "spinner": {
+    "loading": "लोड हो रहा है…"
   }
 }

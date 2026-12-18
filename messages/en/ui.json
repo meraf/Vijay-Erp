@@ -21,5 +21,20 @@
     "invalid_number": "Enter a valid number",
     "too_many_decimals": "Too many decimal places (maximum {max})",
     "negative_not_allowed": "Negative values are not allowed"
+  },
+  "overlay": {
+    "close": "Close"
+  },
+  "toast": {
+    "dismiss": "Dismiss",
+    "region": "Notifications"
+  },
+  "confirm": {
+    "title": "Are you sure?",
+    "confirm": "Confirm",
+    "cancel": "Cancel"
+  },
+  "spinner": {
+    "loading": "Loading…"
   }
 }

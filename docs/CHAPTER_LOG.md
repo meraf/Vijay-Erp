@@ -91,3 +91,7 @@ Files written: toolchain and config, i18n routing and scripts, fonts, global CSS
 
 ## Step 01b (Fix 01 part 2 of 3)
 Done and seen passing in the authoring environment: `npx tsc --noEmit`, `npm test` (322 passed, DB tests skipped), `npm run lint` (0 errors), `npm run i18n:check`. Registry generator verified on temp trees and the real tree, and with a throw-away module nav (added, collected, removed). Edited existing `src/modules/print/pdf/PdfPage.tsx` only to fix a `react/jsx-no-literals` lint error. NOT done: visual check in a browser (dark mode classes are in place but not eyeballed); Combobox has no automated test. Next: Step 01c (UI kit B and app shell).
+
+## Step 01c (Fix 01 part 3 of 3)
+Written: UI kit A (Dialog, Sheet, Popover, Tooltip, Tabs, Badge, StatusPill, Card, Toast/Toaster/useToast, Skeleton, Spinner, ProgressBar, EmptyState, ConfirmDialog/useConfirm), four component test files, the dev gallery, `gallery` namespace and `ui` additions in 4 languages, ARCHITECTURE.md, README.md, CONVENTIONS.md additions, glossary extended to about 195 terms.
+NOT run in the authoring environment (no network, `node_modules` absent): `npm install`, `npx tsc --noEmit`, `npm test`, `npm run lint`, `npm run build`, and nothing was looked at in a browser. Only the i18n key checks were run, with a stand-in ICU parser. Run the full acceptance list (`npm install`, `npx tsc --noEmit`, `npm test`, `npm run lint`, `npm run i18n:check`, `npm run build`) and fix whatever it reports; likely spots are Radix prop typing in `Toast.tsx` and jsdom timing in `Toast.test.tsx`.

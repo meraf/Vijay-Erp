@@ -21,5 +21,20 @@
     "invalid_number": "Lakkoofsa sirrii galchi",
     "too_many_decimals": "Lakkoofsi aaduun booda baay'ee dha (olaanaa {max})",
     "negative_not_allowed": "Gatiin negaatiivii hin hayyamamu"
+  },
+  "overlay": {
+    "close": "Cufi"
+  },
+  "toast": {
+    "dismiss": "Dhiisi",
+    "region": "Beeksisoota"
+  },
+  "confirm": {
+    "title": "Mirkanaa'aadhaa?",
+    "confirm": "Mirkaneessi",
+    "cancel": "Dhiisi"
+  },
+  "spinner": {
+    "loading": "Fe'aa jira…"
   }
 }

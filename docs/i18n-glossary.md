@@ -64,3 +64,136 @@
 | optional | वैकल्पिक | አማራጭ | filannoo |
 | no results | कोई परिणाम नहीं | ምንም ውጤት የለም | bu'aan hin jiru |
 | please wait | कृपया प्रतीक्षा करें | እባክዎ ይጠብቁ | maaloo eegi |
+| wheel-load scale | व्हील-लोड स्केल | የጎማ ጭነት መመዘኛ | madaallii ulfaatina taayyaraa |
+| raw material | कच्चा माल | ጥሬ ዕቃ | meeshaa jalqabaa |
+| finished product | तैयार उत्पाद | የተጠናቀቀ ምርት | oomisha xumuramee |
+| scrap grade | कबाड़ ग्रेड | የጥራጊ ደረጃ | sadarkaa sibiila kosii |
+| rebar (reinforcing bar) | सरिया (रीबार) | ሪባር (የማጠናከሪያ ብረት) | sibiila cimsaa (rebar) |
+| billet | बिलेट | ቢሌት | billeetii |
+| rolling | रोलिंग | ማንከባለል | rolliingii |
+| rolling mill | रोलिंग मिल | የብረት ማንከባለያ ፋብሪካ | warshaa rolliingii |
+| furnace | भट्टी | ምድጃ | foornoo |
+| production order | उत्पादन आदेश | የምርት ትዕዛዝ | ajaja oomishaa |
+| issue (material to production) | उत्पादन हेतु निर्गमन | ለምርት መስጠት | oomishaaf kennuu |
+| output (quantity produced) | उत्पादित मात्रा | የተመረተ መጠን | hanga oomishame |
+| consumption | खपत | ፍጆታ | fayyadama |
+| receipt (document) | रसीद | ደረሰኝ | nagahee |
+| purchase order | क्रय आदेश | የግዢ ትዕዛዝ | ajaja bittaa |
+| sales order | बिक्री आदेश | የሽያጭ ትዕዛዝ | ajaja gurgurtaa |
+| invoice | चालान | የክፍያ መጠየቂያ | sanada kaffaltii |
+| order | ऑर्डर | ትዕዛዝ | ajaja |
+| price | मूल्य | ዋጋ | gatii |
+| hold (action) | रोकें | አግድ | qabi |
+| release (action) | जारी करें | ልቀቅ | gadi lakkisi |
+| reject | अस्वीकार करें | ውድቅ አድርግ | didi |
+| certificate | प्रमाणपत्र | የምስክር ወረቀት | waraqaa ragaa |
+| test certificate | परीक्षण प्रमाणपत्र | የፈተና ምስክር ወረቀት | waraqaa ragaa qorannoo |
+| QR code | क्यूआर कोड | ኪውአር ኮድ | koodii QR |
+| label | लेबल | መለያ ተለጣፊ | labeela |
+| yield strength | यील्ड सामर्थ्य | የፍሰት ጥንካሬ | cimina yield |
+| tensile strength | तन्यता सामर्थ्य | የመሳብ ጥንካሬ | cimina harkisuu |
+| elongation | दीर्घन | ርዝመት መጨመር | dheeraachuu |
+| bend test | मोड़ परीक्षण | የማጠፍ ፈተና | qorannoo maruu |
+| chemical composition | रासायनिक संरचना | ኬሚካላዊ ስብጥር | caasaa keemikaa |
+| steel grade | इस्पात ग्रेड | የብረት ደረጃ | sadarkaa sibiilaa |
+| diameter | व्यास | ዲያሜትር | dayaameetarii |
+| length | लंबाई | ርዝመት | dheerina |
+| inspector (quality) | निरीक्षक | ፈታሽ | qorataa |
+| sample | नमूना | ናሙና | fakkeenya |
+| test result | परीक्षण परिणाम | የፈተና ውጤት | bu'aa qorannoo |
+| pass (test) | उत्तीर्ण | አልፏል | darbeera |
+| fail (test) | अनुत्तीर्ण | ወድቋል | kufeera |
+| scale (weighing instrument) | तराजू | ሚዛን | madaallii |
+| calibration | अंशांकन | ልኬት ማስተካከል | safartuu sirreessuu |
+| tolerance | सहनशीलता | መቻቻል | hanga hayyamame |
+| difference | अंतर | ልዩነት | garaagarummaa |
+| flag (warning mark) | चेतावनी चिह्न | ምልክት | mallattoo |
+| warning | चेतावनी | ማስጠንቀቂያ | akeekkachiisa |
+| error | त्रुटि | ስህተት | dogoggora |
+| override (with permission) | विशेष अनुमति से आगे बढ़ना | በልዩ ፈቃድ ማለፍ | hayyama addaatiin darbuu |
+| camera | कैमरा | ካሜራ | kaameraa |
+| photo | फ़ोटो | ፎቶ | suuraa |
+| capture (photo) | कैप्चर करें | ፎቶ አንሳ | suuraa kaasi |
+| text reading (OCR) | पाठ पहचान (OCR) | ጽሑፍ ንባብ (OCR) | dubbisa barreeffamaa (OCR) |
+| confirm / verify | पुष्टि करें | አረጋግጥ | mirkaneessi |
+| gate | गेट | በር | balbala |
+| yard | यार्ड | ግቢ | oodda |
+| warehouse | गोदाम | መጋዘን | mana kuusaa |
+| location | स्थान | ቦታ | bakka |
+| stock level | स्टॉक स्तर | የክምችት መጠን | sadarkaa kuusaa |
+| reorder level | पुनः ऑर्डर स्तर | እንደገና የማዘዣ ደረጃ | sadarkaa deebisanii ajajuu |
+| low stock | कम स्टॉक | ዝቅተኛ ክምችት | kuusaan gad aanaa |
+| opening balance | प्रारंभिक शेष | የመጀመሪያ ቀሪ ሂሳብ | haftee jalqabaa |
+| closing balance | अंतिम शेष | የመጨረሻ ቀሪ ሂሳብ | haftee xumuraa |
+| unit of measure | माप की इकाई | የመለኪያ አሃድ | tokkoo safartuu |
+| tonne | टन | ቶን | tooniin |
+| kilogram | किलोग्राम | ኪሎግራም | kiiloograama |
+| piece (count) | नग | ቁራጭ | tokkoo |
+| loss (material loss) | हानि | ብክነት | kasaaraa |
+| attendance | उपस्थिति | ተገኝነት | argama |
+| punch (time record) | पंच | ሰዓት መመዝገብ | yeroo galmeessuu |
+| clock in | आगमन दर्ज करें | መግቢያ መመዝገብ | seenuu galmeessuu |
+| clock out | प्रस्थान दर्ज करें | መውጫ መመዝገብ | ba'uu galmeessuu |
+| fingerprint | फ़िंगरप्रिंट | የጣት አሻራ | mallattoo quba |
+| overtime | ओवरटाइम | የትርፍ ሰዓት | sa'aatii dabalataa |
+| working hours | कार्य घंटे | የሥራ ሰዓት | sa'aatii hojii |
+| absent | अनुपस्थित | ቀሪ | hin argamne |
+| late (arriving after the shift start) | देर से | ዘግይቷል | turtee |
+| leave (time off) | छुट्टी | ዕረፍት | boqonnaa |
+| holiday | अवकाश | በዓል | ayyaana |
+| employee | कर्मचारी | ሠራተኛ | hojjetaa |
+| supervisor | पर्यवेक्षक | ተቆጣጣሪ | to'ataa |
+| operator | ऑपरेटर | ኦፕሬተር | hojjetaa maashinii |
+| department | विभाग | ክፍል | kutaa |
+| payroll | वेतन सूची | የደመወዝ ክፍያ | kaffaltii mindaa |
+| payslip | वेतन पर्ची | የደመወዝ ደረሰኝ | waraqaa mindaa |
+| salary | वेतन | ደመወዝ | mindaa |
+| allowance | भत्ता | አበል | dabalata mindaa |
+| deduction | कटौती | ተቀናሽ | hir'ina |
+| advance (money paid ahead) | अग्रिम | ቅድመ ክፍያ | kaffaltii dursaa |
+| approve | स्वीकृत करें | አጽድቅ | raggaasisi |
+| approval | स्वीकृति | ማጽደቅ | raggaasisuu |
+| pending approval | स्वीकृति की प्रतीक्षा में | ማጽደቅ በመጠበቅ ላይ | raggaasisuu eegaa jira |
+| audit trail | ऑडिट ट्रेल | የኦዲት መዝገብ | galmee to'annoo |
+| user | उपयोगकर्ता | ተጠቃሚ | fayyadamaa |
+| role | भूमिका | ሚና | gahee |
+| sign in | साइन इन करें | ግባ | seeni |
+| sign out | साइन आउट करें | ውጣ | ba'i |
+| password | पासवर्ड | የይለፍ ቃል | jecha iccitii |
+| setting | सेटिंग | ቅንብር | qindaa'ina |
+| notification | सूचना | ማሳወቂያ | beeksisa |
+| dashboard | डैशबोर्ड | ዳሽቦርድ | gabatee odeeffannoo |
+| offline | ऑफ़लाइन | ከመስመር ውጭ | oflaayinii |
+| online | ऑनलाइन | በመስመር ላይ | onlaayinii |
+| pending (waiting to be sent) | लंबित | በመጠባበቅ ላይ | eegaa jira |
+| outbox (unsent work) | भेजने की कतार | የመላክ ወረፋ | tarree ergamuu |
+| backup | बैकअप | ምትኬ | kuusaa deeggarsaa |
+| restore | पुनर्स्थापित करें | ወደነበረበት መመለስ | deebisanii kaa'uu |
+| export | निर्यात करें | ወደ ውጭ ላክ | alatti ergi |
+| print | छापें | አትም | maxxansi |
+| download | डाउनलोड करें | አውርድ | buusi |
+| upload | अपलोड करें | ስቀል | ol fe'i |
+| name | नाम | ስም | maqaa |
+| phone number | फ़ोन नंबर | ስልክ ቁጥር | lakkoofsa bilbilaa |
+| address | पता | አድራሻ | teessoo |
+| date | तारीख | ቀን | guyyaa |
+| time (of day) | समय | ሰዓት | sa'aatii |
+| today | आज | ዛሬ | har'a |
+| notes | टिप्पणियाँ | ማስታወሻዎች | yaadannoo |
+| reason | कारण | ምክንያት | sababa |
+| details | विवरण | ዝርዝር | bal'ina |
+| history | इतिहास | ታሪክ | seenaa |
+| open (status) | खुला | ክፍት | banaa |
+| closed (status) | बंद | ዝግ | cufaa |
+| completed | पूर्ण | ተጠናቋል | xumurameera |
+| cancelled (status) | रद्द | ተሰርዟል | dhiifameera |
+| draft | मसौदा | ረቂቅ | qophii duraa |
+| rejected (status) | अस्वीकृत | ውድቅ ተደርጓል | didameera |
+| language | भाषा | ቋንቋ | afaan |
+| help | सहायता | እገዛ | gargaarsa |
+| back | वापस | ተመለስ | duubatti |
+| next | आगे | ቀጣይ | itti aanu |
+| close | बंद करें | ዝጋ | cufi |
+| undo | पूर्ववत करें | ቀልብስ | duubatti deebisi |
+| filters | फ़िल्टर | ማጣሪያዎች | calaltuuwwan |
+| dialog (pop-up window) | डायलॉग | የንግግር ሳጥን | sanduuqa mariisaa |

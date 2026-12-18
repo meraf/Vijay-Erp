@@ -21,5 +21,20 @@
     "invalid_number": "ትክክለኛ ቁጥር ያስገቡ",
     "too_many_decimals": "ከነጥቡ በኋላ ብዙ አኃዞች (ቢበዛ {max})",
     "negative_not_allowed": "አሉታዊ እሴት አይፈቀድም"
+  },
+  "overlay": {
+    "close": "ዝጋ"
+  },
+  "toast": {
+    "dismiss": "አሰናብት",
+    "region": "ማሳወቂያዎች"
+  },
+  "confirm": {
+    "title": "እርግጠኛ ነዎት?",
+    "confirm": "አረጋግጥ",
+    "cancel": "ተወው"
+  },
+  "spinner": {
+    "loading": "በመጫን ላይ…"
   }
 }
