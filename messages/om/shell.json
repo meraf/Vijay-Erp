@@ -1,0 +1,27 @@
+{
+  "productName": "Vijay Rebar ERP",
+  "tagline": "Bulchiinsa warshaa oomisha sibiila hidhaa",
+  "skipToContent": "Gara qabiyyee guddaatti darbi",
+  "status": {
+    "ready": "Appliikeeshiniin hojjechaa jira."
+  },
+  "environment": {
+    "title": "Naannoo",
+    "role": "Haala hojii",
+    "target": "Bakka dhaabbataa"
+  },
+  "roles": {
+    "standalone": "Of danda'e (bakka tokko)",
+    "site": "Bakka warshaa (waajjira muummee wajjin wal simsiisa)",
+    "cloud": "Waajjira muummee (kilaawudii)"
+  },
+  "targets": {
+    "vercel": "Kuusaa kilaawudii (Vercel)",
+    "server": "Sarvarii warshaa"
+  },
+  "notFound": {
+    "title": "Fuulli hin argamne",
+    "description": "Fuulli barbaaddan hin jiru ykn bakka biraatti godhameera.",
+    "home": "Gara fuula jalqabaatti deemi"
+  }
+}

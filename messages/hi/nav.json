@@ -1,0 +1,12 @@
+{
+  "title": "नेविगेशन",
+  "home": "मुख्य पृष्ठ",
+  "groups": {
+    "operations": "संचालन",
+    "production": "उत्पादन",
+    "quality": "गुणवत्ता",
+    "people": "कर्मचारी",
+    "reports": "रिपोर्ट",
+    "administration": "प्रशासन"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "label": "Language",
+  "change": "Change language",
+  "current": "Current language",
+  "switchTo": "Switch language to {name}",
+  "names": {
+    "en": "English",
+    "hi": "हिन्दी",
+    "am": "አማርኛ",
+    "om": "Afaan Oromoo"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "productName": "Vijay Rebar ERP",
+  "tagline": "Plant management for reinforcing steel manufacturing",
+  "skipToContent": "Skip to main content",
+  "status": {
+    "ready": "The application is running."
+  },
+  "environment": {
+    "title": "Environment",
+    "role": "Operating mode",
+    "target": "Hosting"
+  },
+  "roles": {
+    "standalone": "Standalone (single site)",
+    "site": "Plant site (syncs with head office)",
+    "cloud": "Head office (cloud)"
+  },
+  "targets": {
+    "vercel": "Cloud hosting (Vercel)",
+    "server": "Plant server"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "description": "The page you are looking for does not exist or has moved.",
+    "home": "Go to the home page"
+  }
+}

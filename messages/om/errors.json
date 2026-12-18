@@ -1,0 +1,11 @@
+{
+  "unauthorized": "Yeroon hojii keessanii xumurameera. Maaloo irra deebi'anii seenaa.",
+  "forbidden": "Waan kana raawwachuuf hayyama hin qabdan.",
+  "not_found": "Wanti isin gaafattan hin argamne.",
+  "validation_failed": "Odeeffannoo galche keessaa muraasni sirrii miti. Dirreewwan ilaalaatii irra deebi'aa yaalaa.",
+  "conflict": "Galmeen kun nama biraatiin jijjiirameera. Irra deebi'anii fe'uudhaan yaalaa.",
+  "mutation_in_progress": "Tarkaanfiin kun duraan hojjetamaa jira. Maaloo xiqqoo eegaa.",
+  "rate_limited": "Gaaffiin baay'ee dhiyaateera. Maaloo xiqqoo eegaatii irra deebi'aa yaalaa.",
+  "server_error": "Sarvariin gaaffii xumuruu hin dandeenye. Irra deebi'aa yaalaa; rakkoon kun yoo itti fufe bulchaa keessan qunnamaa.",
+  "network_error": "Sarvarii qunnamuun hin danda'amne. Walqunnamtii mirkaneessitanii irra deebi'aa yaalaa."
+}

@@ -1,0 +1,67 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 248 250 252;
+    --foreground: 15 23 42;
+    --card: 255 255 255;
+    --muted: 241 245 249;
+    --muted-foreground: 71 85 105;
+    --border: 203 213 225;
+    --primary: 194 65 12;
+    --primary-foreground: 255 255 255;
+    color-scheme: light;
+
+    /* Latin fallback is always part of the stack: digits, units and codes stay Latin in every language. */
+    --font-latin: var(--font-noto-sans), ui-sans-serif, system-ui, 'Segoe UI', Roboto, Arial, sans-serif;
+    --font-script: var(--font-latin);
+  }
+
+  .dark {
+    --background: 10 15 26;
+    --foreground: 226 232 240;
+    --card: 17 24 39;
+    --muted: 30 41 59;
+    --muted-foreground: 148 163 184;
+    --border: 51 65 85;
+    --primary: 251 146 60;
+    --primary-foreground: 17 24 39;
+    color-scheme: dark;
+  }
+
+  html[lang='hi'] {
+    --font-script: var(--font-noto-devanagari), var(--font-latin);
+  }
+
+  html[lang='am'] {
+    --font-script: var(--font-noto-ethiopic), var(--font-latin);
+  }
+
+  html {
+    font-family: var(--font-script);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    font-family: var(--font-script);
+    /* Devanagari and Ethiopic need more line height than Latin. */
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+  }
+
+  :focus-visible {
+    outline: 3px solid rgb(var(--primary));
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}

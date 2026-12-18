@@ -1,0 +1,12 @@
+{
+  "title": "Navigation",
+  "home": "Home",
+  "groups": {
+    "operations": "Operations",
+    "production": "Production",
+    "quality": "Quality",
+    "people": "People",
+    "reports": "Reports",
+    "administration": "Administration"
+  }
+}

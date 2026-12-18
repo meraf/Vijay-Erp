@@ -1,0 +1,12 @@
+{
+  "label": "ቋንቋ",
+  "change": "ቋንቋ ቀይር",
+  "current": "አሁን ያለው ቋንቋ",
+  "switchTo": "ቋንቋውን ወደ {name} ቀይር",
+  "names": {
+    "en": "English",
+    "hi": "हिन्दी",
+    "am": "አማርኛ",
+    "om": "Afaan Oromoo"
+  }
+}

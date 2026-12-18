@@ -1,0 +1,12 @@
+{
+  "label": "Afaan",
+  "change": "Afaan jijjiiri",
+  "current": "Afaan amma jiru",
+  "switchTo": "Afaan gara {name} jijjiiri",
+  "names": {
+    "en": "English",
+    "hi": "हिन्दी",
+    "am": "አማርኛ",
+    "om": "Afaan Oromoo"
+  }
+}

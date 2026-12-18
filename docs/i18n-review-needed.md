@@ -31,3 +31,10 @@
 - Ch11 `weighbridge.settings.plateThresholdHelp` (all languages): the sentence explains a share of differing characters; check it is understandable to a supervisor.
 - Ch11 `weighbridge.flags.*` and `errors.*` om use "fi" and "kan" forms; native review of the longer sentences (`errors.allocation_mismatch`, `errors.party_type_mismatch`, `hints.arrival`) is advised.
 - Ch11 `vehicles.types.*` om "Konkolaataa fe'umsaa" (truck), "Tippera", "Tiraayleraa": loan words in Qubee; am "ገልባጭ" (tipper), "ተጎታች" (trailer).
+
+- Step 01a `common.actions.approve` om "Raggaasisi", `reject` om "Didi", `archive` om "Kuusi", `undo` om "Duubatti deebisi", `reset` om "Akka jalqabaatti deebisi": native review advised; the Oromiffa UI verbs for approval, archive and undo are not settled.
+- Step 01a `common.states.enabled` / `disabled` om "Eeyyamame" / "Dhoorkame" (allowed / blocked), `states.draft` om "Qophii duraa", `states.online` / `offline` om loan words "Onlaayinii" / "Oflaayinii".
+- Step 01a `common.table.sortAscending` / `sortDescending` om "Ol-ba'aan" / "Gad-bu'aan" and am "በትንሽ ወደ ትልቅ" / "በትልቅ ወደ ትንሽ": check against what office staff say.
+- Step 01a `common.validation.decimalPlaces` om, `tooShort` / `tooLong` om use "qubee" (letter) with no plural change; `common.time.*Ago` hi uses the same form for one and other.
+- Step 01a `shell.productName` hi "विजय रीबार ERP", am "ቪጃይ ሪባር ERP": confirm the spelling the client wants for its name in Devanagari and Ethiopic. `shell.tagline` uses "सरिया" (hi) for reinforcing bars.
+- Step 01a `errors.unauthorized` om "seenaa" (please enter again): check the polite plural imperative.

@@ -1,0 +1,12 @@
+{
+  "title": "አሰሳ",
+  "home": "መነሻ",
+  "groups": {
+    "operations": "ሥራ ክንውን",
+    "production": "ምርት",
+    "quality": "ጥራት",
+    "people": "ሠራተኞች",
+    "reports": "ሪፖርቶች",
+    "administration": "አስተዳደር"
+  }
+}

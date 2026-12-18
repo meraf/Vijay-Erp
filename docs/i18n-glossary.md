@@ -45,3 +45,18 @@
 | on site | परिसर में | በግቢ ውስጥ | bakka hojii keessa |
 | visit (one vehicle's weighbridge transaction) | फेरा | ጉዞ | imala |
 | buying / selling | खरीद / बिक्री | ግዢ / ሽያጭ | bituu / gurguruu |
+| save | सहेजें | አስቀምጥ | olkaa'i |
+| cancel | रद्द करें | ተወው | dhiisi |
+| delete | हटाएँ | ሰርዝ | haqi |
+| edit | संपादित करें | አርም | gulaali |
+| search | खोजें | ፈልግ | barbaadi |
+| filter | फ़िल्टर | አጣራ | calalisi |
+| status | स्थिति | ሁኔታ | haala |
+| quantity | मात्रा | ብዛት | hamma |
+| operations (menu group) | संचालन | ሥራ ክንውን | hojiiwwan |
+| production | उत्पादन | ምርት | oomisha |
+| quality | गुणवत्ता | ጥራት | qulqullina |
+| people (menu group) | कर्मचारी | ሠራተኞች | hojjettoota |
+| administration | प्रशासन | አስተዳደር | bulchiinsa |
+| session | सत्र | ክፍለ ጊዜ | yeroo hojii |
+| permission | अनुमति | ፈቃድ | hayyama |

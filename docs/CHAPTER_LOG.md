@@ -85,3 +85,6 @@ Pay engine, tests, migration. Server, screens, outputs, translations outstanding
 
 ## Chapter 17 (partial)
 - Done: dashboard composition, search ranking/merge, notification preference logic, with tests. No screens: the app shell is not in the repository.
+
+## Step 01a (Fix 01 part 1 of 3)
+Files written: toolchain and config, i18n routing and scripts, fonts, global CSS, first pages, five foundation namespaces x 4 languages, tests, docs. In the authoring environment there was no network, so `npm install`, `tsc`, `lint` and `next build` were NOT run; only the i18n build/check scripts were run (with a stand-in ICU parser; the real `intl-messageformat` check runs on `npm run i18n:check`). Package versions were chosen from memory and are not verified against the registry. Still to do for the user: run the acceptance commands and fix anything they report. Next: Step 01b (design tokens, registries collector, app shell).
