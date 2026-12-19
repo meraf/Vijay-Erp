@@ -267,3 +267,8 @@
 | customer | ग्राहक | ደንበኛ | maamila |
 | bundle | बंडल | እስር | hidhaa |
 | tax ID | कर पहचान संख्या | የግብር መለያ ቁጥር | lakkoofsa eenyummaa gibiraa |
+
+| item (master data) | आइटम | ዕቃ | meeshaa |
+| unit conversion | इकाई रूपांतरण | የአሃድ ልወጣ | jijjiirraa tokkoo |
+| switch off (deactivate) | बंद करें | ዝጋ | cufi |
+| import (CSV) | आयात | አስመጣ | galchuu |

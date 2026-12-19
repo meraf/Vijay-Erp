@@ -1,0 +1,57 @@
+{
+  "page": {
+    "title": "አቅራቢዎችና ደንበኞች",
+    "description": "ፋብሪካው የሚገዛባቸው ወይም የሚሸጥላቸው ድርጅቶችና ሰዎች።",
+    "new": "አዲስ አቅራቢ ወይም ደንበኛ",
+    "typeTabs": "ዓይነት",
+    "search": "አቅራቢዎችንና ደንበኞችን ፈልግ",
+    "searchPlaceholder": "ኮድ ወይም ስም",
+    "tableLabel": "አቅራቢዎችና ደንበኞች",
+    "loadError": "ዝርዝሩን መጫን አልተቻለም።"
+  },
+  "columns": {
+    "code": "ኮድ",
+    "name": "ስም",
+    "type": "ዓይነት",
+    "contact": "የእውቂያ ሰው",
+    "phones": "ስልኮች",
+    "status": "ሁኔታ"
+  },
+  "form": {
+    "createTitle": "አዲስ አቅራቢ ወይም ደንበኛ",
+    "editTitle": "አቅራቢ ወይም ደንበኛ አርም",
+    "createDescription": "ለሚሸጥልዎትም ከእርስዎም ለሚገዛ ድርጅት “ሁለቱም” ይምረጡ።",
+    "editDescription": "ቀደም ብለው የወጡ ሰነዶች በታተሙበት ዝርዝር ይቆያሉ።",
+    "type": "ዓይነት",
+    "code": "ኮድ",
+    "codeHint": "ፊደል፣ ቁጥር እና - . _ / (ከፍተኛ 40)። በትልልቅ ፊደላት ይቀመጣል።",
+    "codeLocked": "የነባር መዝገብ ኮድ መቀየር አይቻልም።",
+    "names": "ስም",
+    "namesHint": "እንግሊዝኛ ግዴታ ነው። ሌሎች ቋንቋዎች አማራጭ ናቸው።",
+    "contactPerson": "የእውቂያ ሰው",
+    "email": "ኢሜይል",
+    "phones": "ስልክ ቁጥሮች",
+    "phonesHint": "በአንድ መስመር አንድ ቁጥር።",
+    "address": "አድራሻ",
+    "taxIds": "የግብር መለያ ቁጥሮች",
+    "taxIdsHint": "ለምሳሌ GSTIN ወይም TIN ከቁጥሩ ጋር።",
+    "taxLabel": "ዓይነት (ለምሳሌ GSTIN)",
+    "taxValue": "ቁጥር",
+    "addTaxId": "የግብር መለያ ጨምር",
+    "notes": "ማስታወሻዎች"
+  },
+  "toast": {
+    "created": "“{name}” ተፈጥሯል",
+    "updated": "“{name}” ተቀምጧል",
+    "activated": "ነቅቷል",
+    "deactivated": "ተሰናክሏል",
+    "failed": "ለውጡን ማስቀመጥ አልተቻለም"
+  },
+  "deactivate": {
+    "title": "“{name}”ን ልዘጋ?",
+    "body": "ከምርጫ ዝርዝሮች ይጠፋል፤ በታሪክና በሪፖርቶች ግን ይቆያል።",
+    "confirm": "ዝጋ",
+    "action": "ዝጋ"
+  },
+  "activate": "አንቃ"
+}

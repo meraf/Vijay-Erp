@@ -73,5 +73,116 @@
     "file_too_large": "ፋይሉ በጣም ትልቅ ነው (ገደቡ 1 MB)።",
     "too_many_rows": "ፋይሉ በጣም ብዙ ረድፎች አሉት (ገደቡ {max})።",
     "import_has_errors": "{count} ረድፎች ስህተት ስላላቸው ምንም አልገባም። ያስተካክሉና እንደገና ይሞክሩ።"
+  },
+  "nav": {
+    "label": "የዋና መረጃ ክፍሎች",
+    "items": "ዕቃዎች",
+    "categories": "ምድቦች",
+    "parties": "አቅራቢዎችና ደንበኞች",
+    "units": "አሃዶች",
+    "import": "አስመጣ"
+  },
+  "search": {
+    "items": "ዕቃዎች",
+    "parties": "አቅራቢዎችና ደንበኞች"
+  },
+  "common": {
+    "fixErrors": "አንዳንድ መስኮች ትኩረት ይሹ።"
+  },
+  "categories": {
+    "page": {
+      "title": "የዕቃ ምድቦች",
+      "description": "ዕቃዎችን በቡድን ይከፋፍሉ፣ ለምሳሌ የግንባታ ብረት፣ ሽቦ ዘንግ ወይም ፍጆታ ዕቃዎች።",
+      "new": "አዲስ ምድብ",
+      "tableLabel": "የዕቃ ምድቦች",
+      "loadError": "ምድቦችን መጫን አልተቻለም።"
+    },
+    "columns": {
+      "name": "ስም",
+      "otherNames": "ሌሎች ቋንቋዎች",
+      "status": "ሁኔታ"
+    },
+    "form": {
+      "createTitle": "አዲስ ምድብ",
+      "editTitle": "ምድብ አርም",
+      "description": "ስሙ በዕቃ ዝርዝሮችና በማጣሪያዎች ይታያል።",
+      "names": "ስም",
+      "namesHint": "እንግሊዝኛ ግዴታ ነው።"
+    },
+    "toast": {
+      "created": "“{name}” ተፈጥሯል",
+      "updated": "“{name}” ተቀምጧል",
+      "activated": "ነቅቷል",
+      "deactivated": "ተሰናክሏል",
+      "failed": "ለውጡን ማስቀመጥ አልተቻለም"
+    },
+    "deactivate": {
+      "title": "“{name}”ን ልዘጋ?",
+      "body": "ዕቃዎች ምድባቸውን ይይዛሉ፤ ለአዳዲስ ዕቃዎች ግን መመረጥ አይችልም።",
+      "confirm": "ዝጋ",
+      "action": "ዝጋ"
+    },
+    "activate": "አንቃ"
+  },
+  "import": {
+    "page": {
+      "title": "ከCSV አስመጣ",
+      "description": "ብዙ ዕቃዎችን ወይም አቅራቢዎችንና ደንበኞችን በአንድ ጊዜ ይጨምሩ ወይም ያዘምኑ። እስኪያረጋግጡ ድረስ ምንም አይቀመጥም።"
+    },
+    "steps": {
+      "label": "ደረጃዎች",
+      "upload": "ስቀል",
+      "preview": "ቅድመ እይታ",
+      "fix": "ችግሮችን አስተካክል",
+      "commit": "አስቀምጥ"
+    },
+    "kind": "ምን ያስመጣሉ?",
+    "kinds": {
+      "items": "ዕቃዎች",
+      "parties": "አቅራቢዎችና ደንበኞች"
+    },
+    "onExisting": "ኮዱ አስቀድሞ ካለ",
+    "onExistingHint": "ባዶ ሴሎች የተቀመጠን እሴት አያጠፉም።",
+    "existing": {
+      "update": "አዘምነው",
+      "skip": "መስመሩን ዝለል",
+      "error": "ስህተት አሳይ"
+    },
+    "template": "አብነት አውርድ",
+    "hint": "UTF-8 CSV፣ እስከ 1 MB እና 2000 መስመሮች። በርካታ አሃዶችን ወይም ስልኮችን በ“|” ይለዩ።",
+    "checking": "ፋይሉ እየተፈተሸ ነው…",
+    "chooseOther": "ሌላ ፋይል ምረጥ",
+    "summary": {
+      "label": "የፍተሻ ውጤት"
+    },
+    "actions": {
+      "create": "አዲስ",
+      "update": "የሚዘምኑ",
+      "unchanged": "ያልተቀየሩ",
+      "error": "ችግሮች"
+    },
+    "ignored": "ጥቅም ላይ ያልዋሉ አምዶች፦ {columns}",
+    "fixHint": "ፋይሉን አስተካክለው እንደገና ይምረጡ። ምንም አልተቀመጠም።",
+    "readyHint": "ምንም ችግር አልተገኘም። ለውጦቹን ለመተግበር ያስቀምጡ።",
+    "capped": "የመጀመሪያዎቹ {count} መስመሮች ብቻ ተዘርዝረዋል።",
+    "view": "መስመሮችን አሳይ",
+    "viewAll": "ሁሉም መስመሮች",
+    "viewProblems": "ችግሮች ብቻ ({count})",
+    "tableLabel": "የፋይሉ መስመሮች",
+    "noRows": "የሚታይ መስመር የለም።",
+    "columns": {
+      "row": "መስመር",
+      "code": "ኮድ",
+      "action": "ውጤት",
+      "problems": "ችግሮች"
+    },
+    "recheck": "እንደገና ፈትሽ",
+    "commit": "{count, plural, one {# ለውጥ} other {# ለውጦች}} አስቀምጥ",
+    "done": {
+      "toast": "ማስመጣቱ ተቀምጧል",
+      "title": "ማስመጣቱ ተጠናቅቋል",
+      "body": "{created} አዲስ፣ {updated} የተዘመኑ፣ {unchanged} ያልተቀየሩ።",
+      "again": "ሌላ ፋይል አስመጣ"
+    }
   }
 }

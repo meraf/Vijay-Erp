@@ -1,0 +1,45 @@
+{
+  "page": {
+    "title": "Tokkoowwan fi jijjiirraa",
+    "description": "Tokkoon hundi gara tokkoo bu’uuraa gosa isaa jijjiirama: kg, pcs ykn m. Tokkoowwan ijaaramanii jiran lakkoofsa isaanii hin jijjiiran.",
+    "new": "Tokkoo haaraa",
+    "edit": "Tokkoo gulaali",
+    "tableLabel": "Tokkoowwan",
+    "loadError": "Tokkoowwan fe’amuu hin dandeenye."
+  },
+  "columns": {
+    "code": "Koodii",
+    "name": "Maqaa",
+    "dimension": "Gosa",
+    "conversion": "Jijjiirraa",
+    "kind": "Madda"
+  },
+  "dimensions": {
+    "mass": "Ulfaatina",
+    "count": "Lakkaa’uu",
+    "length": "Dheerina"
+  },
+  "baseUnit": "Tokkoo bu’uuraa",
+  "conversion": "1 {unit} = {factor} {base}",
+  "builtIn": "Ijaarame",
+  "custom": "Kan keessan dabalame",
+  "form": {
+    "createTitle": "Tokkoo haaraa",
+    "editTitle": "Tokkoo gulaali",
+    "createDescription": "Tokkoon kun tokko tokkoo bu’uuraa meeqa akka ta’u murteessi.",
+    "editDescription": "Maqaaleen yeroo hunda gulaalamuu danda’u. Lakkoofsi tokkoo ijaaramee jiru cufameera.",
+    "code": "Koodii",
+    "codeHint": "Qubee xiqqaa, lakkoofsota fi _ (hanga 16), qubeedhaan eegaluu qaba.",
+    "names": "Maqaa",
+    "namesHint": "Afaan Ingiliffaa dirqama.",
+    "dimension": "Gosa",
+    "factor": "Lakkoofsa jijjiirraa",
+    "factorHint": "Tokkoon kun {base} meeqa akka ta’u.",
+    "factorLocked": "Lakkoofsi tokkoo ijaaramee jiru jijjiiramuu hin danda’u.",
+    "baseUnitNote": "{unit} tokkoo bu’uuraa gosa kanaati. Tokkoowwan kaan gara isaa jijjiiramu."
+  },
+  "toast": {
+    "created": "Tokkoon “{name}” uumameera",
+    "updated": "Tokkoon “{name}” olkaa’ameera"
+  }
+}

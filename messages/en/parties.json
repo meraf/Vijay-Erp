@@ -1,0 +1,57 @@
+{
+  "page": {
+    "title": "Suppliers and customers",
+    "description": "Companies and people the plant buys from or sells to.",
+    "new": "New supplier or customer",
+    "typeTabs": "Type",
+    "search": "Search suppliers and customers",
+    "searchPlaceholder": "Code or name",
+    "tableLabel": "Suppliers and customers",
+    "loadError": "The list could not be loaded."
+  },
+  "columns": {
+    "code": "Code",
+    "name": "Name",
+    "type": "Type",
+    "contact": "Contact person",
+    "phones": "Phones",
+    "status": "Status"
+  },
+  "form": {
+    "createTitle": "New supplier or customer",
+    "editTitle": "Edit supplier or customer",
+    "createDescription": "Use “Both” for a company that sells to you and buys from you.",
+    "editDescription": "Documents already issued keep the details they were printed with.",
+    "type": "Type",
+    "code": "Code",
+    "codeHint": "Letters, digits and - . _ / (max 40). Stored in capitals.",
+    "codeLocked": "The code of an existing record cannot be changed.",
+    "names": "Name",
+    "namesHint": "English is required. Other languages are optional.",
+    "contactPerson": "Contact person",
+    "email": "E-mail",
+    "phones": "Phone numbers",
+    "phonesHint": "One number per line.",
+    "address": "Address",
+    "taxIds": "Tax IDs",
+    "taxIdsHint": "For example GSTIN or TIN, with the number.",
+    "taxLabel": "Type (e.g. GSTIN)",
+    "taxValue": "Number",
+    "addTaxId": "Add tax ID",
+    "notes": "Notes"
+  },
+  "toast": {
+    "created": "“{name}” created",
+    "updated": "“{name}” saved",
+    "activated": "Switched on",
+    "deactivated": "Switched off",
+    "failed": "Could not save the change"
+  },
+  "deactivate": {
+    "title": "Switch off “{name}”?",
+    "body": "It disappears from pick lists but stays in history and reports.",
+    "confirm": "Switch off",
+    "action": "Switch off"
+  },
+  "activate": "Switch on"
+}

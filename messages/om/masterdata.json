@@ -73,5 +73,116 @@
     "file_too_large": "Faayilichi baay'ee guddaa dha (daangaa 1 MB).",
     "too_many_rows": "Faayilichi tarree baay'ee qaba (daangaa {max}).",
     "import_has_errors": "Tarree {count} dogoggora qabaniif homtuu hin galfamne. Sirreessiitii deebi'ii yaali."
+  },
+  "nav": {
+    "label": "Kutaalee odeeffannoo bu’uuraa",
+    "items": "Meeshaalee",
+    "categories": "Ramaddiiwwan",
+    "parties": "Dhiyeessitoota fi maamiltoota",
+    "units": "Tokkoowwan",
+    "import": "Galchuu"
+  },
+  "search": {
+    "items": "Meeshaalee",
+    "parties": "Dhiyeessitoota fi maamiltoota"
+  },
+  "common": {
+    "fixErrors": "Bakkeewwan tokko tokko of eeggannoo barbaadu."
+  },
+  "categories": {
+    "page": {
+      "title": "Ramaddiiwwan meeshaa",
+      "description": "Meeshaalee gartokkeen qoodi, fkn sibiila ijaarsaa, shiboo ykn meeshaalee fayyadamaa.",
+      "new": "Ramaddii haaraa",
+      "tableLabel": "Ramaddiiwwan meeshaa",
+      "loadError": "Ramaddiiwwan fe’amuu hin dandeenye."
+    },
+    "columns": {
+      "name": "Maqaa",
+      "otherNames": "Afaan kaan",
+      "status": "Haala"
+    },
+    "form": {
+      "createTitle": "Ramaddii haaraa",
+      "editTitle": "Ramaddii gulaali",
+      "description": "Maqaan tarreewwan meeshaa fi calleessitoota keessatti mul’ata.",
+      "names": "Maqaa",
+      "namesHint": "Afaan Ingiliffaa dirqama."
+    },
+    "toast": {
+      "created": "“{name}” uumameera",
+      "updated": "“{name}” olkaa’ameera",
+      "activated": "Banameera",
+      "deactivated": "Cufameera",
+      "failed": "Jijjiiramni olkaa’amuu hin dandeenye"
+    },
+    "deactivate": {
+      "title": "“{name}” cufaa?",
+      "body": "Meeshaaleen ramaddii isaanii ni qabu, garuu meeshaa haaraaf filatamuu hin danda’u.",
+      "confirm": "Cufi",
+      "action": "Cufi"
+    },
+    "activate": "Bani"
+  },
+  "import": {
+    "page": {
+      "title": "CSV irraa galchuu",
+      "description": "Meeshaalee ykn dhiyeessitoota fi maamiltoota baay’ee yeroo tokkotti dabali ykn haaromsi. Hanga mirkaneessituu tokkoon illee hin olkaa’amu."
+    },
+    "steps": {
+      "label": "Sadarkaalee",
+      "upload": "Ol fe’i",
+      "preview": "Dursee ilaaluu",
+      "fix": "Rakkoowwan sirreessi",
+      "commit": "Olkaa’i"
+    },
+    "kind": "Maal galchitu?",
+    "kinds": {
+      "items": "Meeshaalee",
+      "parties": "Dhiyeessitoota fi maamiltoota"
+    },
+    "onExisting": "Yoo koodiin duraan jiraate",
+    "onExistingHint": "Sellii duwwaan gatii olkaa’ame hin balleessu.",
+    "existing": {
+      "update": "Haaromsi",
+      "skip": "Sarara dabarsi",
+      "error": "Dogoggora agarsiisi"
+    },
+    "template": "Fakkii buufadhu",
+    "hint": "CSV UTF-8, hanga 1 MB fi sarara 2000. Tokkoowwan ykn bilbilootaa baay’ee “|” tiin addaan baasi.",
+    "checking": "Faayilii sakatta’aa jira…",
+    "chooseOther": "Faayilii biraa filadhu",
+    "summary": {
+      "label": "Bu’aa sakatta’iinsaa"
+    },
+    "actions": {
+      "create": "Haaraa",
+      "update": "Haaromfaman",
+      "unchanged": "Hin jijjiiramne",
+      "error": "Rakkoolee"
+    },
+    "ignored": "Gaaffiilee hin fayyadamne: {columns}",
+    "fixHint": "Faayilii sirreessiitii deebi’ii filadhu. Homtu hin olkaa’amne.",
+    "readyHint": "Rakkoon hin argamne. Jijjiirama hojiirra oolchuuf olkaa’i.",
+    "capped": "Sarara jalqabaa {count} qofatu tarreeffame.",
+    "view": "Sararoota agarsiisi",
+    "viewAll": "Sararoota hunda",
+    "viewProblems": "Rakkoolee qofa ({count})",
+    "tableLabel": "Sararoota faayilii",
+    "noRows": "Sararri agarsiisuu hin jiru.",
+    "columns": {
+      "row": "Sarara",
+      "code": "Koodii",
+      "action": "Bu’aa",
+      "problems": "Rakkoolee"
+    },
+    "recheck": "Deebi’ii sakatta’i",
+    "commit": "Jijjiirama {count} olkaa’i",
+    "done": {
+      "toast": "Galchuun olkaa’ameera",
+      "title": "Galchuun xumurameera",
+      "body": "{created} haaraa, {updated} haaromfame, {unchanged} hin jijjiiramne.",
+      "again": "Faayilii biraa galchi"
+    }
   }
 }

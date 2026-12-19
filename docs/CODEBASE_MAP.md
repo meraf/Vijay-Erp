@@ -337,3 +337,18 @@ Contracts:
 - Items and parties are never deleted, only switched off (`PUT .../active`). An item with stock cannot be deactivated (`item_has_stock`); type and base unit of an item that anything references cannot change (`item_in_use`). Built-in units keep their factor (`system_unit_locked`); their names can be edited.
 - CSV: UTF-8 (BOM written), delimiter `,` `;` or tab, header = key or label in any of the four languages, blank cell on an existing code keeps the stored value, allowed units / phones separated by `|`, tax ids `LABEL:value|LABEL:value`, limits 1 MB and 2000 rows. Exports are re-importable (booleans `true/false`, type codes).
 - Item/party codes are stored upper-case; legacy codes keep their stored letter case on update.
+
+## Step 15 (Fix 06 part 2 of 3) - master data screens
+Files (under `src/modules/masterdata` unless noted):
+- `lib/screen-logic.ts` (pure: `emptyItemForm`, `itemToForm`, `itemPayload`, `itemPatch` (only changed fields, code never patched), `specFieldsFor`, `unitsOfDimension`, party equivalents `partyPayload`/`partyPatch`/`splitPhones`, tab filters, import wizard rules `canCommit`/`problemRows`/`previewCapped`/`readCsvFile`).
+- `components/`: `md-client.ts` (fetchers over `/api/masterdata/*`, `mdKeys`), `use-md.ts` (`useMdError` tries `masterdata.errors.<code>` then `errors.<code>`; `fieldErrorKey`), `MasterdataTabs.tsx`, `ItemsScreen.tsx` + `ItemFormDialog.tsx`, `PartiesScreen.tsx` + `PartyFormDialog.tsx`, `CategoriesScreen.tsx`, `UnitsScreen.tsx`, `ImportScreen.tsx` (upload -> preview -> fix -> commit).
+- Pages `/[locale]/masterdata/{items,categories,parties,units}` need `masterdata.view`; `/masterdata/import` needs `masterdata.manage`; `/masterdata` redirects to items. Server pages use `pageAccess`; buttons use `useCan('masterdata.manage')`; the API re-checks.
+- `nav.ts` (Administration: Items, Suppliers and customers, Units; all `masterdata.view`), `search.ts` (items and parties, active only, min 2 characters, no contact data).
+- Migration `0302_masterdata_categories_seed.sql`: seven example categories in 4 languages, inserted only if no category with that English name exists.
+- Messages: new namespaces `items`, `parties`, `units`; `masterdata` extended (`nav`, `search`, `common`, `categories`, `import`); `nav.masterdataItems/Parties/Units`. All four languages.
+Contracts:
+- Item edit sends a PATCH with only the changed fields; type/base unit are sent only when changed, so `item_in_use` appears only when the person really changed them.
+- Parties list shows contact columns only with `masterdata.manage` (the API already strips them otherwise).
+- The import permission of the brief is `masterdata.manage` (there is no separate `masterdata.import` key).
+- Not in this step: the setup assistant (a later part of Fix 06).
+

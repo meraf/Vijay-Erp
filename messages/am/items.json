@@ -1,0 +1,69 @@
+{
+  "page": {
+    "title": "ዕቃዎች",
+    "description": "ጥሬ ዕቃ፣ ቆሻሻ ብረት፣ የተጠናቀቁ ምርቶች እና ፍጆታ ዕቃዎች ከመለኪያ አሃዶቻቸውና ከሪባር ዝርዝር መግለጫቸው ጋር።",
+    "new": "አዲስ ዕቃ",
+    "typeTabs": "የዕቃ ዓይነት",
+    "search": "ዕቃዎችን ፈልግ",
+    "searchPlaceholder": "ኮድ ወይም ስም",
+    "allCategories": "ሁሉም ምድቦች",
+    "tableLabel": "ዕቃዎች",
+    "loadError": "ዕቃዎቹን መጫን አልተቻለም።"
+  },
+  "columns": {
+    "code": "ኮድ",
+    "name": "ስም",
+    "type": "ዓይነት",
+    "category": "ምድብ",
+    "unit": "አሃድ",
+    "minStock": "ዝቅተኛ ክምችት",
+    "batch": "ባች",
+    "status": "ሁኔታ"
+  },
+  "form": {
+    "createTitle": "አዲስ ዕቃ",
+    "editTitle": "ዕቃ አርም",
+    "createDescription": "ኮዱ በሰነዶችና በመለያዎች ላይ ይታተማል። በኋላ መቀየር አይቻልም።",
+    "editDescription": "የሚያስፈልገውን ብቻ ይቀይሩ። የክምችት ታሪክ የቀድሞ እሴቶችን ይይዛል።",
+    "type": "የዕቃ ዓይነት",
+    "code": "ኮድ",
+    "codeHint": "ፊደል፣ ቁጥር እና - . _ / (ከፍተኛ 40)። በትልልቅ ፊደላት ይቀመጣል።",
+    "codeLocked": "የነባር ዕቃ ኮድ መቀየር አይቻልም።",
+    "names": "ስም",
+    "namesHint": "እንግሊዝኛ ግዴታ ነው። ሁሉም ማያ ገጽ ትክክለኛውን ስም እንዲያሳይ ሌሎቹን ቋንቋዎች ይጨምሩ።",
+    "category": "ምድብ",
+    "noCategory": "ምድብ የለም",
+    "baseUnit": "መሠረታዊ አሃድ",
+    "baseUnitHint": "ክምችት ሁልጊዜ በዚህ አሃድ ይያዛል።",
+    "allowedUnits": "በሰነዶች ላይ የተፈቀዱ አሃዶች",
+    "allowedUnitsHint": "እንደ መሠረታዊ አሃዱ ዓይነት ያላቸው አሃዶች ብቻ ሊመረጡ ይችላሉ።",
+    "minStock": "ዝቅተኛ ክምችት",
+    "minStockHint": "ከዚህ መጠን በታች ሲሆን የክምችት ማነስ ማስጠንቀቂያ ይሰጣል።",
+    "grade": "ደረጃ",
+    "scrapGrade": "የቆሻሻ ብረት ደረጃ",
+    "rebarSpecs": "የሪባር ዝርዝር መግለጫ",
+    "diameterMm": "ዲያሜትር",
+    "kgPerMetre": "በአንድ ሜትር ክብደት",
+    "kgPerMetreHint": "ከዲያሜትሩ ለማስላት ባዶ ይተዉ።",
+    "kgPerPiece": "በአንድ ቁራጭ ክብደት",
+    "standardLengthM": "መደበኛ ርዝመት",
+    "bundlePieces": "በአንድ ጥቅል ቁራጮች",
+    "batchTracked": "በባች ተከታተል",
+    "batchTrackedHint": "የዚህ ዕቃ እያንዳንዱ ደረሰኝና ወጪ ለመከታተል ከባች ጋር ይያያዛል።",
+    "notes": "ማስታወሻዎች"
+  },
+  "toast": {
+    "created": "“{name}” ተፈጥሯል",
+    "updated": "“{name}” ተቀምጧል",
+    "activated": "ነቅቷል",
+    "deactivated": "ተሰናክሏል",
+    "failed": "ለውጡን ማስቀመጥ አልተቻለም"
+  },
+  "deactivate": {
+    "title": "“{name}”ን ልዘጋ?",
+    "body": "ዕቃው ከምርጫ ዝርዝሮች ይጠፋል፤ በታሪክና በሪፖርቶች ግን ይቆያል። ክምችት ያለው ዕቃ ሊዘጋ አይችልም።",
+    "confirm": "ዝጋ",
+    "action": "ዝጋ"
+  },
+  "activate": "አንቃ"
+}

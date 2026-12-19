@@ -1,0 +1,45 @@
+{
+  "page": {
+    "title": "Units and conversions",
+    "description": "Every unit converts to the base unit of its kind: kg, pcs or m. Built-in units keep their factor.",
+    "new": "New unit",
+    "edit": "Edit unit",
+    "tableLabel": "Units",
+    "loadError": "The units could not be loaded."
+  },
+  "columns": {
+    "code": "Code",
+    "name": "Name",
+    "dimension": "Kind",
+    "conversion": "Conversion",
+    "kind": "Origin"
+  },
+  "dimensions": {
+    "mass": "Weight",
+    "count": "Count",
+    "length": "Length"
+  },
+  "baseUnit": "Base unit",
+  "conversion": "1 {unit} = {factor} {base}",
+  "builtIn": "Built-in",
+  "custom": "Added by you",
+  "form": {
+    "createTitle": "New unit",
+    "editTitle": "Edit unit",
+    "createDescription": "Define how many base units one of this unit is.",
+    "editDescription": "Names can always be edited. The factor of a built-in unit is locked.",
+    "code": "Code",
+    "codeHint": "Lower-case letters, digits and _ (max 16), starting with a letter.",
+    "names": "Name",
+    "namesHint": "English is required.",
+    "dimension": "Kind",
+    "factor": "Factor",
+    "factorHint": "How many {base} one of this unit is.",
+    "factorLocked": "The factor of a built-in unit cannot be changed.",
+    "baseUnitNote": "{unit} is the base unit of this kind. Other units convert to it."
+  },
+  "toast": {
+    "created": "Unit “{name}” created",
+    "updated": "Unit “{name}” saved"
+  }
+}

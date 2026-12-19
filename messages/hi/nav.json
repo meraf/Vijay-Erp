@@ -14,5 +14,8 @@
   "roles": "भूमिकाएँ",
   "audit": "ऑडिट ट्रेल",
   "settings": "सेटिंग्स",
-  "company": "कंपनी प्रोफ़ाइल"
+  "company": "कंपनी प्रोफ़ाइल",
+  "masterdataItems": "आइटम",
+  "masterdataParties": "आपूर्तिकर्ता और ग्राहक",
+  "masterdataUnits": "इकाइयाँ और रूपांतरण"
 }

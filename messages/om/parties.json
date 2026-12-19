@@ -1,0 +1,57 @@
+{
+  "page": {
+    "title": "Dhiyeessitoota fi maamiltoota",
+    "description": "Dhaabbileen fi namoonni warshaan irraa bitu ykn isaaniif gurguru.",
+    "new": "Dhiyeessaa ykn maamila haaraa",
+    "typeTabs": "Gosa",
+    "search": "Dhiyeessitoota fi maamiltoota barbaadi",
+    "searchPlaceholder": "Koodii ykn maqaa",
+    "tableLabel": "Dhiyeessitoota fi maamiltoota",
+    "loadError": "Tarreen fe’amuu hin dandeenye."
+  },
+  "columns": {
+    "code": "Koodii",
+    "name": "Maqaa",
+    "type": "Gosa",
+    "contact": "Nama qunnamtii",
+    "phones": "Bilbilootaa",
+    "status": "Haala"
+  },
+  "form": {
+    "createTitle": "Dhiyeessaa ykn maamila haaraa",
+    "editTitle": "Dhiyeessaa ykn maamila gulaali",
+    "createDescription": "Dhaabbata isinii gurguruus isin irraa bituuf “Lamaanuu” filadhu.",
+    "editDescription": "Sanadoonni duraan kennaman odeeffannoo maxxanfameen hafu.",
+    "type": "Gosa",
+    "code": "Koodii",
+    "codeHint": "Qubeewwan, lakkoofsota fi - . _ / (hanga 40). Qubee guddaadhaan ol kaa’ama.",
+    "codeLocked": "Koodiin galmee jiru jijjiiramuu hin danda’u.",
+    "names": "Maqaa",
+    "namesHint": "Afaan Ingiliffaa dirqama. Afaan kaan filannoodha.",
+    "contactPerson": "Nama qunnamtii",
+    "email": "Imeelii",
+    "phones": "Lakkoofsota bilbilaa",
+    "phonesHint": "Sararaa tokkotti lakkoofsa tokko.",
+    "address": "Teessoo",
+    "taxIds": "Lakkoofsota eenyummaa gibiraa",
+    "taxIdsHint": "Fakkeenyaaf GSTIN ykn TIN, lakkoofsa waliin.",
+    "taxLabel": "Gosa (fkn GSTIN)",
+    "taxValue": "Lakkoofsa",
+    "addTaxId": "Eenyummaa gibiraa dabali",
+    "notes": "Yaadannoo"
+  },
+  "toast": {
+    "created": "“{name}” uumameera",
+    "updated": "“{name}” olkaa’ameera",
+    "activated": "Banameera",
+    "deactivated": "Cufameera",
+    "failed": "Jijjiiramni olkaa’amuu hin dandeenye"
+  },
+  "deactivate": {
+    "title": "“{name}” cufaa?",
+    "body": "Tarreewwan filannoo keessaa ba’a; garuu seenaa fi gabaasa keessa hafa.",
+    "confirm": "Cufi",
+    "action": "Cufi"
+  },
+  "activate": "Bani"
+}

@@ -1,0 +1,45 @@
+{
+  "page": {
+    "title": "አሃዶችና ልወጣዎች",
+    "description": "እያንዳንዱ አሃድ ወደ ዓይነቱ መሠረታዊ አሃድ ይቀየራል፦ kg፣ pcs ወይም m። አብሮ የተሰሩ አሃዶች ሬሾቸውን ይይዛሉ።",
+    "new": "አዲስ አሃድ",
+    "edit": "አሃድ አርም",
+    "tableLabel": "አሃዶች",
+    "loadError": "አሃዶችን መጫን አልተቻለም።"
+  },
+  "columns": {
+    "code": "ኮድ",
+    "name": "ስም",
+    "dimension": "ዓይነት",
+    "conversion": "ልወጣ",
+    "kind": "ምንጭ"
+  },
+  "dimensions": {
+    "mass": "ክብደት",
+    "count": "ቆጠራ",
+    "length": "ርዝመት"
+  },
+  "baseUnit": "መሠረታዊ አሃድ",
+  "conversion": "1 {unit} = {factor} {base}",
+  "builtIn": "አብሮ የተሰራ",
+  "custom": "በእርስዎ የተጨመረ",
+  "form": {
+    "createTitle": "አዲስ አሃድ",
+    "editTitle": "አሃድ አርም",
+    "createDescription": "የዚህ አሃድ አንዱ ስንት መሠረታዊ አሃድ እንደሆነ ይወስኑ።",
+    "editDescription": "ስሞች ሁልጊዜ ሊስተካከሉ ይችላሉ። የአብሮ የተሰራ አሃድ ሬሾ ተቆልፏል።",
+    "code": "ኮድ",
+    "codeHint": "ትንንሽ ፊደላት፣ ቁጥሮች እና _ (ከፍተኛ 16)፣ በፊደል የሚጀምር።",
+    "names": "ስም",
+    "namesHint": "እንግሊዝኛ ግዴታ ነው።",
+    "dimension": "ዓይነት",
+    "factor": "ሬሾ",
+    "factorHint": "የዚህ አሃድ አንዱ ስንት {base} እንደሆነ።",
+    "factorLocked": "የአብሮ የተሰራ አሃድ ሬሾ መቀየር አይቻልም።",
+    "baseUnitNote": "{unit} የዚህ ዓይነት መሠረታዊ አሃድ ነው። ሌሎች አሃዶች ወደ እሱ ይቀየራሉ።"
+  },
+  "toast": {
+    "created": "አሃድ “{name}” ተፈጥሯል",
+    "updated": "አሃድ “{name}” ተቀምጧል"
+  }
+}

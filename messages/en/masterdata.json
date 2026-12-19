@@ -73,5 +73,116 @@
     "file_too_large": "The file is too large (limit 1 MB).",
     "too_many_rows": "The file has too many rows (limit {max}).",
     "import_has_errors": "Nothing was imported because {count, plural, one {# row has} other {# rows have}} errors. Fix them and try again."
+  },
+  "nav": {
+    "label": "Master data sections",
+    "items": "Items",
+    "categories": "Categories",
+    "parties": "Suppliers and customers",
+    "units": "Units",
+    "import": "Import"
+  },
+  "search": {
+    "items": "Items",
+    "parties": "Suppliers and customers"
+  },
+  "common": {
+    "fixErrors": "Some fields need attention."
+  },
+  "categories": {
+    "page": {
+      "title": "Item categories",
+      "description": "Group items, for example reinforcing bars, wire rod or consumables.",
+      "new": "New category",
+      "tableLabel": "Item categories",
+      "loadError": "The categories could not be loaded."
+    },
+    "columns": {
+      "name": "Name",
+      "otherNames": "Other languages",
+      "status": "Status"
+    },
+    "form": {
+      "createTitle": "New category",
+      "editTitle": "Edit category",
+      "description": "The name appears in item lists and filters.",
+      "names": "Name",
+      "namesHint": "English is required."
+    },
+    "toast": {
+      "created": "“{name}” created",
+      "updated": "“{name}” saved",
+      "activated": "Switched on",
+      "deactivated": "Switched off",
+      "failed": "Could not save the change"
+    },
+    "deactivate": {
+      "title": "Switch off “{name}”?",
+      "body": "Items keep their category, but it can no longer be chosen for new items.",
+      "confirm": "Switch off",
+      "action": "Switch off"
+    },
+    "activate": "Switch on"
+  },
+  "import": {
+    "page": {
+      "title": "Import from CSV",
+      "description": "Add or update many items or suppliers and customers at once. Nothing is saved until you confirm."
+    },
+    "steps": {
+      "label": "Steps",
+      "upload": "Upload",
+      "preview": "Preview",
+      "fix": "Fix problems",
+      "commit": "Save"
+    },
+    "kind": "What do you import?",
+    "kinds": {
+      "items": "Items",
+      "parties": "Suppliers and customers"
+    },
+    "onExisting": "If the code already exists",
+    "onExistingHint": "Blank cells never erase a stored value.",
+    "existing": {
+      "update": "Update it",
+      "skip": "Skip the row",
+      "error": "Report an error"
+    },
+    "template": "Download template",
+    "hint": "UTF-8 CSV, up to 1 MB and 2000 rows. Separate several units or phones with “|”.",
+    "checking": "Checking the file…",
+    "chooseOther": "Choose another file",
+    "summary": {
+      "label": "Result of the check"
+    },
+    "actions": {
+      "create": "New",
+      "update": "Updated",
+      "unchanged": "Unchanged",
+      "error": "Problems"
+    },
+    "ignored": "Columns not used: {columns}",
+    "fixHint": "Correct the file and choose it again. Nothing has been saved.",
+    "readyHint": "No problems found. Save to apply the changes.",
+    "capped": "Only the first {count} rows are listed.",
+    "view": "Show rows",
+    "viewAll": "All rows",
+    "viewProblems": "Only problems ({count})",
+    "tableLabel": "Rows of the file",
+    "noRows": "No rows to show.",
+    "columns": {
+      "row": "Row",
+      "code": "Code",
+      "action": "Result",
+      "problems": "Problems"
+    },
+    "recheck": "Check again",
+    "commit": "Save {count, plural, one {# change} other {# changes}}",
+    "done": {
+      "toast": "Import saved",
+      "title": "Import finished",
+      "body": "{created} new, {updated} updated, {unchanged} unchanged.",
+      "again": "Import another file"
+    }
   }
 }

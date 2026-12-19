@@ -14,5 +14,8 @@
   "roles": "Roles",
   "audit": "Audit trail",
   "settings": "Settings",
-  "company": "Company profile"
+  "company": "Company profile",
+  "masterdataItems": "Items",
+  "masterdataParties": "Suppliers and customers",
+  "masterdataUnits": "Units and conversions"
 }

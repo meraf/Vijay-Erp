@@ -1,0 +1,69 @@
+{
+  "page": {
+    "title": "Items",
+    "description": "Raw materials, scrap, finished products and consumables with their units and rebar specifications.",
+    "new": "New item",
+    "typeTabs": "Item type",
+    "search": "Search items",
+    "searchPlaceholder": "Code or name",
+    "allCategories": "All categories",
+    "tableLabel": "Items",
+    "loadError": "The items could not be loaded."
+  },
+  "columns": {
+    "code": "Code",
+    "name": "Name",
+    "type": "Type",
+    "category": "Category",
+    "unit": "Unit",
+    "minStock": "Minimum stock",
+    "batch": "Batches",
+    "status": "Status"
+  },
+  "form": {
+    "createTitle": "New item",
+    "editTitle": "Edit item",
+    "createDescription": "The code is printed on documents and labels. It cannot be changed later.",
+    "editDescription": "Change only what is needed. Stock history keeps the old values.",
+    "type": "Item type",
+    "code": "Code",
+    "codeHint": "Letters, digits and - . _ / (max 40). Stored in capitals.",
+    "codeLocked": "The code of an existing item cannot be changed.",
+    "names": "Name",
+    "namesHint": "English is required. Add the other languages so every screen shows the right name.",
+    "category": "Category",
+    "noCategory": "No category",
+    "baseUnit": "Base unit",
+    "baseUnitHint": "Stock is always kept in this unit.",
+    "allowedUnits": "Units allowed on documents",
+    "allowedUnitsHint": "Only units of the same kind as the base unit can be chosen.",
+    "minStock": "Minimum stock",
+    "minStockHint": "A low-stock alert is raised below this quantity.",
+    "grade": "Grade",
+    "scrapGrade": "Scrap grade",
+    "rebarSpecs": "Rebar specification",
+    "diameterMm": "Diameter",
+    "kgPerMetre": "Weight per metre",
+    "kgPerMetreHint": "Leave empty to calculate it from the diameter.",
+    "kgPerPiece": "Weight per piece",
+    "standardLengthM": "Standard length",
+    "bundlePieces": "Pieces per bundle",
+    "batchTracked": "Track by batch",
+    "batchTrackedHint": "Every receipt and issue of this item is tied to a batch for traceability.",
+    "notes": "Notes"
+  },
+  "toast": {
+    "created": "“{name}” created",
+    "updated": "“{name}” saved",
+    "activated": "Switched on",
+    "deactivated": "Switched off",
+    "failed": "Could not save the change"
+  },
+  "deactivate": {
+    "title": "Switch off “{name}”?",
+    "body": "The item disappears from pick lists but stays in history and reports. An item with stock cannot be switched off.",
+    "confirm": "Switch off",
+    "action": "Switch off"
+  },
+  "activate": "Switch on"
+}

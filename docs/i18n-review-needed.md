@@ -63,3 +63,9 @@
 - `masterdata.itemTypes.scrap` (am ቆሻሻ ብረት, om sibiila kudhaamaa) and `csv.columns.scrap_grade`.
 - `masterdata.csv.columns.tax_ids` (om lakkoofsa eenyummaa gibiraa): confirm the term used on Ethiopian and Indian tax papers.
 - `masterdata.errors.item_has_stock`, `item_in_use`: Oromiffa and Amharic sentence wording.
+
+## Step 15 (master data screens)
+- am/om: "Tokkoo"/"አሃድ" for "unit" and "Lakkoofsa jijjiirraa"/"ሬሾ" for the conversion factor; check with the plant.
+- om: "Meeshaalee"/"Meeshaa" for "item(s)" (glossary uses it only for materials); "Baachii" for batch kept from the glossary.
+- hi/am/om: "Switch off/on" rendered as बंद/चालू, ዝጋ/አንቃ, Cufi/Bani for deactivating a record.
+- am: "ሪባር" is used for rebar specification next to the existing "የግንባታ ብረት" (construction steel); confirm the term the client prefers.

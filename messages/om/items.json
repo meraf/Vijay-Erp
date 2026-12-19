@@ -1,0 +1,69 @@
+{
+  "page": {
+    "title": "Meeshaalee",
+    "description": "Meeshaa ceeroo, sibiila kudhaamaa, oomisha xumuraman fi meeshaalee fayyadamaa, tokkoo safartuu fi ibsa sirnaa sibiilaa waliin.",
+    "new": "Meeshaa haaraa",
+    "typeTabs": "Gosa meeshaa",
+    "search": "Meeshaalee barbaadi",
+    "searchPlaceholder": "Koodii ykn maqaa",
+    "allCategories": "Ramaddiiwwan hunda",
+    "tableLabel": "Meeshaalee",
+    "loadError": "Meeshaaleen fe’amuu hin dandeenye."
+  },
+  "columns": {
+    "code": "Koodii",
+    "name": "Maqaa",
+    "type": "Gosa",
+    "category": "Ramaddii",
+    "unit": "Tokkoo",
+    "minStock": "Kuusaa gadi aanaa",
+    "batch": "Baachii",
+    "status": "Haala"
+  },
+  "form": {
+    "createTitle": "Meeshaa haaraa",
+    "editTitle": "Meeshaa gulaali",
+    "createDescription": "Koodiin sanadoota fi mallattoo irratti maxxanfama. Booda jijjiiruun hin danda’amu.",
+    "editDescription": "Kan barbaachisu qofa jijjiiri. Seenaan kuusaa gatii durii ni qabata.",
+    "type": "Gosa meeshaa",
+    "code": "Koodii",
+    "codeHint": "Qubeewwan, lakkoofsota fi - . _ / (hanga 40). Qubee guddaadhaan ol kaa’ama.",
+    "codeLocked": "Koodiin meeshaa jiru jijjiiramuu hin danda’u.",
+    "names": "Maqaa",
+    "namesHint": "Afaan Ingiliffaa dirqama. Iskiriiniin hundi maqaa sirrii agarsiisuuf afaan kaan dabali.",
+    "category": "Ramaddii",
+    "noCategory": "Ramaddii hin qabu",
+    "baseUnit": "Tokkoo bu’uuraa",
+    "baseUnitHint": "Kuusaan yeroo hunda tokkoo kanaan qabama.",
+    "allowedUnits": "Tokkoowwan sanadoota irratti eeyyamaman",
+    "allowedUnitsHint": "Tokkoowwan gosa tokkoo bu’uuraa wajjin tokko ta’an qofa filachuun ni danda’ama.",
+    "minStock": "Kuusaa gadi aanaa",
+    "minStockHint": "Hanga kana gadi yoo ta’e akeekkachiisni kuusaa xiqqaachuu ni kennama.",
+    "grade": "Sadarkaa",
+    "scrapGrade": "Sadarkaa sibiila kudhaamaa",
+    "rebarSpecs": "Ibsa sirnaa sibiilaa",
+    "diameterMm": "Dayaameetarii",
+    "kgPerMetre": "Ulfaatina meetira tokkoo",
+    "kgPerMetreHint": "Dayaameetarii irraa herregamuuf duwwaa dhiisi.",
+    "kgPerPiece": "Ulfaatina isa tokkoo",
+    "standardLengthM": "Dheerina idilee",
+    "bundlePieces": "Baay’ina tuuta tokkoo",
+    "batchTracked": "Baachiidhaan hordofi",
+    "batchTrackedHint": "Fudhatamni fi baasiin meeshaa kanaa hundi hordoffiif baachii waliin hidhama.",
+    "notes": "Yaadannoo"
+  },
+  "toast": {
+    "created": "“{name}” uumameera",
+    "updated": "“{name}” olkaa’ameera",
+    "activated": "Banameera",
+    "deactivated": "Cufameera",
+    "failed": "Jijjiiramni olkaa’amuu hin dandeenye"
+  },
+  "deactivate": {
+    "title": "“{name}” cufaa?",
+    "body": "Meeshaan tarreewwan filannoo keessaa ba’a; garuu seenaa fi gabaasa keessa hafa. Meeshaan kuusaa qabu cufamuu hin danda’u.",
+    "confirm": "Cufi",
+    "action": "Cufi"
+  },
+  "activate": "Bani"
+}

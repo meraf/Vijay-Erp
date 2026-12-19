@@ -166,3 +166,9 @@ Written: item, category, party and unit services, `/api/masterdata/*` routes, CS
 Seen here: `npx tsc --noEmit` (only the existing error in `src/adapters/storage/storage.test.ts` line 112 remains), `npx vitest run src/modules/masterdata` = 27 tests passed, including 5 against a real PostgreSQL 16 with all migrations applied (`masterdata.db.test.ts`, set `PG_TEST_URL`), `npm run i18n:check` (only the existing `print.paper.Letter` warnings).
 NOT run: the routes over HTTP with a browser session (the 304 path of `snapshotRoute` is covered through `buildSnapshot` and `etagMatches`, not through `next start`), `npm run build`, the full vitest suite.
 Not in this step: screens, setup assistant and the other parts of Fix 06.
+
+## Step 15 (Fix 06 part 2 of 3) - master data screens
+Written: items, item categories, suppliers/customers, units and conversions screens, CSV import wizard, nav and search entries, example category seed (0302), `items`/`parties`/`units` messages and `masterdata` additions in 4 languages, 14 tests (`masterdata-screens.test.ts`).
+Seen here: `npx tsc --noEmit` (only the existing error in `src/adapters/storage/storage.test.ts` line 112), `npx vitest run src/modules/masterdata src/components/layout` (57 passed, 5 skipped database tests), `npm run i18n:check` (only the existing `print.paper.Letter` warnings).
+NOT run: any route call or browser check at 360/768/1440 px, migration 0302 against PostgreSQL, `npm run build`. Note: `npm ci` fails here because `package-lock.json` lacks the Step 13 packages (`@aws-sdk/client-s3`, `@vercel/blob`); run `npm install` once.
+Not in this step: setup assistant (later part of Fix 06).

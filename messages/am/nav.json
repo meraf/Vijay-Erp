@@ -14,5 +14,8 @@
   "roles": "ሚናዎች",
   "audit": "የኦዲት መዝገብ",
   "settings": "ቅንብሮች",
-  "company": "የኩባንያ መገለጫ"
+  "company": "የኩባንያ መገለጫ",
+  "masterdataItems": "ዕቃዎች",
+  "masterdataParties": "አቅራቢዎችና ደንበኞች",
+  "masterdataUnits": "አሃዶችና ልወጣዎች"
 }
