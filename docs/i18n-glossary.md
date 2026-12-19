@@ -210,3 +210,7 @@
 | setup code | सेटअप कोड | የዝግጅት ኮድ | koodii qophii |
 | my account | मेरा खाता | መለያዬ | herrega koo |
 | sign out | साइन-आउट | ውጣ | bahi |
+| column (table) | कॉलम | አምድ | kolaamii |
+| filter | फ़िल्टर | ማጣሪያ | calleessaa |
+| time zone | समय क्षेत्र | የሰዓት ሰቅ | kutaa sa'aatii |
+| theme | थीम | የመልክ ገጽታ | bifa fuula |

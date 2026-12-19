@@ -238,3 +238,10 @@ Contracts:
 - Outbox contract done: `outbox.setUser(id)` after login and whenever the session user changes, `setUser(null)` on sign-out or a 401 (`rebar:unauthorized`); sign-out asks first when `summary().unsent > 0` (texts `sync.confirm.logoutTitle/Body`).
 - `cleanupAuthData(executor, now)` in `auth/server/cleanup.ts`; route `/api/auth/cleanup` (GET/POST, `CRON_SECRET`); `/api/auth/check?permission=` (200/403); `vercel.json` cron daily 03:00 UTC.
 - `isCronAuthorized`, `safeEqual` in `auth/lib/cron-secret.ts`.
+
+## Step 05 - UI kit B (`src/components/ui`)
+- `DataTable<T>` (`DataColumn<T>`): `manual` = server-driven (`sort/onSortChange`, `page/pageSize/total`); otherwise sorts and pages `rows` itself. `layout="auto"` shows cards under 640 px. Use `sortType: 'decimal'` for quantity strings.
+- `table-logic.ts` (`nextSort`, `sortRows`, `paginate`, `pageWindow`, `toCsv`), `datetime-logic.ts` (`isoToLocalInput`, `localInputToIso`, `todayInZone`), `file-logic.ts` (`validateFiles`, `formatBytes`), `viewer-logic.ts`.
+- `DateTimeField` value is a UTC ISO string shown in the `timeZone` prop or the next-intl time zone; `DateField` value is `YYYY-MM-DD`.
+- `LanguageSwitcher` uses `@/i18n/navigation`; `ThemeToggle` writes the `theme` cookie read by the layout's first-paint script.
+- All new strings live in the `ui` namespace.

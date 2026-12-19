@@ -36,5 +36,106 @@
   },
   "spinner": {
     "loading": "Loading…"
+  },
+  "table": {
+    "columns": "Columns",
+    "columnsMenu": "Show or hide columns",
+    "exportCsv": "Export CSV",
+    "emptyTitle": "Nothing to show",
+    "emptyDescription": "No records match right now.",
+    "errorTitle": "Could not load the data",
+    "retry": "Try again",
+    "loading": "Loading data…",
+    "sortBy": "Sort by",
+    "sortDirection": "Sort direction",
+    "ascending": "Ascending",
+    "descending": "Descending",
+    "sortColumn": "Sort by {column}",
+    "noSort": "No sorting",
+    "selectAll": "Select all rows on this page",
+    "selectRow": "Select row",
+    "selected": "{count, plural, one {# row selected} other {# rows selected}}",
+    "clearSelection": "Clear selection",
+    "actions": "Actions"
+  },
+  "pagination": {
+    "label": "Pagination",
+    "previous": "Previous page",
+    "next": "Next page",
+    "first": "First page",
+    "last": "Last page",
+    "page": "Page {page} of {pages}",
+    "range": "{from}–{to} of {total}",
+    "none": "No results",
+    "perPage": "Rows per page",
+    "goToPage": "Go to page {page}"
+  },
+  "search": {
+    "label": "Search",
+    "clear": "Clear search"
+  },
+  "filter": {
+    "title": "Filters",
+    "show": "Show filters",
+    "hide": "Hide filters",
+    "active": "{count, plural, one {# filter active} other {# filters active}}",
+    "reset": "Clear filters"
+  },
+  "tag": {
+    "remove": "Remove {label}"
+  },
+  "copy": {
+    "copy": "Copy",
+    "copied": "Copied",
+    "failed": "Could not copy"
+  },
+  "theme": {
+    "label": "Theme",
+    "light": "Light",
+    "dark": "Dark",
+    "system": "Match device",
+    "change": "Change theme (now: {current})"
+  },
+  "stepper": {
+    "label": "Progress",
+    "complete": "Completed",
+    "current": "Current step",
+    "upcoming": "Not started",
+    "error": "Needs attention",
+    "stepOf": "Step {n} of {total}"
+  },
+  "breadcrumb": {
+    "label": "Breadcrumb"
+  },
+  "datetime": {
+    "zone": "Time zone: {zone}",
+    "clear": "Clear date and time",
+    "now": "Now"
+  },
+  "date": {
+    "clear": "Clear date"
+  },
+  "imageViewer": {
+    "title": "Image viewer",
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom out",
+    "reset": "Reset zoom",
+    "previous": "Previous image",
+    "next": "Next image",
+    "counter": "Image {current} of {total}",
+    "hint": "Drag to move, scroll or pinch to zoom",
+    "zoom": "{percent}%"
+  },
+  "dropzone": {
+    "prompt": "Drag files here or choose them from your device",
+    "choose": "Choose files",
+    "chooseOne": "Choose a file",
+    "takePhoto": "Take a photo",
+    "dropHere": "Drop to add",
+    "maxSize": "Maximum {size} per file",
+    "allowed": "Allowed: {types}",
+    "tooLarge": "{name} is larger than {max}",
+    "wrongType": "{name} is not an allowed file type",
+    "tooMany": "Only {max, plural, one {# file is} other {# files are}} allowed"
   }
 }

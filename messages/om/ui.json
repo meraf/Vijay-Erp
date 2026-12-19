@@ -36,5 +36,106 @@
   },
   "spinner": {
     "loading": "Fe'aa jira…"
+  },
+  "table": {
+    "columns": "Kolaamota",
+    "columnsMenu": "Kolaamota agarsiisi ykn dhoksi",
+    "exportCsv": "CSV baasi",
+    "emptyTitle": "Wanti agarsiifamu hin jiru",
+    "emptyDescription": "Yeroo ammaa galmeen wal simu hin jiru.",
+    "errorTitle": "Odeeffannoo fe'uun hin danda'amne",
+    "retry": "Irra deebi'ii yaali",
+    "loading": "Odeeffannoo fe'aa jira…",
+    "sortBy": "Akka kanaatti tarreessi",
+    "sortDirection": "Gara tarreeffamaa",
+    "ascending": "Xiqqaa irraa gara guddaatti",
+    "descending": "Guddaa irraa gara xiqqaatti",
+    "sortColumn": "Akka {column}tti tarreessi",
+    "noSort": "Tartiiba malee",
+    "selectAll": "Sarara fuula kana irraa hunda filadhu",
+    "selectRow": "Sarara filadhu",
+    "selected": "{count, plural, one {Sarara # filatameera} other {Sarara # filatameera}}",
+    "clearSelection": "Filannoo haqi",
+    "actions": "Tarkaanfiiwwan"
+  },
+  "pagination": {
+    "label": "Fuula jijjiiruu",
+    "previous": "Fuula duraa",
+    "next": "Fuula itti aanu",
+    "first": "Fuula jalqabaa",
+    "last": "Fuula dhumaa",
+    "page": "Fuula {page} kan {pages}",
+    "range": "{from}–{to} kan {total}",
+    "none": "Bu'aan hin jiru",
+    "perPage": "Sararoota fuula tokkoo",
+    "goToPage": "Gara fuula {page} deemi"
+  },
+  "search": {
+    "label": "Barbaadi",
+    "clear": "Barbaacha haqi"
+  },
+  "filter": {
+    "title": "Calleessitoota",
+    "show": "Calleessitoota agarsiisi",
+    "hide": "Calleessitoota dhoksi",
+    "active": "{count, plural, one {Calleessaan # hojiirra jira} other {Calleessitoonni # hojiirra jiru}}",
+    "reset": "Calleessitoota haqi"
+  },
+  "tag": {
+    "remove": "{label} balleessi"
+  },
+  "copy": {
+    "copy": "Garagalchi",
+    "copied": "Garagalfameera",
+    "failed": "Garagaluun hin danda'amne"
+  },
+  "theme": {
+    "label": "Bifa fuula",
+    "light": "Ifaa",
+    "dark": "Dukkanaa'aa",
+    "system": "Akka meeshaatti",
+    "change": "Bifa fuulaa jijjiiri (amma: {current})"
+  },
+  "stepper": {
+    "label": "Adeemsa",
+    "complete": "Xumurameera",
+    "current": "Sadarkaa ammaa",
+    "upcoming": "Hin jalqabamne",
+    "error": "Xiyyeeffannoo barbaada",
+    "stepOf": "Sadarkaa {n} kan {total}"
+  },
+  "breadcrumb": {
+    "label": "Kallattii fuulaa"
+  },
+  "datetime": {
+    "zone": "Kutaa sa'aatii: {zone}",
+    "clear": "Guyyaa fi sa'aatii haqi",
+    "now": "Amma"
+  },
+  "date": {
+    "clear": "Guyyaa haqi"
+  },
+  "imageViewer": {
+    "title": "Mul'isaa suuraa",
+    "zoomIn": "Guddisi",
+    "zoomOut": "Xiqqeessi",
+    "reset": "Guddisuu deebisi",
+    "previous": "Suura duraa",
+    "next": "Suura itti aanu",
+    "counter": "Suura {current} kan {total}",
+    "hint": "Sosocho'uuf harkisi; guddisuuf qubaa lamaan bal'isi",
+    "zoom": "{percent}%"
+  },
+  "dropzone": {
+    "prompt": "Faayiloota as harkisii gadi lakkisi ykn meeshaa keetii irraa filadhu",
+    "choose": "Faayiloota filadhu",
+    "chooseOne": "Faayilii filadhu",
+    "takePhoto": "Suuraa kaasi",
+    "dropHere": "Dabaluuf as gadi lakkisi",
+    "maxSize": "Faayilii tokkoof baayyee {size}",
+    "allowed": "Kan hayyamame: {types}",
+    "tooLarge": "{name} {max} caalaa guddaadha",
+    "wrongType": "{name} gosa faayilii hayyamame miti",
+    "tooMany": "{max, plural, one {Faayilii #} other {Faayiloota #}} qofatu hayyamama"
   }
 }

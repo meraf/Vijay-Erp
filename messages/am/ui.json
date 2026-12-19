@@ -36,5 +36,106 @@
   },
   "spinner": {
     "loading": "በመጫን ላይ…"
+  },
+  "table": {
+    "columns": "አምዶች",
+    "columnsMenu": "አምዶችን አሳይ ወይም ደብቅ",
+    "exportCsv": "CSV ላክ",
+    "emptyTitle": "የሚታይ ነገር የለም",
+    "emptyDescription": "አሁን የሚዛመድ መዝገብ የለም።",
+    "errorTitle": "መረጃውን መጫን አልተቻለም",
+    "retry": "እንደገና ሞክር",
+    "loading": "መረጃ በመጫን ላይ…",
+    "sortBy": "ደርድር በ",
+    "sortDirection": "የቅደም ተከተል አቅጣጫ",
+    "ascending": "ከትንሽ ወደ ትልቅ",
+    "descending": "ከትልቅ ወደ ትንሽ",
+    "sortColumn": "በ{column} ደርድር",
+    "noSort": "ያለ ቅደም ተከተል",
+    "selectAll": "በዚህ ገጽ ያሉትን ሁሉንም ረድፎች ምረጥ",
+    "selectRow": "ረድፍ ምረጥ",
+    "selected": "{count, plural, one {# ረድፍ ተመርጧል} other {# ረድፎች ተመርጠዋል}}",
+    "clearSelection": "ምርጫን አጽዳ",
+    "actions": "ድርጊቶች"
+  },
+  "pagination": {
+    "label": "የገጽ አሰሳ",
+    "previous": "ቀዳሚ ገጽ",
+    "next": "ቀጣይ ገጽ",
+    "first": "የመጀመሪያ ገጽ",
+    "last": "የመጨረሻ ገጽ",
+    "page": "ገጽ {page} ከ{pages}",
+    "range": "{from}–{to} ከ{total}",
+    "none": "ውጤት የለም",
+    "perPage": "በአንድ ገጽ የረድፍ ብዛት",
+    "goToPage": "ወደ ገጽ {page} ሂድ"
+  },
+  "search": {
+    "label": "ፈልግ",
+    "clear": "ፍለጋውን አጽዳ"
+  },
+  "filter": {
+    "title": "ማጣሪያዎች",
+    "show": "ማጣሪያዎችን አሳይ",
+    "hide": "ማጣሪያዎችን ደብቅ",
+    "active": "{count, plural, one {# ማጣሪያ ንቁ ነው} other {# ማጣሪያዎች ንቁ ናቸው}}",
+    "reset": "ማጣሪያዎችን አጽዳ"
+  },
+  "tag": {
+    "remove": "{label}ን አስወግድ"
+  },
+  "copy": {
+    "copy": "ቅዳ",
+    "copied": "ተቀድቷል",
+    "failed": "መቅዳት አልተቻለም"
+  },
+  "theme": {
+    "label": "የመልክ ገጽታ",
+    "light": "ብሩህ",
+    "dark": "ጨለማ",
+    "system": "እንደ መሣሪያው",
+    "change": "የመልክ ገጽታን ቀይር (አሁን: {current})"
+  },
+  "stepper": {
+    "label": "ሂደት",
+    "complete": "ተጠናቋል",
+    "current": "አሁን ያለው ደረጃ",
+    "upcoming": "አልተጀመረም",
+    "error": "ትኩረት ያስፈልገዋል",
+    "stepOf": "ደረጃ {n} ከ{total}"
+  },
+  "breadcrumb": {
+    "label": "የመንገድ ጠቋሚ"
+  },
+  "datetime": {
+    "zone": "የሰዓት ሰቅ: {zone}",
+    "clear": "ቀንና ሰዓቱን አጽዳ",
+    "now": "አሁን"
+  },
+  "date": {
+    "clear": "ቀኑን አጽዳ"
+  },
+  "imageViewer": {
+    "title": "ምስል መመልከቻ",
+    "zoomIn": "አጉላ",
+    "zoomOut": "አሳንስ",
+    "reset": "ማጉላቱን መልስ",
+    "previous": "ቀዳሚ ምስል",
+    "next": "ቀጣይ ምስል",
+    "counter": "ምስል {current} ከ{total}",
+    "hint": "ለማንቀሳቀስ ጎትት፣ ለማጉላት ሸብልል ወይም ቆንጥጥ",
+    "zoom": "{percent}%"
+  },
+  "dropzone": {
+    "prompt": "ፋይሎችን እዚህ ጎትተው ያኑሩ ወይም ከመሣሪያዎ ይምረጡ",
+    "choose": "ፋይሎችን ምረጥ",
+    "chooseOne": "ፋይል ምረጥ",
+    "takePhoto": "ፎቶ አንሳ",
+    "dropHere": "ለመጨመር እዚህ ያኑሩ",
+    "maxSize": "በአንድ ፋይል ከፍተኛው {size}",
+    "allowed": "የሚፈቀዱ: {types}",
+    "tooLarge": "{name} ከ{max} በላይ ነው",
+    "wrongType": "{name} የሚፈቀድ የፋይል ዓይነት አይደለም",
+    "tooMany": "{max, plural, one {# ፋይል} other {# ፋይሎች}} ብቻ ይፈቀዳሉ"
   }
 }

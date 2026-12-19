@@ -36,5 +36,106 @@
   },
   "spinner": {
     "loading": "लोड हो रहा है…"
+  },
+  "table": {
+    "columns": "कॉलम",
+    "columnsMenu": "कॉलम दिखाएँ या छिपाएँ",
+    "exportCsv": "CSV निर्यात करें",
+    "emptyTitle": "दिखाने के लिए कुछ नहीं",
+    "emptyDescription": "अभी कोई रिकॉर्ड मेल नहीं खाता।",
+    "errorTitle": "डेटा लोड नहीं हो सका",
+    "retry": "फिर से कोशिश करें",
+    "loading": "डेटा लोड हो रहा है…",
+    "sortBy": "इसके अनुसार क्रमबद्ध करें",
+    "sortDirection": "क्रम की दिशा",
+    "ascending": "बढ़ते क्रम में",
+    "descending": "घटते क्रम में",
+    "sortColumn": "{column} के अनुसार क्रमबद्ध करें",
+    "noSort": "कोई क्रम नहीं",
+    "selectAll": "इस पृष्ठ की सभी पंक्तियाँ चुनें",
+    "selectRow": "पंक्ति चुनें",
+    "selected": "{count, plural, one {# पंक्ति चुनी गई} other {# पंक्तियाँ चुनी गईं}}",
+    "clearSelection": "चयन हटाएँ",
+    "actions": "क्रियाएँ"
+  },
+  "pagination": {
+    "label": "पृष्ठ संख्या",
+    "previous": "पिछला पृष्ठ",
+    "next": "अगला पृष्ठ",
+    "first": "पहला पृष्ठ",
+    "last": "अंतिम पृष्ठ",
+    "page": "पृष्ठ {page} / {pages}",
+    "range": "{from}–{to} / कुल {total}",
+    "none": "कोई परिणाम नहीं",
+    "perPage": "प्रति पृष्ठ पंक्तियाँ",
+    "goToPage": "पृष्ठ {page} पर जाएँ"
+  },
+  "search": {
+    "label": "खोजें",
+    "clear": "खोज साफ़ करें"
+  },
+  "filter": {
+    "title": "फ़िल्टर",
+    "show": "फ़िल्टर दिखाएँ",
+    "hide": "फ़िल्टर छिपाएँ",
+    "active": "{count, plural, one {# फ़िल्टर लागू} other {# फ़िल्टर लागू}}",
+    "reset": "फ़िल्टर हटाएँ"
+  },
+  "tag": {
+    "remove": "{label} हटाएँ"
+  },
+  "copy": {
+    "copy": "कॉपी करें",
+    "copied": "कॉपी हो गया",
+    "failed": "कॉपी नहीं हो सका"
+  },
+  "theme": {
+    "label": "थीम",
+    "light": "हल्की",
+    "dark": "गहरी",
+    "system": "डिवाइस के अनुसार",
+    "change": "थीम बदलें (अभी: {current})"
+  },
+  "stepper": {
+    "label": "प्रगति",
+    "complete": "पूरा हुआ",
+    "current": "वर्तमान चरण",
+    "upcoming": "शुरू नहीं हुआ",
+    "error": "ध्यान देने की आवश्यकता",
+    "stepOf": "चरण {n} / {total}"
+  },
+  "breadcrumb": {
+    "label": "नेविगेशन पथ"
+  },
+  "datetime": {
+    "zone": "समय क्षेत्र: {zone}",
+    "clear": "तारीख और समय हटाएँ",
+    "now": "अभी"
+  },
+  "date": {
+    "clear": "तारीख हटाएँ"
+  },
+  "imageViewer": {
+    "title": "चित्र दर्शक",
+    "zoomIn": "बड़ा करें",
+    "zoomOut": "छोटा करें",
+    "reset": "ज़ूम रीसेट करें",
+    "previous": "पिछला चित्र",
+    "next": "अगला चित्र",
+    "counter": "चित्र {current} / {total}",
+    "hint": "खिसकाने के लिए खींचें, ज़ूम के लिए स्क्रॉल या पिंच करें",
+    "zoom": "{percent}%"
+  },
+  "dropzone": {
+    "prompt": "फ़ाइलें यहाँ खींचकर छोड़ें या अपने डिवाइस से चुनें",
+    "choose": "फ़ाइलें चुनें",
+    "chooseOne": "फ़ाइल चुनें",
+    "takePhoto": "फ़ोटो लें",
+    "dropHere": "जोड़ने के लिए यहाँ छोड़ें",
+    "maxSize": "प्रति फ़ाइल अधिकतम {size}",
+    "allowed": "अनुमत: {types}",
+    "tooLarge": "{name} की साइज़ {max} से अधिक है",
+    "wrongType": "{name} इस प्रकार की फ़ाइल की अनुमति नहीं है",
+    "tooMany": "केवल {max, plural, one {# फ़ाइल} other {# फ़ाइलें}} की अनुमति है"
   }
 }
