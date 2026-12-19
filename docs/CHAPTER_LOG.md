@@ -183,3 +183,8 @@ Written: `SaveStateBadge`, `SyncStatusChip` + header registration, `OutboxView` 
 Seen passing here: `npm install`, `npm run registries`, `npm run i18n:build`, `npx tsc --noEmit` (only the existing error in `src/adapters/storage/storage.test.ts` line 112), `npx vitest run src/modules/offline src/components/layout src/modules/auth` (all pass), `npm run i18n:check` (only the existing `print.paper.Letter` warnings).
 NOT run: any browser check at 360/768/1440 px, dark mode, an offline round trip in a real browser, `next build`.
 Still to do (RESUME POINT, Chapter 4 items 6-11): next file = `src/app/[locale]/(public)/offline/page.tsx`, then `src/app/sw.ts` + `next.config.ts`, `src/app/manifest.webmanifest/route.ts` + icons, `install-prompt.tsx`, `update-toast.tsx`. The `pwa` messages already exist.
+
+## Step 18 (Fix 07 part 2 of 2) - PWA
+Written: Serwist worker + tested route rules, offline page, dynamic manifest, generated icons, install prompt, update toast, `next.config.ts` (worker, `/sw.js` headers), item create form on the offline queue, `docs/PWA.md`.
+Seen here: the pure logic (`sw-rules`, `pwa-logic`, `manifest`) asserted under Node 22 with the same cases as the vitest files; icons rendered and viewed; JSON of `pwa` messages identical in 4 languages.
+NOT run (no node_modules, no network): `npm install` (new packages `serwist`, `@serwist/next` 9.0.14 - check the version exists), `npx tsc --noEmit`, `npx vitest run src/modules/offline`, `next build`, any browser check (offline toggle, reload, exactly-once delivery, install, Lighthouse PWA). Run them first.

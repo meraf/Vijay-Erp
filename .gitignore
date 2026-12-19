@@ -6,3 +6,6 @@ assets/fonts/
 src/generated/
 src/i18n/generated/
 .data/
+public/sw.js
+public/sw.js.map
+public/swe-worker-*.js

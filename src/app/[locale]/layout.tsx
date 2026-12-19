@@ -13,13 +13,19 @@ import '@/styles/globals.css';
 
 type Params = { params: Promise<{ locale: string }> };
 
-export const viewport: Viewport = { width: 'device-width', initialScale: 1, viewportFit: 'cover' };
+export const viewport: Viewport = { width: 'device-width', initialScale: 1, viewportFit: 'cover', themeColor: [{ media: '(prefers-color-scheme: light)', color: '#1e4d8c' }, { media: '(prefers-color-scheme: dark)', color: '#090e18' }] };
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) return {};
   const t = await getTranslations({ locale, namespace: 'shell' });
-  return { title: t('productName'), description: t('tagline') };
+  return {
+    title: t('productName'),
+    description: t('tagline'),
+    manifest: '/manifest.webmanifest',
+    icons: { icon: [{ url: '/icons/icon-192.png', sizes: '192x192', type: 'image/png' }], apple: [{ url: '/icons/apple-touch-icon.png', sizes: '180x180' }] },
+    appleWebApp: { capable: true, title: t('productName'), statusBarStyle: 'default' },
+  };
 }
 
 /** Sets the dark class before first paint when the theme cookie is 'dark', or 'system' (default) and the device prefers dark. */

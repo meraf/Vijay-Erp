@@ -3,16 +3,17 @@
 import { useTranslations } from 'next-intl';
 import { useEffect, useMemo, useState, type FormEvent } from 'react';
 import { Button, Checkbox, Dialog, DialogBody, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, FormField, Input, NumberField, SegmentedControl, Select, Switch, Textarea, TranslatableInput } from '@/components/ui';
+import { OfflineError, useOfflineMutation } from '@/modules/offline/client';
 import { itemCreateSchema, itemPatchSchema, issuesToErrors } from '../lib/schemas';
 import { DEFAULT_BASE_UNIT, dimensionOfUnit, emptyItemForm, itemPatch, itemPayload, itemToForm, specFieldsFor, unitsOfDimension, type ItemForm } from '../lib/screen-logic';
 import { ITEM_TYPES, type CategoryRecord, type ItemRecord, type ItemType, type UnitRecord } from '../lib/types';
 import { fieldErrorKey, useLocalName, useMdError } from './use-md';
-import { createItem, patchItem } from './md-client';
+import { patchItem } from './md-client';
 
 const NONE = '__none';
 
 /** Create or edit an item. Spec fields follow the type; allowed units are limited to the base unit's dimension. */
-export function ItemFormDialog({ open, onOpenChange, item, defaultType, categories, units, onSaved }: {
+export function ItemFormDialog({ open, onOpenChange, item, defaultType, categories, units, onSaved, onQueued }: {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   item: ItemRecord | null;
@@ -20,6 +21,8 @@ export function ItemFormDialog({ open, onOpenChange, item, defaultType, categori
   categories: readonly CategoryRecord[];
   units: readonly UnitRecord[];
   onSaved: (saved: ItemRecord, created: boolean) => void;
+  /** A new item that could not be sent yet was kept on this device and will be delivered once, when the connection returns. */
+  onQueued?: (code: string) => void;
 }) {
   const t = useTranslations('items.form');
   const ty = useTranslations('masterdata.itemTypes');
@@ -31,6 +34,18 @@ export function ItemFormDialog({ open, onOpenChange, item, defaultType, categori
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [formError, setFormError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  // New items go through the device queue: online they are sent at once, offline they wait and are delivered exactly once.
+  const create = useOfflineMutation<ReturnType<typeof itemPayload>>({
+    request: (body) => ({ route: '/api/masterdata/items', method: 'POST', body, orderKey: 'masterdata:items', label: `${t('createTitle')}: ${body.code}` }),
+  });
+  const queueError = (error: unknown): string => {
+    if (error instanceof OfflineError) {
+      for (const key of [`masterdata.errors.${error.code}`, `offline.errors.${error.code}`, `errors.${error.code}`]) {
+        if (tr.has(key as never)) return tr(key as never, error.params as never);
+      }
+    }
+    return mdError(error);
+  };
 
   useEffect(() => {
     if (!open) return;
@@ -72,11 +87,16 @@ export function ItemFormDialog({ open, onOpenChange, item, defaultType, categori
     setErrors({});
     setBusy(true);
     try {
-      const saved = item ? await patchItem(item.id, patch ?? {}) : await createItem(payload);
-      onSaved(saved, !item);
+      if (item) {
+        onSaved(await patchItem(item.id, patch ?? {}), false);
+      } else {
+        const result = await create.mutateAsync(payload);
+        if (result.status === 'sent' && result.data) onSaved(result.data as ItemRecord, true);
+        else onQueued?.(payload.code);
+      }
       onOpenChange(false);
     } catch (error) {
-      setFormError(mdError(error));
+      setFormError(queueError(error));
     } finally {
       setBusy(false);
     }

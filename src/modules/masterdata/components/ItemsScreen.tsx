@@ -18,6 +18,7 @@ const SORTABLE = new Set(['code', 'name', 'type', 'updated']);
 
 export function ItemsScreen() {
   const t = useTranslations('items');
+  const tOffline = useTranslations('offline');
   const ty = useTranslations('masterdata.itemTypes');
   const c = useTranslations('common');
   const locale = useLocale();
@@ -123,6 +124,7 @@ export function ItemsScreen() {
         <ItemFormDialog
           open={formOpen} onOpenChange={setFormOpen} item={editing} defaultType={itemTabFilter(tab) ?? 'raw_material'}
           categories={cats.data ?? []} units={units.data ?? []}
+          onQueued={(code) => toast({ title: tOffline('saveState.device'), description: code, tone: 'info' })}
           onSaved={(saved, created) => { void qc.invalidateQueries({ queryKey: mdKeys.all }); toast({ title: created ? t('toast.created', { name: name(saved) }) : t('toast.updated', { name: name(saved) }), tone: 'success' }); }}
         />
       ) : null}

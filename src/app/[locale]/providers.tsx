@@ -3,6 +3,7 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { useState, type ReactNode } from 'react';
 import { ConfirmProvider, Toaster } from '@/components/ui';
+import { PwaClient } from '@/modules/offline/components/pwa-client';
 
 export function Providers({ children }: { children: ReactNode }) {
   const [client] = useState(
@@ -18,6 +19,7 @@ export function Providers({ children }: { children: ReactNode }) {
       <ConfirmProvider>
         {children}
         <Toaster />
+        <PwaClient />
       </ConfirmProvider>
     </QueryClientProvider>
   );

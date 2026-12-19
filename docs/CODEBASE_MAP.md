@@ -374,3 +374,10 @@ Contracts:
 - Pure logic with tests: `lib/status-view.ts` (`chipLevel`, `buildRows`, `canRetry/canEdit/canDiscard`, `errorKey`, `needsSignIn`, `parseBody`, `exportFileName`).
 - Messages: `offline.chip.*`, `sync.{cacheCleared,storageUnknown,details,edit,actions.showDetails,hideDetails}`, new namespace `pwa` (install, update, offlinePage) in 4 languages; used by later steps (install prompt, update toast, offline page).
 - `vitest.config.ts`: `server.deps.inline: ['next-intl']` so tests that load `@/i18n/navigation` resolve.
+
+## Step 18 (Fix 07 part 2): PWA
+- `src/app/sw.ts` (Serwist worker) -> `public/sw.js`; rules in `modules/offline/lib/sw-rules.ts` (`classifyRequest`, `isSensitivePage`, `SWR_API_ALLOW_LIST`, `localeOfPath`, `offlinePath`).
+- `GET /manifest.webmanifest` (`src/app/manifest.webmanifest/route.ts`, `modules/offline/lib/manifest.ts` `buildManifest`); icons `public/icons/` made by `scripts/make-icons.mjs` (`npm run icons`).
+- Page `/{locale}/offline` (public, static); components `PwaClient`, `InstallPrompt`, `UpdateToast`, `OfflineActions` in `modules/offline/components/`; pure `lib/pwa-logic.ts` (`installMode`, `isIosSafari`, `snoozed`).
+- `ItemFormDialog` creates through `useOfflineMutation` (POST `/api/masterdata/items`, orderKey `masterdata:items`); new optional prop `onQueued`.
+- Config: `next.config.ts` wraps `withSerwist`; deps `serwist`, `@serwist/next` 9.0.14 (run `npm install`). Details: `docs/PWA.md`.
