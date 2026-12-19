@@ -28,7 +28,6 @@ const ALL = ['weighbridge.view', 'weighbridge.operate', 'weighbridge.close', 'we
 let userId: string, station: string, scrap: string, tmt: string, supplier: string, customer: string;
 let actor: { userId: string; label: string; can: (p: string) => boolean };
 let operator: typeof actor;
-const SLOT_LIST: Slot[] = ['front', 'rear', 'middle', 'fourth'];
 const note = async (s: string) => (await sql.unsafe(s)) as unknown as Record<string, unknown>[];
 
 async function evidence(slot: Slot, kind: 'plate' | 'weight' | 'text', text: string) {

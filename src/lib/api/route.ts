@@ -183,9 +183,9 @@ export function apiRoute<B extends Schema | undefined = undefined, Q extends Sch
       }
       const parse = <S extends Schema | undefined>(schema: S, value: unknown) => (schema ? schema.parse(value) : undefined) as Out<S>;
       const routeParams = nextContext?.params ? await nextContext.params : {};
-      const body = parse(options.body, json ?? (options.body ? {} : undefined));
-      const query = parse(options.query, queryObject(new URL(request.url)));
-      const params = parse(options.params, routeParams);
+      const body = parse(options.body, json ?? (options.body ? {} : undefined)) as Out<B>;
+      const query = parse(options.query, queryObject(new URL(request.url))) as Out<Q>;
+      const params = parse(options.params, routeParams) as Out<P>;
 
       const actor: Actor = { userId: user?.id ?? null, label: user?.fullName ?? 'system', can: (permission) => userCan(user, permission) };
       const build = (tx: Tx): RouteContext<Out<B>, Out<Q>, Out<P>, UserOf<A>> => ({

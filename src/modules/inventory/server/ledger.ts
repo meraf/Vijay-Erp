@@ -128,9 +128,6 @@ export async function postStockMovement(tx: Tx | Executor, raw: PostMovementInpu
   const groupId = newId();
   const pieces: { lotId: string | null; qty: string }[] = [];
 
-  // Stock that was issued below zero (policy warn/allow) is covered first by the next receipts, so lots never promise more than the balance.
-  const deficit = cmp(onHand, '0') < 0 ? dec(onHand).neg() : dec('0');
-  const covered = direction === 1 ? (deficit.lt(qtyBase) ? deficit : dec(qtyBase)) : dec('0');
   if (direction === 1) {
     pieces.push({ lotId: null, qty: qtyBase });
   } else {

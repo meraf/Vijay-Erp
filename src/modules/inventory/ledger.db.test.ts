@@ -24,7 +24,7 @@ const plain = { userId: null, label: 'Plain' };
 let steel: string, scrap: string, sup: string, reasonOut: string, reasonIn: string;
 const post = (tx: Tx, v: Partial<PostMovementInput> & Pick<PostMovementInput, 'kind' | 'quantity'>) => postStockMovement(tx, { itemId: steel, actor, ...v });
 const setting = (key: string, value: unknown) => sql`INSERT INTO app_settings (key, value) VALUES (${key}, ${JSON.stringify(value)}) ON CONFLICT (key, scope, scope_id) DO UPDATE SET value = EXCLUDED.value`;
-const mk = async (code: string, extra = '') => { const id = newId(); await sql`INSERT INTO items (id, code, names, type, base_unit) VALUES (${id}, ${code}, ${JSON.stringify({ en: code })}::jsonb, 'raw_material', 'kg')`; return id; };
+const mk = async (code: string) => { const id = newId(); await sql`INSERT INTO items (id, code, names, type, base_unit) VALUES (${id}, ${code}, ${JSON.stringify({ en: code })}::jsonb, 'raw_material', 'kg')`; return id; };
 const clear = () => sql`DELETE FROM app_settings WHERE key LIKE 'inventory.%'`;
 const sumMovements = async (itemId: string) => toDb((await sql`SELECT COALESCE(SUM(direction * qty_base), 0)::text AS s FROM stock_movements WHERE item_id = ${itemId}`)[0]!.s as string);
 const sumLots = async (itemId: string) => toDb((await sql`SELECT COALESCE(SUM(qty_remaining), 0)::text AS s FROM stock_lots WHERE item_id = ${itemId}`)[0]!.s as string);

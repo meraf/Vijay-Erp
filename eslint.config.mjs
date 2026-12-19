@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 
 const compat = new FlatCompat({ baseDirectory: dirname(fileURLToPath(import.meta.url)) });
 
-export default [
+const config = [
   {
     ignores: ['.next/**', 'node_modules/**', 'assets/**', 'src/generated/**', 'src/i18n/generated/**', 'next-env.d.ts', 'db/**', '.data/**'],
   },
@@ -26,4 +26,18 @@ export default [
       ],
     },
   },
+  {
+    files: ['**/*.{ts,tsx}'],
+    rules: {
+      // A leading underscore marks a value that is deliberately left out (rest-sibling or unused parameter).
+      '@typescript-eslint/no-unused-vars': ['warn', { argsIgnorePattern: '^_', varsIgnorePattern: '^_', ignoreRestSiblings: true }],
+    },
+  },
+  {
+    // @react-pdf/renderer's <Image> is not an HTML <img>: it has no alt attribute.
+    files: ['src/modules/print/pdf/**/*.tsx'],
+    rules: { 'jsx-a11y/alt-text': 'off' },
+  },
 ];
+
+export default config;
