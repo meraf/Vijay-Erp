@@ -217,3 +217,24 @@ Contracts:
 - `roleGrants` of inventory, batches and weighbridge now cover all ten roles per the product table (store_keeper no longer holds weighbridge permissions). Later modules must do the same.
 - `syncRolesAndPermissions` is additive: a new role gets all its grants; an existing role only gets grants for permissions that are new in code.
 - Error codes added to `errors` namespace (4 languages). Role names live in `roles.names` (`SYSTEM_ROLES`).
+
+## Step 03 (Fix 02 part 2 of 3): sign-in, setup, roles, permissions, seed
+Exports and files:
+- `@/modules/auth/roles` (public entry) and `lib/roles.ts`: `SYSTEM_ROLES` (ten roles, 4-language names, landing pages), `landingFor(roles | { roles, permissions })`, `resolveLanding(subject, builtPaths)`, `ACCOUNT_PATH`, `LANDING_PERMISSIONS`. `@/modules/auth/server/landing`: `landingPath(subject)` = landing page once it exists in the navigation registry, else `/account`.
+- `@/modules/auth/permissions.ts`: 48 permission keys (auth, users, roles, audit, notifications, numbering, system, masterdata, settings, print, reports, dashboard, cameras, ocr, quality, attendance, hr, payroll, sync) and `roleGrants` for the nine non-admin roles. Inventory, batches and weighbridge `permissions.ts` were completed in Step 02.
+- `@/modules/auth/server`: `routes.ts` (`loginRoute`, `logoutRoute`, `sessionRoute`, `changePasswordRoute`, `setupRoute`), `setup.ts` (`needsSetup`, `createFirstAdmin`), `guard.ts` (`pageAccess({ locale, path, permission | anyOf })` for protected server pages: redirects to sign-in or change-password, returns `{ ok:false }` so the page renders `<ForbiddenView />`).
+- Routes: `POST /api/auth/login`, `POST /api/auth/logout`, `GET /api/auth/session`, `POST /api/auth/change-password`, `POST /api/auth/setup`. None is queued offline (they use `apiFetch`, not the outbox).
+- Pages: `/[locale]/login`, `/[locale]/setup` (only while no user exists; optional `SETUP_TOKEN` env asks for a code), `/[locale]/change-password`, `/[locale]/account`, `/[locale]` (redirects to the landing page). `middleware.ts` sends visitors without a session cookie to sign-in and keeps `/login`, `/setup`, `/verify`, `/offline` and `/api/*` outside the redirect.
+- Components in `modules/auth/components`: `AuthShell`, `LoginForm`, `SetupForm`, `ChangePasswordForm`, `PasswordField`, `SignOutButton`, `FormAlert`, `ForbiddenView`, `NoAccessView`, `useApiErrorText`.
+- `npm run db:seed` (`scripts/seed.mjs`): upserts permissions and roles; default grants only for permissions that are new, so UI changes survive; never touches users.
+- Messages: namespaces `auth`, `roles`, `permissions`; `errors` additions (setup and login codes).
+Contracts:
+- Every protected server page starts with `pageAccess(...)`; every API route uses `apiRoute` with `permission`/`anyOf`.
+- A module's nav entry (`nav.ts`) for its landing path (for example `/weighbridge`) switches that role from the account page to its own landing page.
+- First run: open `/en/setup`, create the administrator; `npm run db:seed` is optional because setup seeds roles too.
+
+## Step 04 (Fix 02 part 3): auth client, cleanup, checks
+- `@/modules/auth/client`: `AuthProvider` (mounted by `AuthBoundary` in `src/app/[locale]/layout.tsx`), `useSessionUser`, `useCan(permission | rule)`, `PermissionGate`, `useRefreshSession`, `useSignOut`, pure `allows`, `hasUnsentWork`.
+- Outbox contract done: `outbox.setUser(id)` after login and whenever the session user changes, `setUser(null)` on sign-out or a 401 (`rebar:unauthorized`); sign-out asks first when `summary().unsent > 0` (texts `sync.confirm.logoutTitle/Body`).
+- `cleanupAuthData(executor, now)` in `auth/server/cleanup.ts`; route `/api/auth/cleanup` (GET/POST, `CRON_SECRET`); `/api/auth/check?permission=` (200/403); `vercel.json` cron daily 03:00 UTC.
+- `isCronAuthorized`, `safeEqual` in `auth/lib/cron-secret.ts`.

@@ -4,15 +4,21 @@ import { permissionsEntries, roleGrantEntries } from '@/generated/permissions.ge
 import { AppError } from '@/lib/api/errors';
 import { apiRoute } from '@/lib/api/route';
 import { rateLimit } from '@/lib/api/rate-limit';
+import { isCronAuthorized } from '../lib/cron-secret';
+import { z } from 'zod';
+import { can } from '../lib/types';
 import { toClientUser } from '../lib/client-user';
 import { postLoginTarget } from '../lib/public-paths';
-import { landingFor } from '../lib/roles';
+import { landingPath } from './landing';
 import { changePasswordSchema, loginSchema, setupSchema } from '../lib/schemas';
 import { clearSessionCookie, setSessionCookie } from './current';
 import { readSessionToken } from './cookie';
+import { cleanupAuthData } from './cleanup';
 import { createFirstAdmin, needsSetup } from './setup';
 import { loadAuthSettings } from './settings';
 import { changePassword, signIn, signOut } from './users';
+
+const checkQuery = z.object({ permission: z.string().min(3).max(80).regex(/^[a-z_]+(\.[a-z_]+)+$/) });
 
 const STATUS = { invalid_credentials: 422, account_locked: 423, account_disabled: 403 } as const;
 
@@ -42,7 +48,7 @@ export const logoutRoute = apiRoute({ auth: 'public', idempotent: false }, async
 });
 
 /** GET /api/auth/session: who is signed in, with the permissions the interface uses to show or hide controls. */
-export const sessionRoute = apiRoute({ allowPasswordChange: true }, async ({ user }) => ({ user: toClientUser(user), landing: landingFor(user) }));
+export const sessionRoute = apiRoute({ allowPasswordChange: true }, async ({ user }) => ({ user: toClientUser(user), landing: landingPath(user) }));
 
 /** POST /api/auth/change-password. Other sessions of the user end; this one stays. */
 export const changePasswordRoute = apiRoute(
@@ -50,7 +56,7 @@ export const changePasswordRoute = apiRoute(
   async ({ body, user, tx, request, now }) => {
     const token = readSessionToken(request.headers.get('cookie')) ?? undefined;
     await changePassword(tx, { userId: user.id, current: body.current, next: body.next, token, now });
-    return { landing: landingFor({ roles: user.roles, permissions: user.permissions }) };
+    return { landing: landingPath({ roles: user.roles, permissions: user.permissions }) };
   },
 );
 
@@ -60,7 +66,7 @@ export const setupRoute = apiRoute({ auth: 'public', body: setupSchema, idempote
   await limitAttempts('auth.setup', ip, now, settings.loginAttemptsPerMinute);
   if (!(await needsSetup(db))) throw new AppError('setup_already_done', {}, 409);
   const created = await withTx((tx) =>
-    createFirstAdmin(tx as never, {
+    createFirstAdmin(tx, {
       username: body.username, fullName: body.fullName, password: body.password, locale: body.locale,
       givenToken: body.setupToken ?? null, expectedToken: serverEnv().SETUP_TOKEN ?? null,
       seed: { permissions: permissionsEntries, grants: roleGrantEntries }, ip: ip === 'unknown' ? null : ip, userAgent: request.headers.get('user-agent'), now,
@@ -68,4 +74,24 @@ export const setupRoute = apiRoute({ auth: 'public', body: setupSchema, idempote
   );
   await setSessionCookie(created.token);
   return { user: toClientUser(created.user), redirectTo: created.landing };
+});
+
+/**
+ * GET or POST /api/auth/cleanup: removes expired sessions, finished rate-limit windows and old stored answers.
+ * Guarded by the CRON_SECRET environment variable (`Authorization: Bearer <secret>` or `X-Cron-Secret`); closed
+ * when the variable is not set. Vercel Cron calls it daily (vercel.json); on a plant server use any scheduler.
+ */
+export const cleanupRoute = apiRoute({ auth: 'public', idempotent: false, skipOriginCheck: true }, async ({ request, now }) => {
+  if (!isCronAuthorized(request.headers, serverEnv().CRON_SECRET)) throw new AppError('unauthorized', {}, 401);
+  return cleanupAuthData(db, now);
+});
+
+/**
+ * GET /api/auth/check?permission=<key>: answers 200 when the signed-in user holds the permission and 403 otherwise.
+ * It exists so the permission gate can be verified end to end (and by monitoring) with any account.
+ */
+export const checkRoute = apiRoute({ query: checkQuery }, async ({ query, user }) => {
+  const granted = can(user, query.permission);
+  if (!granted) throw new AppError('forbidden', { permission: query.permission }, 403);
+  return { permission: query.permission, granted };
 });

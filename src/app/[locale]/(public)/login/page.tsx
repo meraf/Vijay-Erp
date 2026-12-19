@@ -7,7 +7,7 @@ import { routing } from '@/i18n/routing';
 import { AuthShell } from '@/modules/auth/components/AuthShell';
 import { LoginForm } from '@/modules/auth/components/LoginForm';
 import { nextQuery, postLoginTarget } from '@/modules/auth/lib/public-paths';
-import { landingFor } from '@/modules/auth/lib/roles';
+import { landingPath } from '@/modules/auth/server/landing';
 import { getCurrentUser } from '@/modules/auth/server/current';
 import { needsSetup } from '@/modules/auth/server/setup';
 
@@ -22,7 +22,7 @@ export default async function LoginPage({ params, searchParams }: Props) {
   const next = Array.isArray(raw) ? raw[0] : raw;
 
   const user = await getCurrentUser().catch(() => null);
-  if (user) redirect({ href: postLoginTarget({ next, landing: landingFor(user), mustChangePassword: user.mustChangePassword }), locale });
+  if (user) redirect({ href: postLoginTarget({ next, landing: landingPath(user), mustChangePassword: user.mustChangePassword }), locale });
   const firstRun = await needsSetup(db).catch(() => false);
   if (firstRun) redirect({ href: '/setup', locale });
 

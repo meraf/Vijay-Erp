@@ -206,3 +206,7 @@
 | permission | अनुमति | ፈቃድ | hayyama |
 | administrator | प्रशासक | አስተዳዳሪ | bulchaa |
 | byte | बाइट | ባይት | baayitii |
+| first-time setup | पहली बार की सेटअप प्रक्रिया | የመጀመሪያ ጊዜ ዝግጅት | qophii jalqabaa |
+| setup code | सेटअप कोड | የዝግጅት ኮድ | koodii qophii |
+| my account | मेरा खाता | መለያዬ | herrega koo |
+| sign out | साइन-आउट | ውጣ | bahi |

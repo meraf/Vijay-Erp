@@ -3,7 +3,7 @@ import { writeAudit } from '@/modules/audit/server';
 import { one, sql, type Executor } from '@/modules/inventory/server/sql';
 import { afterFailure } from '../lib/lockout';
 import { checkPassword } from '../lib/password';
-import { landingFor } from '../lib/roles';
+import { landingPath } from './landing';
 import type { Locale, SessionUser } from '../lib/types';
 import { hashPassword, verifyAgainstDummy, verifyPassword } from './password-hash';
 import { createSession, loadUserPermissions, revokeSession, revokeUserSessions } from './session';
@@ -58,7 +58,7 @@ export async function signIn(executor: Executor, input: { username: string; pass
   const { roles, permissions } = await loadUserPermissions(executor, user.id);
   await writeAudit(executor, { action: 'auth.login', entityType: 'user', entityId: user.id, at: now, ip: input.ip ?? null, actor: { userId: user.id, label: user.fullName }, summary: { roles } });
   return {
-    ok: true, token: session.token, expiresAt: session.expiresAt, landing: landingFor({ roles, permissions }),
+    ok: true, token: session.token, expiresAt: session.expiresAt, landing: landingPath({ roles, permissions }),
     user: { id: user.id, username: user.username, fullName: user.fullName, locale: user.locale, mustChangePassword: user.mustChangePassword, roles, permissions },
   };
 }

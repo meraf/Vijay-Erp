@@ -4,7 +4,7 @@ import { writeAudit } from '@/modules/audit/server';
 import { one, sql, type Executor } from '@/modules/inventory/server/sql';
 import { checkPassword } from '../lib/password';
 import { constantTimeEqual } from '../lib/secure';
-import { landingFor } from '../lib/roles';
+import { landingPath } from './landing';
 import type { Locale, SessionUser } from '../lib/types';
 import { hashPassword } from './password-hash';
 import { createSession, loadUserPermissions } from './session';
@@ -60,5 +60,5 @@ export async function createFirstAdmin(tx: Executor, input: FirstAdminInput): Pr
   const session = await createSession(tx, { userId: id, now, idleHours: settings.sessionIdleHours, userAgent: input.userAgent, ip: input.ip });
   const { roles, permissions } = await loadUserPermissions(tx, id);
   const user: SessionUser = { id, username, fullName: input.fullName.trim(), locale: input.locale, roles, permissions, mustChangePassword: false };
-  return { user, token: session.token, expiresAt: session.expiresAt, landing: landingFor({ roles, permissions }) };
+  return { user, token: session.token, expiresAt: session.expiresAt, landing: landingPath({ roles, permissions }) };
 }

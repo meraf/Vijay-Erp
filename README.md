@@ -10,6 +10,24 @@ cp .env.example .env # then edit it
 npm run db:migrate   # needs DATABASE_URL; npm run db:status shows what is applied
 ```
 
+## First run: roles, first administrator, sign-in
+```bash
+npm run db:migrate   # creates the tables
+npm run db:seed      # registers every permission and the ten system roles with their default grants (safe to repeat)
+npm run dev          # open http://localhost:3000/en/setup
+```
+1. `/en/setup` creates the first administrator (only while no user exists). On a public deployment set `SETUP_TOKEN` first; the page then asks for it.
+2. Sign in at `/en/login`. You are sent to your role's landing page (admin, manager and supervisor: `/dashboard`; store keeper: `/inventory/stock`; gate operator: `/weighbridge`; and so on). Pages that are not built yet are never used as a landing page.
+3. Create other users and give them roles (`users.manage`). Re-run `npm run db:seed` after an upgrade to pick up new permissions; it never removes grants an administrator added.
+
+Check the permission gate with any account: `GET /api/auth/session` returns who you are and what you may do; `GET /api/auth/check?permission=users.manage` answers 200 for an administrator and 403 for a user without it; `GET /api/health` is the public liveness probe.
+
+### Session cleanup
+`GET` or `POST /api/auth/cleanup` removes expired sessions, finished rate-limit windows and stored idempotent answers older than 180 days. It needs `CRON_SECRET` (16 characters or more) and the header `Authorization: Bearer <CRON_SECRET>` (or `X-Cron-Secret`); without the variable it always answers 401. `vercel.json` schedules it daily at 03:00 UTC on Vercel (Vercel sends the secret itself). On a plant server call it from cron: `curl -fsS -H "Authorization: Bearer $CRON_SECRET" http://localhost:3000/api/auth/cleanup`.
+
+### Offline work and sign-in
+`AuthProvider` (in the root layout) tells the offline outbox who is signed in. Unsent work belongs to the person who made it and is sent only when they are signed in. Signing out with unsent work asks for confirmation; the work stays on the device. In client components use `useSessionUser()`, `useCan('inventory.receive')` and `<PermissionGate permission="...">` from `@/modules/auth/client`; these only hide controls, the server always checks again.
+
 ## Run
 ```bash
 npm run dev          # http://localhost:3000 redirects to /en; also /hi /am /om

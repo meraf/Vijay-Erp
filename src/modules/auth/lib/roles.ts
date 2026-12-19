@@ -72,3 +72,15 @@ export function landingFor(subject: readonly string[] | LandingSubject): string 
 export function grantsFor(role: string, grantEntries: Readonly<Record<string, readonly string[]>>): string[] {
   return [...new Set(grantEntries[role] ?? [])].sort();
 }
+
+/** Page every signed-in user can open: who they are, their roles, change password, sign out. */
+export const ACCOUNT_PATH = '/account';
+
+/**
+ * `landingFor`, but a landing page that does not exist yet (its path is not in `builtPaths`, the navigation
+ * registry) gives way to the account page, so nobody is sent to a 404 right after signing in. `/` stays `/`.
+ */
+export function resolveLanding(subject: readonly string[] | LandingSubject, builtPaths: readonly string[]): string {
+  const target = landingFor(subject);
+  return target === '/' || builtPaths.includes(target) ? target : ACCOUNT_PATH;
+}

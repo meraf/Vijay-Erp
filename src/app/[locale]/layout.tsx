@@ -6,6 +6,7 @@ import { notFound } from 'next/navigation';
 import type { ReactNode } from 'react';
 import { fontVariables } from '@/app/fonts';
 import { routing } from '@/i18n/routing';
+import { AuthBoundary } from '@/modules/auth/components/AuthBoundary';
 import { cn } from '@/lib/cn';
 import { Providers } from './providers';
 import '@/styles/globals.css';
@@ -38,7 +39,9 @@ export default async function LocaleLayout({ children, params }: { children: Rea
       </head>
       <body className="min-h-dvh bg-background text-foreground antialiased">
         <NextIntlClientProvider locale={locale} messages={messages}>
-          <Providers>{children}</Providers>
+          <Providers>
+            <AuthBoundary>{children}</AuthBoundary>
+          </Providers>
         </NextIntlClientProvider>
       </body>
     </html>

@@ -2,7 +2,7 @@ import { ShieldOff } from 'lucide-react';
 import { getTranslations } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import { buttonVariants } from '@/components/ui/Button';
-import { landingFor } from '../lib/roles';
+import { landingPath } from '../server/landing';
 import type { SessionUser } from '../lib/types';
 
 /** Shown by a protected server page instead of its content when the signed-in user lacks the permission. */
@@ -14,7 +14,7 @@ export async function ForbiddenView({ user }: { user: SessionUser }) {
         <ShieldOff className="size-12 text-muted-foreground" aria-hidden="true" />
         <h1 className="text-balance text-2xl font-bold">{t('title')}</h1>
         <p className="text-balance text-muted-foreground">{t('description')}</p>
-        <Link href={landingFor(user)} className={buttonVariants({ size: 'md' })}>
+        <Link href={landingPath(user)} className={buttonVariants({ size: 'md' })}>
           {t('back')}
         </Link>
       </div>

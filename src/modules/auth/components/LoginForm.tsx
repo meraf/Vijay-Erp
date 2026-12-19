@@ -7,6 +7,7 @@ import { useForm } from 'react-hook-form';
 import { Button, FormField, Input } from '@/components/ui';
 import { useRouter } from '@/i18n/navigation';
 import { apiFetch } from '@/lib/api/client';
+import { offlineRuntime } from '@/modules/offline/client';
 import { loginSchema, type LoginInput } from '../lib/schemas';
 import { FormAlert } from './FormAlert';
 import { PasswordField } from './PasswordField';
@@ -23,7 +24,8 @@ export function LoginForm({ next }: { next?: string }) {
   const submit = form.handleSubmit(async (values) => {
     setError(null);
     try {
-      const result = await apiFetch<{ redirectTo: string }>('/api/auth/login', { method: 'POST', body: { ...values, next } });
+      const result = await apiFetch<{ redirectTo: string; user: { id: string } }>('/api/auth/login', { method: 'POST', body: { ...values, next } });
+      await offlineRuntime().outbox.setUser(result.user.id).catch(() => undefined);
       router.replace(result.redirectTo);
       router.refresh();
     } catch (e) {

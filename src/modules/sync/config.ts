@@ -3,7 +3,7 @@ export const HQ_OWNED = list('users roles permissions role_permissions user_role
 export const SHARED = list('files');
 export const SITE_OWNED = list('generated_documents stock_lots stock_movements stock_balances stock_count_sessions stock_count_lines stock_alert_state production_batches batch_consumptions batch_outputs batch_bundles batch_status_events qc_inspections qc_inspection_values qc_decisions certificates stations camera_assignments camera_events evidence_images ocr_readings ocr_confirmations vehicles drivers weighbridge_transactions weighbridge_passes weighbridge_pass_images weighbridge_allocations weighbridge_events weighbridge_stock_links employees shift_assignments attendance_devices shift_sheets shift_sheet_lines attendance_punches attendance_days');
 export const PAYROLL = list('pay_periods pay_rule_sets pay_rule_versions pay_components employee_pay_profiles payroll_runs payroll_run_lines advances advance_recoveries payroll_adjustments');
-export const NEVER_SYNCED = list('sessions client_mutations audit_log number_sequences notifications notification_reads sync_outbox sync_inbox_applied sync_state sync_conflicts sync_blob_queue');
+export const NEVER_SYNCED = list('sessions rate_limits client_mutations audit_log number_sequences notifications notification_reads sync_outbox sync_inbox_applied sync_state sync_conflicts sync_blob_queue');
 
 export type TableClass = 'hq' | 'shared' | 'site' | 'payroll' | 'never';
 export function classify(table: string): TableClass | null {

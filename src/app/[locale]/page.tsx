@@ -4,7 +4,7 @@ import { notFound } from 'next/navigation';
 import { redirect } from '@/i18n/navigation';
 import { routing } from '@/i18n/routing';
 import { NoAccessView } from '@/modules/auth/components/NoAccessView';
-import { landingFor } from '@/modules/auth/lib/roles';
+import { landingPath } from '@/modules/auth/server/landing';
 import { getCurrentUser } from '@/modules/auth/server/current';
 
 export const dynamic = 'force-dynamic';
@@ -17,7 +17,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   const user = await getCurrentUser();
   if (!user) redirect({ href: '/login', locale });
   if (user!.mustChangePassword) redirect({ href: '/change-password', locale });
-  const landing = landingFor(user!);
+  const landing = landingPath(user!);
   if (landing !== '/') redirect({ href: landing, locale });
   return <NoAccessView />;
 }

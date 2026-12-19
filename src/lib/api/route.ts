@@ -94,7 +94,8 @@ async function readBody(request: Request, limit: number): Promise<string> {
     if (done) break;
     size += value.length;
     if (size > limit) {
-      await reader.cancel();
+      // Do not await: on a cloned (tee'd) body the cancel only settles once the other branch is cancelled too.
+      void reader.cancel().catch(() => undefined);
       throw new AppError('payload_too_large', { maxBytes: limit }, 413);
     }
     chunks.push(value);
