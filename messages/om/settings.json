@@ -38,7 +38,8 @@
     "unknown_key": "Qindaa'inni kun hin jiru.",
     "invalid_value": "Gatiin tokko sirrii miti. Qindaa'inoota mallattoo qaban ilaali.",
     "not_station_setting": "Qindaa'inni kun wiirtuu hojii hundaaf adda ta'uu hin danda'u.",
-    "permission_denied": "Qindaa'ina kana jijjiiruuf hayyama hin qabdu."
+    "permission_denied": "Qindaa'ina kana jijjiiruuf hayyama hin qabdu.",
+    "version_conflict": "Nama biraatu qindaa'ina kana jijjiireera. Fuula irra deebi'ii fe'ii irra deebi'ii yaali."
   },
   "editors": {
     "shifts": {

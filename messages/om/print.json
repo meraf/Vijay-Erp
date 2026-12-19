@@ -1,0 +1,11 @@
+{
+  "copies": {
+    "one": "Koppii 1",
+    "two": "Koppii 2"
+  },
+  "paper": {
+    "A4": "A4",
+    "Letter": "Letter"
+  },
+  "groupHint": "Waraqaa, daangaa fi koppii duraanii sanadoota maxxanfamoo hundaaf."
+}

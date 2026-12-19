@@ -1,0 +1,86 @@
+{
+  "title": "Company profile",
+  "description": "Names, address, tax numbers and pictures printed on every document header.",
+  "loadError": "The company profile could not be loaded.",
+  "retry": "Try again",
+  "readOnly": "You can view the company profile but not change it.",
+  "unsaved": "You have unsaved changes.",
+  "upToDate": "All changes are saved.",
+  "sections": {
+    "identity": "Company name",
+    "identityHint": "Enter English first. Other languages are used when a document is printed in that language.",
+    "contact": "Address and contact",
+    "tax": "Tax and registration numbers",
+    "taxHint": "Each number prints with its label, for example TIN or VAT.",
+    "images": "Pictures",
+    "imagesHint": "PNG or JPEG. Each picture is shrunk to fit 400 KB.",
+    "footer": "Document footer"
+  },
+  "fields": {
+    "legalName": "Legal name",
+    "legalNameHint": "The registered name of the company.",
+    "tradeName": "Trade name",
+    "tradeNameHint": "Optional. The name customers know.",
+    "address": "Address",
+    "plantLocation": "Plant location",
+    "plantLocationHint": "Where the plant is, for example the industrial zone and town.",
+    "email": "Email",
+    "website": "Website",
+    "websiteHint": "Start with https://",
+    "phones": "Phone numbers",
+    "phoneN": "Phone number {n}",
+    "phoneAdd": "Add phone number",
+    "phoneRemove": "Remove phone number {n}",
+    "taxLabel": "Label",
+    "taxLabelPlaceholder": "TIN, VAT, licence…",
+    "taxValue": "Number",
+    "taxAdd": "Add tax number",
+    "taxRemove": "Remove tax number {n}",
+    "footerText": "Footer text",
+    "footerTextHint": "Printed at the bottom of documents that show a footer."
+  },
+  "images": {
+    "none": "No picture",
+    "choose": "Choose picture",
+    "replace": "Replace picture",
+    "remove": "Remove",
+    "notImage": "Choose a PNG or JPEG picture.",
+    "tooLarge": "This picture could not be made small enough. Choose a smaller one.",
+    "logoLight": {
+      "label": "Logo for the screen",
+      "hint": "Shown in the application on a light background."
+    },
+    "logoPrint": {
+      "label": "Logo for print",
+      "hint": "Used on PDF documents. If empty, the screen logo is used."
+    },
+    "stamp": {
+      "label": "Company stamp",
+      "hint": "A round or square stamp with a transparent background works best."
+    },
+    "signature": {
+      "label": "Authorised signature",
+      "hint": "Used on documents that carry a signature."
+    }
+  },
+  "actions": {
+    "save": "Save changes",
+    "discard": "Discard changes"
+  },
+  "toast": {
+    "saved": "Company profile saved.",
+    "unchanged": "Nothing was changed.",
+    "fix": "Check the marked fields."
+  },
+  "errors": {
+    "legalNameRequired": "Enter the legal name in English.",
+    "emailInvalid": "Enter a valid email address.",
+    "websiteInvalid": "Enter a full web address starting with https://",
+    "phoneInvalid": "Check the phone numbers (3 to 30 characters each).",
+    "taxIdInvalid": "Each tax number needs a label and a number.",
+    "fieldInvalid": "This value is not valid.",
+    "version_conflict": "Someone else changed the company profile. The latest version was loaded; check it and save again.",
+    "invalid_value": "A value is not valid. Check the marked fields.",
+    "permission_denied": "You do not have permission to change the company profile."
+  }
+}

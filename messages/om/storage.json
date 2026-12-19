@@ -1,0 +1,22 @@
+{
+  "title": "Faayiloota",
+  "purposes": {
+    "company-image": "Suuraa kampaanii",
+    "weighbridge-photo": "Suuraa mallattoo ulfaatinaa",
+    "attendance-photo": "Suuraa argama",
+    "attachment": "Faayilii dabalataa"
+  },
+  "errors": {
+    "unknown_purpose": "Gosti faayilii kanaa hin fudhatamu.",
+    "empty_file": "Faayilichi duwwaa dha.",
+    "file_too_large": "Faayilichi baayitii {maxBytes, number} eeyyamame caalaa guddaa dha.",
+    "mime_not_allowed": "Gosti faayilii kanaa hin eeyyamamu. Kan eeyyamaman: {allowed}.",
+    "content_mismatch": "Qabiyyeen faayilii gosa isaa waliin wal hin simu.",
+    "checksum_mismatch": "Faayilichi yeroo olkaa'amu midhame. Maaloo irra deebi'ii yaalaa.",
+    "invalid_upload": "Olkaa'ichi dubbifamuu hin dandeenye. Maaloo irra deebi'ii yaalaa.",
+    "file_not_found": "Faayilichi hin argamne.",
+    "file_in_use": "Faayilichi galmee tokko keessatti amma illee fayyadamaa jira; haqamuu hin danda'u.",
+    "payload_too_large": "Olkaa'ichi baayyee guddaa dha. Daangaan isaa baayitii {maxBytes, number} dha.",
+    "forbidden": "Faayilii kanaaf eeyyama hin qabdu."
+  }
+}

@@ -29,10 +29,12 @@
     "predev:users": "npm run registries",
     "dev:users": "tsx --tsconfig tsconfig.scripts.json scripts/dev-users.mjs",
     "pdf:selftest": "tsx --tsconfig tsconfig.scripts.json scripts/pdf-selftest.tsx",
+    "storage:copy": "node --env-file=.env scripts/storage-copy.mjs",
     "backup": "node --env-file=.env scripts/backup.mjs",
     "restore": "node --env-file=.env scripts/restore.mjs"
   },
   "dependencies": {
+    "@aws-sdk/client-s3": "3.700.0",
     "@expo-google-fonts/noto-sans": "0.4.2",
     "@expo-google-fonts/noto-sans-devanagari": "0.4.2",
     "@expo-google-fonts/noto-sans-ethiopic": "0.4.2",
@@ -52,6 +54,7 @@
     "@radix-ui/react-tooltip": "1.2.8",
     "@radix-ui/react-visually-hidden": "1.2.3",
     "@react-pdf/renderer": "4.9.2",
+    "@vercel/blob": "1.0.2",
     "@tanstack/react-query": "5.108.7",
     "bcryptjs": "3.0.2",
     "class-variance-authority": "0.7.1",

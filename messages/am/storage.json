@@ -1,0 +1,22 @@
+{
+  "title": "ፋይሎች",
+  "purposes": {
+    "company-image": "የኩባንያ ምስል",
+    "weighbridge-photo": "የሚዛን ጣቢያ ፎቶ",
+    "attendance-photo": "የመገኘት ፎቶ",
+    "attachment": "አባሪ ፋይል"
+  },
+  "errors": {
+    "unknown_purpose": "ይህ ዓይነት ፋይል አይቀበልም።",
+    "empty_file": "ፋይሉ ባዶ ነው።",
+    "file_too_large": "ፋይሉ ከተፈቀደው {maxBytes, number} ባይት ይበልጣል።",
+    "mime_not_allowed": "ይህ የፋይል ዓይነት አይፈቀድም። የተፈቀዱ፦ {allowed}።",
+    "content_mismatch": "የፋይሉ ይዘት ከዓይነቱ ጋር አይመሳሰልም።",
+    "checksum_mismatch": "ፋይሉ በሚጫንበት ጊዜ ተበላሽቷል። እባክዎ እንደገና ይሞክሩ።",
+    "invalid_upload": "የተጫነው ፋይል ሊነበብ አልቻለም። እባክዎ እንደገና ይሞክሩ።",
+    "file_not_found": "ፋይሉ አልተገኘም።",
+    "file_in_use": "ይህ ፋይል አሁንም በአንድ መዝገብ ውስጥ ጥቅም ላይ ስለሆነ ሊሰረዝ አይችልም።",
+    "payload_too_large": "የተጫነው ፋይል በጣም ትልቅ ነው። ገደቡ {maxBytes, number} ባይት ነው።",
+    "forbidden": "ለዚህ ፋይል ፈቃድ የለዎትም።"
+  }
+}

@@ -239,3 +239,16 @@
 | paper size | कागज़ का आकार | የወረቀት መጠን | hamma waraqaa |
 | margin | हाशिया | ህዳግ | daangaa |
 | currency | मुद्रा | ገንዘብ | maallaqa |
+
+| company profile | कंपनी प्रोफ़ाइल | የኩባንያ መገለጫ | piroofaayilii kampaanii |
+| legal name | कानूनी नाम | ህጋዊ ስም | maqaa seera qabeessa |
+| trade name | व्यापारिक नाम | የንግድ ስም | maqaa daldalaa |
+| tax number | कर संख्या | የግብር ቁጥር | lakkoofsa gibiraa |
+| plant location | संयंत्र का स्थान | የፋብሪካው ቦታ | bakka warshaa |
+| company stamp | कंपनी की मुहर | የኩባንያ ማህተም | chaappaa kampaanii |
+| signature | हस्ताक्षर | ፊርማ | mallattoo |
+| footer | पाद | ግርጌ | gara jalaa |
+
+| file / attachment | फ़ाइल / संलग्न फ़ाइल | ፋይል / አባሪ | faayilii / dabalataa |
+| upload | अपलोड | መጫን | olkaa'uu |
+| copy (printed) | प्रति | ቅጂ | koppii |

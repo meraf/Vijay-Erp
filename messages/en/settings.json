@@ -38,7 +38,8 @@
     "unknown_key": "This setting does not exist.",
     "invalid_value": "A value is not valid. Check the marked settings.",
     "not_station_setting": "This setting cannot differ per workstation.",
-    "permission_denied": "You do not have permission to change this setting."
+    "permission_denied": "You do not have permission to change this setting.",
+    "version_conflict": "Someone else changed this setting. Reload the page and try again."
   },
   "editors": {
     "shifts": {

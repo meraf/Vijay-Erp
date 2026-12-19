@@ -38,7 +38,8 @@
     "unknown_key": "ይህ ቅንብር የለም።",
     "invalid_value": "አንድ እሴት ትክክል አይደለም። ምልክት የተደረገባቸውን ቅንብሮች ይመልከቱ።",
     "not_station_setting": "ይህ ቅንብር በእያንዳንዱ የሥራ ጣቢያ የተለየ ሊሆን አይችልም።",
-    "permission_denied": "ይህን ቅንብር የመቀየር ፈቃድ የለዎትም።"
+    "permission_denied": "ይህን ቅንብር የመቀየር ፈቃድ የለዎትም።",
+    "version_conflict": "ሌላ ሰው ይህን ቅንብር ቀይሯል። ገጹን እንደገና ጫንና እንደገና ሞክር።"
   },
   "editors": {
     "shifts": {

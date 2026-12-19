@@ -1,0 +1,11 @@
+{
+  "copies": {
+    "one": "1 copy",
+    "two": "2 copies"
+  },
+  "paper": {
+    "A4": "A4",
+    "Letter": "Letter"
+  },
+  "groupHint": "Paper, margins and default copies for every printed document."
+}

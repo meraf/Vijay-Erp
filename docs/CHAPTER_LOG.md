@@ -150,3 +150,13 @@ Written: settings registry/service/routes, generated Settings screen with editor
 Seen passing here: `npm ci`, `npm run registries`, `npm run i18n:build`, `npx tsc --noEmit` (no errors), `npx vitest run src/modules/settings` (15 tests), `npm run i18n:check`. Related suites `src/components src/modules/auth src/i18n` pass except `DataTable.test.tsx` "empty, loading and error states" (renders without the next-intl provider; the file is unchanged by this step).
 NOT run: any database test or route call (no PostgreSQL here), browser check at 360/768/1440 px, `next build`.
 Not in this step: company profile, storage drivers (S3/Blob) and the files API (Fix 05 parts 2 and 3). The Print and Localization values are stored and readable with `getSetting`; the PDF engine and `DEFAULT_TIMEZONE` do not read them yet. The weighbridge `plate patterns` editor of the brief has no matching setting key in the existing code (only `plateThreshold`), so none is shown.
+
+## Step 12 (Fix 05 part 2 of 3) - company profile
+Written: company schema/services, `getCompanyProfile`, `getPrintOptions`, `/api/company`, `/api/settings/[key]`, company screen with image pickers, nav entry, `company` messages in 4 languages (plus `nav.company`, `settings.errors.version_conflict`), glossary rows, tests in `src/modules/company/company.test.ts`.
+NOT run here (no `node_modules`, no network): `npx tsc --noEmit`, `npx vitest run src/modules/company`, `npm run i18n:check`, any database/route call, any browser check. Run them first.
+Not in this step: S3/Blob storage drivers and the files API (Fix 05 part 3).
+
+## Step 13 (Fix 05 part 3 of 3) - storage drivers, files API
+Written: s3 and vercel-blob drivers over a shared object transport, driver selection, files upload/download/delete routes, `storage-copy.mjs`, FileDropzone in the company image pickers, `storage` and `print` messages (4 languages), tests `src/adapters/storage/storage.test.ts` and `src/modules/files/files.test.ts`.
+Seen here: `storage-copy.mjs` copying local to local twice (second run skipped everything), JSON validity of the new messages, TypeScript syntax check of the new files.
+NOT run (no node_modules, no network): `npm install`, `npx tsc --noEmit`, `npx vitest run`, `npm run i18n:check`, any database/route call, browser check. Run them first; the vitest fakes for `@aws-sdk/client-s3` and `@vercel/blob` need the packages installed.

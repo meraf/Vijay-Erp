@@ -308,3 +308,18 @@ Files (under `src/modules/settings` unless noted):
 Contracts:
 - Read settings server-side with `getSetting`/`getSettingsBundle`; module loaders (`loadSettings`, `loadBatchSettings`, `loadWeighbridgeSettings`, `loadAuthSettings`) still work and read the same rows.
 - `app_settings` rows are keyed `(key, scope, scope_id)`; Step 11 only writes scope `global`.
+
+## Step 12 (Fix 05 part 2) - company profile
+- `src/modules/company/lib/company.ts`: zod schema, `readCompany`, `toCompanyProfile` (-> print `CompanyProfile`), image decode, audit view. Stored as ONE `app_settings` row, key `company.profile` (global scope); images are base64 inside it (max 400 KB each, PNG/JPEG), so it works on Vercel and syncs like any setting.
+- `company/server`: `loadCompany`, `saveCompany` (needs `settings.manage`, version check -> `version_conflict`, audit `company.update`), `getCompanyProfile(locale, tx?, cache?)`, `getPrintOptions(locale, overrides?, tx?)`, `getReportPrintOptions(locale)` (print/localization settings + company, for `renderPdf` / `renderReportPdf`).
+- Routes: `GET/PUT /api/company`, `GET/PUT /api/settings/[key]` (registered keys only). Page `/[locale]/settings/company`, nav entry under Administration (`settings.view`).
+- Permissions are the existing `settings.view` / `settings.manage` (not `settings.edit`).
+- Callers of `renderPdf` that print documents should call `getPrintOptions`; `renderLabelsPdf` is unchanged (labels carry no company header).
+
+## Step 13 (Fix 05 part 3 of 3) - storage drivers and files API
+- `src/adapters/storage`: `object.ts` (generic `ObjectTransport` -> `Storage`, `StorageNotFoundError`), `s3.ts` (`createS3Storage`, `createS3Transport`, AWS SDK v3, MinIO path-style, ranges), `vercel-blob.ts` (`createBlobStorage`, `createBlobTransport`; URLs never shown, keys kept exact), `index.ts` (`createStorage(env)`, `getStorage()` choose the driver from `STORAGE_DRIVER` as `parseEnv` resolves it). `types.ts` unchanged.
+- `src/modules/files`: `lib/purposes.ts` (`FILE_PURPOSES` with mime/size/permission per purpose, signature check, `checkUpload`, `parseRange`, `etagMatches`), `server/index.ts` (`storeFile`, `deleteFile`, `findFileByKey`), `server/routes.ts`, `components/files-client.ts` (`uploadFile`, `deleteStoredFile`, `fileUrl`).
+- Routes: `POST /api/files` (multipart `purpose`, `file`, optional `sha256`; server re-hashes; same bytes + purpose return the existing row), `GET /api/files/<key>` (read permission of the purpose, ETag/304, single Range, nosniff, sandbox CSP), `DELETE /api/files/<key>` (write permission; foreign keys to `files` make it 409 `file_in_use`).
+- `scripts/storage-copy.mjs` (`npm run storage:copy -- --from vercel-blob --to local`): any driver to any driver, same keys, skips objects with an equal hash, read-back verification, `FROM_*`/`TO_*` settings.
+- Company logo/stamp/signature pickers now use `FileDropzone`. Company images stay embedded in the profile (base64, by design of Step 12: read-only Vercel disk and sync); the files API serves the weighbridge/attendance photos and attachments of later steps.
+- Messages: new `storage` (file errors, purposes) and `print` namespaces in 4 languages. New dependencies in package.json: `@aws-sdk/client-s3`, `@vercel/blob` (run `npm install`).

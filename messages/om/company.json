@@ -1,0 +1,86 @@
+{
+  "title": "Piroofaayilii kampaanii",
+  "description": "Maqaawwan, teessoo, lakkoofsota gibiraa fi suuraawwan mataduree sanada hundaa irratti maxxanfaman.",
+  "loadError": "Piroofaayiliin kampaanii hin fe'amne.",
+  "retry": "Irra deebi'ii yaali",
+  "readOnly": "Piroofaayilii kampaanii ilaaluu dandeessa; garuu jijjiiruu hin dandeessu.",
+  "unsaved": "Jijjiirama kuufamuu hin dandeenye jira.",
+  "upToDate": "Jijjiiramoonni hundi kuufameera.",
+  "sections": {
+    "identity": "Maqaa kampaanii",
+    "identityHint": "Duraan Afaan Ingiliffaan galchi. Sanadni afaan biraatiin maxxanfamu yoo ta'e maqaan afaan sanaa ni fayyadama.",
+    "contact": "Teessoo fi qunnamtii",
+    "tax": "Lakkoofsota gibiraa fi galmee",
+    "taxHint": "Lakkoofsi tokkoon tokkoon isaa mallattoo isaa wajjin maxxanfama; fkn TIN ykn VAT.",
+    "images": "Suuraawwan",
+    "imagesHint": "PNG ykn JPEG. Suuraan tokkoon tokkoon isaa 400 KB keessa ba'uuf xiqqeeffama.",
+    "footer": "Gara jalaa sanadaa"
+  },
+  "fields": {
+    "legalName": "Maqaa seera qabeessa",
+    "legalNameHint": "Maqaa kampaanichi ittiin galmaa'e.",
+    "tradeName": "Maqaa daldalaa",
+    "tradeNameHint": "Filannoo. Maqaa maamiltoonni beekan.",
+    "address": "Teessoo",
+    "plantLocation": "Bakka warshaa",
+    "plantLocationHint": "Warshichi eessa akka jiru; fkn naannoo industirii fi magaalaa.",
+    "email": "Imeelii",
+    "website": "Marsariitii",
+    "websiteHint": "https:// jedhuun jalqabi",
+    "phones": "Lakkoofsota bilbilaa",
+    "phoneN": "Lakkoofsa bilbilaa {n}",
+    "phoneAdd": "Lakkoofsa bilbilaa dabali",
+    "phoneRemove": "Lakkoofsa bilbilaa {n} balleessi",
+    "taxLabel": "Mallattoo",
+    "taxLabelPlaceholder": "TIN, VAT, ayyaana…",
+    "taxValue": "Lakkoofsa",
+    "taxAdd": "Lakkoofsa gibiraa dabali",
+    "taxRemove": "Lakkoofsa gibiraa {n} balleessi",
+    "footerText": "Barreeffama gara jalaa",
+    "footerTextHint": "Sanada gara jalaa qabu jala maxxanfama."
+  },
+  "images": {
+    "none": "Suuraan hin jiru",
+    "choose": "Suuraa filadhu",
+    "replace": "Suuraa jijjiiri",
+    "remove": "Balleessi",
+    "notImage": "Suuraa PNG ykn JPEG filadhu.",
+    "tooLarge": "Suuraan kun gahaa ta'ee xiqqaachuu hin dandeenye. Suuraa xiqqaa filadhu.",
+    "logoLight": {
+      "label": "Mallattoo ibsaa iskiriinii",
+      "hint": "Appii keessatti duubii calaqqisaa irratti mul'ata."
+    },
+    "logoPrint": {
+      "label": "Mallattoo maxxansaa",
+      "hint": "Sanada PDF irratti fayyadama. Yoo duwwaa ta'e mallattoon iskiriinii fayyadama."
+    },
+    "stamp": {
+      "label": "Chaappaa kampaanii",
+      "hint": "Chaappaan geengoo ykn gaanfa afurii duubii ifa qabu gaarii dha."
+    },
+    "signature": {
+      "label": "Mallattoo eeyyamamaa",
+      "hint": "Sanada mallattoo barbaadu irratti fayyadama."
+    }
+  },
+  "actions": {
+    "save": "Jijjiirama olkaa'i",
+    "discard": "Jijjiirama dhiisi"
+  },
+  "toast": {
+    "saved": "Piroofaayiliin kampaanii kuufameera.",
+    "unchanged": "Homtuu hin jijjiiramne.",
+    "fix": "Iddoowwan mallattoo qaban sakatta'i."
+  },
+  "errors": {
+    "legalNameRequired": "Maqaa seera qabeessa Afaan Ingiliffaan galchi.",
+    "emailInvalid": "Teessoo imeelii sirrii galchi.",
+    "websiteInvalid": "Teessoo marsariitii guutuu https:// jedhuun jalqabu galchi.",
+    "phoneInvalid": "Lakkoofsota bilbilaa sakatta'i (tokkoon tokkoon isaa mallattoo 3 hanga 30).",
+    "taxIdInvalid": "Lakkoofsi gibiraa hundi mallattoo fi lakkoofsa barbaada.",
+    "fieldInvalid": "Gatiin kun sirrii miti.",
+    "version_conflict": "Nama biraatu piroofaayilii kampaanii jijjiire. Gosti haaraan fe'ameera; ilaalii irra deebi'ii olkaa'i.",
+    "invalid_value": "Gatiin tokko sirrii miti. Iddoowwan mallattoo qaban sakatta'i.",
+    "permission_denied": "Piroofaayilii kampaanii jijjiiruuf hayyama hin qabdu."
+  }
+}

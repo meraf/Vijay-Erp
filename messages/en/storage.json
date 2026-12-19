@@ -1,0 +1,22 @@
+{
+  "title": "Files",
+  "purposes": {
+    "company-image": "Company picture",
+    "weighbridge-photo": "Weighbridge photo",
+    "attendance-photo": "Attendance photo",
+    "attachment": "Attachment"
+  },
+  "errors": {
+    "unknown_purpose": "This kind of file is not accepted.",
+    "empty_file": "The file is empty.",
+    "file_too_large": "The file is larger than the allowed {maxBytes, number} bytes.",
+    "mime_not_allowed": "This file type is not allowed. Allowed: {allowed}.",
+    "content_mismatch": "The file content does not match its type.",
+    "checksum_mismatch": "The file was damaged during upload. Please try again.",
+    "invalid_upload": "The upload could not be read. Please try again.",
+    "file_not_found": "The file was not found.",
+    "file_in_use": "This file is still used by a record and cannot be deleted.",
+    "payload_too_large": "The upload is too large. The limit is {maxBytes, number} bytes.",
+    "forbidden": "You do not have permission for this file."
+  }
+}
