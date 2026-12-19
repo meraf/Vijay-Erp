@@ -7,6 +7,7 @@ import { useMemo, useState } from 'react';
 import { Button, DataTable, DateField, FilterBar, Input, PageHeader, SearchInput, Select, type DataColumn } from '@/components/ui';
 import { useCan } from '@/modules/auth/client';
 import { useApiErrorText } from '@/modules/auth/components/use-api-error';
+import { actionLabel } from '../lib/action-name';
 import { dayRangeToIso } from '../lib/audit-range';
 import { AuditSheet } from './AuditSheet';
 import { auditKeys, emptyFilters, exportUrl, fetchAudit, fetchFacets, filterQuery, verifyAudit, type AuditFilters, type AuditRow, type VerifyResult } from './audit-client';
@@ -50,7 +51,7 @@ export function AuditScreen() {
   const columns: DataColumn<AuditRow>[] = [
     { id: 'at', header: t('columns.time'), mobile: 'title', hideable: false, accessor: (r) => r.at, cell: (r) => <span className="text-sm">{when(r.at)}</span> },
     { id: 'actor', header: t('columns.user'), accessor: (r) => r.actorLabel, cell: (r) => <span className="break-words">{r.actorUserId ? r.actorLabel : t('system', { name: r.actorLabel })}</span> },
-    { id: 'action', header: t('columns.action'), accessor: (r) => r.action, cell: (r) => <span className="break-all font-mono text-sm">{r.action}</span> },
+    { id: 'action', header: t('columns.action'), accessor: (r) => r.action, cell: (r) => <div className="min-w-0 text-sm"><div className="break-words font-medium">{actionLabel(t, r.action)}</div><div className="break-all font-mono text-xs text-muted-foreground">{r.action}</div></div> },
     { id: 'entity', header: t('columns.entity'), accessor: (r) => `${r.entityType} ${r.entityId ?? ''}`, cell: (r) => <div className="min-w-0 break-all text-sm"><div className="font-medium">{r.entityType}</div>{r.entityId ? <div className="text-muted-foreground">{r.entityId}</div> : null}</div> },
     { id: 'reason', header: t('columns.reason'), accessor: (r) => r.reason ?? '', cell: (r) => <span className="break-words text-sm">{r.reason ?? ''}</span> },
   ];
@@ -87,7 +88,7 @@ export function AuditScreen() {
         <label className="flex flex-col gap-1 text-sm"><span className="font-medium">{t('filters.from')}</span><DateField value={filters.from} onChange={(from) => patch({ from })} max={filters.to ?? 'today'} /></label>
         <label className="flex flex-col gap-1 text-sm"><span className="font-medium">{t('filters.to')}</span><DateField value={filters.to} onChange={(to) => patch({ to })} min={filters.from ?? undefined} max="today" /></label>
         <Select value={filters.user} onValueChange={(user) => patch({ user })} aria-label={t('filters.user')} options={pick(t('filters.allUsers'), (facets.data?.actors ?? []).map((a) => ({ value: a.id, label: a.label })))} />
-        <Select value={filters.action} onValueChange={(action) => patch({ action })} aria-label={t('filters.action')} options={pick(t('filters.allActions'), (facets.data?.actions ?? []).map((v) => ({ value: v, label: v })))} />
+        <Select value={filters.action} onValueChange={(action) => patch({ action })} aria-label={t('filters.action')} options={pick(t('filters.allActions'), (facets.data?.actions ?? []).map((v) => ({ value: v, label: actionLabel(t, v) })))} />
         <Select value={filters.entityType} onValueChange={(entityType) => patch({ entityType })} aria-label={t('filters.entityType')} options={pick(t('filters.allEntityTypes'), (facets.data?.entityTypes ?? []).map((v) => ({ value: v, label: v })))} />
         <Input value={filters.entityId} onChange={(e) => patch({ entityId: e.target.value })} aria-label={t('filters.entityId')} placeholder={t('filters.entityIdPlaceholder')} maxLength={120} autoComplete="off" spellCheck={false} />
       </FilterBar>

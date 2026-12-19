@@ -53,3 +53,4 @@
 - `matrix.changes` om uses the same form for one and many.
 - Oromiffa/Amharic phrasing of `users.secret.*` and `roles.matrix.adminFixed` is a best effort; please have a native reader check.
 - `audit` namespace (Step 09): "record fingerprint" (hash) and "chain breaks" wording in `audit.verify.brokenBody` for am and om; "tampered with" in the verify banner (all three non-English languages). Please have a native reader confirm.
+- notifications / audit.actionNames: "gate pass verified" (am `የመውጫ ፈቃድ`, om `Ragaan karaa baasu`), "scrap receipt" (am `የቁርጥራጭ ብረት ደረሰኝ`, om `Simannaan sibiila cabaa`), "forced sign out" (om `dirqamaan baasameera`), severity "critical" (am `አስቸኳይ`, om `Ariifachiisaa`). Please have a native speaker confirm.

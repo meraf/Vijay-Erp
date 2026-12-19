@@ -284,3 +284,14 @@ Contracts:
 - API answers hide values of secret-looking keys (`redactSecrets`); the stored rows and the hash chain are untouched.
 - Defect fixed: `verifyAuditChain` ordered by `seq` while also selecting `seq::text AS seq`; PostgreSQL then sorts by the text alias, so a log of 10+ rows could be read out of order and reported as broken. It now orders by `audit_log.seq`.
 - New action names `audit.verify` and `audit.export` (entity `audit`, id `log`).
+
+## Step 10 (Fix 04 part 3 of 3) - notifications bell and page, audit action names
+Files (under `src/modules/notifications` unless noted):
+- `lib/notification-view.ts` (`messageValues` turns stored `params` into ICU values, `names` -> `name` in the reader's language, decimal text trimmed; `safeLink`, `badgeText`, `isMessageKey`), `lib/notification-schemas.ts` (zod list query, `markReadBody`).
+- `server/query.ts` (`listNotificationPage`: filters status/severity, page, total, unread), `server/routes.ts`; platform helpers in `server/index.ts` are unchanged.
+- Routes (any signed-in user, no extra permission; each user sees rows addressed to them or to one of their roles): `GET /api/notifications?status=&severity=&page=&pageSize=` -> `{ rows, total, unread }`, `GET /api/notifications/unread-count`, `POST /api/notifications/read { ids }`, `POST /api/notifications/read-all`.
+- `header.ts` registers `NotificationBell` (collected into `header.gen.ts`): unread badge polled every 30 s and on focus, popover with the latest 8, mark all read, link to `/[locale]/notifications`.
+- Page `/[locale]/notifications` (`NotificationsScreen`): status and importance filters, pagination, cards on phones.
+- Titles and bodies are rendered from `titleKey/bodyKey/params` in the reader's language (`useNotificationText`); an unknown key shows `notifications.unknownTitle/Body`. `inventory.alerts.lowStockTitle/Body` work with the stored `names` and `onHand/min/unit`.
+- Audit: `audit/lib/action-name.ts` (`actionMessageKey`, `actionLabel`); `AuditScreen` and `AuditSheet` show the translated action with the code beneath; `audit.actionNames.*` covers every action string the modules write today (dots become underscores). A new action without a translation shows its code.
+- Messages: new namespace `notifications`; `audit.actionNames` added. All four languages.

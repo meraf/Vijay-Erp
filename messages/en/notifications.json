@@ -1,0 +1,37 @@
+{
+  "title": "Notifications",
+  "markAllRead": "Mark all as read",
+  "viewAll": "View all notifications",
+  "loadError": "Notifications could not be loaded.",
+  "retry": "Try again",
+  "unread": "Unread",
+  "unknownTitle": "New notification",
+  "unknownBody": "Open the linked page for details.",
+  "bell": {
+    "label": "Notifications",
+    "labelUnread": "Notifications, {count, plural, one {# unread} other {# unread}}"
+  },
+  "severity": {
+    "info": "Information",
+    "success": "Done",
+    "warning": "Warning",
+    "critical": "Critical"
+  },
+  "filters": {
+    "status": "Show",
+    "all": "All",
+    "unread": "Unread ({count})",
+    "severity": "Importance",
+    "allSeverities": "All levels"
+  },
+  "empty": {
+    "title": "No notifications",
+    "bell": "You are all caught up.",
+    "all": "Alerts such as low stock will appear here.",
+    "unread": "Nothing unread."
+  },
+  "page": {
+    "description": "Alerts for you and your roles, newest first.",
+    "listLabel": "List of notifications"
+  }
+}

@@ -139,3 +139,8 @@ Verification status is stated in the hand-off message of this step; nothing here
 Written: audit filters/list/facets/verify/export services and routes, audit trail screen with filter bar, detail sheet with before/after diff, integrity banner, CSV export link, nav entry, `audit` messages in four languages, tests (`src/modules/audit/audit.test.ts`), fix of the `ORDER BY seq` ordering in `verifyAuditChain`.
 NOT run here (no `node_modules`, no network): `npx tsc --noEmit`, `npx vitest run`, `npm run i18n:check`, any database test, any page in a browser. Run them first.
 Not in this step: notification bell and page (Fix 04 part 3).
+
+## Step 10 (Fix 04 part 3 of 3) - notifications, audit action names
+Written: notification list/unread/read/read-all routes, bell header widget, notifications page, language-aware rendering of stored notifications, translated audit action names in the audit screen and sheet, `notifications` messages, 9 tests (`notifications.test.ts`).
+Seen passing here: `npm ci`, `npm run registries`, `npm run i18n:build`, `npx tsc --noEmit` (no errors), `npx vitest run src/modules/notifications src/modules/audit` (27 tests), `npm run i18n:check` (1537 keys x 4 languages).
+NOT run: any database test or route call (no PostgreSQL here), so the acceptance walk-through (user per role, tampered audit row fails verification, low-stock notification in the bell) and the 360/768/1440 px check in a browser are still to be done by you. `next build` not run.

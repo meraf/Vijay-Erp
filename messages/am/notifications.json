@@ -1,0 +1,37 @@
+{
+  "title": "ማሳወቂያዎች",
+  "markAllRead": "ሁሉንም እንደተነበበ ምልክት አድርግ",
+  "viewAll": "ሁሉንም ማሳወቂያዎች እይ",
+  "loadError": "ማሳወቂያዎችን መጫን አልተቻለም።",
+  "retry": "እንደገና ሞክር",
+  "unread": "ያልተነበበ",
+  "unknownTitle": "አዲስ ማሳወቂያ",
+  "unknownBody": "ለዝርዝር የተያያዘውን ገጽ ክፈት።",
+  "bell": {
+    "label": "ማሳወቂያዎች",
+    "labelUnread": "ማሳወቂያዎች፣ {count, plural, one {# ያልተነበበ} other {# ያልተነበቡ}}"
+  },
+  "severity": {
+    "info": "መረጃ",
+    "success": "ተጠናቋል",
+    "warning": "ማስጠንቀቂያ",
+    "critical": "አስቸኳይ"
+  },
+  "filters": {
+    "status": "አሳይ",
+    "all": "ሁሉም",
+    "unread": "ያልተነበቡ ({count})",
+    "severity": "አስፈላጊነት",
+    "allSeverities": "ሁሉም ደረጃዎች"
+  },
+  "empty": {
+    "title": "ምንም ማሳወቂያ የለም",
+    "bell": "ሁሉንም ተመልክተዋል።",
+    "all": "እንደ ዝቅተኛ ክምችት ያሉ ማስጠንቀቂያዎች እዚህ ይታያሉ።",
+    "unread": "ያልተነበበ የለም።"
+  },
+  "page": {
+    "description": "ለእርስዎና ለሚናዎችዎ የተላኩ ማስጠንቀቂያዎች፣ አዲሶቹ መጀመሪያ።",
+    "listLabel": "የማሳወቂያዎች ዝርዝር"
+  }
+}

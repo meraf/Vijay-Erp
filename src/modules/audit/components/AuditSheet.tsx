@@ -2,6 +2,7 @@
 
 import { useFormatter, useTranslations } from 'next-intl';
 import { Badge, Button, KeyValueGrid, Sheet, SheetBody, SheetContent, SheetDescription, SheetFooter, SheetHeader, SheetTitle } from '@/components/ui';
+import { actionLabel } from '../lib/action-name';
 import { diffJson, formatValue, leafName, type DiffKind } from '../lib/diff';
 import type { AuditRow } from './audit-client';
 
@@ -28,7 +29,7 @@ export function AuditSheet({ row, onClose }: { row: AuditRow | null; onClose: ()
         {row ? (
           <>
             <SheetHeader>
-              <SheetTitle className="break-all">{row.action}</SheetTitle>
+              <SheetTitle className="break-words">{actionLabel(t, row.action)}</SheetTitle>
               <SheetDescription>{t('sheet.description', { number: row.seq })}</SheetDescription>
             </SheetHeader>
             <SheetBody className="flex flex-col gap-5">
@@ -36,6 +37,7 @@ export function AuditSheet({ row, onClose }: { row: AuditRow | null; onClose: ()
                 columns={1}
                 items={[
                   { label: t('sheet.when'), value: format.dateTime(new Date(row.at), { dateStyle: 'long', timeStyle: 'medium' }) },
+                  { label: t('columns.action'), value: <span className="break-all font-mono text-sm">{row.action}</span> },
                   { label: t('sheet.user'), value: row.actorUserId ? row.actorLabel : t('system', { name: row.actorLabel }) },
                   { label: t('sheet.entity'), value: <span className="break-all">{row.entityType}{row.entityId ? ` · ${row.entityId}` : ''}</span> },
                   { label: t('sheet.reason'), value: row.reason, wide: true },

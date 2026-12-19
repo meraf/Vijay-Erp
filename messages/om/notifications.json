@@ -1,0 +1,37 @@
+{
+  "title": "Beeksisawwan",
+  "markAllRead": "Hunda akka dubbifameetti mallattoo kaa'i",
+  "viewAll": "Beeksisawwan hunda ilaali",
+  "loadError": "Beeksisawwan fe'uun hin danda'amne.",
+  "retry": "Irra deebi'i yaali",
+  "unread": "Kan hin dubbifamne",
+  "unknownTitle": "Beeksisa haaraa",
+  "unknownBody": "Odeeffannoo dabalataaf fuula wal qabate bani.",
+  "bell": {
+    "label": "Beeksisawwan",
+    "labelUnread": "Beeksisawwan, {count, plural, one {# kan hin dubbifamne} other {# kan hin dubbifamne}}"
+  },
+  "severity": {
+    "info": "Odeeffannoo",
+    "success": "Xumurameera",
+    "warning": "Akeekkachiisa",
+    "critical": "Ariifachiisaa"
+  },
+  "filters": {
+    "status": "Agarsiisi",
+    "all": "Hunda",
+    "unread": "Kan hin dubbifamne ({count})",
+    "severity": "Ulfina",
+    "allSeverities": "Sadarkaa hunda"
+  },
+  "empty": {
+    "title": "Beeksisni hin jiru",
+    "bell": "Hundumtuu ilaalameera.",
+    "all": "Akeekkachiisni akka kuusaan gad aanaa asitti mul'ata.",
+    "unread": "Kan hin dubbifamne hin jiru."
+  },
+  "page": {
+    "description": "Akeekkachiisa isiniif fi gahee keessaniif, kan haaraan duraa.",
+    "listLabel": "Tarree beeksisawwanii"
+  }
+}

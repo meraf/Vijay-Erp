@@ -228,3 +228,7 @@
 | verify integrity | अखंडता जाँचें | ትክክለኛነትን አረጋግጥ | amanamummaa mirkaneessi |
 | record fingerprint (hash) | रिकॉर्ड फिंगरप्रिंट | የመዝገብ አሻራ | mallattoo galmee |
 | tampered with | छेड़छाड़ हुई | ጣልቃ ገብነት ተፈጽሟል | dhoksaan jijjiirama taasifameera |
+| notification (alert in the bell) | सूचना | ማሳወቂያ | beeksisa |
+| unread | अपठित | ያልተነበበ | kan hin dubbifamne |
+| mark as read | पढ़ा हुआ करें | እንደተነበበ ምልክት አድርግ | akka dubbifameetti mallattoo kaa'i |
+| critical (severity) | गंभीर | አስቸኳይ | ariifachiisaa |
