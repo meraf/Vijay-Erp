@@ -214,3 +214,10 @@
 | filter | फ़िल्टर | ማጣሪያ | calleessaa |
 | time zone | समय क्षेत्र | የሰዓት ሰቅ | kutaa sa'aatii |
 | theme | थीम | የመልክ ገጽታ | bifa fuula |
+
+## Shell (Step 06)
+| EN | HI | AM | OM |
+|---|---|---|---|
+| Menu | मेनू | ማውጫ | Baafata |
+| My account | मेरा खाता | የእኔ መለያ | Akkaawuntii koo |
+| More | और | ተጨማሪ | Kan biroo |

@@ -1,0 +1,15 @@
+{
+  "brand": "Vijay Rebar ERP",
+  "mainNav": "Main navigation",
+  "quickBar": "Quick navigation",
+  "openMenu": "Open menu",
+  "more": "More",
+  "collapseSidebar": "Collapse menu",
+  "expandSidebar": "Expand menu",
+  "user": {
+    "menu": "Account menu for {name}",
+    "profile": "My account",
+    "changePassword": "Change password",
+    "noRoles": "No role yet"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "title": "Dashboordii",
+  "welcome": "Baga nagaan dhufte, {name}",
+  "widgetsLabel": "Wijeetota dashboordii",
+  "widgetError": "Wijeetiin kun fe'uu hin dandeenye.",
+  "start": {
+    "title": "Jalqabuu",
+    "intro": "Fuulonni kun gahee kee ({role}) fayyadamuu danda'u dha. Tartiibaan bani.",
+    "step": "Tarkaanfii {n}",
+    "open": "Bani",
+    "none": "Fuulli biraa gahee keetiif amma hin jiru. Bulchaa kee gaafadhu.",
+    "account": {
+      "title": "Akkaawuntii kee ilaali",
+      "description": "Maqaa fi gahee kee mirkaneessi; jecha darbii yeroo yoo siif kennameef jijjiiri."
+    }
+  }
+}

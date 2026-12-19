@@ -122,3 +122,11 @@ Defects fixed in this step: `rate_limits` (migration 0202) was missing from `NEV
 Written: `Table` primitives, `DataTable` (client or server-driven sorting and paging, column menu, selection, row actions, sticky header, cards layout under 640 px, empty/loading/error states, CSV export), `Pagination`, `SearchInput`, `FilterBar`, `Tag`, `Kbd`, `CopyButton`, `ThemeToggle`, `LanguageSwitcher`, `PageHeader`, `KeyValueGrid`, `Stepper`, `DateField`, `DateTimeField` (plant time zone in, UTC ISO out), `ImageViewer`, `FileDropzone`; pure helpers `table-logic`, `datetime-logic`, `viewer-logic`, `file-logic`; `ui.*` keys in 4 languages (table, pagination, search, filter, tag, copy, theme, stepper, breadcrumb, datetime, date, imageViewer, dropzone); tests `DataTable.test.tsx`, `DateTimeField.test.tsx`, `kit-b-logic.test.ts`. `src/components/ui/index.ts` edited (exports appended).
 NOT run here (no `node_modules`, no network): `npx tsc --noEmit`, `npx vitest run`, `npm run i18n:check`, lint, any browser check. Run them first.
 Next (Fix 03 part 2): app shell, role-based navigation, user menu, 403 page.
+
+## Step 06 - App shell (Fix 03 part 2)
+Done: shell layout, permission-filtered sidebar/drawer/bottom bar, top bar, user menu, locale persistence, nav-logic tests (6 passing). Not verified: full `tsc --noEmit` and `npm run i18n:check` (dependencies not installed in the build sandbox) - run them locally.
+
+## Step 07 (Fix 03 part 3 of 3) - app shell completed
+Written: dashboard nav entry and page, getting-started checklist, 403/error/loading panels, session-expired and offline banners, route focus and announcement, AuthProvider expiry state, dev-users script, 4-language messages, 15 new tests.
+Seen passing here: `npm install`, `npx tsc --noEmit` (no errors), `npm run i18n:check` (1245 keys x 4 languages), `shell-roles.test.ts` (15) and `nav-logic.test.ts` (6), 186 tests in components/auth/dashboard. One failure outside this step: `DataTable.test.tsx` "shows the empty, loading and error states" (missing NextIntlClientProvider in the test; Step 05 file, not touched).
+NOT run: PostgreSQL (so `dev:users` only seen refusing production and remote databases), the app in a browser at 360/768/1440 px, `next build`.

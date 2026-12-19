@@ -26,6 +26,8 @@
     "db:status": "node scripts/migrate.mjs --status",
     "predb:seed": "npm run registries",
     "db:seed": "tsx --tsconfig tsconfig.scripts.json scripts/seed.mjs",
+    "predev:users": "npm run registries",
+    "dev:users": "tsx --tsconfig tsconfig.scripts.json scripts/dev-users.mjs",
     "pdf:selftest": "tsx --tsconfig tsconfig.scripts.json scripts/pdf-selftest.tsx",
     "backup": "node --env-file=.env scripts/backup.mjs",
     "restore": "node --env-file=.env scripts/restore.mjs"

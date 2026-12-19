@@ -1,0 +1,17 @@
+{
+  "title": "Dashboard",
+  "welcome": "Welcome, {name}",
+  "widgetsLabel": "Dashboard widgets",
+  "widgetError": "This widget could not be loaded.",
+  "start": {
+    "title": "Getting started",
+    "intro": "These are the screens your role ({role}) can use. Work through them in order.",
+    "step": "Step {n}",
+    "open": "Open",
+    "none": "No other screens are available for your role yet. Ask your administrator.",
+    "account": {
+      "title": "Check your account",
+      "description": "Confirm your name and roles, and change your password if you were given a temporary one."
+    }
+  }
+}

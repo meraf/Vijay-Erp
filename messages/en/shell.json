@@ -23,5 +23,27 @@
     "title": "Page not found",
     "description": "The page you are looking for does not exist or has moved.",
     "home": "Go to the home page"
+  },
+  "error": {
+    "title": "Something went wrong",
+    "description": "The page could not be shown. Try again; if it keeps happening, tell your supervisor.",
+    "retry": "Try again",
+    "reference": "Reference: {id}",
+    "home": "Go to my start page"
+  },
+  "loading": "Loading",
+  "session": {
+    "title": "Your session has expired",
+    "description": "Sign in again to continue. Work saved on this device is kept and will be sent after you sign in.",
+    "action": "Sign in"
+  },
+  "offline": {
+    "offlineTitle": "You are offline",
+    "unreachableTitle": "Cannot reach the server",
+    "description": "Work is saved on this device and sent automatically when the connection returns.",
+    "queued": "{count, plural, one {# change waiting to be sent} other {# changes waiting to be sent}}"
+  },
+  "route": {
+    "opened": "Opened: {page}"
   }
 }

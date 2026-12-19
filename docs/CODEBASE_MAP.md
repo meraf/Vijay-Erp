@@ -245,3 +245,18 @@ Contracts:
 - `DateTimeField` value is a UTC ISO string shown in the `timeZone` prop or the next-intl time zone; `DateField` value is `YYYY-MM-DD`.
 - `LanguageSwitcher` uses `@/i18n/navigation`; `ThemeToggle` writes the `theme` cookie read by the layout's first-paint script.
 - All new strings live in the `ui` namespace.
+
+## Step 06 - UI kit B / role-based app shell
+- `src/app/[locale]/(app)/layout.tsx`: server layout for signed-in pages (redirects to login / change-password).
+- `src/components/layout/`: `AppShell`, `Sidebar` (collapsible, remembered), `MobileNav` (drawer + `BottomBar` quick-bar), `TopBar` (breadcrumb, `header.gen` widgets, language, theme), `UserMenu`, `ShellLanguageSwitcher`, `NavList`, `nav-logic.ts` (+ test).
+- `PATCH /api/auth/locale` (`auth/server/locale-route.ts`) saves `users.locale`.
+- Namespace `layout` in 4 languages. `/[locale]` landing logic unchanged (falls back to /account until the landing page exists).
+
+## Step 07 - App shell completed (Fix 03 part 3)
+- `src/modules/dashboard/nav.ts` (Dashboard, `dashboard.view`), `lib/getting-started.ts` (`gettingStarted`, `WIDGET_SPAN`), `components/GettingStarted.tsx`.
+- Page `/[locale]/dashboard` (`(app)/dashboard/page.tsx`): `pageAccess` with `dashboard.view`, widgets from `dashboard.gen` through `composeWidgets` (each widget loaded in isolation; a failing one shows a translated error), else a role-aware "Getting started" checklist of real links (account page, then the screens the user's nav allows).
+- In-shell states: `ForbiddenPanel` (server, 403), `ErrorPanel` + `(app)/error.tsx` and `[locale]/error.tsx`, `(app)/loading.tsx`. Shell additions: `ShellBanners` (session-expired + offline/server-unreachable with queued count), `RouteAnnouncer` (focus to `#main` and live-region announcement on navigation). `AppShell` mounts them.
+- `AuthProvider` change: a 401 on a signed-in page no longer redirects at once; it sets `expired` (`useSessionExpired()`), keeps the page and unsent work, stops the outbox sending until the next sign-in. On public pages the old redirect stays.
+- Messages: new namespace `dashboard`; `nav.dashboard`; `shell.{error,loading,session,offline,route}` in 4 languages.
+- `npm run dev:users` (`scripts/dev-users.mjs`): one demo user per system role (`dev.<role>`), refuses production and non-local databases.
+- Tests: `components/layout/shell-roles.test.ts` (nav per role with the real grants, bottom bar, landing redirect, checklist).

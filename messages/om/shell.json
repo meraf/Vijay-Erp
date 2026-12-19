@@ -23,5 +23,27 @@
     "title": "Fuulli hin argamne",
     "description": "Fuulli barbaaddan hin jiru ykn bakka biraatti godhameera.",
     "home": "Gara fuula jalqabaatti deemi"
+  },
+  "error": {
+    "title": "Wanti tokko dogoggore",
+    "description": "Fuulli kun agarsiifamuu hin dandeenye. Irra deebi'ii yaali; yoo itti fufe hordofaa keetiif himi.",
+    "retry": "Irra deebi'ii yaali",
+    "reference": "Wabii: {id}",
+    "home": "Gara fuula jalqabaa kootti deemi"
+  },
+  "loading": "Fe'amaa jira",
+  "session": {
+    "title": "Yeroon hojii kee xumurameera",
+    "description": "Itti fufuuf irra deebi'ii seeni. Hojiin meeshaa kana irratti kuufame ni eegama; erga seentee booda ni ergama.",
+    "action": "Seeni"
+  },
+  "offline": {
+    "offlineTitle": "Interneetiin ala jirta",
+    "unreachableTitle": "Sarvara quunnamuu hin dandeenye",
+    "description": "Hojiin meeshaa kana irratti ni kuufama; yeroo walqunnamtiin deebi'u ofumaan ni ergama.",
+    "queued": "{count, plural, one {Jijjiirraan # ergamuuf eegaa jira} other {Jijjiirraan # ergamuuf eegaa jiru}}"
+  },
+  "route": {
+    "opened": "Banameera: {page}"
   }
 }

@@ -1,0 +1,15 @@
+{
+  "brand": "ቪጃይ ሪባር ኢአርፒ",
+  "mainNav": "ዋና ማውጫ",
+  "quickBar": "ፈጣን ማውጫ",
+  "openMenu": "ማውጫውን ክፈት",
+  "more": "ተጨማሪ",
+  "collapseSidebar": "ማውጫውን አሳንስ",
+  "expandSidebar": "ማውጫውን አስፋ",
+  "user": {
+    "menu": "የ{name} መለያ ማውጫ",
+    "profile": "የእኔ መለያ",
+    "changePassword": "የይለፍ ቃል ቀይር",
+    "noRoles": "እስካሁን ሚና የለም"
+  }
+}

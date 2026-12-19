@@ -1,0 +1,15 @@
+{
+  "brand": "Vijay Rebar ERP",
+  "mainNav": "Daandii guddaa",
+  "quickBar": "Daandii saffisaa",
+  "openMenu": "Baafata bani",
+  "more": "Kan biroo",
+  "collapseSidebar": "Baafata xiqqeessi",
+  "expandSidebar": "Baafata bal'isi",
+  "user": {
+    "menu": "Baafata akkaawuntii {name}",
+    "profile": "Akkaawuntii koo",
+    "changePassword": "Jecha icciitii jijjiiri",
+    "noRoles": "Ammaaf gahee hin qabu"
+  }
+}

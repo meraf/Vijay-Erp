@@ -5,12 +5,15 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 import { apiFetch, UNAUTHORIZED_EVENT } from '@/lib/api/client';
 import { offlineRuntime } from '@/modules/offline/client';
 import type { ClientUser } from '../lib/client-user';
+import { isPublicPath, splitLocale } from '../lib/public-paths';
 import { allows, type PermissionRule } from './permission';
 
 interface AuthValue {
   user: ClientUser | null;
   /** Reloads the user and permissions from the server (after a role change, for example). */
   refresh: () => Promise<ClientUser | null>;
+  /** True after a request answered 401 while a signed-in page was open: the shell shows a banner instead of leaving. */
+  expired: boolean;
 }
 
 const AuthContext = createContext<AuthValue | null>(null);
@@ -29,9 +32,13 @@ function useAuthValue(): AuthValue {
 export function AuthProvider({ initialUser, children }: { initialUser: ClientUser | null; children: ReactNode }) {
   const router = useRouter();
   const [user, setUser] = useState<ClientUser | null>(initialUser);
+  const [expired, setExpired] = useState(false);
   const userId = useRef<string | null | undefined>(undefined);
 
-  useEffect(() => setUser(initialUser), [initialUser]);
+  useEffect(() => {
+    setUser(initialUser);
+    if (initialUser) setExpired(false);
+  }, [initialUser]);
 
   useEffect(() => {
     const id = user?.id ?? null;
@@ -42,8 +49,17 @@ export function AuthProvider({ initialUser, children }: { initialUser: ClientUse
 
   useEffect(() => {
     const onUnauthorized = () => {
-      setUser(null);
-      router.replace('/login');
+      const { rest } = splitLocale(window.location.pathname);
+      if (isPublicPath(rest)) {
+        setUser(null);
+        router.replace('/login');
+        return;
+      }
+      // Signed-in page: stay (the person may be mid-form, and unsent work is kept); the banner offers sign-in.
+      // The outbox stops sending as this user until the next sign-in re-applies the id.
+      setExpired(true);
+      userId.current = undefined;
+      void offlineRuntime().outbox.setUser(null).catch(() => undefined);
     };
     window.addEventListener(UNAUTHORIZED_EVENT, onUnauthorized);
     return () => window.removeEventListener(UNAUTHORIZED_EVENT, onUnauthorized);
@@ -55,12 +71,15 @@ export function AuthProvider({ initialUser, children }: { initialUser: ClientUse
     return result.user;
   }, []);
 
-  const value = useMemo(() => ({ user, refresh }), [user, refresh]);
+  const value = useMemo(() => ({ user, refresh, expired }), [user, refresh, expired]);
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }
 
 /** The signed-in user, or null on public pages. */
 export const useSessionUser = (): ClientUser | null => useAuthValue().user;
+
+/** True when the server rejected the session while a signed-in page was open. */
+export const useSessionExpired = (): boolean => useAuthValue().expired;
 
 export const useRefreshSession = (): (() => Promise<ClientUser | null>) => useAuthValue().refresh;
 

@@ -1,0 +1,15 @@
+{
+  "brand": "विजय रीबार ईआरपी",
+  "mainNav": "मुख्य नेविगेशन",
+  "quickBar": "त्वरित नेविगेशन",
+  "openMenu": "मेनू खोलें",
+  "more": "और",
+  "collapseSidebar": "मेनू छोटा करें",
+  "expandSidebar": "मेनू बड़ा करें",
+  "user": {
+    "menu": "{name} का खाता मेनू",
+    "profile": "मेरा खाता",
+    "changePassword": "पासवर्ड बदलें",
+    "noRoles": "अभी कोई भूमिका नहीं"
+  }
+}
