@@ -188,3 +188,9 @@ Still to do (RESUME POINT, Chapter 4 items 6-11): next file = `src/app/[locale]/
 Written: Serwist worker + tested route rules, offline page, dynamic manifest, generated icons, install prompt, update toast, `next.config.ts` (worker, `/sw.js` headers), item create form on the offline queue, `docs/PWA.md`.
 Seen here: the pure logic (`sw-rules`, `pwa-logic`, `manifest`) asserted under Node 22 with the same cases as the vitest files; icons rendered and viewed; JSON of `pwa` messages identical in 4 languages.
 NOT run (no node_modules, no network): `npm install` (new packages `serwist`, `@serwist/next` 9.0.14 - check the version exists), `npx tsc --noEmit`, `npx vitest run src/modules/offline`, `next build`, any browser check (offline toggle, reload, exactly-once delivery, install, Lighthouse PWA). Run them first.
+
+## Step 19 (Fix 08 part 1 of 2) - print dialog
+Written: `PrintDialog` + `PrintButton` (`@/modules/print/client`), `POST /api/print/audit` (one hash-chained `print.document` row per print, download or open), `GET /api/print/defaults`, `print/lib/{schemas,dialog-logic}.ts` (`printQuerySchema` for document endpoints), `print/{nav,permissions,settings}.ts` (new permission `system.diagnostics`, new setting `print.document_locale`), `print` dialog messages and `settings`, `permissions`, `audit` additions in 4 languages, 14 tests (`dialog-logic.test.ts`).
+Seen here: `npx tsc --noEmit` (only the existing error in `src/adapters/storage/storage.test.ts` line 112), `npx vitest run src/modules/print src/modules/settings src/modules/auth` (160 passed), `npm run i18n:check` (only the existing `print.paper.Letter` entries).
+NOT run: the dialog in a browser (360/768/1440 px, dark mode, real print), the routes over HTTP, `next build`. A document endpoint must read `printQuerySchema` and answer with `pdfResponse`; the dialog does not exist on any page yet.
+Not in this step: report viewer and PDF self-test page (next part of Fix 08).

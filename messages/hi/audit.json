@@ -135,6 +135,7 @@
     "weighbridge_transaction_details": "तौल का विवरण बदला गया",
     "weighbridge_transaction_open": "तौल शुरू की गई",
     "weighbridge_vehicle_create": "वाहन जोड़ा गया",
-    "weighbridge_vehicle_update": "वाहन अपडेट किया गया"
+    "weighbridge_vehicle_update": "वाहन अपडेट किया गया",
+    "print_document": "दस्तावेज़ प्रिंट, डाउनलोड या खोला गया"
   }
 }

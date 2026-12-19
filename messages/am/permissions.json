@@ -50,7 +50,8 @@
   "system": {
     "health": "የሥርዓቱን ጤና ማየት",
     "backup": "ምትኬ መያዝ እና መመለስ",
-    "maintenance": "የሥርዓት ጥገና ማከናወን"
+    "maintenance": "የሥርዓት ጥገና ማከናወን",
+    "diagnostics": "የሥርዓት ምርመራ መክፈት"
   },
   "masterdata": {
     "view": "ዋና መረጃ ማየት",

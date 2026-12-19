@@ -381,3 +381,9 @@ Contracts:
 - Page `/{locale}/offline` (public, static); components `PwaClient`, `InstallPrompt`, `UpdateToast`, `OfflineActions` in `modules/offline/components/`; pure `lib/pwa-logic.ts` (`installMode`, `isIosSafari`, `snoozed`).
 - `ItemFormDialog` creates through `useOfflineMutation` (POST `/api/masterdata/items`, orderKey `masterdata:items`); new optional prop `onQueued`.
 - Config: `next.config.ts` wraps `withSerwist`; deps `serwist`, `@serwist/next` 9.0.14 (run `npm install`). Details: `docs/PWA.md`.
+
+## Step 19 - print dialog
+- `src/modules/print/client/index.ts`: `PrintDialog`, `PrintButton`, `buildPdfUrl`. Props: `documentUrl` (PDF endpoint taking `?locale&copies&paper&disposition`), `entityType`, `entityId`, `title`, `userId`.
+- `src/modules/print/lib/schemas.ts`: `printAuditBody`, `printQuerySchema`; `lib/dialog-logic.ts`: stored choice, URL building.
+- `src/modules/print/server/{audit,defaults}.ts`; routes `src/app/api/print/{audit,defaults}/route.ts` (permission `print.use`).
+- `print/permissions.ts` adds `system.diagnostics` and grants for all roles; `print/settings.ts` adds `print.document_locale`.

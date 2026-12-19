@@ -7,5 +7,35 @@
     "A4": "A4",
     "Letter": "Letter"
   },
-  "groupHint": "ለእያንዳንዱ የታተመ ሰነድ ወረቀት፣ ህዳግ እና ነባሪ ቅጂዎች።"
+  "groupHint": "ለእያንዳንዱ የታተመ ሰነድ ወረቀት፣ ህዳግ እና ነባሪ ቅጂዎች።",
+  "dialog": {
+    "title": "አትም፦ {title}",
+    "description": "ቋንቋ፣ ቅጂዎችና ወረቀት ይምረጡ። ሲመርጡ ቅድመ እይታው ይዘምናል።",
+    "copies": "የቅጂዎች ብዛት",
+    "copiesHelpOne": "1 ቅጂ፦ የአሽከርካሪ ቅጂ ብቻ።",
+    "copiesHelpTwo": "2 ቅጂዎች፦ የአሽከርካሪ ቅጂ + የቢሮ ፋይል ቅጂ።",
+    "language": "የሰነዱ ቋንቋ",
+    "languageHint": "ሰነዱ በዚህ ቋንቋ ይታተማል።",
+    "paper": "የወረቀት መጠን",
+    "copyLabels": "የመጀመሪያው ቅጂ «{first}»፣ ሁለተኛው «{second}» ተብሎ ይታተማል።",
+    "previewLoading": "ቅድመ እይታ በመዘጋጀት ላይ…",
+    "previewTitle": "የ{title} ቅድመ እይታ",
+    "noInlinePreview": "ይህ አሳሽ PDF እዚህ ማሳየት አይችልም።",
+    "openPreview": "ቅድመ እይታ ክፈት",
+    "print": "አትም",
+    "download": "አውርድ",
+    "openTab": "በአዲስ ትር ክፈት",
+    "close": "ዝጋ",
+    "failed": "ሰነዱን ማዘጋጀት አልተቻለም።",
+    "popupBlocked": "አሳሹ አዲሱን መስኮት አግዶታል። ለዚህ ድረ-ገጽ ብቅ-ባዮችን ይፍቀዱ።",
+    "auditFailed": "የህትመቱ መዝገብ አልተቀመጠም።"
+  },
+  "copyLabels": {
+    "driver": "የአሽከርካሪ ቅጂ",
+    "office": "የቢሮ ቅጂ"
+  },
+  "watermark": {
+    "reprint": "በድጋሚ የታተመ",
+    "duplicate": "ተጨማሪ ቅጂ"
+  }
 }

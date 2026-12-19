@@ -236,6 +236,17 @@
     "auth_login_attempts_per_minute": {
       "label": "Sign-in attempts per minute",
       "description": "Largest number of sign-in attempts accepted per minute from one address."
+    },
+    "print_document_locale": {
+      "label": "Document language",
+      "description": "Language the print dialog starts with. \"Interface language\" uses the language the user works in.",
+      "options": {
+        "ui": "Interface language",
+        "en": "English",
+        "hi": "Hindi",
+        "am": "Amharic",
+        "om": "Oromiffa"
+      }
     }
   }
 }

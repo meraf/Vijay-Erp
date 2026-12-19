@@ -135,6 +135,7 @@
     "weighbridge_transaction_details": "Weighing details changed",
     "weighbridge_transaction_open": "Weighing opened",
     "weighbridge_vehicle_create": "Vehicle added",
-    "weighbridge_vehicle_update": "Vehicle updated"
+    "weighbridge_vehicle_update": "Vehicle updated",
+    "print_document": "Document printed, downloaded or opened"
   }
 }

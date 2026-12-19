@@ -135,6 +135,7 @@
     "weighbridge_transaction_details": "Odeeffannoon madaallii jijjiirameera",
     "weighbridge_transaction_open": "Madaalliin banameera",
     "weighbridge_vehicle_create": "Konkolaataan dabalameera",
-    "weighbridge_vehicle_update": "Konkolaataan haaromfameera"
+    "weighbridge_vehicle_update": "Konkolaataan haaromfameera",
+    "print_document": "Sanadni maxxanfame, buufame ykn bane"
   }
 }

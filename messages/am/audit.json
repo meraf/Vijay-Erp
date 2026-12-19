@@ -135,6 +135,7 @@
     "weighbridge_transaction_details": "የሚዛን ዝርዝር ተቀይሯል",
     "weighbridge_transaction_open": "ሚዛን ተከፍቷል",
     "weighbridge_vehicle_create": "ተሽከርካሪ ተጨምሯል",
-    "weighbridge_vehicle_update": "ተሽከርካሪ ተዘምኗል"
+    "weighbridge_vehicle_update": "ተሽከርካሪ ተዘምኗል",
+    "print_document": "ሰነድ ታተመ፣ ወረደ ወይም ተከፈተ"
   }
 }

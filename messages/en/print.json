@@ -7,5 +7,35 @@
     "A4": "A4",
     "Letter": "Letter"
   },
-  "groupHint": "Paper, margins and default copies for every printed document."
+  "groupHint": "Paper, margins and default copies for every printed document.",
+  "dialog": {
+    "title": "Print: {title}",
+    "description": "Choose language, copies and paper. The preview updates as you choose.",
+    "copies": "Number of copies",
+    "copiesHelpOne": "1 copy: the driver copy only.",
+    "copiesHelpTwo": "2 copies: driver copy + office file copy.",
+    "language": "Document language",
+    "languageHint": "The document is printed in this language.",
+    "paper": "Paper size",
+    "copyLabels": "The first copy is marked \"{first}\", the second \"{second}\".",
+    "previewLoading": "Preparing the preview…",
+    "previewTitle": "Preview of {title}",
+    "noInlinePreview": "This browser cannot show a PDF here.",
+    "openPreview": "Open preview",
+    "print": "Print",
+    "download": "Download",
+    "openTab": "Open in new tab",
+    "close": "Close",
+    "failed": "The document could not be prepared.",
+    "popupBlocked": "The browser blocked the new window. Allow pop-ups for this site.",
+    "auditFailed": "The print could not be recorded."
+  },
+  "copyLabels": {
+    "driver": "Driver copy",
+    "office": "Office copy"
+  },
+  "watermark": {
+    "reprint": "REPRINT",
+    "duplicate": "DUPLICATE"
+  }
 }

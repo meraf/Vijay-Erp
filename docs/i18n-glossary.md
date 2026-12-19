@@ -283,3 +283,5 @@
 | Outbox | आउटबॉक्स | የመላኪያ ሳጥን | Saanduqa ergaa |
 | Install (the app) | इंस्टॉल करें | ጫን | Ijaari |
 | Reload | पुनः लोड करें | እንደገና ጫን | Irra deebiin fe'i |
+| Document language | दस्तावेज़ की भाषा | የሰነዱ ቋንቋ | Afaan sanadaa |
+| Driver copy / Office copy | ड्राइवर प्रति / कार्यालय प्रति | የአሽከርካሪ ቅጂ / የቢሮ ቅጂ | Garagalcha konkolaachisaa / waajjiraa |

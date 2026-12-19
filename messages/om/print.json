@@ -7,5 +7,35 @@
     "A4": "A4",
     "Letter": "Letter"
   },
-  "groupHint": "Waraqaa, daangaa fi koppii duraanii sanadoota maxxanfamoo hundaaf."
+  "groupHint": "Waraqaa, daangaa fi koppii duraanii sanadoota maxxanfamoo hundaaf.",
+  "dialog": {
+    "title": "Maxxansi: {title}",
+    "description": "Afaan, garagalcha fi waraqaa filadhu. Yeroo filattu ilaalcha duraa ni haaromfama.",
+    "copies": "Baay'ina garagalchaa",
+    "copiesHelpOne": "Garagalcha 1: garagalcha konkolaachisaa qofa.",
+    "copiesHelpTwo": "Garagalcha 2: garagalcha konkolaachisaa + garagalcha faayilii waajjiraa.",
+    "language": "Afaan sanadaa",
+    "languageHint": "Sanadichi afaan kanaan ni maxxanfama.",
+    "paper": "Guddina waraqaa",
+    "copyLabels": "Garagalcha duraa irratti \"{first}\", inni lammaffaa irratti \"{second}\" ni maxxanfama.",
+    "previewLoading": "Ilaalcha duraa qophaa'aa jira…",
+    "previewTitle": "Ilaalcha duraa {title}",
+    "noInlinePreview": "Biroowzarri kun as keessatti PDF agarsiisuu hin danda'u.",
+    "openPreview": "Ilaalcha duraa bani",
+    "print": "Maxxansi",
+    "download": "Buufadhu",
+    "openTab": "Tab haaraa keessatti bani",
+    "close": "Cufi",
+    "failed": "Sanadichi qophaa'uu hin dandeenye.",
+    "popupBlocked": "Biroowzarichi foddaa haaraa dhorkeera. Marsariitii kanaaf pop-up hayyami.",
+    "auditFailed": "Maxxansichi galmaa'uu hin dandeenye."
+  },
+  "copyLabels": {
+    "driver": "Garagalcha konkolaachisaa",
+    "office": "Garagalcha waajjiraa"
+  },
+  "watermark": {
+    "reprint": "Irra deebiin maxxanfame",
+    "duplicate": "Garagalcha lammaffaa"
+  }
 }

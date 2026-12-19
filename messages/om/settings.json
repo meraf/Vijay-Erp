@@ -236,6 +236,17 @@
     "auth_login_attempts_per_minute": {
       "label": "Yaalii seensaa daqiiqaatti",
       "description": "Yaalii seensaa guddaan teessoo tokkoo daqiiqaatti fudhatamu."
+    },
+    "print_document_locale": {
+      "label": "Afaan sanadaa",
+      "description": "Afaan foddaan maxxansaa itti jalqabu. \"Afaan toora hojii\" afaan fayyadamaan itti hojjetu fayyadama.",
+      "options": {
+        "ui": "Afaan toora hojii",
+        "en": "Ingiliffa",
+        "hi": "Hindii",
+        "am": "Afaan Amaariffaa",
+        "om": "Afaan Oromoo"
+      }
     }
   }
 }
