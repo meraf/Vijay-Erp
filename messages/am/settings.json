@@ -1,0 +1,240 @@
+{
+  "title": "ቅንብሮች",
+  "description": "የመላው ፋብሪካ ቅንብሮች። ለውጦች በአንድ ላይ ይቀመጣሉ፤ በኦዲት መዝገብም ይመዘገባሉ።",
+  "search": "ቅንብሮችን ፈልግ",
+  "noMatch": "ከፍለጋህ ጋር የሚዛመድ ቅንብር የለም።",
+  "changed": "ተቀይሯል",
+  "invalid": "ይህ እሴት ትክክል አይደለም።",
+  "groups": {
+    "localization": "ቋንቋና ክልል",
+    "print": "ህትመት",
+    "security": "ደህንነት",
+    "inventory": "ክምችት",
+    "weighbridge": "የተሽከርካሪ ሚዛን",
+    "batches": "ባች"
+  },
+  "guard": {
+    "title": "ሳያስቀምጡ ይውጡ?",
+    "body": "ያልተቀመጡ ለውጦች አሉዎት። አሁን ከወጡ ይጠፋሉ።",
+    "leave": "ውጣ"
+  },
+  "toast": {
+    "saved": "ቅንብሮች ተቀምጠዋል።",
+    "reset": "ነባሪው እሴት ተመልሷል።"
+  },
+  "reset": {
+    "action": "ነባሪ",
+    "title": "ነባሪው እሴት ይመለስ?",
+    "body": "\"{name}\" ወደ ነባሪ እሴቱ ይመለሳል።",
+    "confirm": "መልስ"
+  },
+  "bar": {
+    "label": "ያልተቀመጡ ለውጦች",
+    "count": "{count, plural, one {# ለውጥ} other {# ለውጦች}} አልተቀመጡም",
+    "discard": "ሰርዝ",
+    "save": "አስቀምጥ"
+  },
+  "errors": {
+    "unknown_key": "ይህ ቅንብር የለም።",
+    "invalid_value": "አንድ እሴት ትክክል አይደለም። ምልክት የተደረገባቸውን ቅንብሮች ይመልከቱ።",
+    "not_station_setting": "ይህ ቅንብር በእያንዳንዱ የሥራ ጣቢያ የተለየ ሊሆን አይችልም።",
+    "permission_denied": "ይህን ቅንብር የመቀየር ፈቃድ የለዎትም።"
+  },
+  "editors": {
+    "shifts": {
+      "key": "ኮድ",
+      "start": "መጀመሪያ",
+      "end": "መጨረሻ",
+      "name": "ስም",
+      "remove": "ፈረቃ አስወግድ",
+      "add": "ፈረቃ ጨምር",
+      "hint": "ለአንድ ሙሉ ቀን ፈረቃ ከ00:00 እስከ 00:00 ያስገቡ። ፈረቃ እኩለ ሌሊትን ሊያልፍ ይችላል።"
+    },
+    "label": {
+      "width": "ስፋት",
+      "height": "ቁመት"
+    },
+    "blockClose": {
+      "plateDisagree": "የፊትና የኋላ ታርጋ አይመሳሰልም",
+      "plateChanged": "ከመጀመሪያው ክብደት በኋላ ታርጋ ተቀይሯል",
+      "implausible": "ክብደቱ ከተፈቀደው ክልል ውጭ ነው",
+      "netNotPositive": "የተጣራ ክብደት ከዜሮ በላይ አይደለም",
+      "missingImage": "የካሜራ ምስል የለም"
+    },
+    "json": {
+      "hint": "በJSON የተዋቀረ እሴት። በሚያስቀምጡበት ጊዜ ይመረመራል።",
+      "broken": "ይህ ጽሑፍ ገና ትክክለኛ JSON አይደለም።"
+    }
+  },
+  "items": {
+    "inventory_negative_stock_policy": {
+      "label": "ክምችት ከዜሮ በታች ሲሆን",
+      "description": "ለማውጣት ወይም ለመላክ ያለው ክምችት ሲያንስ ምን እንደሚሆን።",
+      "options": {
+        "deny": "አግድ",
+        "warn": "አስጠንቅቀህ ፍቀድ",
+        "allow": "ያለ ማስጠንቀቂያ ፍቀድ"
+      }
+    },
+    "inventory_lot_strategy": {
+      "label": "የሎት አመራረጥ",
+      "description": "FIFO አሮጌውን ሎት መጀመሪያ ይጠቁማል፤ በእጅ ምርጫ ደግሞ ተጠቃሚው ራሱ ይመርጣል።",
+      "options": {
+        "fifo": "FIFO (አሮጌው መጀመሪያ)",
+        "explicit": "በተጠቃሚ የተመረጠ"
+      }
+    },
+    "inventory_scrap_requires_weighbridge": {
+      "label": "ለጥራጊ ብረት የሚዛን ደረሰኝ ያስፈልጋል",
+      "description": "የጥራጊ ብረት ተቀባይነት ከተሽከርካሪ ሚዛን ግብይት ጋር መያያዝ አለበት።"
+    },
+    "inventory_quantity_decimals": {
+      "label": "የመጠን አስርዮሽ ቦታዎች",
+      "description": "መጠኖች በማያ ገጽ ላይ ከነጥቡ በኋላ ስንት አሃዝ ያሳያሉ። ማከማቻው ሁልጊዜ ሦስት ይይዛል።",
+      "options": {
+        "0": "0",
+        "1": "1",
+        "2": "2",
+        "3": "3"
+      }
+    },
+    "batches_shifts": {
+      "label": "ፈረቃዎች",
+      "description": "ምርትን በቀንና በቡድን ለመከፋፈል የሚጠቀሙ የሥራ ፈረቃዎች። ቢያንስ አንድ ያስፈልጋል።"
+    },
+    "batches_label": {
+      "label": "የባች መለያ መጠን",
+      "description": "የሚታተመው የባች መለያ መጠን በሚሊሜትር።"
+    },
+    "batches_custom_fields": {
+      "label": "ተጨማሪ የባች መስኮች",
+      "description": "ለእያንዳንዱ ለተጠናቀቀ ምርት ተጨማሪ መስኮች፣ በJSON። እያንዳንዱ መስክ ኮድ፣ ዓይነት (text, number, date)፣ በአራት ቋንቋዎች ስሞችና የግዴታ ምልክት አለው።"
+    },
+    "batches_allow_manual_lots": {
+      "label": "ሎቶችን በእጅ መምረጥ ፍቀድ",
+      "description": "ሲጠፋ ወደ ባች የሚወጣ ዕቃ የFIFO ጥቆማን መከተል አለበት።"
+    },
+    "batches_require_consumption_before_output": {
+      "label": "ከውጤት በፊት ቁሳቁስ መውጣት አለበት",
+      "description": "ጥሬ ዕቃ ወደ ባች ከወጣ በኋላ ብቻ ውጤት መመዝገብ ይቻላል።"
+    },
+    "weighbridge_require_all_slots": {
+      "label": "ሁሉም የካሜራ ምስሎች ያስፈልጋሉ",
+      "description": "ደረሰኝ ከመዘጋቱ በፊት እያንዳንዱ የካሜራ ቦታ ምስል ሊኖረው ይገባል።"
+    },
+    "weighbridge_require_minimum_slots": {
+      "label": "ዝቅተኛው የካሜራ ምስሎች ያስፈልጋሉ",
+      "description": "ከመዝጋት በፊት ቢያንስ የፊትና የኋላ ታርጋ ምስሎች ያስፈልጋሉ።"
+    },
+    "weighbridge_allocation_tolerance_kg": {
+      "label": "የድልድል መቻቻል",
+      "description": "በተጣራ ክብደትና ለዕቃዎች በተመደበው መጠን መካከል የሚፈቀደው ከፍተኛ ልዩነት።"
+    },
+    "weighbridge_allow_manual_weight": {
+      "label": "ክብደት በእጅ ማስገባት ፍቀድ",
+      "description": "ሚዛኑ ማንበብ ሲያቅት የተፈቀደላቸው ተጠቃሚዎች ክብደቱን እንዲተይቡ ያስችላል።"
+    },
+    "weighbridge_min_weight_kg": {
+      "label": "ዝቅተኛው ተቀባይነት ያለው ክብደት",
+      "description": "ከዚህ በታች የሆነ ንባብ እንደማይመስል ይታያል።"
+    },
+    "weighbridge_max_weight_kg": {
+      "label": "ከፍተኛው ተቀባይነት ያለው ክብደት",
+      "description": "ከዚህ በላይ የሆነ ንባብ እንደማይመስል ይታያል።"
+    },
+    "weighbridge_plate_threshold": {
+      "label": "የታርጋ ተመሳሳይነት መቻቻል",
+      "description": "ሁለት ታርጋዎች አንድ እንዲባሉ የሚፈቀደው ከፍተኛ የተለዩ ፊደላት ድርሻ (ከ0 እስከ 0.6)።"
+    },
+    "weighbridge_block_close": {
+      "label": "መዝጋትን የሚከለክሉ ግኝቶች",
+      "description": "እስኪስተካከሉ ድረስ ደረሰኝ እንዳይዘጋ የሚከለክሉትን ይምረጡ።"
+    },
+    "weighbridge_auto_fullscreen": {
+      "label": "የበር ኮንሶል በሙሉ ገጽ ክፈት",
+      "description": "በበር ታብሌትና ሞኒተር ላይ የሚዛን ኮንሶል በሙሉ ገጽ ይከፈታል።"
+    },
+    "localization_default_locale": {
+      "label": "ነባሪ ቋንቋ",
+      "description": "ቋንቋ ላልመረጡ ሰዎች የሚታየው ቋንቋ። እያንዳንዱ ተጠቃሚ የራሱን መምረጥ ይችላል።",
+      "options": {
+        "en": "እንግሊዝኛ",
+        "hi": "ሂንዲ",
+        "am": "አማርኛ",
+        "om": "ኦሮምኛ"
+      }
+    },
+    "localization_time_zone": {
+      "label": "የፋብሪካው የሰዓት ሰቅ",
+      "description": "የIANA የሰዓት ሰቅ ስም፣ ለምሳሌ Africa/Addis_Ababa። ለፈረቃዎች፣ ለሪፖርቶችና ለታተሙ ቀኖች ይውላል።"
+    },
+    "localization_currency_code": {
+      "label": "የገንዘብ ኮድ",
+      "description": "ሦስት ትልልቅ ፊደላት፣ ለምሳሌ ETB ወይም INR።"
+    },
+    "localization_currency_symbol": {
+      "label": "የገንዘብ ምልክት",
+      "description": "ከገንዘብ መጠኖች ጎን ይታያል፣ ለምሳሌ Br።"
+    },
+    "print_paper": {
+      "label": "የወረቀት መጠን",
+      "description": "ለታተሙ ሰነዶች የሚውል ወረቀት።",
+      "options": {
+        "A4": "A4",
+        "Letter": "ሌተር"
+      }
+    },
+    "print_margin_mm": {
+      "label": "የገጽ ህዳግ",
+      "description": "በእያንዳንዱ የታተመ ገጽ ይዘት ዙሪያ ያለው ባዶ ጠርዝ።"
+    },
+    "print_default_copies": {
+      "label": "የቅጂዎች ነባሪ ብዛት",
+      "description": "ተጠቃሚው ሌላ ካልመረጠ የሚዛን ደረሰኝ ይህን ያህል ቅጂ ያትማል።",
+      "options": {
+        "1": "1",
+        "2": "2"
+      }
+    },
+    "print_copy_label_first": {
+      "label": "የመጀመሪያ ቅጂ መሰየሚያ",
+      "description": "በመጀመሪያው ቅጂ ላይ የሚታተም ርዕስ፣ በእያንዳንዱ ቋንቋ።"
+    },
+    "print_copy_label_second": {
+      "label": "የሁለተኛ ቅጂ መሰየሚያ",
+      "description": "በሁለተኛው ቅጂ ላይ የሚታተም ርዕስ፣ በእያንዳንዱ ቋንቋ።"
+    },
+    "print_header_text": {
+      "label": "የራስጌ ጽሑፍ",
+      "description": "በእያንዳንዱ ሰነድ ላይ ከኩባንያው ስም ስር ተጨማሪ መስመር። ካልፈለጉ ባዶ ይተዉ።"
+    },
+    "print_footer_text": {
+      "label": "የግርጌ ጽሑፍ",
+      "description": "በእያንዳንዱ ሰነድ ታች የሚታተም መስመር። ካልፈለጉ ባዶ ይተዉ።"
+    },
+    "print_show_logo": {
+      "label": "የኩባንያውን አርማ አሳይ",
+      "description": "በሰነዶች አናት ላይ አርማውን አትም።"
+    },
+    "auth_session_idle_hours": {
+      "label": "የክፍለ ጊዜ ርዝመት",
+      "description": "ገብቶ ያለ ተጠቃሚ ያለ እንቅስቃሴ ይህን ያህል ሰዓት ሲቆይ ይወጣል።"
+    },
+    "auth_max_failed_attempts": {
+      "label": "መቆለፊያ በፊት ያልተሳኩ መግቢያዎች",
+      "description": "በተከታታይ ይህን ያህል የተሳሳተ የይለፍ ቃል ሲገባ አካውንቱ ይቆለፋል።"
+    },
+    "auth_lockout_minutes": {
+      "label": "የመቆለፊያ ጊዜ",
+      "description": "የተቆለፈ አካውንት ለምን ያህል ጊዜ እንደተቆለፈ ይቆያል።"
+    },
+    "auth_password_min_length": {
+      "label": "የይለፍ ቃል ዝቅተኛ ርዝመት",
+      "description": "የይለፍ ቃል ሲዘጋጅ ወይም ሲቀየር የሚፈቀደው አጭሩ።"
+    },
+    "auth_login_attempts_per_minute": {
+      "label": "በደቂቃ የመግቢያ ሙከራዎች",
+      "description": "ከአንድ አድራሻ በደቂቃ የሚቀበሉት ከፍተኛ የመግቢያ ሙከራ ብዛት።"
+    }
+  }
+}

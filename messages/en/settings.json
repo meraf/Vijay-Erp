@@ -1,0 +1,240 @@
+{
+  "title": "Settings",
+  "description": "Plant-wide settings. Changes are saved together and recorded in the audit trail.",
+  "search": "Search settings",
+  "noMatch": "No setting matches your search.",
+  "changed": "Changed",
+  "invalid": "This value is not valid.",
+  "groups": {
+    "localization": "Localization",
+    "print": "Printing",
+    "security": "Security",
+    "inventory": "Inventory",
+    "weighbridge": "Weighbridge",
+    "batches": "Batches"
+  },
+  "guard": {
+    "title": "Leave without saving?",
+    "body": "You have unsaved changes. If you leave now they will be lost.",
+    "leave": "Leave"
+  },
+  "toast": {
+    "saved": "Settings saved.",
+    "reset": "Default restored."
+  },
+  "reset": {
+    "action": "Default",
+    "title": "Restore the default?",
+    "body": "\"{name}\" will go back to its default value.",
+    "confirm": "Restore"
+  },
+  "bar": {
+    "label": "Unsaved changes",
+    "count": "{count, plural, one {# change} other {# changes}} not saved",
+    "discard": "Discard",
+    "save": "Save"
+  },
+  "errors": {
+    "unknown_key": "This setting does not exist.",
+    "invalid_value": "A value is not valid. Check the marked settings.",
+    "not_station_setting": "This setting cannot differ per workstation.",
+    "permission_denied": "You do not have permission to change this setting."
+  },
+  "editors": {
+    "shifts": {
+      "key": "Code",
+      "start": "Start",
+      "end": "End",
+      "name": "Name",
+      "remove": "Remove shift",
+      "add": "Add shift",
+      "hint": "Use 00:00 to 00:00 for a single all-day shift. A shift may run past midnight."
+    },
+    "label": {
+      "width": "Width",
+      "height": "Height"
+    },
+    "blockClose": {
+      "plateDisagree": "Front and rear plates disagree",
+      "plateChanged": "Plate changed since the first weighing",
+      "implausible": "Weight outside the allowed range",
+      "netNotPositive": "Net weight is not positive",
+      "missingImage": "A camera image is missing"
+    },
+    "json": {
+      "hint": "Structured value in JSON. It is checked when you save.",
+      "broken": "This text is not valid JSON yet."
+    }
+  },
+  "items": {
+    "inventory_negative_stock_policy": {
+      "label": "When stock would go negative",
+      "description": "What happens when an issue or dispatch needs more than is on hand.",
+      "options": {
+        "deny": "Block it",
+        "warn": "Warn and allow",
+        "allow": "Allow without warning"
+      }
+    },
+    "inventory_lot_strategy": {
+      "label": "Lot selection",
+      "description": "FIFO suggests the oldest lot first; explicit lets the user choose.",
+      "options": {
+        "fifo": "FIFO (oldest first)",
+        "explicit": "Chosen by the user"
+      }
+    },
+    "inventory_scrap_requires_weighbridge": {
+      "label": "Scrap needs a weighbridge ticket",
+      "description": "Scrap receipts must be linked to a weighbridge transaction."
+    },
+    "inventory_quantity_decimals": {
+      "label": "Decimal places for quantities",
+      "description": "How many digits after the point quantities show on screens. Storage always keeps three.",
+      "options": {
+        "0": "0",
+        "1": "1",
+        "2": "2",
+        "3": "3"
+      }
+    },
+    "batches_shifts": {
+      "label": "Shifts",
+      "description": "Work shifts used to date and group production. At least one is required."
+    },
+    "batches_label": {
+      "label": "Batch label size",
+      "description": "Size of the printed batch label in millimetres."
+    },
+    "batches_custom_fields": {
+      "label": "Custom batch fields",
+      "description": "Extra fields per finished product, as JSON. Each field has a code, a type (text, number, date), names in four languages and a required flag."
+    },
+    "batches_allow_manual_lots": {
+      "label": "Allow choosing lots by hand",
+      "description": "Off: issues to a batch must follow the FIFO suggestion."
+    },
+    "batches_require_consumption_before_output": {
+      "label": "Material must be issued before output",
+      "description": "Output can only be recorded after raw material has been issued to the batch."
+    },
+    "weighbridge_require_all_slots": {
+      "label": "Require all camera images",
+      "description": "Every camera slot needs an image before a ticket can be closed."
+    },
+    "weighbridge_require_minimum_slots": {
+      "label": "Require the minimum camera images",
+      "description": "At least the front and rear plate images are needed before closing."
+    },
+    "weighbridge_allocation_tolerance_kg": {
+      "label": "Allocation tolerance",
+      "description": "Largest difference between the net weight and the quantities allocated to items."
+    },
+    "weighbridge_allow_manual_weight": {
+      "label": "Allow manual weight entry",
+      "description": "Lets authorised users type a weight when the scale cannot be read."
+    },
+    "weighbridge_min_weight_kg": {
+      "label": "Lowest plausible weight",
+      "description": "A reading below this is flagged as implausible."
+    },
+    "weighbridge_max_weight_kg": {
+      "label": "Highest plausible weight",
+      "description": "A reading above this is flagged as implausible."
+    },
+    "weighbridge_plate_threshold": {
+      "label": "Plate match tolerance",
+      "description": "Largest share of different characters (0 to 0.6) for two plates to count as the same."
+    },
+    "weighbridge_block_close": {
+      "label": "Findings that block closing",
+      "description": "Tick the findings that stop a ticket from being closed until they are fixed."
+    },
+    "weighbridge_auto_fullscreen": {
+      "label": "Open the gate console full screen",
+      "description": "The weighbridge console opens in full screen on tablets and monitors at the gate."
+    },
+    "localization_default_locale": {
+      "label": "Default language",
+      "description": "Language shown to people who have not chosen one. Each user can still pick their own.",
+      "options": {
+        "en": "English",
+        "hi": "Hindi",
+        "am": "Amharic",
+        "om": "Afaan Oromo"
+      }
+    },
+    "localization_time_zone": {
+      "label": "Plant time zone",
+      "description": "IANA time zone name, for example Africa/Addis_Ababa. Used for shifts, reports and printed dates."
+    },
+    "localization_currency_code": {
+      "label": "Currency code",
+      "description": "Three capital letters, for example ETB or INR."
+    },
+    "localization_currency_symbol": {
+      "label": "Currency symbol",
+      "description": "Shown next to amounts, for example Br."
+    },
+    "print_paper": {
+      "label": "Paper size",
+      "description": "Paper used for printed documents.",
+      "options": {
+        "A4": "A4",
+        "Letter": "Letter"
+      }
+    },
+    "print_margin_mm": {
+      "label": "Page margin",
+      "description": "Blank border around the content of every printed page."
+    },
+    "print_default_copies": {
+      "label": "Default number of copies",
+      "description": "Weighbridge tickets print this many copies unless the user chooses otherwise.",
+      "options": {
+        "1": "1",
+        "2": "2"
+      }
+    },
+    "print_copy_label_first": {
+      "label": "First copy label",
+      "description": "Heading printed on the first copy, in each language."
+    },
+    "print_copy_label_second": {
+      "label": "Second copy label",
+      "description": "Heading printed on the second copy, in each language."
+    },
+    "print_header_text": {
+      "label": "Header text",
+      "description": "Extra line under the company name on every document. Leave empty for none."
+    },
+    "print_footer_text": {
+      "label": "Footer text",
+      "description": "Line printed at the bottom of every document. Leave empty for none."
+    },
+    "print_show_logo": {
+      "label": "Show the company logo",
+      "description": "Print the logo at the top of documents."
+    },
+    "auth_session_idle_hours": {
+      "label": "Session length",
+      "description": "A signed-in user is signed out after this many hours without activity."
+    },
+    "auth_max_failed_attempts": {
+      "label": "Failed sign-ins before lockout",
+      "description": "The account is locked after this many wrong passwords in a row."
+    },
+    "auth_lockout_minutes": {
+      "label": "Lockout duration",
+      "description": "How long a locked account stays locked."
+    },
+    "auth_password_min_length": {
+      "label": "Minimum password length",
+      "description": "Shortest password allowed when a password is set or changed."
+    },
+    "auth_login_attempts_per_minute": {
+      "label": "Sign-in attempts per minute",
+      "description": "Largest number of sign-in attempts accepted per minute from one address."
+    }
+  }
+}

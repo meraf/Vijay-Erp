@@ -1,31 +1,14 @@
-import { DEFAULT_LABEL_SIZE, validateLabelSize, type LabelSize } from '../lib/label';
+import { validateLabelSize, type LabelSize } from '../lib/label';
+import { BATCH_SETTING_KEYS, DEFAULT_BATCH_SETTINGS, type BatchSettings } from '../lib/settings-keys';
 import { validateFieldDefs } from '../lib/custom-fields';
 import { batchSettingsSchema, type BatchSettingsValues } from '../lib/schema';
-import { DEFAULT_SHIFTS, validateShifts } from '../lib/shifts';
-import { BatchError, type Actor, type CustomFieldDef, type ShiftDef } from '../lib/types';
+import { validateShifts } from '../lib/shifts';
+import { BatchError, type Actor, type ShiftDef } from '../lib/types';
 import { sqlPorts, type LedgerPorts } from '@/modules/inventory/server/ports';
 import { jsonb, rows, sql, type Executor } from '@/modules/inventory/server/sql';
 import { iso } from './util';
 
-export interface BatchSettings {
-  shifts: ShiftDef[];
-  label: LabelSize;
-  /** Admin-defined extra fields, per finished product item id. */
-  customFields: Record<string, CustomFieldDef[]>;
-  /** false: issues must follow the FIFO suggestion. */
-  allowManualLots: boolean;
-  requireConsumptionBeforeOutput: boolean;
-}
-export const BATCH_SETTING_KEYS = {
-  shifts: 'batches.shifts',
-  label: 'batches.label',
-  customFields: 'batches.custom_fields',
-  allowManualLots: 'batches.allow_manual_lots',
-  requireConsumptionBeforeOutput: 'batches.require_consumption_before_output',
-} as const;
-export const DEFAULT_BATCH_SETTINGS: BatchSettings = {
-  shifts: DEFAULT_SHIFTS, label: DEFAULT_LABEL_SIZE, customFields: {}, allowManualLots: true, requireConsumptionBeforeOutput: true,
-};
+export { BATCH_SETTING_KEYS, DEFAULT_BATCH_SETTINGS, type BatchSettings } from '../lib/settings-keys';
 
 /** Global batch settings from app_settings; a missing or invalid value falls back to its default. */
 export async function loadBatchSettings(tx: Executor): Promise<BatchSettings> {

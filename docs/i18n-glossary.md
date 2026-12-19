@@ -232,3 +232,10 @@
 | unread | अपठित | ያልተነበበ | kan hin dubbifamne |
 | mark as read | पढ़ा हुआ करें | እንደተነበበ ምልክት አድርግ | akka dubbifameetti mallattoo kaa'i |
 | critical (severity) | गंभीर | አስቸኳይ | ariifachiisaa |
+| settings | सेटिंग्स | ቅንብሮች | qindaa'inoota |
+| default (value) | डिफ़ॉल्ट | ነባሪ | duraanii |
+| restore default | डिफ़ॉल्ट मान वापस रखें | ነባሪው እሴት ይመለስ | gatiin duraanii haa deebi'u |
+| unsaved changes | न सहेजे गए बदलाव | ያልተቀመጡ ለውጦች | jijjiirama hin olkaa'amne |
+| paper size | कागज़ का आकार | የወረቀት መጠን | hamma waraqaa |
+| margin | हाशिया | ህዳግ | daangaa |
+| currency | मुद्रा | ገንዘብ | maallaqa |

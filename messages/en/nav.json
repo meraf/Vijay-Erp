@@ -12,5 +12,6 @@
   "dashboard": "Dashboard",
   "users": "Users",
   "roles": "Roles",
-  "audit": "Audit trail"
+  "audit": "Audit trail",
+  "settings": "Settings"
 }

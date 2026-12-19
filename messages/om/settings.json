@@ -1,0 +1,240 @@
+{
+  "title": "Qindaa'inoota",
+  "description": "Qindaa'inoota warshaa guutuu. Jijjiiramoonni waliin ni qabamu; galmee to'annoo keessattis ni galmaa'u.",
+  "search": "Qindaa'inoota barbaadi",
+  "noMatch": "Qindaa'inni barbaaddanii wajjin walsimu hin jiru.",
+  "changed": "Jijjiirameera",
+  "invalid": "Gatiin kun sirrii miti.",
+  "groups": {
+    "localization": "Afaanii fi naannoo",
+    "print": "Maxxansa",
+    "security": "Nageenya",
+    "inventory": "Kuusaa",
+    "weighbridge": "Madaallii konkolaataa",
+    "batches": "Baachii"
+  },
+  "guard": {
+    "title": "Osoo hin olkaa'in ba'uu?",
+    "body": "Jijjiirama hin olkaa'amne qabdu. Amma yoo ba'ite ni badu.",
+    "leave": "Ba'i"
+  },
+  "toast": {
+    "saved": "Qindaa'inoonni olkaa'amaniiru.",
+    "reset": "Gatiin duraanii deebi'eera."
+  },
+  "reset": {
+    "action": "Duraanii",
+    "title": "Gatiin duraanii haa deebi'u?",
+    "body": "\"{name}\" gatii duraanii isaatti ni deebi'a.",
+    "confirm": "Deebisi"
+  },
+  "bar": {
+    "label": "Jijjiirama hin olkaa'amne",
+    "count": "Jijjiiramni {count, plural, one {#} other {#}} hin olkaa'amne",
+    "discard": "Dhiisi",
+    "save": "Olkaa'i"
+  },
+  "errors": {
+    "unknown_key": "Qindaa'inni kun hin jiru.",
+    "invalid_value": "Gatiin tokko sirrii miti. Qindaa'inoota mallattoo qaban ilaali.",
+    "not_station_setting": "Qindaa'inni kun wiirtuu hojii hundaaf adda ta'uu hin danda'u.",
+    "permission_denied": "Qindaa'ina kana jijjiiruuf hayyama hin qabdu."
+  },
+  "editors": {
+    "shifts": {
+      "key": "Koodii",
+      "start": "Jalqaba",
+      "end": "Xumura",
+      "name": "Maqaa",
+      "remove": "Jijjiirraa haqi",
+      "add": "Jijjiirraa dabaali",
+      "hint": "Jijjiirraa guyyaa guutuu tokkoof 00:00 hanga 00:00 galchi. Jijjiirraan halkan walakkaa darbuu danda'a."
+    },
+    "label": {
+      "width": "Bal'ina",
+      "height": "Dheerina"
+    },
+    "blockClose": {
+      "plateDisagree": "Tarree fuulduraa fi duubaa walfakkaatuu dhiisan",
+      "plateChanged": "Tarreen madaalli jalqabaa booda jijjiirameera",
+      "implausible": "Ulfaatinni daangaa eeyyamame ala jira",
+      "netNotPositive": "Ulfaatinni qulqulluu sifir caalaa miti",
+      "missingImage": "Fakkiin kaameraa hin jiru"
+    },
+    "json": {
+      "hint": "Gatii caasaa qabu JSON keessatti. Yeroo olkaa'amu ni sakatta'ama.",
+      "broken": "Barreeffamni kun amma JSON sirrii miti."
+    }
+  },
+  "items": {
+    "inventory_negative_stock_policy": {
+      "label": "Yeroo kuusaan hanqatu",
+      "description": "Yeroo baasuu ykn ergisuuf kuusaan jiru gahaa hin taane maal akka ta'u.",
+      "options": {
+        "deny": "Dhorki",
+        "warn": "Akeekkachiisii hayyami",
+        "allow": "Akeekkachiisa malee hayyami"
+      }
+    },
+    "inventory_lot_strategy": {
+      "label": "Filannoo lootii",
+      "description": "FIFO lootii dulloomaa duraan ni agarsiisa; filannoo harkaatiin fayyadamaan ofii isaa filata.",
+      "options": {
+        "fifo": "FIFO (kan dulloomaa dura)",
+        "explicit": "Fayyadamaan kan filate"
+      }
+    },
+    "inventory_scrap_requires_weighbridge": {
+      "label": "Sibiila kosiif tikeettiin madaallii barbaachisa",
+      "description": "Fudhannaan sibiila kosii daldala madaallii konkolaataa wajjin wal-qabachuu qaba."
+    },
+    "inventory_quantity_decimals": {
+      "label": "Iddoo desimaalaa hanga",
+      "description": "Hanga screenii irratti lakkoofsi xiqqaan hammam akka mul'atu. Kuusaan yeroo hunda sadii qaba.",
+      "options": {
+        "0": "0",
+        "1": "1",
+        "2": "2",
+        "3": "3"
+      }
+    },
+    "batches_shifts": {
+      "label": "Jijjiirraalee",
+      "description": "Jijjiirraalee hojii oomisha guyyaa fi garee isaatiin qooduuf fayyadan. Xiqqaate tokko barbaachisa."
+    },
+    "batches_label": {
+      "label": "Hamma labeela baachii",
+      "description": "Hamma labeela baachii maxxanfamu miilimeetiriin."
+    },
+    "batches_custom_fields": {
+      "label": "Dirreewwan baachii dabalataa",
+      "description": "Dirreewwan dabalataa oomisha xumurameef tokkoon tokkoon, JSON keessatti. Dirreen hundi koodii, gosa (text, number, date), maqaa afaan afurii fi mallattoo dirqama qaba."
+    },
+    "batches_allow_manual_lots": {
+      "label": "Lootii harkaan filachuu hayyami",
+      "description": "Yoo cufame baachiitti baasuun filannoo FIFO hordofuu qaba."
+    },
+    "batches_require_consumption_before_output": {
+      "label": "Oomisha dura meeshaan baafamuu qaba",
+      "description": "Oomishni kan galmaa'u meeshaan ceephaan baachiitti erga baafamee booda qofa."
+    },
+    "weighbridge_require_all_slots": {
+      "label": "Fakkiiwwan kaameraa hunda barbaadi",
+      "description": "Tikeettiin osoo hin cufamin iddoon kaameraa hundi fakkii qabaachuu qaba."
+    },
+    "weighbridge_require_minimum_slots": {
+      "label": "Fakkiiwwan kaameraa xiqqaa barbaadi",
+      "description": "Osoo hin cufin xiqqaatee fakkiin tarree fuulduraa fi duubaa barbaachisa."
+    },
+    "weighbridge_allocation_tolerance_kg": {
+      "label": "Danda'iinsa raawwii",
+      "description": "Garaagarummaan guddaan ulfaatina qulqulluu fi hanga meeshaaleef ramadamu gidduu jiru."
+    },
+    "weighbridge_allow_manual_weight": {
+      "label": "Ulfaatina harkaan galchuu hayyami",
+      "description": "Yeroo madaalliin dubbifamuu hin dandeenye fayyadamtoonni hayyamaman ulfaatina barreessuu ni danda'u."
+    },
+    "weighbridge_min_weight_kg": {
+      "label": "Ulfaatina gadi aanaa amanamaa",
+      "description": "Dubbisni kana gadi ta'e akka hin amanamne ni mallattaa'a."
+    },
+    "weighbridge_max_weight_kg": {
+      "label": "Ulfaatina ol aanaa amanamaa",
+      "description": "Dubbisni kana ol ta'e akka hin amanamne ni mallattaa'a."
+    },
+    "weighbridge_plate_threshold": {
+      "label": "Danda'iinsa walsimuu tarree",
+      "description": "Hanga guddaan arfii garaagaraa (0 hanga 0.6) tarreewwan lama akka tokko lakkaa'amaniif."
+    },
+    "weighbridge_block_close": {
+      "label": "Argannoowwan cufuu dhorkan",
+      "description": "Argannoowwan hanga sirreeffamanitti tikeettiin akka hin cufamne dhorkan filadhu."
+    },
+    "weighbridge_auto_fullscreen": {
+      "label": "Kaanisoolii balbalaa iskiriina guutuudhaan bani",
+      "description": "Kaanisooliin madaallii taablaetii fi monitara balbalaa irratti iskiriina guutuudhaan ni banama."
+    },
+    "localization_default_locale": {
+      "label": "Afaan duraanii",
+      "description": "Afaan namoota afaan hin filanneef mul'atu. Fayyadamaan hundi ofii isaa filachuu ni danda'a.",
+      "options": {
+        "en": "Ingilizii",
+        "hi": "Hindii",
+        "am": "Amaariffaa",
+        "om": "Afaan Oromoo"
+      }
+    },
+    "localization_time_zone": {
+      "label": "Kutaa sa'aatii warshaa",
+      "description": "Maqaa kutaa sa'aatii IANA, fakkeenyaaf Africa/Addis_Ababa. Jijjiirraalee, gabaasaa fi guyyaa maxxanfameef ni fayyada."
+    },
+    "localization_currency_code": {
+      "label": "Koodii maallaqaa",
+      "description": "Qubee guddaa sadii, fakkeenyaaf ETB ykn INR."
+    },
+    "localization_currency_symbol": {
+      "label": "Mallattoo maallaqaa",
+      "description": "Hanga maallaqaa bira ni mul'ata, fakkeenyaaf Br."
+    },
+    "print_paper": {
+      "label": "Hamma waraqaa",
+      "description": "Waraqaa sanadoota maxxanfamaniif fayyadu.",
+      "options": {
+        "A4": "A4",
+        "Letter": "Leetarii"
+      }
+    },
+    "print_margin_mm": {
+      "label": "Daangaa fuula",
+      "description": "Daangaa duwwaa qabiyyee fuula maxxanfame hundaa marsu."
+    },
+    "print_default_copies": {
+      "label": "Lakkoofsa garagalcha duraanii",
+      "description": "Fayyadamaan kan biraa osoo hin filatin tikeettiin madaallii garagalcha hanga kanaa ni maxxansa.",
+      "options": {
+        "1": "1",
+        "2": "2"
+      }
+    },
+    "print_copy_label_first": {
+      "label": "Mata duree garagalcha jalqabaa",
+      "description": "Mata duree garagalcha jalqabaa irratti maxxanfamu, afaan hundaan."
+    },
+    "print_copy_label_second": {
+      "label": "Mata duree garagalcha lammaffaa",
+      "description": "Mata duree garagalcha lammaffaa irratti maxxanfamu, afaan hundaan."
+    },
+    "print_header_text": {
+      "label": "Barreeffama mataa",
+      "description": "Sararri dabalataa maqaa kampaanii jala sanada hunda irratti. Yoo hin barbaaddin duwwaa dhiisi."
+    },
+    "print_footer_text": {
+      "label": "Barreeffama jalaa",
+      "description": "Sararri sanada hunda gadi maxxanfamu. Yoo hin barbaaddin duwwaa dhiisi."
+    },
+    "print_show_logo": {
+      "label": "Mallattoo kampaanii agarsiisi",
+      "description": "Mallattoo sanada irra maxxansi."
+    },
+    "auth_session_idle_hours": {
+      "label": "Turtii yeroo hojii",
+      "description": "Fayyadamaan seenee yoo sa'aatii hanga kanaa osoo hojii hin hojjetin turte ni baha."
+    },
+    "auth_max_failed_attempts": {
+      "label": "Seensa hin milkoofne osoo hin cufamin",
+      "description": "Jecha iccitii dogoggoraa walitti aanee hanga kanaa yoo galche herregni ni cufama."
+    },
+    "auth_lockout_minutes": {
+      "label": "Turtii cufamaa",
+      "description": "Herregni cufame yeroo hagam cufamee akka turu."
+    },
+    "auth_password_min_length": {
+      "label": "Dheerina jecha iccitii gad-aanaa",
+      "description": "Yeroo jecha iccitii baasan ykn jijjiiran jecha iccitii gabaabaa hayyamamu."
+    },
+    "auth_login_attempts_per_minute": {
+      "label": "Yaalii seensaa daqiiqaatti",
+      "description": "Yaalii seensaa guddaan teessoo tokkoo daqiiqaatti fudhatamu."
+    }
+  }
+}
