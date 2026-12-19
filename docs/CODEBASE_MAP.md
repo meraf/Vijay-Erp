@@ -387,3 +387,11 @@ Contracts:
 - `src/modules/print/lib/schemas.ts`: `printAuditBody`, `printQuerySchema`; `lib/dialog-logic.ts`: stored choice, URL building.
 - `src/modules/print/server/{audit,defaults}.ts`; routes `src/app/api/print/{audit,defaults}/route.ts` (permission `print.use`).
 - `print/permissions.ts` adds `system.diagnostics` and grants for all roles; `print/settings.ts` adds `print.document_locale`.
+
+## Step 20 (Fix 08 part 2) - report viewer, PDF self-test
+- Migration `0501_report_presets.sql` (`report_presets`: private per user, report and name).
+- `src/modules/reports/lib/{filter-fields,query,sort}.ts` (pure: filter bar fields from a report's zod schema via `z.toJSONSchema`, query/preset helpers, decimal-safe sorting); `server/{run,context}.ts` (`findReport`, `requireReport`, `runReportView` reads at most 5000 rows, `reportContext`, `describeFilters`); `components/{report-viewer,reports-index,report-client}`.
+- Routes: `GET /api/reports` (reports the user may open), `GET /api/reports/<id>` (filters, page, sort, totals), `GET /api/reports/<id>/export?format=xlsx|csv|pdf[&locale&copies&paper&disposition]` (one `report.export` audit row each; PDF stops at 500 rows and says so), `GET|POST|DELETE /api/reports/<id>/presets`. Each enforces the report's own permission.
+- Pages: `/reports`, `/reports/<id>` (report permission), `/system/pdf-selftest` (`system.diagnostics`, API `GET /api/system/pdf-selftest?locale&copies&rows&paper&disposition`).
+- Nav: `reports/nav.ts` (needs `reports.view`), `print/nav.ts` (self-test). `print/permissions.ts` now grants `reports.view` to every operational role. Messages: `reports.{viewer,index,filters,values,groups}`, `print.selftest`, `nav.{reports,pdfSelftest}` in 4 languages.
+- Inventory (5) and batches (5) reports were already exported as `reports` and collected in `reports.gen.ts`; no change needed.

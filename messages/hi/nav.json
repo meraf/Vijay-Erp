@@ -17,5 +17,7 @@
   "company": "कंपनी प्रोफ़ाइल",
   "masterdataItems": "आइटम",
   "masterdataParties": "आपूर्तिकर्ता और ग्राहक",
-  "masterdataUnits": "इकाइयाँ और रूपांतरण"
+  "masterdataUnits": "इकाइयाँ और रूपांतरण",
+  "reports": "रिपोर्ट",
+  "pdfSelftest": "PDF स्व-परीक्षण"
 }

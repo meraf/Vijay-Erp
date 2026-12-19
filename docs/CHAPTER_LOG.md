@@ -194,3 +194,7 @@ Written: `PrintDialog` + `PrintButton` (`@/modules/print/client`), `POST /api/pr
 Seen here: `npx tsc --noEmit` (only the existing error in `src/adapters/storage/storage.test.ts` line 112), `npx vitest run src/modules/print src/modules/settings src/modules/auth` (160 passed), `npm run i18n:check` (only the existing `print.paper.Letter` entries).
 NOT run: the dialog in a browser (360/768/1440 px, dark mode, real print), the routes over HTTP, `next build`. A document endpoint must read `printQuerySchema` and answer with `pdfResponse`; the dialog does not exist on any page yet.
 Not in this step: report viewer and PDF self-test page (next part of Fix 08).
+
+## Step 20 (Fix 08 part 2 of 2) - report viewer, PDF self-test
+Written: migration 0501, report viewer (filters from schema, sortable paged table, totals, presets, Excel/PDF/CSV/Print), reports index, report API routes (view, export, presets), PDF self-test route and page, nav entries, role grants for `reports.view`, `reports`/`print`/`nav` messages in 4 languages, `viewer-logic.test.ts`.
+NOT run (no node_modules, no network): `npm install`, `npm run registries` (needed for the new nav entries), `npx tsc --noEmit`, `npx vitest run src/modules/reports`, `npm run i18n:build`, `npm run i18n:check`, migration 0501, any route call, any browser check (self-test pages, 360/768/1440 px, Chrome print). Key parity of the three changed namespaces was checked with a script (identical in 4 languages).

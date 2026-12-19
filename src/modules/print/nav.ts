@@ -1,4 +1,6 @@
 import type { NavItem } from '@/lib/registry-types';
 
-/** Printing adds no menu entry of its own; the report viewer and self-test pages register theirs in the next part. */
-export const nav: NavItem[] = [];
+/** Diagnostics entry for the PDF self-test page (`system.diagnostics`). Collected into `nav.gen.ts`. */
+export const nav: NavItem[] = [
+  { id: 'pdf-selftest', labelKey: 'nav.pdfSelftest', href: '/system/pdf-selftest', icon: 'FileCheck', group: 'administration', order: 90, permission: 'system.diagnostics' },
+];

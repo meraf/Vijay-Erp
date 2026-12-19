@@ -17,5 +17,7 @@
   "company": "Company profile",
   "masterdataItems": "Items",
   "masterdataParties": "Suppliers and customers",
-  "masterdataUnits": "Units and conversions"
+  "masterdataUnits": "Units and conversions",
+  "reports": "Reports",
+  "pdfSelftest": "PDF self-test"
 }

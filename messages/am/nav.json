@@ -17,5 +17,7 @@
   "company": "የኩባንያ መገለጫ",
   "masterdataItems": "ዕቃዎች",
   "masterdataParties": "አቅራቢዎችና ደንበኞች",
-  "masterdataUnits": "አሃዶችና ልወጣዎች"
+  "masterdataUnits": "አሃዶችና ልወጣዎች",
+  "reports": "ሪፖርቶች",
+  "pdfSelftest": "የPDF ራስ-ሙከራ"
 }

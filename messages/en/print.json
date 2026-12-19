@@ -37,5 +37,18 @@
   "watermark": {
     "reprint": "REPRINT",
     "duplicate": "DUPLICATE"
+  },
+  "selftest": {
+    "title": "PDF self-test",
+    "description": "Checks that the PDF engine draws every script and both copies correctly. Look at the pages for clipped or overlapping text.",
+    "language": "Document language",
+    "copies": "Copies",
+    "oneCopy": "1 copy",
+    "twoCopies": "2 copies",
+    "reload": "Reload",
+    "open": "Open in new tab",
+    "download": "Download",
+    "preview": "PDF preview",
+    "mobileHint": "If the preview stays empty on a phone, use Open in new tab."
   }
 }

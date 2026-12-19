@@ -37,5 +37,18 @@
   "watermark": {
     "reprint": "Irra deebiin maxxanfame",
     "duplicate": "Garagalcha lammaffaa"
+  },
+  "selftest": {
+    "title": "Qoranno ofiin PDF",
+    "description": "Muuxannoon PDF barreeffama hunda fi koppii lamaan sirriitti kaasuu isaa ni mirkaneessa. Fuulota irratti barreeffama qaxxaamuramee yookaan wal irra bu'e ni jiraa laali.",
+    "language": "Afaan dokumeentii",
+    "copies": "Koppiiwwan",
+    "oneCopy": "Koppii 1",
+    "twoCopies": "Koppii 2",
+    "reload": "Irra deebi'ii fe'i",
+    "open": "Taabii haaraa keessatti bani",
+    "download": "Buusi",
+    "preview": "Dursa PDF",
+    "mobileHint": "Bilbila irratti dursi duwwaa yoo ta'e 'Taabii haaraa keessatti bani' fayyadami."
   }
 }

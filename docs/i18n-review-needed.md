@@ -77,3 +77,7 @@
 - `pwa.install.iosStep2` (hi/am/om): the quoted menu name "Add to Home Screen" must match the wording of the phone's own language; check on a real iPhone.
 - `sync.edit.*` (am): "አስተካክለህ" follows the existing masculine form in `sync.actions.edit`; decide whether to switch the namespace to the polite plural.
 - `offline.chip.label` (om): "wal simsiisaa" for "sync" matches the existing Oromiffa wording in `offline.headOffice.*`.
+
+## Step 20 (report viewer, PDF self-test)
+- `reports.viewer.*`, `reports.filters.*`, `print.selftest.*` in hi/am/om: natural phrasing written without a native-speaker review; please check "saved filters" (सहेजे गए फ़िल्टर / የተቀመጡ ማጣሪያዎች / Calleewwan kuufaman) and "self-test" (स्व-परीक्षण / ራስ-ሙከራ / Qoranno ofiin).
+- The ID filters (`itemId`, `partyId`, `batchId`, ...) are plain ID fields; the glossary has no entry for "ID" in am/om (used መለያ / Eenyummaa).
