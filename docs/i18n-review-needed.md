@@ -57,3 +57,9 @@
 - `settings` namespace (Step 11): all of it is best effort for am and om, in particular `items.*_description` for weighbridge plate tolerance, allocation tolerance and block-close rules, `errors.permission_denied` (om), `groups.localization` ("Afaanii fi naannoo" / "ቋንቋና ክልል"), and the paper option "Letter" (am `ሌተር`, om `Leetarii`).
 
 - company: 'footer' (hi: पाद, am: ግርጌ, om: gara jalaa) and 'stamp' (am: ማህተም, om: chaappaa) - confirm with the client's print vocabulary.
+
+## Step 14 (masterdata)
+- `masterdata.itemTypes.consumable` (hi उपभोग्य सामग्री, am ፍጆታ ዕቃ, om meeshaa fayyadamaa): please confirm the factory term.
+- `masterdata.itemTypes.scrap` (am ቆሻሻ ብረት, om sibiila kudhaamaa) and `csv.columns.scrap_grade`.
+- `masterdata.csv.columns.tax_ids` (om lakkoofsa eenyummaa gibiraa): confirm the term used on Ethiopian and Indian tax papers.
+- `masterdata.errors.item_has_stock`, `item_in_use`: Oromiffa and Amharic sentence wording.

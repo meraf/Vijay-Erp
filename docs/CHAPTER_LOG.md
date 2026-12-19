@@ -160,3 +160,9 @@ Not in this step: S3/Blob storage drivers and the files API (Fix 05 part 3).
 Written: s3 and vercel-blob drivers over a shared object transport, driver selection, files upload/download/delete routes, `storage-copy.mjs`, FileDropzone in the company image pickers, `storage` and `print` messages (4 languages), tests `src/adapters/storage/storage.test.ts` and `src/modules/files/files.test.ts`.
 Seen here: `storage-copy.mjs` copying local to local twice (second run skipped everything), JSON validity of the new messages, TypeScript syntax check of the new files.
 NOT run (no node_modules, no network): `npm install`, `npx tsc --noEmit`, `npx vitest run`, `npm run i18n:check`, any database/route call, browser check. Run them first; the vitest fakes for `@aws-sdk/client-s3` and `@vercel/blob` need the packages installed.
+
+## Step 14 (Fix 06 part 1 of 3) - master data API, CSV import/export, snapshot
+Written: item, category, party and unit services, `/api/masterdata/*` routes, CSV parser/validator with preview and all-or-nothing commit, translated template and export, `GET /api/masterdata/snapshot` with ETag/304, migration 0301, `masterdata` messages in 4 languages, glossary and review notes.
+Seen here: `npx tsc --noEmit` (only the existing error in `src/adapters/storage/storage.test.ts` line 112 remains), `npx vitest run src/modules/masterdata` = 27 tests passed, including 5 against a real PostgreSQL 16 with all migrations applied (`masterdata.db.test.ts`, set `PG_TEST_URL`), `npm run i18n:check` (only the existing `print.paper.Letter` warnings).
+NOT run: the routes over HTTP with a browser session (the 304 path of `snapshotRoute` is covered through `buildSnapshot` and `etagMatches`, not through `next start`), `npm run build`, the full vitest suite.
+Not in this step: screens, setup assistant and the other parts of Fix 06.

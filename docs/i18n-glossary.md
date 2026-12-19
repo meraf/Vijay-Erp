@@ -252,3 +252,18 @@
 | file / attachment | फ़ाइल / संलग्न फ़ाइल | ፋይል / አባሪ | faayilii / dabalataa |
 | upload | अपलोड | መጫን | olkaa'uu |
 | copy (printed) | प्रति | ቅጂ | koppii |
+
+### Master data (Step 14)
+
+| English | Hindi | Amharic | Oromiffa |
+|---|---|---|---|
+| item category | श्रेणी | ምድብ | ramaddii |
+| base unit | मूल इकाई | መሠረታዊ መለኪያ | safartuu bu'uuraa |
+| raw material | कच्चा माल | ጥሬ ዕቃ | meeshaa ceeroo |
+| scrap | स्क्रैप | ቆሻሻ ብረት | sibiila kudhaamaa |
+| finished product | तैयार उत्पाद | የተጠናቀቀ ምርት | oomisha xumurame |
+| consumable | उपभोग्य सामग्री | ፍጆታ ዕቃ | meeshaa fayyadamaa |
+| supplier | आपूर्तिकर्ता | አቅራቢ | dhiyeessaa |
+| customer | ग्राहक | ደንበኛ | maamila |
+| bundle | बंडल | እስር | hidhaa |
+| tax ID | कर पहचान संख्या | የግብር መለያ ቁጥር | lakkoofsa eenyummaa gibiraa |
