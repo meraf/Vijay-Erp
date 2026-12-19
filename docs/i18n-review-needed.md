@@ -47,3 +47,8 @@
 - Step 03 `auth.*`: om "Herrega koo" (my account) uses "herrega" for a sign-in account, as in Step 02; "Gahee" (role) is used for both singular and plural; hi "साइन-इन"/"साइन-आउट" kept as the common loan words; am "ውጣ" for sign out. `roles.*` descriptions and `permissions.*` labels (about 80 short factory phrases) were written in one pass: a native reviewer should read `messages/{hi,am,om}/permissions.json` once, especially the camera, OCR, payroll and attendance groups.
 - Step 05 `ui.*` (table, pagination, filter, stepper, imageViewer, dropzone): om "Kolaamota" (columns, loan word), "Calleessitoota" (filters), "Garagalchi" (copy), "Bifa fuula" (theme), "Kutaa sa'aatii" (time zone), `imageViewer.hint` om; am "የሰዓት ሰቅ" (time zone), "የመልክ ገጽታ" (theme); hi "थीम" kept as the common loan word. Check each with the plant's own staff.
 - 'layout' namespace added (shell navigation, user menu)
+
+## Step 08
+- `users.status.inactive` am "የታገደ" (blocked) and om "Dhaabbateera" for "deactivated": confirm preferred wording with a native speaker.
+- `matrix.changes` om uses the same form for one and many.
+- Oromiffa/Amharic phrasing of `users.secret.*` and `roles.matrix.adminFixed` is a best effort; please have a native reader check.

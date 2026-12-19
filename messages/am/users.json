@@ -1,0 +1,119 @@
+{
+  "page": {
+    "title": "ተጠቃሚዎች",
+    "description": "ወደ ፋብሪካው ሲስተም ማን መግባት እንደሚችል እና እያንዳንዱ ሰው የያዛቸው ሚናዎች።",
+    "add": "ተጠቃሚ ጨምር",
+    "search": "ተጠቃሚዎችን ፈልግ",
+    "searchPlaceholder": "ስም፣ የተጠቃሚ ስም ወይም ኢሜይል",
+    "tableLabel": "የተጠቃሚዎች ዝርዝር",
+    "loadError": "ተጠቃሚዎችን መጫን አልተቻለም።"
+  },
+  "filters": {
+    "role": "በሚና አጣራ",
+    "allRoles": "ሁሉም ሚናዎች",
+    "status": "በሁኔታ አጣራ",
+    "allStatuses": "ሁሉም ሁኔታዎች"
+  },
+  "status": {
+    "active": "ንቁ",
+    "inactive": "የታገደ",
+    "locked": "ተቆልፏል",
+    "mustChange": "የይለፍ ቃል መቀየር አለበት"
+  },
+  "columns": {
+    "name": "ስም",
+    "roles": "ሚናዎች",
+    "status": "ሁኔታ",
+    "lastLogin": "የመጨረሻ መግቢያ"
+  },
+  "lastLogin": {
+    "never": "በጭራሽ"
+  },
+  "noRoles": "ሚና የለም",
+  "actions": {
+    "edit": "ተጠቃሚን አርም",
+    "resetPassword": "የይለፍ ቃል ዳግም አስጀምር",
+    "forceLogout": "ክፍለ ጊዜዎችን አቋርጥ",
+    "activate": "አንቃ",
+    "deactivate": "አቦዝን"
+  },
+  "form": {
+    "createTitle": "አዲስ ተጠቃሚ",
+    "createDescription": "ከተቀመጠ በኋላ ጊዜያዊ የይለፍ ቃል ይፈጠራል፤ አንድ ጊዜ ብቻ ይታያል።",
+    "editTitle": "ተጠቃሚን አርም",
+    "editDescription": "የዚህን ሰው ስም፣ ኢሜይል፣ ቋንቋ እና ሚናዎች ይቀይሩ።",
+    "username": "የተጠቃሚ ስም",
+    "usernameHint": "ለመግባት ያገለግላል። በኋላ መቀየር አይቻልም።",
+    "fullName": "ሙሉ ስም",
+    "email": "ኢሜይል",
+    "language": "ቋንቋ",
+    "roles": "ሚናዎች",
+    "rolesHint": "ሰውየው ከተመረጡት ሚናዎች በማናቸውም የተፈቀደውን ሁሉ ማድረግ ይችላል።",
+    "customRole": "ብጁ ሚና"
+  },
+  "validation": {
+    "name_short": "ቢያንስ 2 ቁምፊዎች ይጠቀሙ",
+    "name_long": "ቢበዛ 120 ቁምፊዎች ይጠቀሙ",
+    "email_invalid": "ትክክለኛ የኢሜይል አድራሻ ያስገቡ",
+    "email_long": "ቢበዛ 200 ቁምፊዎች ይጠቀሙ",
+    "nothing_to_change": "ምንም የሚቀየር ነገር የለም"
+  },
+  "confirm": {
+    "activateTitle": "ይህን ተጠቃሚ ላንቃ?",
+    "activateBody": "{name} እንደገና መግባት ይችላል።",
+    "deactivateTitle": "ይህን ተጠቃሚ ላቦዝን?",
+    "deactivateBody": "{name} አሁን ይወጣል፤ መለያው እስኪነቃ ድረስ መግባት አይችልም። መዝገቦቹ ይቆያሉ።",
+    "resetTitle": "የይለፍ ቃሉ ዳግም ይጀመር?",
+    "resetBody": "ለ{name} አዲስ ጊዜያዊ የይለፍ ቃል ይፈጠራል። አሮጌው መስራት ያቆማል፤ ሁሉም ክፍለ ጊዜዎቹም ይቋረጣሉ።",
+    "logoutTitle": "ሁሉም ክፍለ ጊዜዎች ይቋረጡ?",
+    "logoutBody": "{name} በሁሉም መሣሪያዎች ላይ ይወጣል፤ እንደገና መግባት አለበት።"
+  },
+  "secret": {
+    "titleCreated": "ተጠቃሚው ተፈጥሯል",
+    "titleReset": "የይለፍ ቃሉ ዳግም ተጀምሯል",
+    "intro": "እነዚህን የመግቢያ መረጃዎች ለ{name} ይስጡ።",
+    "username": "የተጠቃሚ ስም",
+    "password": "ጊዜያዊ የይለፍ ቃል",
+    "onceWarning": "ይህ የይለፍ ቃል አሁን ብቻ ይታያል። ይህን መስኮት ከመዝጋትዎ በፊት ገልብጠው ወይም ጽፈው ያስቀምጡ።",
+    "mustChange": "በመጀመሪያው መግቢያ ሰውየው አዲስ የይለፍ ቃል መምረጥ አለበት።"
+  },
+  "toast": {
+    "created": "ተጠቃሚው ተፈጥሯል",
+    "updated": "ለውጦቹ ተቀምጠዋል",
+    "activated": "ተጠቃሚው ነቅቷል",
+    "deactivated": "ተጠቃሚው ታግዷል",
+    "loggedOut": "{count, plural, one {# ክፍለ ጊዜ ተቋርጧል} other {# ክፍለ ጊዜዎች ተቋርጠዋል}}"
+  },
+  "profile": {
+    "title": "የእኔ መገለጫ",
+    "description": "ስምዎ፣ ቋንቋዎ እና የይለፍ ቃልዎ።",
+    "loadError": "መገለጫዎን መጫን አልተቻለም።",
+    "retry": "እንደገና ሞክር",
+    "saved": "መገለጫው ተቀምጧል",
+    "passwordChanged": "የይለፍ ቃሉ ተቀይሯል",
+    "currentWrong": "የአሁኑ የይለፍ ቃል ትክክል አይደለም",
+    "username": "የተጠቃሚ ስም",
+    "usernameHint": "መቀየር የሚችለው አስተዳዳሪ ብቻ ነው።",
+    "fullName": "ሙሉ ስም",
+    "email": "ኢሜይል",
+    "language": "ቋንቋ",
+    "languageHint": "ስክሪኖቹ እና የሚታተሙ ሰነዶች ለእርስዎ በዚህ ቋንቋ ይሆናሉ።",
+    "roles": "የእርስዎ ሚናዎች",
+    "noRoles": "እስካሁን ምንም ሚና አልተሰጠም። አስተዳዳሪዎን ይጠይቁ።",
+    "save": "ለውጦችን አስቀምጥ",
+    "details": {
+      "title": "የእርስዎ መረጃ",
+      "description": "ስምዎ ለባልደረቦች እና በመዝገቦች ውስጥ እንዴት እንደሚታይ።"
+    },
+    "password": {
+      "title": "የይለፍ ቃል ቀይር",
+      "description": "እርስዎ ብቻ የሚያውቁትን የይለፍ ቃል ይምረጡ።",
+      "current": "የአሁኑ የይለፍ ቃል",
+      "new": "አዲስ የይለፍ ቃል",
+      "confirm": "አዲሱን የይለፍ ቃል ደግመው ያስገቡ",
+      "requirements": "ቢያንስ {min} ቁምፊዎች። የተለመደ የይለፍ ቃል ወይም የራስዎን ስም አይጠቀሙ።",
+      "otherSessions": "የይለፍ ቃሉ ሲቀየር በሌሎች መሣሪያዎች ላይ ያሉ ሌሎች መግቢያዎችዎ ይቋረጣሉ።",
+      "submit": "የይለፍ ቃል ቀይር"
+    }
+  }
+}

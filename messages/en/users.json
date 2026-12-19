@@ -1,0 +1,119 @@
+{
+  "page": {
+    "title": "Users",
+    "description": "Who can sign in to the plant system, and which roles each person holds.",
+    "add": "Add user",
+    "search": "Search users",
+    "searchPlaceholder": "Name, username or e-mail",
+    "tableLabel": "List of users",
+    "loadError": "The users could not be loaded."
+  },
+  "filters": {
+    "role": "Filter by role",
+    "allRoles": "All roles",
+    "status": "Filter by status",
+    "allStatuses": "All statuses"
+  },
+  "status": {
+    "active": "Active",
+    "inactive": "Deactivated",
+    "locked": "Locked",
+    "mustChange": "Must change password"
+  },
+  "columns": {
+    "name": "Name",
+    "roles": "Roles",
+    "status": "Status",
+    "lastLogin": "Last sign-in"
+  },
+  "lastLogin": {
+    "never": "Never"
+  },
+  "noRoles": "No role",
+  "actions": {
+    "edit": "Edit user",
+    "resetPassword": "Reset password",
+    "forceLogout": "End sessions",
+    "activate": "Activate",
+    "deactivate": "Deactivate"
+  },
+  "form": {
+    "createTitle": "New user",
+    "createDescription": "A temporary password is created and shown once after saving.",
+    "editTitle": "Edit user",
+    "editDescription": "Change the name, e-mail, language and roles of this person.",
+    "username": "Username",
+    "usernameHint": "Used to sign in. It cannot be changed later.",
+    "fullName": "Full name",
+    "email": "E-mail",
+    "language": "Language",
+    "roles": "Roles",
+    "rolesHint": "The person can do everything that any of the ticked roles allows.",
+    "customRole": "Custom role"
+  },
+  "validation": {
+    "name_short": "Use at least 2 characters",
+    "name_long": "Use at most 120 characters",
+    "email_invalid": "Enter a valid e-mail address",
+    "email_long": "Use at most 200 characters",
+    "nothing_to_change": "Nothing to change"
+  },
+  "confirm": {
+    "activateTitle": "Activate this user?",
+    "activateBody": "{name} will be able to sign in again.",
+    "deactivateTitle": "Deactivate this user?",
+    "deactivateBody": "{name} will be signed out now and cannot sign in until you activate the account again. Their records stay.",
+    "resetTitle": "Reset the password?",
+    "resetBody": "A new temporary password is created for {name}. The old one stops working and all their sessions end.",
+    "logoutTitle": "End all sessions?",
+    "logoutBody": "{name} will be signed out on every device and has to sign in again."
+  },
+  "secret": {
+    "titleCreated": "User created",
+    "titleReset": "Password reset",
+    "intro": "Give these sign-in details to {name}.",
+    "username": "Username",
+    "password": "Temporary password",
+    "onceWarning": "This password is shown only now. Copy it or write it down before you close this window.",
+    "mustChange": "At the first sign-in the person must choose a new password."
+  },
+  "toast": {
+    "created": "User created",
+    "updated": "Changes saved",
+    "activated": "User activated",
+    "deactivated": "User deactivated",
+    "loggedOut": "{count, plural, one {# session ended} other {# sessions ended}}"
+  },
+  "profile": {
+    "title": "My profile",
+    "description": "Your name, language and password.",
+    "loadError": "Your profile could not be loaded.",
+    "retry": "Try again",
+    "saved": "Profile saved",
+    "passwordChanged": "Password changed",
+    "currentWrong": "The current password is not correct",
+    "username": "Username",
+    "usernameHint": "Only an administrator can change it.",
+    "fullName": "Full name",
+    "email": "E-mail",
+    "language": "Language",
+    "languageHint": "The screens and printed documents use this language for you.",
+    "roles": "Your roles",
+    "noRoles": "No role has been given yet. Ask your administrator.",
+    "save": "Save changes",
+    "details": {
+      "title": "Your details",
+      "description": "How your name appears to colleagues and in records."
+    },
+    "password": {
+      "title": "Change password",
+      "description": "Choose a password that only you know.",
+      "current": "Current password",
+      "new": "New password",
+      "confirm": "Repeat the new password",
+      "requirements": "At least {min} characters. Do not use a common password or your own name.",
+      "otherSessions": "Your other sign-ins on other devices end when the password changes.",
+      "submit": "Change password"
+    }
+  }
+}

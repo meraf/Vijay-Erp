@@ -221,3 +221,6 @@
 | Menu | मेनू | ማውጫ | Baafata |
 | My account | मेरा खाता | የእኔ መለያ | Akkaawuntii koo |
 | More | और | ተጨማሪ | Kan biroo |
+| temporary password | अस्थायी पासवर्ड | ጊዜያዊ የይለፍ ቃል | jecha iccitii yeroo xiqqaa |
+| deactivate (user) | निष्क्रिय करें | አቦዝን | dhaabi |
+| permission matrix | अनुमति तालिका | የፈቃድ ሰንጠርዥ | gabatee hayyamaa |

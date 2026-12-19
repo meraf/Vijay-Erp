@@ -30,5 +30,20 @@
   "account_disabled": "ይህ መለያ ታግዷል። አስተዳዳሪዎን ያነጋግሩ።",
   "bad_response": "ሰርቨሩ መተግበሪያው ሊረዳው የማይችል መልስ ላከ። እንደገና ይሞክሩ።",
   "setup_already_done": "ማዋቀሩ አስቀድሞ ተከናውኗል። በመለያዎ ይግቡ።",
-  "setup_token_invalid": "የማዋቀሪያ ኮዱ ትክክል አይደለም።"
+  "setup_token_invalid": "የማዋቀሪያ ኮዱ ትክክል አይደለም።",
+  "username_taken": "ይህ የተጠቃሚ ስም አስቀድሞ ተይዟል።",
+  "unknown_role": "ሚና አልተገኘም፦ {roles}።",
+  "unknown_permission": "ያልታወቀ ፈቃድ፦ {permissions}።",
+  "cannot_grant_permissions": "እርስዎ ራስዎ ያሉዎትን ፈቃዶች ብቻ መስጠት ይችላሉ (ያልተፈቀዱ፦ {count})።",
+  "admin_restricted": "አስተዳዳሪዎችን መቀየር ወይም የአስተዳዳሪ ሚና መስጠት የሚችሉት አስተዳዳሪዎች ብቻ ናቸው።",
+  "cannot_deactivate_self": "የራስዎን መለያ ማቦዘን አይችሉም።",
+  "cannot_remove_own_admin": "የራስዎን የአስተዳዳሪ ሚና ማስወገድ አይችሉም።",
+  "last_admin": "ቢያንስ አንድ ንቁ አስተዳዳሪ መቆየት አለበት።",
+  "cannot_logout_self": "የራስዎን ክፍለ ጊዜ ለማቋረጥ ውጣን ይጠቀሙ።",
+  "role_not_found": "ሚናው አልተገኘም።",
+  "role_exists": "ይህ ቁልፍ ያለው ሚና አስቀድሞ አለ።",
+  "role_reserved_key": "ይህ የሚና ቁልፍ የተያዘ ነው። ሌላ ይምረጡ።",
+  "role_system_locked": "የሲስተም ሚናዎችን ስም መቀየርም ሆነ መሰረዝ አይቻልም።",
+  "role_admin_fixed": "የአስተዳዳሪ ሚና ሁልጊዜ ሁሉንም ፈቃዶች ይይዛል፤ መስተካከል አይችልም።",
+  "role_in_use": "ይህ ሚና አሁንም ለ{count} ተጠቃሚዎች ተሰጥቷል። መጀመሪያ ከእነሱ ያስወግዱ።"
 }

@@ -130,3 +130,7 @@ Done: shell layout, permission-filtered sidebar/drawer/bottom bar, top bar, user
 Written: dashboard nav entry and page, getting-started checklist, 403/error/loading panels, session-expired and offline banners, route focus and announcement, AuthProvider expiry state, dev-users script, 4-language messages, 15 new tests.
 Seen passing here: `npm install`, `npx tsc --noEmit` (no errors), `npm run i18n:check` (1245 keys x 4 languages), `shell-roles.test.ts` (15) and `nav-logic.test.ts` (6), 186 tests in components/auth/dashboard. One failure outside this step: `DataTable.test.tsx` "shows the empty, loading and error states" (missing NextIntlClientProvider in the test; Step 05 file, not touched).
 NOT run: PostgreSQL (so `dev:users` only seen refusing production and remote databases), the app in a browser at 360/768/1440 px, `next build`.
+
+## Step 08 (Fix 04 part 1 of 3) - users, roles, profile
+Written: user and role services, 12 route files, users/roles/profile screens (permission matrix with search and select-all per group, one-time temporary password dialog), nav entries, four-language messages, tests (`admin-rules`, `admin-schemas`, `matrix-logic`, `admin-registry`).
+Verification status is stated in the hand-off message of this step; nothing here is claimed as passing unless it was seen to pass. Not in this step: audit viewer, notifications bell and page (Fix 04 parts 2 and 3).

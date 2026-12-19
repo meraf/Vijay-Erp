@@ -38,5 +38,63 @@
   "auditor": {
     "name": "Auditor",
     "description": "Read-only access for audit"
+  },
+  "page": {
+    "title": "Roles and permissions",
+    "description": "Choose what each role may see and do. Changes apply to everyone who holds the role.",
+    "add": "New role",
+    "listLabel": "Roles",
+    "system": "System",
+    "custom": "Custom",
+    "users": "{count, plural, one {# user} other {# users}}",
+    "permissions": "{count, plural, one {# permission} other {# permissions}}",
+    "pickTitle": "Choose a role",
+    "pickBody": "Select a role on the left to see and change what it may do.",
+    "back": "Back to roles",
+    "loadError": "This could not be loaded.",
+    "retry": "Try again"
+  },
+  "actions": {
+    "edit": "Edit role",
+    "delete": "Delete role"
+  },
+  "confirm": {
+    "deleteTitle": "Delete this role?",
+    "deleteBody": "The role \"{name}\" and its permissions are removed. This cannot be undone."
+  },
+  "toast": {
+    "created": "Role created. Now choose its permissions.",
+    "updated": "Role saved",
+    "deleted": "Role deleted"
+  },
+  "form": {
+    "createTitle": "New role",
+    "createDescription": "Give the role a name in each language. You choose its permissions next.",
+    "editTitle": "Edit role",
+    "editDescription": "Change the names and the description. Permissions are set in the matrix.",
+    "names": "Role name",
+    "namesHint": "The English name is required. Other languages fall back to English when empty.",
+    "key": "Role key",
+    "keyHint": "Letters, numbers and underscore, at least 3 characters. Cannot be changed later.",
+    "key_invalid": "Start with a small letter; use only small letters, numbers and underscore (3 to 40 characters)",
+    "name_required": "Enter the English name (at least 2 characters)",
+    "name_long": "Use at most 80 characters per name",
+    "description": "Description",
+    "description_long": "Use at most 300 characters"
+  },
+  "matrix": {
+    "title": "Permissions of {role}",
+    "summary": "{selected} of {total} permissions given",
+    "adminFixed": "The administrator role always holds every permission, including new ones. It cannot be edited.",
+    "readOnly": "You may look at the permissions but not change them.",
+    "search": "Search permissions",
+    "searchPlaceholder": "Module or permission",
+    "selectGroup": "Select all in this group",
+    "noMatch": "No permission matches",
+    "noMatchHint": "Try a different word.",
+    "loadError": "The permissions could not be loaded.",
+    "noChanges": "No unsaved changes",
+    "changes": "{count, plural, one {# unsaved change} other {# unsaved changes}}",
+    "saved": "Permissions saved"
   }
 }

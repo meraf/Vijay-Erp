@@ -38,5 +38,63 @@
   "auditor": {
     "name": "Odiitaraa",
     "description": "Ilaaluu qofa sakatta'iinsaaf"
+  },
+  "page": {
+    "title": "Gahee fi hayyama",
+    "description": "Gaheen tokkoon tokkoon isaa maal ilaaluu fi gochuu akka danda'u murteessi. Jijjiiramni warra gahee kana qaban hundaaf hojiirra oola.",
+    "add": "Gahee haaraa",
+    "listLabel": "Gahee",
+    "system": "Sirna",
+    "custom": "Addaa",
+    "users": "{count, plural, one {fayyadamaa #} other {fayyadamtoota #}}",
+    "permissions": "{count, plural, one {hayyama #} other {hayyama #}}",
+    "pickTitle": "Gahee filadhu",
+    "pickBody": "Waan gaheen sun gochuu danda'u ilaaluu fi jijjiiruuf gahee tokko filadhu.",
+    "back": "Gahee irratti deebi'i",
+    "loadError": "Kun fe'amuu hin dandeenye.",
+    "retry": "Irra deebi'ii yaali"
+  },
+  "actions": {
+    "edit": "Gahee gulaali",
+    "delete": "Gahee haqi"
+  },
+  "confirm": {
+    "deleteTitle": "Gahee kana haquu?",
+    "deleteBody": "Gaheen \"{name}\" fi hayyamni isaa ni haqamu. Kun deebi'ee hin sirraa'u."
+  },
+  "toast": {
+    "created": "Gaheen uumameera. Amma hayyama isaa filadhu.",
+    "updated": "Gaheen olkaa'ameera",
+    "deleted": "Gaheen haqameera"
+  },
+  "form": {
+    "createTitle": "Gahee haaraa",
+    "createDescription": "Gahee afaan hundaan maqaa kenni. Hayyama isaa itti aansee filatta.",
+    "editTitle": "Gahee gulaali",
+    "editDescription": "Maqaa fi ibsa jijjiiri. Hayyamni gabatee keessatti murtaa'a.",
+    "names": "Maqaa gahee",
+    "namesHint": "Maqaan Ingiliffaa barbaachisaa dha. Afaan biroon yeroo duwwaa ta'u Ingiliffaan mul'ata.",
+    "key": "Furtuu gahee",
+    "keyHint": "Qubee, lakkoofsa fi sararaa gad-aanaa, yoo xiqqaate 3. Booda jijjiiruun hin danda'amu.",
+    "key_invalid": "Qubee xiqqaadhaan jalqabi; qubee xixiqqaa, lakkoofsa fi sararaa gad-aanaa qofa (3 hanga 40)",
+    "name_required": "Maqaa Ingiliffaa galchi (yoo xiqqaate qubee 2)",
+    "name_long": "Maqaa tokkoon tokkoon qubee 80 hin caalin",
+    "description": "Ibsa",
+    "description_long": "Qubee 300 hin caalin"
+  },
+  "matrix": {
+    "title": "Hayyama {role}",
+    "summary": "Hayyama {total} keessaa {selected} kennameera",
+    "adminFixed": "Gaheen bulchaa yeroo hundaa hayyama hunda, kan haaraa dabalatee, qaba. Fooyyeffamuu hin danda'u.",
+    "readOnly": "Hayyama ilaaluu dandeessa; jijjiiruu hin dandeessu.",
+    "search": "Hayyama barbaadi",
+    "searchPlaceholder": "Moojulii ykn hayyama",
+    "selectGroup": "Kutaa kana keessa hunda filadhu",
+    "noMatch": "Hayyamni walsimu hin jiru",
+    "noMatchHint": "Jecha biraa yaali.",
+    "loadError": "Hayyama fe'uu hin dandeenye.",
+    "noChanges": "Jijjiiramni olkaa'amuu hin jiru",
+    "changes": "{count, plural, one {jijjiirama olkaa'amuu hin dandeenye #} other {jijjiirama olkaa'amuu hin dandeenye #}}",
+    "saved": "Hayyamni olkaa'ameera"
   }
 }

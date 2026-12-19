@@ -260,3 +260,15 @@ Contracts:
 - Messages: new namespace `dashboard`; `nav.dashboard`; `shell.{error,loading,session,offline,route}` in 4 languages.
 - `npm run dev:users` (`scripts/dev-users.mjs`): one demo user per system role (`dev.<role>`), refuses production and non-local databases.
 - Tests: `components/layout/shell-roles.test.ts` (nav per role with the real grants, bottom bar, landing redirect, checklist).
+
+## Step 08 (Fix 04 part 1 of 3) - users, roles, profile
+Files (all under `src/modules/auth` unless noted):
+- `lib/admin-schemas.ts` (zod for users, roles, profile; `ROLE_KEY_PATTERN`, `userListQuery`), `lib/admin-rules.ts` (`suggestRoleKey`, `generateTemporaryPassword(random)`, `diffPermissions`, `ungrantable`, `groupPermissions`, `guardUserChange`, `RESERVED_ROLE_KEYS`), `lib/matrix-logic.ts` (`groupState`, `toggleGroup`, `toggleKey`, `filterGroups`, `changeCount`), `lib/admin-types.ts` (client-side row types).
+- `server/admin.ts`: services `listUsers`, `getUser`, `createUser`, `updateUser`, `setUserActive`, `setUserRoles`, `resetUserPassword`, `forceLogout`, `listRoles`, `listPermissions`, `getRole`, `createRole`, `updateRole`, `deleteRole`, `setRolePermissions`, `getProfile`, `updateProfile`, `secureRandomInt`; type `AdminCtx`. All audited (`users.*`, `roles.*`), user changes serialised by advisory lock 727276.
+- `server/admin-routes.ts` and route files: `GET/POST /api/users`, `GET/PATCH /api/users/[id]`, `PUT /api/users/[id]/active`, `PUT /api/users/[id]/roles`, `POST /api/users/[id]/reset-password`, `POST /api/users/[id]/logout`, `GET/POST /api/roles`, `GET/PATCH/DELETE /api/roles/[key]`, `PUT /api/roles/[key]/permissions`, `GET /api/permissions`, `GET/PATCH /api/me`, `POST /api/me/password`.
+- Screens: `/[locale]/admin/users` (`users.view`), `/admin/roles` (`roles.view`), `/admin/profile` (any signed-in user). Components in `components/admin/`. `nav.ts` adds Users and Roles to the Administration group. `UserMenu` "Profile" now links to `/admin/profile` (edited file `src/components/layout/UserMenu.tsx`).
+- Messages: new namespace `users`; `roles` extended (`page`, `form`, `matrix`, `actions`, `confirm`, `toast`); `nav.users`, `nav.roles`; 14 new error codes in `errors`. All four languages.
+Contracts:
+- Temporary passwords (create user, reset) are returned once; those two routes are `idempotent: false` so no answer containing a password is stored.
+- Safety rules: nobody deactivates themselves or removes their own admin role; the last active administrator cannot be removed or deactivated; only administrators change administrators or give the `admin` role; a non-administrator can only give permissions they hold. System roles keep their names (editable grants, except `admin`); roles with users cannot be deleted. Activating a user also clears a lockout.
+- Role keys `page, matrix, form, list, actions, confirm, toast` are reserved (they are message groups of the `roles` namespace).

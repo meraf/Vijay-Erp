@@ -9,5 +9,7 @@
     "reports": "ሪፖርቶች",
     "administration": "አስተዳደር"
   },
-  "dashboard": "ዳሽቦርድ"
+  "dashboard": "ዳሽቦርድ",
+  "users": "ተጠቃሚዎች",
+  "roles": "ሚናዎች"
 }

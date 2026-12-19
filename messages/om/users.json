@@ -1,0 +1,119 @@
+{
+  "page": {
+    "title": "Fayyadamtoota",
+    "description": "Eenyuun sirna warshaatti seenuu danda'u fi nama tokkoon tokkoon isaa gahee kam akka qabu.",
+    "add": "Fayyadamaa dabaluu",
+    "search": "Fayyadamtoota barbaadi",
+    "searchPlaceholder": "Maqaa, maqaa fayyadamaa ykn imeelii",
+    "tableLabel": "Tarreeffama fayyadamtootaa",
+    "loadError": "Fayyadamtoota fe'uu hin dandeenye."
+  },
+  "filters": {
+    "role": "Gaheen calaluu",
+    "allRoles": "Gahee hunda",
+    "status": "Haalaan calaluu",
+    "allStatuses": "Haala hunda"
+  },
+  "status": {
+    "active": "Hojii irra",
+    "inactive": "Dhaabbateera",
+    "locked": "Cufameera",
+    "mustChange": "Jecha iccitii jijjiiruu qaba"
+  },
+  "columns": {
+    "name": "Maqaa",
+    "roles": "Gahee",
+    "status": "Haala",
+    "lastLogin": "Seensa dhumaa"
+  },
+  "lastLogin": {
+    "never": "Gonkumaa"
+  },
+  "noRoles": "Gaheen hin jiru",
+  "actions": {
+    "edit": "Fayyadamaa gulaali",
+    "resetPassword": "Jecha iccitii haaromsi",
+    "forceLogout": "Yeroo hojii xumuri",
+    "activate": "Hojii irra oolchi",
+    "deactivate": "Dhaabi"
+  },
+  "form": {
+    "createTitle": "Fayyadamaa haaraa",
+    "createDescription": "Erga olkaa'amee booda jecha iccitii yeroo xiqqaa uumama; altokko qofa agarsiifama.",
+    "editTitle": "Fayyadamaa gulaali",
+    "editDescription": "Maqaa, imeelii, afaan fi gahee nama kanaa jijjiiri.",
+    "username": "Maqaa fayyadamaa",
+    "usernameHint": "Seenuuf fayyada. Booda jijjiiruun hin danda'amu.",
+    "fullName": "Maqaa guutuu",
+    "email": "Imeelii",
+    "language": "Afaan",
+    "roles": "Gahee",
+    "rolesHint": "Namni kun waan gahee filatame kamiyyuu hayyamu hunda gochuu danda'a.",
+    "customRole": "Gahee addaa"
+  },
+  "validation": {
+    "name_short": "Yoo xiqqaate qubee 2 galchi",
+    "name_long": "Qubee 120 caalu hin galchin",
+    "email_invalid": "Teessoo imeelii sirrii galchi",
+    "email_long": "Qubee 200 caalu hin galchin",
+    "nothing_to_change": "Wanti jijjiiramu hin jiru"
+  },
+  "confirm": {
+    "activateTitle": "Fayyadamaa kana hojii irra oolchuu?",
+    "activateBody": "{name} deebi'ee seenuu danda'a.",
+    "deactivateTitle": "Fayyadamaa kana dhaabuu?",
+    "deactivateBody": "{name} amma ba'a; herregni isaa hanga deebi'ee hojii irra oolutti seenuu hin danda'u. Galmeewwan isaa ni hafu.",
+    "resetTitle": "Jecha iccitii haaromsuu?",
+    "resetBody": "{name}f jecha iccitii yeroo xiqqaa haaraan uumama. Isa durii hojii dhaaba; yeroon hojii isaa hundi ni xumurama.",
+    "logoutTitle": "Yeroo hojii hunda xumuruu?",
+    "logoutBody": "{name} meeshaalee hunda irraa ba'a; deebi'ee seenuu qaba."
+  },
+  "secret": {
+    "titleCreated": "Fayyadamaan uumameera",
+    "titleReset": "Jecha iccitii haaromfameera",
+    "intro": "Odeeffannoo seensaa kana {name}f kenni.",
+    "username": "Maqaa fayyadamaa",
+    "password": "Jecha iccitii yeroo xiqqaa",
+    "onceWarning": "Jechi iccitii kun amma qofa agarsiifama. Foddaa kana cufuu keetii dura waraabi ykn barreessi.",
+    "mustChange": "Seensa jalqabaatti namichi jecha iccitii haaraa filachuu qaba."
+  },
+  "toast": {
+    "created": "Fayyadamaan uumameera",
+    "updated": "Jijjiiramni olkaa'ameera",
+    "activated": "Fayyadamaan hojii irra oolfameera",
+    "deactivated": "Fayyadamaan dhaabameera",
+    "loggedOut": "{count, plural, one {Yeroon hojii # xumurameera} other {Yeroon hojii # xumurameera}}"
+  },
+  "profile": {
+    "title": "Profaayilii koo",
+    "description": "Maqaa kee, afaan kee fi jecha iccitii kee.",
+    "loadError": "Profaayilii kee fe'uu hin dandeenye.",
+    "retry": "Irra deebi'ii yaali",
+    "saved": "Profaayilii olkaa'ameera",
+    "passwordChanged": "Jecha iccitii jijjiirameera",
+    "currentWrong": "Jechi iccitii amma jiru sirrii miti",
+    "username": "Maqaa fayyadamaa",
+    "usernameHint": "Bulchaan qofa jijjiiruu danda'a.",
+    "fullName": "Maqaa guutuu",
+    "email": "Imeelii",
+    "language": "Afaan",
+    "languageHint": "Iskiriiniin fi sanadoonni maxxanfaman siif afaan kanaan ta'u.",
+    "roles": "Gahee kee",
+    "noRoles": "Amma gaheen kennamee hin jiru. Bulchaa kee gaafadhu.",
+    "save": "Jijjiirama olkaa'i",
+    "details": {
+      "title": "Odeeffannoo kee",
+      "description": "Maqaan kee hojjetoota biroof fi galmeewwan keessatti akkamitti akka mul'atu."
+    },
+    "password": {
+      "title": "Jecha iccitii jijjiiri",
+      "description": "Jecha iccitii ati qofti beektu filadhu.",
+      "current": "Jecha iccitii amma jiru",
+      "new": "Jecha iccitii haaraa",
+      "confirm": "Jecha iccitii haaraa irra deebi'ii galchi",
+      "requirements": "Yoo xiqqaate qubee {min}. Jecha iccitii beekamaa ykn maqaa kee hin fayyadamin.",
+      "otherSessions": "Yeroo jechi iccitii jijjiiramu, seensonni kee meeshaalee biroo irra jiran ni xumuramu.",
+      "submit": "Jecha iccitii jijjiiri"
+    }
+  }
+}

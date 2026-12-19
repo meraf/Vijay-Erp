@@ -38,5 +38,63 @@
   "auditor": {
     "name": "ኦዲተር",
     "description": "ለኦዲት የማንበብ ብቻ መዳረሻ"
+  },
+  "page": {
+    "title": "ሚናዎች እና ፈቃዶች",
+    "description": "እያንዳንዱ ሚና ምን ማየት እና ማድረግ እንደሚችል ይወስኑ። ለውጦች ሚናውን ለያዙ ሁሉ ይተገበራሉ።",
+    "add": "አዲስ ሚና",
+    "listLabel": "ሚናዎች",
+    "system": "ሲስተም",
+    "custom": "ብጁ",
+    "users": "{count, plural, one {# ተጠቃሚ} other {# ተጠቃሚዎች}}",
+    "permissions": "{count, plural, one {# ፈቃድ} other {# ፈቃዶች}}",
+    "pickTitle": "ሚና ይምረጡ",
+    "pickBody": "ምን ማድረግ እንደሚችል ለማየት እና ለመቀየር ሚና ይምረጡ።",
+    "back": "ወደ ሚናዎች ተመለስ",
+    "loadError": "ይህን መጫን አልተቻለም።",
+    "retry": "እንደገና ሞክር"
+  },
+  "actions": {
+    "edit": "ሚናን አርም",
+    "delete": "ሚናን ሰርዝ"
+  },
+  "confirm": {
+    "deleteTitle": "ይህ ሚና ይሰረዝ?",
+    "deleteBody": "ሚናው \"{name}\" እና ፈቃዶቹ ይወገዳሉ። ይህ ተመልሶ አይቀየርም።"
+  },
+  "toast": {
+    "created": "ሚናው ተፈጥሯል። አሁን ፈቃዶቹን ይምረጡ።",
+    "updated": "ሚናው ተቀምጧል",
+    "deleted": "ሚናው ተሰርዟል"
+  },
+  "form": {
+    "createTitle": "አዲስ ሚና",
+    "createDescription": "ለሚናው በእያንዳንዱ ቋንቋ ስም ይስጡ። ፈቃዶቹን በቀጣይ ይመርጣሉ።",
+    "editTitle": "ሚናን አርም",
+    "editDescription": "ስሞቹን እና መግለጫውን ይቀይሩ። ፈቃዶች በሰንጠረዡ ውስጥ ይወሰናሉ።",
+    "names": "የሚና ስም",
+    "namesHint": "የእንግሊዝኛ ስም ያስፈልጋል። ሌሎች ቋንቋዎች ባዶ ሲሆኑ እንግሊዝኛው ይታያል።",
+    "key": "የሚና ቁልፍ",
+    "keyHint": "ፊደላት፣ ቁጥሮች እና ከስር ሰረዝ፣ ቢያንስ 3 ቁምፊዎች። በኋላ መቀየር አይቻልም።",
+    "key_invalid": "በትንሽ ፊደል ይጀምሩ፤ ትንንሽ ፊደላት፣ ቁጥሮች እና ከስር ሰረዝ ብቻ (ከ3 እስከ 40 ቁምፊዎች)",
+    "name_required": "የእንግሊዝኛውን ስም ያስገቡ (ቢያንስ 2 ቁምፊዎች)",
+    "name_long": "በእያንዳንዱ ስም ቢበዛ 80 ቁምፊዎች",
+    "description": "መግለጫ",
+    "description_long": "ቢበዛ 300 ቁምፊዎች"
+  },
+  "matrix": {
+    "title": "የ{role} ፈቃዶች",
+    "summary": "ከ{total} ፈቃዶች {selected} ተሰጥተዋል",
+    "adminFixed": "የአስተዳዳሪ ሚና አዳዲሶችን ጨምሮ ሁሉንም ፈቃዶች ሁልጊዜ ይይዛል። መስተካከል አይችልም።",
+    "readOnly": "ፈቃዶቹን ማየት ይችላሉ፤ መቀየር አይችሉም።",
+    "search": "ፈቃዶችን ፈልግ",
+    "searchPlaceholder": "ሞጁል ወይም ፈቃድ",
+    "selectGroup": "በዚህ ቡድን ያሉትን ሁሉ ምረጥ",
+    "noMatch": "ምንም ተመሳሳይ ፈቃድ የለም",
+    "noMatchHint": "ሌላ ቃል ይሞክሩ።",
+    "loadError": "ፈቃዶቹን መጫን አልተቻለም።",
+    "noChanges": "ያልተቀመጠ ለውጥ የለም",
+    "changes": "{count, plural, one {# ያልተቀመጠ ለውጥ} other {# ያልተቀመጡ ለውጦች}}",
+    "saved": "ፈቃዶቹ ተቀምጠዋል"
   }
 }

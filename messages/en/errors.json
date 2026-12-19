@@ -30,5 +30,20 @@
   "account_disabled": "This account has been disabled. Contact your administrator.",
   "bad_response": "The server sent an answer the app could not understand. Try again.",
   "setup_already_done": "Setup has already been done. Sign in with your account.",
-  "setup_token_invalid": "The setup code is not correct."
+  "setup_token_invalid": "The setup code is not correct.",
+  "username_taken": "This username is already used.",
+  "unknown_role": "Role not found: {roles}.",
+  "unknown_permission": "Unknown permission: {permissions}.",
+  "cannot_grant_permissions": "You can only give permissions that you hold yourself ({count} not allowed).",
+  "admin_restricted": "Only an administrator can change administrators or give the administrator role.",
+  "cannot_deactivate_self": "You cannot deactivate your own account.",
+  "cannot_remove_own_admin": "You cannot remove your own administrator role.",
+  "last_admin": "At least one active administrator must remain.",
+  "cannot_logout_self": "To end your own session, use Sign out.",
+  "role_not_found": "Role not found.",
+  "role_exists": "A role with this key already exists.",
+  "role_reserved_key": "This role key is reserved. Choose another.",
+  "role_system_locked": "System roles cannot be renamed or deleted.",
+  "role_admin_fixed": "The administrator role always holds every permission and cannot be edited.",
+  "role_in_use": "This role is still given to {count} users. Remove it from them first."
 }

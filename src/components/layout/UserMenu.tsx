@@ -50,7 +50,7 @@ export function UserMenu() {
           <p className="mt-1 break-words text-sm">{user.roles.length === 0 ? t('noRoles') : user.roles.map(roleName).join(', ')}</p>
         </div>
         <ul className="flex flex-col pt-1">
-          <li><Link href="/account" className={item} onClick={() => setOpen(false)}><UserRound aria-hidden="true" className="size-5" />{t('profile')}</Link></li>
+          <li><Link href="/admin/profile" className={item} onClick={() => setOpen(false)}><UserRound aria-hidden="true" className="size-5" />{t('profile')}</Link></li>
           <li><Link href="/change-password" className={item} onClick={() => setOpen(false)}><KeyRound aria-hidden="true" className="size-5" />{t('changePassword')}</Link></li>
           <li>
             <button type="button" className={item} disabled={busy} onClick={run}>

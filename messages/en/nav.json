@@ -9,5 +9,7 @@
     "reports": "Reports",
     "administration": "Administration"
   },
-  "dashboard": "Dashboard"
+  "dashboard": "Dashboard",
+  "users": "Users",
+  "roles": "Roles"
 }

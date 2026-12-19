@@ -30,5 +30,20 @@
   "account_disabled": "Herregni kun dhaabbateera. Bulchaa kee quunnami.",
   "bad_response": "Serveriin deebii appiin hubachuu hin dandeenye erge. Irra deebi'ii yaali.",
   "setup_already_done": "Qophaa’inni duraan raawwatameera. Herrega keetiin seeni.",
-  "setup_token_invalid": "Koodiin qopheessaa sirrii miti."
+  "setup_token_invalid": "Koodiin qopheessaa sirrii miti.",
+  "username_taken": "Maqaan fayyadamaa kun duraan fayyadamamaa jira.",
+  "unknown_role": "Gaheen hin argamne: {roles}.",
+  "unknown_permission": "Hayyamni hin beekamne: {permissions}.",
+  "cannot_grant_permissions": "Hayyama ati mataa kee qabdu qofa kennuu dandeessa (kan hin eeyyamamne: {count}).",
+  "admin_restricted": "Bulchaa jijjiiruu ykn gahee bulchaa kennuu kan danda'u bulchaa qofa.",
+  "cannot_deactivate_self": "Herrega kee mataa kee dhaabuu hin dandeessu.",
+  "cannot_remove_own_admin": "Gahee bulchaa kee mataa kee balleessuu hin dandeessu.",
+  "last_admin": "Yoo xiqqaate bulchaan hojii irra jiru tokko hafuu qaba.",
+  "cannot_logout_self": "Yeroo hojii kee mataa kee xumuruuf ba'i fayyadami.",
+  "role_not_found": "Gaheen hin argamne.",
+  "role_exists": "Gaheen furtuu kana qabu duraan jira.",
+  "role_reserved_key": "Furtuun gahee kun eegameera. Kan biraa filadhu.",
+  "role_system_locked": "Gahee sirnaa maqaa jijjiiruu ykn haquun hin danda'amu.",
+  "role_admin_fixed": "Gaheen bulchaa yeroo hundaa hayyama hundaa qaba; fooyyeffamuu hin danda'u.",
+  "role_in_use": "Gaheen kun amma illee fayyadamtoota {count}f kennameera. Dura isaan irraa balleessi."
 }
