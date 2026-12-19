@@ -28,5 +28,7 @@
   "invalid_credentials": "The username or password is not correct.",
   "account_locked": "This account is locked for a while after too many wrong passwords. Try again later or ask your administrator.",
   "account_disabled": "This account has been disabled. Contact your administrator.",
-  "bad_response": "The server sent an answer the app could not understand. Try again."
+  "bad_response": "The server sent an answer the app could not understand. Try again.",
+  "setup_already_done": "Setup has already been done. Sign in with your account.",
+  "setup_token_invalid": "The setup code is not correct."
 }

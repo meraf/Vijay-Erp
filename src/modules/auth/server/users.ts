@@ -58,7 +58,7 @@ export async function signIn(executor: Executor, input: { username: string; pass
   const { roles, permissions } = await loadUserPermissions(executor, user.id);
   await writeAudit(executor, { action: 'auth.login', entityType: 'user', entityId: user.id, at: now, ip: input.ip ?? null, actor: { userId: user.id, label: user.fullName }, summary: { roles } });
   return {
-    ok: true, token: session.token, expiresAt: session.expiresAt, landing: landingFor(roles),
+    ok: true, token: session.token, expiresAt: session.expiresAt, landing: landingFor({ roles, permissions }),
     user: { id: user.id, username: user.username, fullName: user.fullName, locale: user.locale, mustChangePassword: user.mustChangePassword, roles, permissions },
   };
 }

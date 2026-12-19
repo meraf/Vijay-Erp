@@ -24,6 +24,8 @@
     "test": "vitest run",
     "db:migrate": "node scripts/migrate.mjs",
     "db:status": "node scripts/migrate.mjs --status",
+    "predb:seed": "npm run registries",
+    "db:seed": "tsx --tsconfig tsconfig.scripts.json scripts/seed.mjs",
     "pdf:selftest": "tsx --tsconfig tsconfig.scripts.json scripts/pdf-selftest.tsx",
     "backup": "node --env-file=.env scripts/backup.mjs",
     "restore": "node --env-file=.env scripts/restore.mjs"

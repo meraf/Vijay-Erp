@@ -28,5 +28,7 @@
   "invalid_credentials": "Maqaan fayyadamaa ykn jechi iccitii sirrii miti.",
   "account_locked": "Jecha iccitii yeroo baay'ee dogoggorsuu irraa kan ka'e herregni kun yeroodhaaf cufameera. Booda yaali yookiin bulchaa kee gaafadhu.",
   "account_disabled": "Herregni kun dhaabbateera. Bulchaa kee quunnami.",
-  "bad_response": "Serveriin deebii appiin hubachuu hin dandeenye erge. Irra deebi'ii yaali."
+  "bad_response": "Serveriin deebii appiin hubachuu hin dandeenye erge. Irra deebi'ii yaali.",
+  "setup_already_done": "Qophaa’inni duraan raawwatameera. Herrega keetiin seeni.",
+  "setup_token_invalid": "Koodiin qopheessaa sirrii miti."
 }

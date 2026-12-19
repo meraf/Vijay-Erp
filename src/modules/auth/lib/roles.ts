@@ -37,9 +37,35 @@ export const SYSTEM_ROLES: readonly SystemRole[] = [
 export const ROLE_KEYS: readonly RoleKey[] = SYSTEM_ROLES.map((r) => r.key);
 export const DEFAULT_LANDING = '/dashboard';
 
-/** Where a user goes after sign-in: the landing page of their most senior role. */
-export function landingFor(roles: readonly string[]): string {
-  return SYSTEM_ROLES.find((r) => roles.includes(r.key))?.landing ?? DEFAULT_LANDING;
+/** Permission a user needs to open each landing page; pages the user may not open are skipped. */
+export const LANDING_PERMISSIONS: Readonly<Record<string, string>> = {
+  '/dashboard': 'dashboard.view',
+  '/weighbridge': 'weighbridge.view',
+  '/inventory/stock': 'inventory.view',
+  '/batches': 'batches.view',
+  '/quality/inspections': 'quality.view',
+  '/quality/approvals': 'quality.approve',
+  '/attendance': 'attendance.view',
+  '/audit': 'audit.view',
+};
+
+export interface LandingSubject { roles: readonly string[]; permissions?: ReadonlySet<string> | readonly string[] }
+
+/**
+ * Where a user goes after sign-in. With a role list: the landing page of the most senior role. With a user
+ * (`roles` and `permissions`): the most senior role whose landing page the user may open, else the first page of
+ * the list above that they may open, else `/` (which shows the "no access yet" screen, never a redirect loop).
+ */
+export function landingFor(subject: readonly string[] | LandingSubject): string {
+  if (Array.isArray(subject) || !('roles' in subject)) return SYSTEM_ROLES.find((r) => (subject as readonly string[]).includes(r.key))?.landing ?? DEFAULT_LANDING;
+  const user = subject as LandingSubject;
+  const held = SYSTEM_ROLES.filter((r) => user.roles.includes(r.key));
+  if (!user.permissions) return held[0]?.landing ?? DEFAULT_LANDING;
+  const perms = user.permissions instanceof Set ? user.permissions : new Set(user.permissions);
+  const mayOpen = (path: string) => user.roles.includes('admin') || perms.has(LANDING_PERMISSIONS[path] ?? '');
+  const own = held.find((r) => mayOpen(r.landing));
+  if (own) return own.landing;
+  return Object.keys(LANDING_PERMISSIONS).find(mayOpen) ?? '/';
 }
 
 /** Permission keys a role holds, collected from every module's `roleGrants` (admin is implicit and never listed). */

@@ -1,0 +1,42 @@
+{
+  "admin": {
+    "name": "Bulchaa",
+    "description": "Hundumaa, fayyadamtoota, qindaa'ina fi kuusaa deeggarsaa dabalatee"
+  },
+  "manager": {
+    "name": "Hogganaa",
+    "description": "To'annoo, raggaasisuu fi gabaasa"
+  },
+  "supervisor": {
+    "name": "Hordoftuu",
+    "description": "Geggeessaa jijjiirraa balbala, mana kuusaa fi oomisha irratti"
+  },
+  "store_keeper": {
+    "name": "Eegduu Mana Kuusaa",
+    "description": "Mana kuusaa: meeshaa fudhachuu, erguu fi lakkaa'uu"
+  },
+  "weighbridge_operator": {
+    "name": "Oparetara Mizaana Konkolaataa",
+    "description": "Balbala: konkolaataa madaaluu fi ragaa fudhachuu"
+  },
+  "production": {
+    "name": "Oomisha",
+    "description": "Mishiinii rolling: baachii, kennuu fi oomisha"
+  },
+  "quality_technician": {
+    "name": "Teekinishaanii Qulqullina",
+    "description": "Laaboraatorii: bu'aa sakatta'iinsaa galchuu"
+  },
+  "qc_manager": {
+    "name": "Hogganaa To'annoo Qulqullina",
+    "description": "Raggaasisuu qulqullinaa fi waraqaa ragaa"
+  },
+  "hr": {
+    "name": "Humna Namaa fi Kaffaltii",
+    "description": "Hojjettoota, argama fi kaffaltii mindaa"
+  },
+  "auditor": {
+    "name": "Odiitaraa",
+    "description": "Ilaaluu qofa sakatta'iinsaaf"
+  }
+}

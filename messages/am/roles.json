@@ -1,0 +1,42 @@
+{
+  "admin": {
+    "name": "አስተዳዳሪ",
+    "description": "ሁሉም ነገር፣ ተጠቃሚዎችን፣ ቅንብሮችን እና ምትኬን ጨምሮ"
+  },
+  "manager": {
+    "name": "ሥራ አስኪያጅ",
+    "description": "ቁጥጥር፣ ማጽደቆች እና ሪፖርቶች"
+  },
+  "supervisor": {
+    "name": "ተቆጣጣሪ",
+    "description": "በበር፣ በመጋዘን እና በምርት ላይ የፈረቃ መሪ"
+  },
+  "store_keeper": {
+    "name": "የመጋዘን ኃላፊ",
+    "description": "መጋዘን፡ ዕቃ መቀበል፣ ማስወጣት እና መቁጠር"
+  },
+  "weighbridge_operator": {
+    "name": "የድልድይ ሚዛን ኦፕሬተር",
+    "description": "በር፡ ተሽከርካሪዎችን መመዘን እና ማስረጃ መያዝ"
+  },
+  "production": {
+    "name": "ምርት",
+    "description": "ሮሊንግ ሚል፡ ባች፣ ለምርት መስጠት እና ምርት"
+  },
+  "quality_technician": {
+    "name": "የጥራት ቴክኒሽያን",
+    "description": "ላቦራቶሪ፡ የምርመራ ውጤቶችን ማስገባት"
+  },
+  "qc_manager": {
+    "name": "የጥራት ቁጥጥር ሥራ አስኪያጅ",
+    "description": "የጥራት ማጽደቆች እና የምስክር ወረቀቶች"
+  },
+  "hr": {
+    "name": "የሰው ኃይል እና ደመወዝ",
+    "description": "ሠራተኞች፣ ተገኝነት እና የደመወዝ ክፍያ"
+  },
+  "auditor": {
+    "name": "ኦዲተር",
+    "description": "ለኦዲት የማንበብ ብቻ መዳረሻ"
+  }
+}

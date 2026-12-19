@@ -1,0 +1,42 @@
+{
+  "admin": {
+    "name": "Administrator",
+    "description": "Everything, including users, settings and backups"
+  },
+  "manager": {
+    "name": "Manager",
+    "description": "Oversight, approvals and reports"
+  },
+  "supervisor": {
+    "name": "Supervisor",
+    "description": "Shift lead across gate, stores and production"
+  },
+  "store_keeper": {
+    "name": "Store keeper",
+    "description": "Stores: receipts, dispatches and counts"
+  },
+  "weighbridge_operator": {
+    "name": "Weighbridge operator",
+    "description": "Gate: weighing trucks and capturing evidence"
+  },
+  "production": {
+    "name": "Production",
+    "description": "Rolling mill: batches, issues and output"
+  },
+  "quality_technician": {
+    "name": "Quality technician",
+    "description": "Lab: entering inspection results"
+  },
+  "qc_manager": {
+    "name": "QC manager",
+    "description": "Quality approvals and certificates"
+  },
+  "hr": {
+    "name": "HR and payroll",
+    "description": "People, attendance and payroll"
+  },
+  "auditor": {
+    "name": "Auditor",
+    "description": "Read-only access for audit"
+  }
+}

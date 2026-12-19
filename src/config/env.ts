@@ -9,6 +9,8 @@ const schema = z.object({
   BUILD_TARGET: z.enum(['vercel', 'server']).default('vercel'),
   PUBLIC_BASE_URL: z.string().url().default('http://localhost:3000'),
   APP_SECRET: z.string().min(32).optional(),
+  /** When set, the first-run /setup page asks for it, so a fresh public deployment cannot be claimed by a stranger. */
+  SETUP_TOKEN: text,
   DATABASE_URL: text,
   DATABASE_POOL_MAX: z.coerce.number().int().positive().default(5),
   DATABASE_PREPARE: flag,

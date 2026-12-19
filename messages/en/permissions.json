@@ -1,0 +1,146 @@
+{
+  "groups": {
+    "auth": "Sessions",
+    "users": "Users",
+    "roles": "Roles",
+    "audit": "Audit trail",
+    "notifications": "Notifications",
+    "numbering": "Numbering",
+    "system": "System",
+    "masterdata": "Master data",
+    "settings": "Settings",
+    "print": "Printing",
+    "reports": "Reports",
+    "dashboard": "Dashboard",
+    "cameras": "Cameras",
+    "ocr": "Automatic reading",
+    "quality": "Quality",
+    "attendance": "Attendance",
+    "hr": "Employees",
+    "payroll": "Payroll",
+    "sync": "Head-office sync",
+    "inventory": "Inventory",
+    "batches": "Batches",
+    "weighbridge": "Weighbridge"
+  },
+  "auth": {
+    "sessions": "End other users' sessions"
+  },
+  "users": {
+    "view": "View users",
+    "manage": "Create and edit users",
+    "reset_password": "Reset users' passwords"
+  },
+  "roles": {
+    "view": "View roles",
+    "manage": "Change roles and their permissions"
+  },
+  "audit": {
+    "view": "View the audit trail",
+    "verify": "Verify audit trail integrity",
+    "export": "Export the audit trail"
+  },
+  "notifications": {
+    "manage": "Manage notification settings"
+  },
+  "numbering": {
+    "view": "View document numbering",
+    "manage": "Change document numbering"
+  },
+  "system": {
+    "health": "View system health",
+    "backup": "Run and restore backups",
+    "maintenance": "Run system maintenance"
+  },
+  "masterdata": {
+    "view": "View master data",
+    "manage": "Edit master data"
+  },
+  "settings": {
+    "view": "View settings",
+    "manage": "Change settings"
+  },
+  "print": {
+    "use": "Print documents and labels",
+    "configure": "Set up printing"
+  },
+  "reports": {
+    "view": "View reports",
+    "export": "Export reports"
+  },
+  "dashboard": {
+    "view": "View the dashboard"
+  },
+  "cameras": {
+    "view": "View cameras",
+    "configure": "Set up cameras"
+  },
+  "ocr": {
+    "read": "Read number plates and displays automatically",
+    "confirm": "Confirm automatic readings"
+  },
+  "quality": {
+    "view": "View quality records",
+    "enter": "Enter inspection results",
+    "templates": "Manage inspection templates",
+    "approve": "Approve inspections",
+    "decide": "Decide on failed or doubtful lots",
+    "certificates": "Issue quality certificates",
+    "revoke": "Revoke certificates"
+  },
+  "attendance": {
+    "view": "View attendance",
+    "enter": "Record attendance",
+    "sheets": "Prepare attendance sheets",
+    "approve": "Approve attendance",
+    "devices": "Manage fingerprint devices",
+    "settings": "Change attendance settings"
+  },
+  "hr": {
+    "view": "View employees",
+    "manage": "Add and edit employees"
+  },
+  "payroll": {
+    "view": "View payroll",
+    "profiles": "Manage pay profiles",
+    "advances": "Manage advances",
+    "run": "Run payroll",
+    "payslips": "Issue payslips",
+    "export": "Export payroll"
+  },
+  "sync": {
+    "view": "View head-office sync",
+    "manage": "Manage head-office sync"
+  },
+  "inventory": {
+    "view": "View stock",
+    "receive": "Receive goods",
+    "dispatch": "Dispatch goods",
+    "adjust": "Adjust stock",
+    "count": "Count stock",
+    "count_approve": "Approve stock counts",
+    "alerts": "Manage stock alerts",
+    "reverse": "Reverse stock movements",
+    "override_weighbridge": "Override weighbridge stock limits",
+    "settings": "Change stock settings"
+  },
+  "batches": {
+    "view": "View batches",
+    "create": "Create batches",
+    "issue": "Issue material to a batch",
+    "output": "Record batch output",
+    "labels": "Print batch labels",
+    "trace": "Trace batches",
+    "status_override": "Override batch status"
+  },
+  "weighbridge": {
+    "view": "View weighbridge",
+    "operate": "Operate the weighbridge",
+    "close": "Close weighing records",
+    "cancel": "Cancel weighing records",
+    "override": "Override weighbridge checks",
+    "manual_weight": "Enter weight by hand",
+    "settings": "Change weighbridge settings",
+    "integrity": "Check weighing evidence integrity"
+  }
+}

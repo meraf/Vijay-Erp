@@ -1,0 +1,146 @@
+{
+  "groups": {
+    "auth": "Marsaa",
+    "users": "Fayyadamtoota",
+    "roles": "Gahee",
+    "audit": "Galmee to'annoo",
+    "notifications": "Beeksisa",
+    "numbering": "Lakkoofsa",
+    "system": "Sirna",
+    "masterdata": "Daataa ijoo",
+    "settings": "Qindaa'ina",
+    "print": "Maxxansuu",
+    "reports": "Gabaasa",
+    "dashboard": "Gabatee odeeffannoo",
+    "cameras": "Kaameraa",
+    "ocr": "Dubbisa ofumaan",
+    "quality": "Qulqullina",
+    "attendance": "Argama",
+    "hr": "Hojjettoota",
+    "payroll": "Kaffaltii mindaa",
+    "sync": "Wal simsiisuu waajjira muummee",
+    "inventory": "Kuusaa",
+    "batches": "Baachii",
+    "weighbridge": "Madaallii konkolaataa"
+  },
+  "auth": {
+    "sessions": "Marsaa fayyadamtoota biroo cufuu"
+  },
+  "users": {
+    "view": "Fayyadamtoota ilaaluu",
+    "manage": "Fayyadamtoota uumuu fi jijjiiruu",
+    "reset_password": "Jecha iccitii fayyadamtootaa irra deebi'anii kennuu"
+  },
+  "roles": {
+    "view": "Gahee ilaaluu",
+    "manage": "Gahee fi hayyama isaanii jijjiiruu"
+  },
+  "audit": {
+    "view": "Galmee to'annoo ilaaluu",
+    "verify": "Amanamummaa galmee to'annoo mirkaneessuu",
+    "export": "Galmee to'annoo alatti erguu"
+  },
+  "notifications": {
+    "manage": "Qindaa'ina beeksisaa to'achuu"
+  },
+  "numbering": {
+    "view": "Lakkoofsa sanadaa ilaaluu",
+    "manage": "Lakkoofsa sanadaa jijjiiruu"
+  },
+  "system": {
+    "health": "Haala sirnaa ilaaluu",
+    "backup": "Kuusaa deeggarsaa qopheessuu fi deebisuu",
+    "maintenance": "Eegumsa sirnaa raawwachuu"
+  },
+  "masterdata": {
+    "view": "Daataa ijoo ilaaluu",
+    "manage": "Daataa ijoo jijjiiruu"
+  },
+  "settings": {
+    "view": "Qindaa'ina ilaaluu",
+    "manage": "Qindaa'ina jijjiiruu"
+  },
+  "print": {
+    "use": "Sanadaa fi labeelaa maxxansuu",
+    "configure": "Maxxansuu qindeessuu"
+  },
+  "reports": {
+    "view": "Gabaasa ilaaluu",
+    "export": "Gabaasa alatti erguu"
+  },
+  "dashboard": {
+    "view": "Gabatee odeeffannoo ilaaluu"
+  },
+  "cameras": {
+    "view": "Kaameraa ilaaluu",
+    "configure": "Kaameraa qindeessuu"
+  },
+  "ocr": {
+    "read": "Gabatee fi agarsiisaa ofumaan dubbisuu",
+    "confirm": "Dubbisa ofumaan godhame mirkaneessuu"
+  },
+  "quality": {
+    "view": "Galmee qulqullina ilaaluu",
+    "enter": "Bu'aa sakatta'iinsaa galchuu",
+    "templates": "Qophii sakatta'iinsaa to'achuu",
+    "approve": "Sakatta'iinsa raggaasisuu",
+    "decide": "Lootii kufaa ykn shakkisiisaa irratti murteessuu",
+    "certificates": "Waraqaa ragaa qulqullinaa kennuu",
+    "revoke": "Waraqaa ragaa haquu"
+  },
+  "attendance": {
+    "view": "Argama ilaaluu",
+    "enter": "Argama galmeessuu",
+    "sheets": "Gabatee argamaa qopheessuu",
+    "approve": "Argama raggaasisuu",
+    "devices": "Meeshaalee mallattoo quba to'achuu",
+    "settings": "Qindaa'ina argamaa jijjiiruu"
+  },
+  "hr": {
+    "view": "Hojjettoota ilaaluu",
+    "manage": "Hojjettoota dabaluu fi jijjiiruu"
+  },
+  "payroll": {
+    "view": "Kaffaltii mindaa ilaaluu",
+    "profiles": "Piroofaayilii mindaa to'achuu",
+    "advances": "Kaffaltii dursaa to'achuu",
+    "run": "Kaffaltii mindaa raawwachuu",
+    "payslips": "Waraqaa mindaa kennuu",
+    "export": "Kaffaltii mindaa alatti erguu"
+  },
+  "sync": {
+    "view": "Wal simsiisuu waajjira muummee ilaaluu",
+    "manage": "Wal simsiisuu waajjira muummee to'achuu"
+  },
+  "inventory": {
+    "view": "Kuusaa ilaaluu",
+    "receive": "Meeshaa fudhachuu",
+    "dispatch": "Meeshaa erguu",
+    "adjust": "Kuusaa sirreessuu",
+    "count": "Kuusaa lakkaa'uu",
+    "count_approve": "Lakkaa'insa kuusaa raggaasisuu",
+    "alerts": "Akeekkachiisa kuusaa to'achuu",
+    "reverse": "Sochii kuusaa duubatti deebisuu",
+    "override_weighbridge": "Daangaa kuusaa madaallii waliin wal qabatu hayyama addaatiin darbuu",
+    "settings": "Qindaa'ina kuusaa jijjiiruu"
+  },
+  "batches": {
+    "view": "Baachii ilaaluu",
+    "create": "Baachii uumuu",
+    "issue": "Baachiif meeshaa kennuu",
+    "output": "Oomisha baachii galmeessuu",
+    "labels": "Labeelaa baachii maxxansuu",
+    "trace": "Baachii hordofuu",
+    "status_override": "Haala baachii hayyama addaatiin jijjiiruu"
+  },
+  "weighbridge": {
+    "view": "Madaallii konkolaataa ilaaluu",
+    "operate": "Madaallii konkolaataa hojjechiisuu",
+    "close": "Galmee madaaluu cufuu",
+    "cancel": "Galmee madaaluu haquu",
+    "override": "Mirkaneessa madaallii hayyama addaatiin darbuu",
+    "manual_weight": "Ulfaatina harkaan galchuu",
+    "settings": "Qindaa'ina madaallii jijjiiruu",
+    "integrity": "Amanamummaa ragaa madaaluu mirkaneessuu"
+  }
+}
