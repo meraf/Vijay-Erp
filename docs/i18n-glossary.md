@@ -276,3 +276,10 @@
 | number format | क्रमांक प्रारूप | የቁጥር ቅርጸት | bifa lakkoofsaa |
 | prefix | उपसर्ग | ቅድመ ቅጥያ | durkaa |
 | restart numbering | क्रमांक नए सिरे से शुरू करें | ቁጥር እንደገና ጀምር | lakkoofsa irra deebi'ii jalqabi |
+
+## Step 17 additions
+| English | hi | am | om |
+|---|---|---|---|
+| Outbox | आउटबॉक्स | የመላኪያ ሳጥን | Saanduqa ergaa |
+| Install (the app) | इंस्टॉल करें | ጫን | Ijaari |
+| Reload | पुनः लोड करें | እንደገና ጫን | Irra deebiin fe'i |

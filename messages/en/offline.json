@@ -41,5 +41,10 @@
     "invalid_route": "The sending address is not valid.",
     "database_unreachable": "The database is not reachable.",
     "image_unreadable": "The picture could not be read."
+  },
+  "chip": {
+    "label": "Connection and sync status",
+    "checkNow": "Check connection",
+    "openOutbox": "Open outbox"
   }
 }

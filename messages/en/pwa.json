@@ -1,0 +1,25 @@
+{
+  "install": {
+    "title": "Install the app",
+    "description": "Install Vijay Rebar ERP on this device to open it like an app, also without a network.",
+    "button": "Install",
+    "later": "Not now",
+    "iosTitle": "Install on iPhone or iPad",
+    "iosStep1": "Tap the Share button in the browser.",
+    "iosStep2": "Choose “Add to Home Screen”.",
+    "iosStep3": "Tap Add.",
+    "installed": "The app is installed on this device."
+  },
+  "update": {
+    "title": "A new version is ready",
+    "description": "Reload to use the latest version. Unsent work stays on this device.",
+    "reload": "Reload now",
+    "later": "Later"
+  },
+  "offlinePage": {
+    "title": "You are offline",
+    "description": "This page has not been saved on this device yet. Pages you opened before and records you save still work.",
+    "retry": "Try again",
+    "outbox": "Open outbox"
+  }
+}

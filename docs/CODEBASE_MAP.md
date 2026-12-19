@@ -364,3 +364,13 @@ Files:
 Contracts:
 - Steps tick from data: company = legal name saved; items = an active raw material and an active finished product; parties = one active party; units = an own unit; numbering = at least one `numbering.update` audit row; localization/print = a saved setting. Units, numbering, localization and print start with seeded defaults, so an admin may also confirm them (`by: 'confirmed'`). Data always wins over a confirmation.
 - A format must contain exactly one `{SEQ:n}` and a date part matching its reset policy (so numbers never repeat); result at most 32 characters; prefix upper-case letters, digits, hyphen. Numbers already issued keep their text.
+
+## Step 17 (Fix 07 part 1): offline UI
+- `@/modules/offline/client` now also exports `SaveStateBadge`, `SaveStateLabel`, `SyncStatusChip` (supersedes "NOT yet exported" in Chapter 4).
+- `SaveStateBadge({ recordId, savedAt })`: Saved on device / on plant server / synced to head office / needs attention, over `useSaveState`.
+- `SyncStatusChip`: header widget (`src/modules/offline/header.ts`, order 5): connection, unsent count, popover with head-office state, "Check connection", link to the outbox.
+- Page `/sync/outbox` (`OutboxView`): one list of records and files (problems first), details, retry, retry all, edit-and-resend (JSON body), discard with confirm, export of failed items, storage usage, clear cache (unsent work kept), sign-in banner when sending is paused or an item needs a session. Open to every signed-in user; items of other users are shown but not actionable.
+- `OutboxSync` (`components/outbox-sync.tsx`) calls `useOutboxSync()`; `AppShell` mounts it (inside the app's QueryClientProvider). `outbox.setUser` was already called by `AuthProvider`, `LoginForm` and `useSignOut` (verified).
+- Pure logic with tests: `lib/status-view.ts` (`chipLevel`, `buildRows`, `canRetry/canEdit/canDiscard`, `errorKey`, `needsSignIn`, `parseBody`, `exportFileName`).
+- Messages: `offline.chip.*`, `sync.{cacheCleared,storageUnknown,details,edit,actions.showDetails,hideDetails}`, new namespace `pwa` (install, update, offlinePage) in 4 languages; used by later steps (install prompt, update toast, offline page).
+- `vitest.config.ts`: `server.deps.inline: ['next-intl']` so tests that load `@/i18n/navigation` resolve.

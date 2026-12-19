@@ -6,6 +6,7 @@ import { navEntries } from '@/generated/nav.gen';
 import { usePathname } from '@/i18n/navigation';
 import { locales } from '@/i18n/routing';
 import { useSessionUser } from '@/modules/auth/client';
+import { OutboxSync } from '@/modules/offline/components/outbox-sync';
 import { BottomBar, MobileDrawer } from './MobileNav';
 import { RouteAnnouncer } from './RouteAnnouncer';
 import { ShellBanners } from './ShellBanners';
@@ -38,6 +39,7 @@ export function AppShell({ children }: { children: ReactNode }) {
 
   return (
     <div className="flex min-h-dvh bg-background text-foreground">
+      <OutboxSync />
       <a href="#main" className="sr-only z-50 rounded bg-primary px-4 py-2 text-primary-foreground focus:not-sr-only focus:fixed focus:start-2 focus:top-2">{t('skipToContent')}</a>
       <Sidebar sections={view.sections} active={view.active} />
       <MobileDrawer sections={view.sections} active={view.active} open={drawer} onOpenChange={setDrawer} />

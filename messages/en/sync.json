@@ -19,7 +19,9 @@
     "export": "Export for support",
     "clearCache": "Clear cache",
     "signInAgain": "Sign in again",
-    "cancel": "Cancel"
+    "cancel": "Cancel",
+    "showDetails": "Show details",
+    "hideDetails": "Hide details"
   },
   "confirm": {
     "discardTitle": "Discard this item?",
@@ -34,5 +36,19 @@
   "storageUsage": "Storage used: {used} of {total}",
   "attempts": "{count, plural, one {# attempt} other {# attempts}}",
   "uploadProgress": "{percent}% uploaded",
-  "otherUser": "{count, plural, one {# item belongs to another user and is sent when that user signs in.} other {# items belong to other users and are sent when they sign in.}}"
+  "otherUser": "{count, plural, one {# item belongs to another user and is sent when that user signs in.} other {# items belong to other users and are sent when they sign in.}}",
+  "cacheCleared": "Downloaded data cleared.",
+  "storageUnknown": "Storage information is not available on this device.",
+  "details": {
+    "route": "Address",
+    "code": "Code",
+    "record": "Record",
+    "payload": "Content"
+  },
+  "edit": {
+    "title": "Edit and resend",
+    "body": "Content to send (JSON)",
+    "invalid": "The text is not valid JSON. Check the brackets and quotes.",
+    "save": "Save and send"
+  }
 }

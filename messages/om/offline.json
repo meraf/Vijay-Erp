@@ -41,5 +41,10 @@
     "invalid_route": "Teessoon ergaa sirrii miti.",
     "database_unreachable": "Kuusaan deetaa hin argamu.",
     "image_unreadable": "Suuraa dubbisuun hin danda'amne."
+  },
+  "chip": {
+    "label": "Haala walqunnamtii fi wal simsiisaa",
+    "checkNow": "Walqunnamtii mirkaneessi",
+    "openOutbox": "Saanduqa ergaa bani"
   }
 }

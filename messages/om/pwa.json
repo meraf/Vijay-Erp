@@ -1,0 +1,25 @@
+{
+  "install": {
+    "title": "Appii kana ijaari",
+    "description": "Vijay Rebar ERP meeshaa kana irratti ijaaruudhaan akka appiitti, neetworkii malees banuu dandeessa.",
+    "button": "Ijaari",
+    "later": "Amma miti",
+    "iosTitle": "iPhone ykn iPad irratti ijaaruu",
+    "iosStep1": "Biraawzara keessatti buuttoo qooduu tuqi.",
+    "iosStep2": "“Fuula jalqabaatti dabali” filadhu.",
+    "iosStep3": "Dabali tuqi.",
+    "installed": "Appiin meeshaa kana irratti ijaarameera."
+  },
+  "update": {
+    "title": "Gosti haaraan qophaa'eera",
+    "description": "Gosa haaraa fayyadamuuf irra deebiin fe'i. Hojiin hin ergamne meeshaa kana irra ni turaa.",
+    "reload": "Amma irra deebiin fe'i",
+    "later": "Booda"
+  },
+  "offlinePage": {
+    "title": "Oflaayinii jirta",
+    "description": "Fuulli kun ammaaf meeshaa kana irratti hin olkaa'amne. Fuulonni duraan banattee fi galmeewwan olkaa'attu ni hojjetu.",
+    "retry": "Irra deebiin yaali",
+    "outbox": "Saanduqa ergaa bani"
+  }
+}

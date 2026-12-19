@@ -72,3 +72,8 @@
 
 - Step 16 `setup`/`numbering` (om): "lakkaawwii" (counter), "durkaa" (prefix), "Dhaabbataan gaarii dha" (button "Defaults are fine") need a native-speaker check.
 - Step 16 (am): "ቆጣሪ" (counter part of a number format) and "ነባሪ" (default) are used consistently; confirm preferred factory wording.
+
+## Step 17 (offline UI, pwa)
+- `pwa.install.iosStep2` (hi/am/om): the quoted menu name "Add to Home Screen" must match the wording of the phone's own language; check on a real iPhone.
+- `sync.edit.*` (am): "አስተካክለህ" follows the existing masculine form in `sync.actions.edit`; decide whether to switch the namespace to the polite plural.
+- `offline.chip.label` (om): "wal simsiisaa" for "sync" matches the existing Oromiffa wording in `offline.headOffice.*`.

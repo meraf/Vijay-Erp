@@ -20,3 +20,5 @@ export {
   OfflineError, type BlobMeta, type BlobSummary, type EnqueueInput, type EnqueueResult, type EntityRef,
   type MutationError, type OutboxItem, type OutboxSummary,
 } from './types';
+export { SaveStateBadge, SaveStateLabel, type SaveStateBadgeProps } from '../components/save-state-badge';
+export { SyncStatusChip } from '../components/sync-status-chip';

@@ -41,5 +41,10 @@
     "invalid_route": "የመላኪያ አድራሻው ትክክል አይደለም።",
     "database_unreachable": "የመረጃ ቋቱ አይገኝም።",
     "image_unreadable": "ምስሉን ማንበብ አልተቻለም።"
+  },
+  "chip": {
+    "label": "የግንኙነትና የማመሳሰል ሁኔታ",
+    "checkNow": "ግንኙነቱን ፈትሽ",
+    "openOutbox": "የመላኪያ ሳጥኑን ክፈት"
   }
 }

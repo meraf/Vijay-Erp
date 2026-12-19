@@ -19,7 +19,9 @@
     "export": "ለድጋፍ ሰጪ ወደ ውጭ ላክ",
     "clearCache": "መሸጎጫውን አጽዳ",
     "signInAgain": "እንደገና ግባ",
-    "cancel": "ሰርዝ"
+    "cancel": "ሰርዝ",
+    "showDetails": "ዝርዝር አሳይ",
+    "hideDetails": "ዝርዝር ደብቅ"
   },
   "confirm": {
     "discardTitle": "ይህን ንጥል ማስወገድ ይፈልጋሉ?",
@@ -34,5 +36,19 @@
   "storageUsage": "ጥቅም ላይ የዋለ ማከማቻ፦ ከ{total} ውስጥ {used}",
   "attempts": "{count, plural, one {# ሙከራ} other {# ሙከራዎች}}",
   "uploadProgress": "{percent}% ተጭኗል",
-  "otherUser": "{count, plural, one {# ንጥል የሌላ ተጠቃሚ ነው፤ እሱ ሲገባ ይላካል።} other {# ንጥሎች የሌሎች ተጠቃሚዎች ናቸው፤ እነሱ ሲገቡ ይላካሉ።}}"
+  "otherUser": "{count, plural, one {# ንጥል የሌላ ተጠቃሚ ነው፤ እሱ ሲገባ ይላካል።} other {# ንጥሎች የሌሎች ተጠቃሚዎች ናቸው፤ እነሱ ሲገቡ ይላካሉ።}}",
+  "cacheCleared": "የወረደው መረጃ ተጠርጓል።",
+  "storageUnknown": "በዚህ መሣሪያ ላይ የማከማቻ መረጃ አይገኝም።",
+  "details": {
+    "route": "አድራሻ",
+    "code": "ኮድ",
+    "record": "መዝገብ",
+    "payload": "ይዘት"
+  },
+  "edit": {
+    "title": "አስተካክለህ እንደገና ላክ",
+    "body": "የሚላከው ይዘት (JSON)",
+    "invalid": "ጽሑፉ ትክክለኛ JSON አይደለም። ቅንፎቹንና ጥቅሶቹን ያረጋግጡ።",
+    "save": "አስቀምጥና ላክ"
+  }
 }

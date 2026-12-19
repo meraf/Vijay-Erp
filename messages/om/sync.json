@@ -19,7 +19,9 @@
     "export": "Deeggarsaaf gadi baasi",
     "clearCache": "Kuusaa yeroo qulqulleessi",
     "signInAgain": "Irra deebiin seeni",
-    "cancel": "Dhiisi"
+    "cancel": "Dhiisi",
+    "showDetails": "Bal'ina agarsiisi",
+    "hideDetails": "Bal'ina dhoksi"
   },
   "confirm": {
     "discardTitle": "Wanta kana balleessuu?",
@@ -34,5 +36,19 @@
   "storageUsage": "Kuusaa fayyadame: {total} keessaa {used}",
   "attempts": "{count, plural, one {Yaalii #} other {Yaaliiwwan #}}",
   "uploadProgress": "{percent}% fe'ameera",
-  "otherUser": "{count, plural, one {Wanti # kan fayyadamaa biraati, yeroo inni seenu ergama.} other {Wantoonni # kan fayyadamtoota biraati, yeroo isaan seenan ergamu.}}"
+  "otherUser": "{count, plural, one {Wanti # kan fayyadamaa biraati, yeroo inni seenu ergama.} other {Wantoonni # kan fayyadamtoota biraati, yeroo isaan seenan ergamu.}}",
+  "cacheCleared": "Deetaan buufame haqameera.",
+  "storageUnknown": "Odeeffannoon kuusaa meeshaa kana irratti hin argamu.",
+  "details": {
+    "route": "Teessoo",
+    "code": "Koodii",
+    "record": "Galmee",
+    "payload": "Qabiyyee"
+  },
+  "edit": {
+    "title": "Gulaaliitii irra deebiin ergi",
+    "body": "Qabiyyee ergamu (JSON)",
+    "invalid": "Barreeffamni JSON sirrii miti. Qabsiistuu fi mallattoo wabii ilaali.",
+    "save": "Olkaa'iitii ergi"
+  }
 }
