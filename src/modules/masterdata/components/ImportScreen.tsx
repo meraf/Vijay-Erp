@@ -72,8 +72,8 @@ export function ImportScreen() {
 
       {step === 'upload' ? (
         <Card className="flex flex-col gap-5 p-4 sm:p-6">
-          <ol className="flex flex-wrap gap-x-6 gap-y-1 text-sm font-medium text-muted-foreground" aria-label={t('steps.label')}>
-            <li aria-current="step" className="text-foreground">1. {t('steps.upload')}</li><li>2. {t('steps.preview')}</li><li>3. {t('steps.fix')}</li><li>4. {t('steps.commit')}</li>
+          <ol className="flex list-inside list-decimal flex-wrap gap-x-6 gap-y-1 text-sm font-medium text-muted-foreground" aria-label={t('steps.label')}>
+            <li aria-current="step" className="text-foreground">{t('steps.upload')}</li><li>{t('steps.preview')}</li><li>{t('steps.fix')}</li><li>{t('steps.commit')}</li>
           </ol>
           <FormField label={t('kind')} required>
             <SegmentedControl size="md" value={kind} onValueChange={(v) => setKind(v as Kind)} aria-label={t('kind')} options={[{ value: 'items', label: t('kinds.items') }, { value: 'parties', label: t('kinds.parties') }]} />

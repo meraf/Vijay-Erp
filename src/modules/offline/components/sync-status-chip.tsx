@@ -9,7 +9,7 @@ import { cn } from '@/lib/cn';
 import { Link } from '@/i18n/navigation';
 import { useConnectivity, useHeadOfficeStatus, useOutbox } from '../client/hooks';
 import { offlineRuntime } from '../client/runtime';
-import { chipCount, chipLevel, chipTone, headOfficeTone, type ChipLevel } from '../lib/status-view';
+import { chipCount, chipLevel, headOfficeTone, type ChipLevel } from '../lib/status-view';
 
 const icons: Record<ChipLevel, typeof CheckCircle2> = {
   ok: CheckCircle2, pending: UploadCloud, failed: AlertTriangle, offline: CloudOff, unreachable: ServerOff,

@@ -7,7 +7,7 @@ import { useTranslations } from 'next-intl';
 import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent, type ReactNode, type WheelEvent } from 'react';
 import { cn } from '@/lib/cn';
 import { IconButton } from './IconButton';
-import { clampOffset, clampScale, MIN_SCALE, wrapIndex, zoomAround, type Offset } from './viewer-logic';
+import { clampOffset, MIN_SCALE, wrapIndex, zoomAround, type Offset } from './viewer-logic';
 
 export interface ViewerImage {
   src: string;

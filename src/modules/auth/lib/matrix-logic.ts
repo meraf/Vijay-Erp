@@ -8,7 +8,10 @@ export function groupState(keys: readonly string[], selected: ReadonlySet<string
 /** Ticks or clears a whole group at once. Returns a new set. */
 export function toggleGroup(selected: ReadonlySet<string>, keys: readonly string[], on: boolean): Set<string> {
   const next = new Set(selected);
-  for (const key of keys) (on ? next.add(key) : next.delete(key));
+  for (const key of keys) {
+    if (on) next.add(key);
+    else next.delete(key);
+  }
   return next;
 }
 
