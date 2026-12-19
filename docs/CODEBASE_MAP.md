@@ -198,3 +198,22 @@ Namespaces: `weighbridge` (nav, type, status, kind, slot, camera, source, verifi
 - Gallery: `src/app/[locale]/dev/ui/{page,gallery}.tsx`, 404 when `NODE_ENV=production`; language links, light/dark switch (sets the `theme` cookie), every component from 01b and 01c.
 - Docs: `ARCHITECTURE.md`, `CONVENTIONS.md` (how to add a module and a screen), `README.md` (repository root), `i18n-glossary.md` (now about 195 terms), `i18n-review-needed.md`.
 - Tests: `Dialog.test.tsx` (Dialog and Sheet), `Tabs.test.tsx`, `Toast.test.tsx`, `ConfirmDialog.test.tsx`.
+
+## Step 02 (Fix 02 part 1 of 3): platform services, auth core, `apiRoute`, role grants
+Exports:
+- `@/modules/audit/server`: `writeAudit(tx, entry)` (hash chain, advisory lock 727275, optional `ip`), `verifyAuditChain(executor, { pageSize })` -> `{ ok, checked, brokenId }`, `AUDIT_LOCK`, type `AuditEntry`
+- `@/modules/numbering/server`: `allocateNumber(tx, key, at?)`, `previewNumber(tx, key, at?)`
+- `@/modules/notifications/server`: `createNotification` (one user), `notifyRole`, `listNotifications`, `countUnread`, `markRead`, `markAllRead`, types `Recipient`, `RoleNotification`
+- `@/modules/inventory/server/ports`: `sqlPorts` now delegates to the three helpers above (single implementation)
+- `@/modules/auth/lib`: `checkPassword` (policy, 200+ common passwords), `afterFailure`/`isLocked`, `isTrustedOrigin`, `newSessionToken`/`hashSessionToken`/`constantTimeEqual`, `SYSTEM_ROLES`/`landingFor`/`grantsFor`, `can`, `resolveAuthSettings` + `AUTH_SETTING_KEYS`, type `SessionUser`
+- `@/modules/auth/server`: `signIn` (returns a result, never throws for bad credentials), `signOut`, `setPassword`, `changePassword`, `userFromToken`, `userFromRequest`, `getCurrentUser`/`requireUser`/`requirePermission` (throw `AppError` 401/403), `setSessionCookie`/`clearSessionCookie`, `loadUserPermissions`, `createSession`/`revokeSession`/`revokeUserSessions`, `loadAuthSettings`, `syncRolesAndPermissions(tx, { permissions, grants })`
+- `@/lib/api/route`: `apiRoute(options, handler)`, `ok`, `fail`; `@/lib/api/errors`: `AppError`, `mapError`; `@/lib/api/client`: `apiFetch`, `ApiError`, `UNAUTHORIZED_EVENT`; `@/lib/api/{idempotency,rate-limit,log}`
+- Migration `0202_rate_limits.sql`. New dependency `bcryptjs` 3.0.2 (run `npm install`).
+
+Contracts:
+- Handler context: `{ request, user, actor:{userId,label,can}, body, query, params, tx, now, ip, requestId, mutationId }`. With `withTx: true` the idempotent answer is stored inside the same transaction as the work.
+- Settings (app_settings, global): `auth.password_min_length` 10, `auth.max_failed_attempts` 5, `auth.lockout_minutes` 15, `auth.session_idle_hours` 12, `auth.login_attempts_per_minute` 10 (read by the sign-in route in part 2).
+- Cookie `__Host-rebar_session` (Secure) only in production with an https `PUBLIC_BASE_URL`; otherwise `rebar_session` without Secure, so a plant server on http still works.
+- `roleGrants` of inventory, batches and weighbridge now cover all ten roles per the product table (store_keeper no longer holds weighbridge permissions). Later modules must do the same.
+- `syncRolesAndPermissions` is additive: a new role gets all its grants; an existing role only gets grants for permissions that are new in code.
+- Error codes added to `errors` namespace (4 languages). Role names live in `roles.names` (`SYSTEM_ROLES`).

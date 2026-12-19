@@ -1,8 +1,7 @@
 import { newId } from '@/lib/ids';
 import { one, rows, sql, type Executor } from '@/modules/inventory/server/sql';
 import { hashSessionToken, newSessionToken } from '../lib/secure';
-import type { Locale, SessionUser } from '../lib/types';
-import { ADMIN_ROLE } from '../lib/types';
+import { ADMIN_ROLE, type Locale, type SessionUser } from '../lib/types';
 import { loadAuthSettings } from './settings';
 
 export async function createSession(executor: Executor, input: { userId: string; now: Date; idleHours: number; userAgent?: string | null; ip?: string | null }) {

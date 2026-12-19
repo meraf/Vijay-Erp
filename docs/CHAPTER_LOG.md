@@ -99,3 +99,9 @@ NOT run in the authoring environment (no network, `node_modules` absent): `npm i
 ## Step 01c fixes
 - `src/app/fonts.ts`: `next/font/local` needs literal `src` arrays; the `...weights()` spread broke the Vercel webpack build. Paths are now written out. `next build` verified to complete.
 - `src/modules/offline/client/outbox.ts`: `flush()` cleared its shared-run marker inside the lock callback. With Web Locks granted synchronously (Node 24 has `navigator.locks`), the marker was set after the run had finished, so later flushes returned a stale promise and nothing was sent. It now tracks a `started` flag. Offline tests pass on Node 22 and 24.
+
+## Step 02 (Fix 02 part 1 of 3)
+Written: audit/numbering/notifications platform helpers and `sqlPorts` delegating to them; auth core (password policy, lockout, hashed opaque sessions, cookie, origin check, permissions, sign-in/out, password change, role seeding service); `apiRoute` with auth, permissions, zod, envelope, error mapping, idempotency, rate limit, logging; `apiFetch`; migration 0202; roleGrants for all ten roles in inventory, batches, weighbridge; 21 error codes x 4 languages; tests.
+Seen passing here (no network, so no `npm install`; vitest, zod and drizzle replaced by small local stand-ins): 28 pure tests in `auth.test.ts`, `role-grants.test.ts` and `api.test.ts` (logic only). Syntax of every new file checked with esbuild.
+NOT run: `npx tsc --noEmit`, real `vitest`, `route.test.ts` (uses `vi.mock`), `platform.db.test.ts` (needs `PG_TEST_URL`), lint, `npm run i18n:check`, `next build`. `bcryptjs` 3.0.2 was chosen from memory and `package-lock.json` does not list it yet.
+Next (Fix 02 part 2): sign-in/sign-out/session/change-password routes and pages (use `signIn`, `setSessionCookie`, `landingFor`, rate limit `auth.login_attempts_per_minute`), seed script calling `syncRolesAndPermissions` with `permissionsEntries`/`roleGrantEntries`, first admin creation.

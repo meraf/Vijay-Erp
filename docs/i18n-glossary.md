@@ -197,3 +197,12 @@
 | undo | पूर्ववत करें | ቀልብስ | duubatti deebisi |
 | filters | फ़िल्टर | ማጣሪያዎች | calaltuuwwan |
 | dialog (pop-up window) | डायलॉग | የንግግር ሳጥን | sanduuqa mariisaa |
+| password | पासवर्ड | የይለፍ ቃል | jecha iccitii |
+| username | उपयोगकर्ता नाम | የተጠቃሚ ስም | maqaa fayyadamaa |
+| account (sign-in account) | खाता | መለያ | herrega |
+| locked (account) | बंद (लॉक) | ተቆልፏል | cufameera |
+| session (signed-in period) | सत्र | ክፍለ ጊዜ | yeroo hojii |
+| role | भूमिका | ሚና | gahee |
+| permission | अनुमति | ፈቃድ | hayyama |
+| administrator | प्रशासक | አስተዳዳሪ | bulchaa |
+| byte | बाइट | ባይት | baayitii |

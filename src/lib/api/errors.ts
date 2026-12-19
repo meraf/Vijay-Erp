@@ -51,7 +51,7 @@ export function mapError(error: unknown): MappedError {
   }
   const pg = pgCode(error);
   if (pg) return { status: PG_MAP[pg]!.status, body: { code: PG_MAP[pg]!.code, params: {} }, unexpected: false };
-  return { status: 500, body: { code: 'internal_error', params: {} }, unexpected: true };
+  return { status: 500, body: { code: 'server_error', params: {} }, unexpected: true };
 }
 
 /** Safe description for logs: no query text, no parameters (drizzle puts both in `message`). */

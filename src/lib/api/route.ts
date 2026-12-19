@@ -189,7 +189,7 @@ export function apiRoute<B extends Schema | undefined = undefined, Q extends Sch
 
       const actor: Actor = { userId: user?.id ?? null, label: user?.fullName ?? 'system', can: (permission) => userCan(user, permission) };
       const build = (tx: Tx): RouteContext<Out<B>, Out<Q>, Out<P>, UserOf<A>> => ({
-        request, user: user as UserOf<A>, actor, body, query, params, tx, now, ip, requestId, mutationId,
+        request, user: user as unknown as UserOf<A>, actor, body, query, params, tx, now, ip, requestId, mutationId,
       });
       const successStatus = options.successStatus ?? 200;
 
@@ -220,7 +220,7 @@ export function apiRoute<B extends Schema | undefined = undefined, Q extends Sch
       }
       const retryAfter = (error as { retryAfter?: number }).retryAfter;
       if (mapped.unexpected) {
-        logRequest({ requestId, method, route: path, status: 500, ms: Date.now() - started, userId: user?.id ?? null, code: 'internal_error', error: describeError(error) });
+        logRequest({ requestId, method, route: path, status: 500, ms: Date.now() - started, userId: user?.id ?? null, code: 'server_error', error: describeError(error) });
         return Response.json(body, { status: 500, headers: { ...HEADERS, 'X-Request-Id': requestId } });
       }
       return respond(mapped.status, body, retryAfter ? { 'Retry-After': String(retryAfter) } : {});
