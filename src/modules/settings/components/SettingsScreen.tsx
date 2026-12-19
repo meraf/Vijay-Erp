@@ -3,7 +3,7 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { RotateCcw, Save, Undo2 } from 'lucide-react';
 import { useTranslations } from 'next-intl';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Button, EmptyState, Skeleton, PageHeader, SearchInput, Tabs, TabsContent, TabsList, TabsTrigger, toast, useConfirm } from '@/components/ui';
 import { cn } from '@/lib/cn';
 import { ApiError } from '@/lib/api/client';
@@ -25,6 +25,11 @@ export function SettingsScreen({ metas }: { metas: SettingMeta[] }) {
   const canManage = allows(user, { permission: 'settings.manage' });
   const [search, setSearch] = useState('');
   const [tab, setTab] = useState<string | undefined>();
+  // Deep links such as /settings?group=print (the setup assistant) open that tab once.
+  useEffect(() => {
+    const group = new URLSearchParams(window.location.search).get('group');
+    if (group) setTab(group);
+  }, []);
   const [draft, setDraft] = useState<SettingValues>({});
   const [bad, setBad] = useState<ReadonlySet<string>>(new Set());
   const [busy, setBusy] = useState(false);

@@ -172,3 +172,8 @@ Written: items, item categories, suppliers/customers, units and conversions scre
 Seen here: `npx tsc --noEmit` (only the existing error in `src/adapters/storage/storage.test.ts` line 112), `npx vitest run src/modules/masterdata src/components/layout` (57 passed, 5 skipped database tests), `npm run i18n:check` (only the existing `print.paper.Letter` warnings).
 NOT run: any route call or browser check at 360/768/1440 px, migration 0302 against PostgreSQL, `npm run build`. Note: `npm ci` fails here because `package-lock.json` lacks the Step 13 packages (`@aws-sdk/client-s3`, `@vercel/blob`); run `npm install` once.
 Not in this step: setup assistant (later part of Fix 06).
+
+## Step 16 (Fix 06 part 3 of 3) - setup assistant and number formats
+Written: setup checklist (7 steps ticked from real data, confirm for default-backed steps), dashboard banner for admin and manager, number format editor with live preview, `setup` and `numbering` messages in 4 languages, audit action names, tests (`numbering/lib/formats.test.ts`, `setup/lib/steps.test.ts`, `setup/setup.db.test.ts`).
+Seen here: `npx tsc --noEmit` (only the existing error in `src/adapters/storage/storage.test.ts` line 112), `npx vitest run src/modules/numbering src/modules/setup` = 13 unit tests plus 2 against PostgreSQL 16 with all migrations applied (company, 10 items, 5 parties, format change, `postStockMovement` against a created item, confirm steps to 7 of 7), `src/modules/masterdata` suites, `npm run i18n:check` (only the existing `print.paper.Letter` entries).
+NOT run: routes over HTTP with a browser session, 360/768/1440 px browser check, `npm run build`. The existing `DataTable.test.tsx` fails here (no intl provider) and was failing before this step.

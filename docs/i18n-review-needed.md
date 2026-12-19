@@ -69,3 +69,6 @@
 - om: "Meeshaalee"/"Meeshaa" for "item(s)" (glossary uses it only for materials); "Baachii" for batch kept from the glossary.
 - hi/am/om: "Switch off/on" rendered as बंद/चालू, ዝጋ/አንቃ, Cufi/Bani for deactivating a record.
 - am: "ሪባር" is used for rebar specification next to the existing "የግንባታ ብረት" (construction steel); confirm the term the client prefers.
+
+- Step 16 `setup`/`numbering` (om): "lakkaawwii" (counter), "durkaa" (prefix), "Dhaabbataan gaarii dha" (button "Defaults are fine") need a native-speaker check.
+- Step 16 (am): "ቆጣሪ" (counter part of a number format) and "ነባሪ" (default) are used consistently; confirm preferred factory wording.

@@ -272,3 +272,7 @@
 | unit conversion | इकाई रूपांतरण | የአሃድ ልወጣ | jijjiirraa tokkoo |
 | switch off (deactivate) | बंद करें | ዝጋ | cufi |
 | import (CSV) | आयात | አስመጣ | galchuu |
+| setup assistant | सेटअप सहायक | የማዋቀር ረዳት | gargaaraa qindeessuu |
+| number format | क्रमांक प्रारूप | የቁጥር ቅርጸት | bifa lakkoofsaa |
+| prefix | उपसर्ग | ቅድመ ቅጥያ | durkaa |
+| restart numbering | क्रमांक नए सिरे से शुरू करें | ቁጥር እንደገና ጀምር | lakkoofsa irra deebi'ii jalqabi |

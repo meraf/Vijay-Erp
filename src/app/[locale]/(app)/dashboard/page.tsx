@@ -12,6 +12,10 @@ import { toClientUser } from '@/modules/auth/lib/client-user';
 import { landingFor } from '@/modules/auth/lib/roles';
 import { can } from '@/modules/auth/lib/types';
 import { pageAccess } from '@/modules/auth/server/guard';
+import { db } from '@/db/client';
+import { loadSetupStatus } from '@/modules/setup/server';
+import { showsSetupBanner } from '@/modules/setup/lib/steps';
+import { SetupBanner } from '@/modules/setup/components/SetupBanner';
 import { GettingStarted } from '@/modules/dashboard/components/GettingStarted';
 import { composeWidgets } from '@/modules/dashboard/lib/compose';
 import { gettingStarted, WIDGET_SPAN } from '@/modules/dashboard/lib/getting-started';
@@ -45,6 +49,11 @@ export default async function DashboardPage({ params }: { params: Promise<{ loca
     }),
   );
 
+  // Admin and manager see the setup banner until every step is done; a failed lookup never blocks the dashboard.
+  const setup = can(user, 'settings.view') && (user.roles.includes('admin') || user.roles.includes('manager'))
+    ? await loadSetupStatus(db).catch((error) => { console.error('setup status failed', error); return null; })
+    : null;
+
   const client = toClientUser(user);
   const steps = gettingStarted(visibleNav(navEntries, client), landingFor({ roles: user.roles, permissions: user.permissions }));
   const roleKey = user.roles[0];
@@ -53,6 +62,7 @@ export default async function DashboardPage({ params }: { params: Promise<{ loca
   return (
     <div className="flex flex-col gap-4">
       <PageHeader title={t('title')} description={t('welcome', { name: user.fullName })} />
+      {setup && showsSetupBanner(user.roles, setup) ? <SetupBanner status={setup} /> : null}
       {loaded.length === 0 ? (
         <GettingStarted steps={steps} roleLabel={roleLabel} />
       ) : (

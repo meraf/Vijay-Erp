@@ -1,0 +1,92 @@
+{
+  "nav": {
+    "title": "Bifa lakkoofsaa"
+  },
+  "title": "Bifa lakkoofsa sanadaa",
+  "description": "Ragaaleen, gabaasaaleen, baachiiwwan fi ragaaleen akkamitti akka lakkaa’aman murteessaa. Lakkoofsonni duraan kennaman gonkumaa hin jijjiiramu.",
+  "readOnly": "Bifoota ilaaluu dandeessa; garuu jijjiiruu hin dandeessu.",
+  "loadError": "Bifoota fe’uun hin danda’amne.",
+  "retry": "Irra deebi’ii yaali",
+  "save": "Bifa olkaa’i",
+  "revert": "Jijjiirama haqi",
+  "unsaved": "Hin olkaa’amne",
+  "warnUsed": "Lakkoofsonni bifa kanaan duraan kennamaniiru. Barreeffamni isaanii hafa; lakkoofsonni haaraa qofti jijjiirama kana fayyadamu.",
+  "fields": {
+    "prefix": "Durkaa",
+    "prefixHint": "Qubeewwan, lakkoofsota fi tuqaalee hidhaa, hanga 12. Bifni qaama durkaa qabutti fayyadama.",
+    "template": "Bifa",
+    "templateHint": "Qaama dabaluuf button gadii fayyadami. Qaamni lakkaawwii altokko qofa barbaachisa; lakkoofsi iddoo zeeroon guutamu agarsiisa.",
+    "reset": "Lakkoofsa irra deebi’ii jalqabi",
+    "resetHint": "Lakkaawwiin yoom gara 1 akka deebi’u. Waggaa waggaan bifa keessatti waggaa, ji’a ji’aan waggaa fi ji’a, guyyaa guyyaan guyyaa guutuu barbaada."
+  },
+  "reset": {
+    "never": "Gonkumaa",
+    "yearly": "Waggaa waggaan",
+    "monthly": "Ji’a ji’aan",
+    "daily": "Guyyaa guyyaan"
+  },
+  "tokens": {
+    "label": "Bifa kanatti qaama dabaluu"
+  },
+  "preview": {
+    "example": "Dursanii ilaaluu (lakkoofsa jalqabaa)",
+    "next": "Lakkoofsa itti aanu kennamu",
+    "invalid": "Dursanii ilaaluuf bifa sirreessi."
+  },
+  "toast": {
+    "saved": "{name}: bifni olkaa’ameera."
+  },
+  "errors": {
+    "prefix_invalid": "Durkaan qubee, lakkoofsa fi tuqaa hidhaa qofa qabaachuu danda’a.",
+    "template_chars_invalid": "Bifni qubee, lakkoofsa, - _ / . fi qaama button irraa dhufan qofa qabaachuu danda’a.",
+    "template_unknown_token": "Bifni qaama hin eeyyamamne qaba. Button fayyadami.",
+    "template_seq_required": "Bifni qaama lakkaawwii tokko qofa barbaada.",
+    "template_date_required": "Irra deebi’ee jalqabuun filatame qaama guyyaa (waggaa, ji’a ykn guyyaa) walsimu bifa keessatti barbaada; yoo kanaan hin taane lakkoofsonni irra deddeebi’u.",
+    "template_too_long": "Lakkoofsonni bifa kanaan hojjetaman arfii 32 ol dheeratu.",
+    "format_invalid": "Bifni sirrii miti.",
+    "format_not_found": "Bifni lakkoofsaa kun hin jiru.",
+    "permission_denied": "Bifoota lakkoofsaa jijjiiruuf hayyama hin qabdu."
+  },
+  "keys": {
+    "stock_movement": {
+      "name": "Sochii kuusaa",
+      "hint": "Galtee, ba’ee, jijjiirraa fi sirreeffama kuusaa hundaa."
+    },
+    "weighbridge_report": {
+      "name": "Gabaasa madaallii konkolaataa",
+      "hint": "Madaallii konkolaataa tokkoof tokko; PDF konkolaataa irratti maxxanfama."
+    },
+    "batch": {
+      "name": "Baachii oomishaa",
+      "hint": "Baachii maashina rolling tokkoon tokkoo; bu’uura hordoffii."
+    },
+    "bundle": {
+      "name": "Hidhaa",
+      "hint": "Hidhaa oomisha xumuramee hundaa fi mallattoo isaa."
+    },
+    "qc_inspection": {
+      "name": "Qorannoo qulqullina",
+      "hint": "Qorannoo laaboraatoorii baachii tokkoo hundaa."
+    },
+    "certificate": {
+      "name": "Ragaa qulqullina",
+      "hint": "Ragaa mallattoo qabu hundi koodii QR waliin."
+    },
+    "employee": {
+      "name": "Hojjetaa",
+      "hint": "Koodii hojjetaa haaraa hundaaf kennamu."
+    },
+    "payroll_run": {
+      "name": "Herrega mindaa",
+      "hint": "Herrega mindaa ji’aa ykn yeroo yeroon gaggeeffamu hundaa."
+    },
+    "stock_count": {
+      "name": "Lakkaa’ama kuusaa",
+      "hint": "Waraqaa lakkaa’ama kuusaa qaamaa hundaa."
+    },
+    "stock_lot": {
+      "name": "Lootii kuusaa",
+      "hint": "Lootii meeshaa tokkoo fudhatame hundaa."
+    }
+  }
+}

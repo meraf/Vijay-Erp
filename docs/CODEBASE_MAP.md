@@ -352,3 +352,15 @@ Contracts:
 - The import permission of the brief is `masterdata.manage` (there is no separate `masterdata.import` key).
 - Not in this step: the setup assistant (a later part of Fix 06).
 
+
+## Step 16 (Fix 06 part 3 of 3) - setup assistant and number formats
+Files:
+- `src/modules/numbering/lib/formats.ts` (pure: `NUMBER_FORMAT_KEYS` (the ten editable keys), `numberFormatInput`, `checkFormat` -> error code or null, `previewFormat`, `normalizeFormat`, `sameFormat`), `server/formats.ts` (`listFormats(tx, now)` with the next number from `previewNumber`, `updateFormat(tx, key, input, ctx)`: `settings.manage`, advisory lock, audit `numbering.update`, `NumberingError`), `server/routes.ts`, `components/NumberingScreen.tsx` (+ `numbering-client.ts`), `nav.ts`.
+- `src/modules/setup/lib/steps.ts` (pure: `computeSetup(facts)`, `SETUP_STEP_IDS`, `STEP_HREF`, `CONFIRMABLE`, `showsSetupBanner`), `server/index.ts` (`loadFacts`, `loadSetupStatus`, `confirmStep`; one confirmation row `app_settings.setup.confirmed`, audit `setup.confirm`), `server/routes.ts`, `components/SetupAssistant.tsx`, `SetupBanner.tsx`, `nav.ts`.
+- Routes: `GET /api/numbering` (`settings.view`; `{ formats, timeZone }`), `PUT /api/numbering/<key>` (`settings.manage`), `GET /api/setup` (`settings.view`), `POST /api/setup/confirm { step }` (`settings.manage`).
+- Pages: `/[locale]/setup-assistant` and `/[locale]/settings/numbering`, both `settings.view`; nav entries under Administration (labels `setup.nav.title`, `numbering.nav.title`).
+- Edited: `app/[locale]/(app)/dashboard/page.tsx` (setup banner for admin and manager until complete; a failed lookup never blocks the dashboard), `settings/components/SettingsScreen.tsx` (opens the tab named in `?group=`), `messages/*/audit.json` (`numbering_update`, `setup_confirm`).
+- Messages: new namespaces `setup` and `numbering` in 4 languages.
+Contracts:
+- Steps tick from data: company = legal name saved; items = an active raw material and an active finished product; parties = one active party; units = an own unit; numbering = at least one `numbering.update` audit row; localization/print = a saved setting. Units, numbering, localization and print start with seeded defaults, so an admin may also confirm them (`by: 'confirmed'`). Data always wins over a confirmation.
+- A format must contain exactly one `{SEQ:n}` and a date part matching its reset policy (so numbers never repeat); result at most 32 characters; prefix upper-case letters, digits, hyphen. Numbers already issued keep their text.

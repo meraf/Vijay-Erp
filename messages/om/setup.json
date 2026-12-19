@@ -1,0 +1,81 @@
+{
+  "nav": {
+    "title": "Gargaaraa qindeessuu"
+  },
+  "title": "Qindeessa warshaa",
+  "description": "Tarkaanfiiwwan kana al tokko raawwadhu, suuraan hundi daataa isaan barbaachisu akka qabaatu. Daataan yeroo jiru tarkaanfiin hundi of-danda’ee mallattoo argata.",
+  "step": "Tarkaanfii {n}",
+  "status": {
+    "done": "Xumurameera",
+    "confirmed": "Mirkanaa’eera",
+    "next": "Kana itti aanee hojjedhu",
+    "todo": "Kan hojjetamu"
+  },
+  "open": "Bani",
+  "review": "Ilaali",
+  "importCsv": "CSV irraa galchi",
+  "confirm": "Dhaabbataan gaarii dha",
+  "retry": "Irra deebi’ii yaali",
+  "loadError": "Haalli qindeessuu fe’uun hin danda’amne.",
+  "progress": "Tarkaanfii {total} keessaa {done} xumurameera",
+  "progressLabel": "Adeemsa qindeessuu",
+  "complete": "Qindeessuun xumurameera. Booda suuraalee kanneen irraa waan hundumaa jijjiiruu dandeessa.",
+  "toDashboard": "Gara dashboordiitti deemi",
+  "toast": {
+    "confirmed": "Tarkaanfiin mirkanaa’eera."
+  },
+  "errors": {
+    "permission_denied": "Tarkaanfiiwwan qindeessuu mirkaneessuuf hayyama hin qabdu.",
+    "step_not_confirmable": "Tarkaanfiin kun daataa irraa qofa mallattoo argata; mirkaneessuun hin danda’amu."
+  },
+  "banner": {
+    "title": "Qindeessa warshaa kee xumuri",
+    "next": "Itti aanu: {step}",
+    "body": "Tarkaanfiiwwan muraasni ammallee hafaniiru.",
+    "open": "Gargaaraa qindeessuu bani"
+  },
+  "steps": {
+    "company": {
+      "title": "Dhaabbata",
+      "description": "Maqaa seeraa, teessoo, ID gibiraa fi mallattoo. Sanada maxxanfame hundarratti mul’ata.",
+      "doneDetail": "Maqaan dhaabbataa olkaa’ameera.",
+      "todoDetail": "Maqaan dhaabbataa ammaaf hin jiru."
+    },
+    "localization": {
+      "title": "Afaan, naannoo sa’aatii, maallaqa",
+      "description": "Afaan, naannoo sa’aatii fi maallaqa warshaa isa jalqabaa.",
+      "doneDetail": "Qindaa’inoonni naannoo xumuramaniiru.",
+      "todoDetail": "Gatiiwwan ijaaraman qofatu fayyadama. Kan kee olkaa’i, ykn gaarii ta’uu isaanii mirkaneessi."
+    },
+    "units": {
+      "title": "Tokkoowwan",
+      "description": "kg, pcs fi m dursanii jiru. Tokkoowwan akka tonii ykn hidhaa jijjiirraa isaanii waliin dabali.",
+      "doneDetail": "Tokkoowwan ilaalameera. {custom, plural, =0 {Tokkoowwan ijaaraman qofatu fayyadama.} one {Tokkoon of-ofii # dabalameera.} other {Tokkoowwan of-ofii # dabalamaniiru.}}",
+      "todoDetail": "Tokkoowwan ijaaraman qofatu jira. Kan kee dabali, ykn gahaa ta’uu isaanii mirkaneessi."
+    },
+    "items": {
+      "title": "Meeshaalee",
+      "description": "Meeshaa ceecaa, kuusaa baddaa, oomisha xumuramee fi meeshaalee fayyadaman. Xiqqaatu meeshaa ceecaa tokko fi oomisha xumuramee tokko barbaachisa.",
+      "doneDetail": "{total, plural, one {Meeshaa hojii irra jirtu #} other {Meeshaalee hojii irra jiran #}}. Meeshaa ceecaa: {raw}, oomisha xumuramee: {finished}.",
+      "todoDetail": "Meeshaalee hojii irra jiran hanga ammaa: {total} (meeshaa ceecaa: {raw}, oomisha xumuramee: {finished})."
+    },
+    "parties": {
+      "title": "Dhiyeessitootaa fi maamiloota",
+      "description": "Eenyu irraa akka bittan fi eenyuuf akka gurguran. Sanada madaallii fi kuusaaf barbaachisa.",
+      "doneDetail": "Dhiyeessitoonni: {suppliers}, maamiloonni: {customers}.",
+      "todoDetail": "Hanga ammaa dhiyeessituun ykn maamilli hin jiru."
+    },
+    "numbering": {
+      "title": "Bifa lakkoofsaa",
+      "description": "Ragaaleen, gabaasaaleen, baachiiwwan fi ragaaleen akkamitti akka lakkaa’aman, dursanii ilaaluu kallattiin waliin.",
+      "doneDetail": "{changed, plural, =0 {Bifoonni jalqabaa fudhatamaniiru.} one {Bifni # jijjiirameera.} other {Bifoonni # jijjiiramaniiru.}}",
+      "todoDetail": "Bifoonni jalqabaa SM-2026-000001 fakkaatu. Bifa tokko jijjiiri, ykn gaarii ta’uu isaanii mirkaneessi."
+    },
+    "print": {
+      "title": "Maxxansa",
+      "description": "Ulfaatina waraqaa, daangaa, baay’ina garagalchaa fi barreeffama mataa fi ciisaa sanada maxxanfamaa.",
+      "doneDetail": "Qindaa’inoonni maxxansaa xumuramaniiru.",
+      "todoDetail": "Qindaa’inoonni maxxansaa ijaaraman fayyadamu. Kan kee olkaa’i, ykn gaarii ta’uu isaanii mirkaneessi."
+    }
+  }
+}

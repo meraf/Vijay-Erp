@@ -1,0 +1,92 @@
+{
+  "nav": {
+    "title": "Number formats"
+  },
+  "title": "Document number formats",
+  "description": "Choose how receipts, reports, batches and certificates are numbered. Numbers already issued never change.",
+  "readOnly": "You can view the formats but not change them.",
+  "loadError": "The formats could not be loaded.",
+  "retry": "Try again",
+  "save": "Save format",
+  "revert": "Undo changes",
+  "unsaved": "Not saved",
+  "warnUsed": "Numbers were already issued with this format. They keep their text; only new numbers use the change.",
+  "fields": {
+    "prefix": "Prefix",
+    "prefixHint": "Letters, digits and hyphen, up to 12. Used where the format contains the prefix part.",
+    "template": "Format",
+    "templateHint": "Use the buttons below to add parts. The counter part is needed exactly once; its digit is the number of zero-padded places.",
+    "reset": "Restart numbering",
+    "resetHint": "When the counter goes back to 1. Yearly needs a year in the format, monthly a year and month, daily a full date."
+  },
+  "reset": {
+    "never": "Never",
+    "yearly": "Every year",
+    "monthly": "Every month",
+    "daily": "Every day"
+  },
+  "tokens": {
+    "label": "Add a part to the format"
+  },
+  "preview": {
+    "example": "Preview (first number)",
+    "next": "Next number to be issued",
+    "invalid": "Fix the format to see a preview."
+  },
+  "toast": {
+    "saved": "{name}: format saved."
+  },
+  "errors": {
+    "prefix_invalid": "The prefix may contain only letters, digits and hyphen.",
+    "template_chars_invalid": "The format may contain only letters, digits, - _ / . and the parts from the buttons.",
+    "template_unknown_token": "The format contains a part that is not allowed. Use the buttons.",
+    "template_seq_required": "The format needs exactly one counter part.",
+    "template_date_required": "The chosen restart needs a matching date part (year, month or day) in the format, otherwise numbers would repeat.",
+    "template_too_long": "Numbers made with this format would be longer than 32 characters.",
+    "format_invalid": "The format is not valid.",
+    "format_not_found": "This number format does not exist.",
+    "permission_denied": "You are not allowed to change number formats."
+  },
+  "keys": {
+    "stock_movement": {
+      "name": "Stock movement",
+      "hint": "Every receipt, issue, transfer and adjustment of stock."
+    },
+    "weighbridge_report": {
+      "name": "Weighbridge report",
+      "hint": "One per truck weighing; printed on the truck PDF."
+    },
+    "batch": {
+      "name": "Production batch",
+      "hint": "Each rolling-mill batch; the base of traceability."
+    },
+    "bundle": {
+      "name": "Bundle",
+      "hint": "Each finished-product bundle and its label."
+    },
+    "qc_inspection": {
+      "name": "Quality inspection",
+      "hint": "Each lab inspection of a batch."
+    },
+    "certificate": {
+      "name": "Quality certificate",
+      "hint": "Each signed certificate with its QR code."
+    },
+    "employee": {
+      "name": "Employee",
+      "hint": "The employee code given to each new worker."
+    },
+    "payroll_run": {
+      "name": "Payroll run",
+      "hint": "Each monthly or periodic salary calculation."
+    },
+    "stock_count": {
+      "name": "Stock count",
+      "hint": "Each physical stock count sheet."
+    },
+    "stock_lot": {
+      "name": "Stock lot",
+      "hint": "Each received lot of an item."
+    }
+  }
+}

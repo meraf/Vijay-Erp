@@ -1,0 +1,81 @@
+{
+  "nav": {
+    "title": "Setup assistant"
+  },
+  "title": "Plant setup",
+  "description": "Work through these steps once so every screen has the data it needs. Each step ticks itself when its data exists.",
+  "step": "Step {n}",
+  "status": {
+    "done": "Done",
+    "confirmed": "Confirmed",
+    "next": "Do this next",
+    "todo": "To do"
+  },
+  "open": "Open",
+  "review": "Review",
+  "importCsv": "Import from CSV",
+  "confirm": "Defaults are fine",
+  "retry": "Try again",
+  "loadError": "The setup status could not be loaded.",
+  "progress": "{done} of {total} steps done",
+  "progressLabel": "Setup progress",
+  "complete": "Setup is complete. You can change anything later from the same screens.",
+  "toDashboard": "Go to the dashboard",
+  "toast": {
+    "confirmed": "Step confirmed."
+  },
+  "errors": {
+    "permission_denied": "You are not allowed to confirm setup steps.",
+    "step_not_confirmable": "This step is ticked only from data, it cannot be confirmed."
+  },
+  "banner": {
+    "title": "Finish setting up your plant",
+    "next": "Next: {step}",
+    "body": "A few steps are still open.",
+    "open": "Open setup assistant"
+  },
+  "steps": {
+    "company": {
+      "title": "Company",
+      "description": "Legal name, address, tax IDs and logo. They appear on every printed document.",
+      "doneDetail": "The company name is saved.",
+      "todoDetail": "No company name yet."
+    },
+    "localization": {
+      "title": "Language, time zone, currency",
+      "description": "Default language, time zone and currency of the plant.",
+      "doneDetail": "Localization settings are in place.",
+      "todoDetail": "Only the built-in values are used. Save your own, or confirm that they are fine."
+    },
+    "units": {
+      "title": "Units",
+      "description": "kg, pcs and m are built in. Add units such as tonne or bundle with their conversion.",
+      "doneDetail": "Units checked. {custom, plural, =0 {Only the built-in units are used.} one {# own unit added.} other {# own units added.}}",
+      "todoDetail": "Only the built-in units exist. Add your own, or confirm that they are enough."
+    },
+    "items": {
+      "title": "Items",
+      "description": "Raw materials, scrap, finished products and consumables. At least one raw material and one finished product are needed.",
+      "doneDetail": "{total, plural, one {# active item} other {# active items}}. Raw materials: {raw}, finished products: {finished}.",
+      "todoDetail": "Active items so far: {total} (raw materials: {raw}, finished products: {finished})."
+    },
+    "parties": {
+      "title": "Suppliers and customers",
+      "description": "Who you buy from and sell to. Needed for weighbridge and stock documents.",
+      "doneDetail": "Suppliers: {suppliers}, customers: {customers}.",
+      "todoDetail": "No supplier or customer yet."
+    },
+    "numbering": {
+      "title": "Number formats",
+      "description": "How receipts, reports, batches and certificates are numbered, with a live preview.",
+      "doneDetail": "{changed, plural, =0 {Default formats accepted.} one {# format changed.} other {# formats changed.}}",
+      "todoDetail": "The default formats look like SM-2026-000001. Change a format, or confirm that they are fine."
+    },
+    "print": {
+      "title": "Print",
+      "description": "Paper size, margins, number of copies and the header and footer text of printed documents.",
+      "doneDetail": "Print settings are in place.",
+      "todoDetail": "Built-in print settings are used. Save your own, or confirm that they are fine."
+    }
+  }
+}
