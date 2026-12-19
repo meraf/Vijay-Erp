@@ -61,7 +61,7 @@ export async function verifyAuditChain(executor: Executor, options: { pageSize?:
         to_char(at AT TIME ZONE 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS.MS"Z"') AS at,
         actor_user_id::text AS "actorUserId", actor_label AS "actorLabel", action, entity_type AS "entityType", entity_id AS "entityId",
         summary, before, after, reason, ip, client_mutation_id::text AS "clientMutationId", prev_hash AS "prevHash", row_hash AS "rowHash"
-      FROM audit_log WHERE seq > ${lastSeq}::bigint ORDER BY seq LIMIT ${pageSize}`);
+      FROM audit_log WHERE seq > ${lastSeq}::bigint ORDER BY audit_log.seq LIMIT ${pageSize}`);
     if (page.length === 0) return { ok: true, checked, brokenId: null };
     const broken = await findBrokenRecord(page, prev);
     if (broken) return { ok: false, checked, brokenId: broken };

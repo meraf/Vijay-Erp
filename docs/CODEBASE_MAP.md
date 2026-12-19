@@ -272,3 +272,15 @@ Contracts:
 - Temporary passwords (create user, reset) are returned once; those two routes are `idempotent: false` so no answer containing a password is stored.
 - Safety rules: nobody deactivates themselves or removes their own admin role; the last active administrator cannot be removed or deactivated; only administrators change administrators or give the `admin` role; a non-administrator can only give permissions they hold. System roles keep their names (editable grants, except `admin`); roles with users cannot be deleted. Activating a user also clears a lockout.
 - Role keys `page, matrix, form, list, actions, confirm, toast` are reserved (they are message groups of the `roles` namespace).
+
+## Step 09 (Fix 04 part 2 of 3) - audit trail
+Files (under `src/modules/audit` unless noted):
+- `lib/audit-query.ts` (zod `auditFilterSchema`, `auditListQuery`, `rangeBounds`, `escapeLike`, `nextCursor`, `redactSecrets`), `lib/audit-csv.ts` (`csvCell` with formula guard, `auditCsvHeader/Line/Name`), `lib/audit-range.ts` (`dayRangeToIso`, plant time zone), `lib/diff.ts` (`diffJson`, `leafName`, `formatValue`).
+- `server/query.ts` (`listAudit` keyset by `seq`, `streamAudit` pages of 500, `auditFacets`, `auditWhere`), `server/routes.ts`.
+- Routes: `GET /api/audit` (`audit.view`; filters from, to, user, entityType, entityId, action, q; `cursor`, `limit` max 100; answer `{ rows, nextCursor }`), `GET /api/audit/facets` (`audit.view`), `POST /api/audit/verify` (`audit.verify`; answer `{ ok, checked, brokenId, brokenSeq, verifiedAt }`; writes an `audit.verify` row), `GET /api/audit/export` (`audit.export`; streamed UTF-8 CSV with BOM; writes an `audit.export` row).
+- Screen `/[locale]/audit` (`audit.view`, landing of the auditor role): `components/AuditScreen.tsx`, `AuditSheet.tsx` (before/after diff with translated field names from `audit.fields.*`, raw JSON), `audit-client.ts`. `nav.ts` adds the item to Administration.
+- Messages: new namespace `audit`; `nav.audit` (4 languages).
+Contracts:
+- API answers hide values of secret-looking keys (`redactSecrets`); the stored rows and the hash chain are untouched.
+- Defect fixed: `verifyAuditChain` ordered by `seq` while also selecting `seq::text AS seq`; PostgreSQL then sorts by the text alias, so a log of 10+ rows could be read out of order and reported as broken. It now orders by `audit_log.seq`.
+- New action names `audit.verify` and `audit.export` (entity `audit`, id `log`).

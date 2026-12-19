@@ -224,3 +224,7 @@
 | temporary password | अस्थायी पासवर्ड | ጊዜያዊ የይለፍ ቃል | jecha iccitii yeroo xiqqaa |
 | deactivate (user) | निष्क्रिय करें | አቦዝን | dhaabi |
 | permission matrix | अनुमति तालिका | የፈቃድ ሰንጠርዥ | gabatee hayyamaa |
+| audit trail | ऑडिट ट्रेल | የኦዲት መዝገብ | galmee odiitii |
+| verify integrity | अखंडता जाँचें | ትክክለኛነትን አረጋግጥ | amanamummaa mirkaneessi |
+| record fingerprint (hash) | रिकॉर्ड फिंगरप्रिंट | የመዝገብ አሻራ | mallattoo galmee |
+| tampered with | छेड़छाड़ हुई | ጣልቃ ገብነት ተፈጽሟል | dhoksaan jijjiirama taasifameera |

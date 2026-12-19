@@ -134,3 +134,8 @@ NOT run: PostgreSQL (so `dev:users` only seen refusing production and remote dat
 ## Step 08 (Fix 04 part 1 of 3) - users, roles, profile
 Written: user and role services, 12 route files, users/roles/profile screens (permission matrix with search and select-all per group, one-time temporary password dialog), nav entries, four-language messages, tests (`admin-rules`, `admin-schemas`, `matrix-logic`, `admin-registry`).
 Verification status is stated in the hand-off message of this step; nothing here is claimed as passing unless it was seen to pass. Not in this step: audit viewer, notifications bell and page (Fix 04 parts 2 and 3).
+
+## Step 09 (Fix 04 part 2 of 3) - audit trail
+Written: audit filters/list/facets/verify/export services and routes, audit trail screen with filter bar, detail sheet with before/after diff, integrity banner, CSV export link, nav entry, `audit` messages in four languages, tests (`src/modules/audit/audit.test.ts`), fix of the `ORDER BY seq` ordering in `verifyAuditChain`.
+NOT run here (no `node_modules`, no network): `npx tsc --noEmit`, `npx vitest run`, `npm run i18n:check`, any database test, any page in a browser. Run them first.
+Not in this step: notification bell and page (Fix 04 part 3).

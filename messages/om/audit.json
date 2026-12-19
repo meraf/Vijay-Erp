@@ -1,0 +1,90 @@
+{
+  "page": {
+    "title": "Galmee Odiitii",
+    "description": "Jijjiirraa sirnicha keessatti taasifame hundi: eenyuun maal hojjete, yoomis. Galmeewwan hin sirraa'anu, hin haqamanus.",
+    "search": "Galmee odiitii keessatti barbaadi",
+    "searchPlaceholder": "Nama, tarkaanfii, lakkoofsa galmee yookaan sababa",
+    "tableLabel": "Tarreeffama galmeewwan odiitii",
+    "loadError": "Galmeewwan odiitii fe'uun hin danda'amne.",
+    "loaded": "{count, plural, =0 {Galmeen hin jiru} one {Galmeen # fe'ameera} other {Galmeewwan # fe'ameera}}",
+    "loadMore": "Galmeewwan duraanii fe'i",
+    "end": "Kun galmee isa hunda caalaa duraati."
+  },
+  "system": "{name} (sirna)",
+  "actions": {
+    "verify": "Amanamummaa mirkaneessi",
+    "verifying": "Mirkaneessaa jira…",
+    "export": "CSV ergi"
+  },
+  "filters": {
+    "from": "Guyyaa irraa",
+    "to": "Hanga guyyaa",
+    "user": "Namaan calaqqisiisi",
+    "allUsers": "Namoota hundumaa",
+    "action": "Tarkaanfiin calaqqisiisi",
+    "allActions": "Tarkaanfiiwwan hundumaa",
+    "entityType": "Gosa galmeen calaqqisiisi",
+    "allEntityTypes": "Gosoota galmee hundumaa",
+    "entityId": "Lakkoofsa galmeen calaqqisiisi",
+    "entityIdPlaceholder": "Lakkoofsa galmee"
+  },
+  "columns": {
+    "time": "Yeroo",
+    "user": "Nama",
+    "action": "Tarkaanfii",
+    "entity": "Galmee",
+    "reason": "Sababa"
+  },
+  "verify": {
+    "okTitle": "Galmeen odiitii hin tuqamne",
+    "okBody": "Galmeewwan {count, plural, one {# galmee} other {# galmeewwan}} {at} irratti mirkanaa'aniiru. Galmeen tokko illee hin jijjiiramne, hin haqamne, hin dabalamnes.",
+    "brokenTitle": "Galmee odiitii irratti dhoksaan jijjiirama taasifameera",
+    "brokenBody": "Galmeewwan {count, plural, one {# galmee} other {# galmeewwan}} erga mirkaneeffamee booda cinaatichi lakkoofsa galmee {seq} (ID {id}) irratti cabeera. Bulchaa quunnamaa, ergaa kanas olkaa'i."
+  },
+  "sheet": {
+    "description": "Lakkoofsa galmee {number}",
+    "when": "Yeroo",
+    "user": "Nama",
+    "entity": "Galmee",
+    "reason": "Sababa",
+    "ip": "IP",
+    "hash": "Mallattoo galmee",
+    "changes": "Jijjiirama",
+    "noChanges": "Galmeen kun gatii duraa fi booda hin qabu.",
+    "before": "Duraan",
+    "after": "Booda",
+    "empty": "(duwwaa)",
+    "whole": "Galmee guutuu",
+    "kind": {
+      "added": "Dabalameera",
+      "removed": "Haqameera",
+      "changed": "Jijjiirameera"
+    },
+    "raw": {
+      "summary": "Odeeffannoo cuunfaa",
+      "before": "Duraan",
+      "after": "Booda"
+    }
+  },
+  "fields": {
+    "fullName": "Maqaa guutuu",
+    "username": "Maqaa fayyadamaa",
+    "email": "Imeelii",
+    "locale": "Afaan",
+    "roles": "Gahee hojii",
+    "permissions": "Hayyama",
+    "isActive": "Hojiirra jira",
+    "names": "Maqaawwan",
+    "description": "Ibsa",
+    "key": "Furtuu",
+    "status": "Haala",
+    "name": "Maqaa",
+    "quantity": "Hanga",
+    "note": "Yaada",
+    "mustChangePassword": "Jecha icciitii jijjiiruun dirqama"
+  },
+  "validation": {
+    "date_invalid": "Maaloo guyyaa sirrii galchi.",
+    "cursor_invalid": "Mallattoon fuula sirrii miti."
+  }
+}

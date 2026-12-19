@@ -1,0 +1,90 @@
+{
+  "page": {
+    "title": "Audit trail",
+    "description": "Every change made in the system: who did what, and when. Records cannot be edited or deleted.",
+    "search": "Search the audit trail",
+    "searchPlaceholder": "Person, action, record number or reason",
+    "tableLabel": "List of audit records",
+    "loadError": "The audit records could not be loaded.",
+    "loaded": "{count, plural, =0 {No records} one {# record loaded} other {# records loaded}}",
+    "loadMore": "Load older records",
+    "end": "This is the oldest record."
+  },
+  "system": "{name} (system)",
+  "actions": {
+    "verify": "Verify integrity",
+    "verifying": "Verifying…",
+    "export": "Export CSV"
+  },
+  "filters": {
+    "from": "From date",
+    "to": "To date",
+    "user": "Filter by person",
+    "allUsers": "All people",
+    "action": "Filter by action",
+    "allActions": "All actions",
+    "entityType": "Filter by record type",
+    "allEntityTypes": "All record types",
+    "entityId": "Filter by record number",
+    "entityIdPlaceholder": "Record number"
+  },
+  "columns": {
+    "time": "Time",
+    "user": "Person",
+    "action": "Action",
+    "entity": "Record",
+    "reason": "Reason"
+  },
+  "verify": {
+    "okTitle": "The audit trail is intact",
+    "okBody": "All {count, plural, one {# record was} other {# records were}} checked on {at}. No record has been changed, removed or inserted.",
+    "brokenTitle": "The audit trail has been tampered with",
+    "brokenBody": "The chain breaks at record no. {seq} (id {id}) after {count, plural, one {# record} other {# records}} were checked. Contact the administrator and keep this message."
+  },
+  "sheet": {
+    "description": "Record no. {number}",
+    "when": "Time",
+    "user": "Person",
+    "entity": "Record",
+    "reason": "Reason",
+    "ip": "IP",
+    "hash": "Record fingerprint",
+    "changes": "Changes",
+    "noChanges": "This record has no before and after values.",
+    "before": "Before",
+    "after": "After",
+    "empty": "(empty)",
+    "whole": "Whole record",
+    "kind": {
+      "added": "Added",
+      "removed": "Removed",
+      "changed": "Changed"
+    },
+    "raw": {
+      "summary": "Summary data",
+      "before": "Before",
+      "after": "After"
+    }
+  },
+  "fields": {
+    "fullName": "Full name",
+    "username": "Username",
+    "email": "E-mail",
+    "locale": "Language",
+    "roles": "Roles",
+    "permissions": "Permissions",
+    "isActive": "Active",
+    "names": "Names",
+    "description": "Description",
+    "key": "Key",
+    "status": "Status",
+    "name": "Name",
+    "quantity": "Quantity",
+    "note": "Note",
+    "mustChangePassword": "Must change password"
+  },
+  "validation": {
+    "date_invalid": "Enter a valid date.",
+    "cursor_invalid": "The page marker is not valid."
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "page": {
+    "title": "የኦዲት መዝገብ",
+    "description": "በሲስተሙ ውስጥ የተደረገ ማንኛውም ለውጥ፦ ማን ምን እንዳደረገና መቼ። መዝገቦች ሊስተካከሉ ወይም ሊጠፉ አይችሉም።",
+    "search": "በኦዲት መዝገብ ፈልግ",
+    "searchPlaceholder": "ሰው፣ ተግባር፣ የመዝገብ ቁጥር ወይም ምክንያት",
+    "tableLabel": "የኦዲት መዝገቦች ዝርዝር",
+    "loadError": "የኦዲት መዝገቦቹን መጫን አልተቻለም።",
+    "loaded": "{count, plural, =0 {ምንም መዝገብ የለም} one {# መዝገብ ተጭኗል} other {# መዝገቦች ተጭነዋል}}",
+    "loadMore": "የቆዩ መዝገቦችን ጫን",
+    "end": "ይህ እጅግ የቆየው መዝገብ ነው።"
+  },
+  "system": "{name} (ሲስተም)",
+  "actions": {
+    "verify": "ትክክለኛነትን አረጋግጥ",
+    "verifying": "በመረጋገጥ ላይ…",
+    "export": "CSV ላክ"
+  },
+  "filters": {
+    "from": "ከቀን",
+    "to": "እስከ ቀን",
+    "user": "በሰው አጣራ",
+    "allUsers": "ሁሉም ሰዎች",
+    "action": "በተግባር አጣራ",
+    "allActions": "ሁሉም ተግባራት",
+    "entityType": "በመዝገብ ዓይነት አጣራ",
+    "allEntityTypes": "ሁሉም የመዝገብ ዓይነቶች",
+    "entityId": "በመዝገብ ቁጥር አጣራ",
+    "entityIdPlaceholder": "የመዝገብ ቁጥር"
+  },
+  "columns": {
+    "time": "ሰዓት",
+    "user": "ሰው",
+    "action": "ተግባር",
+    "entity": "መዝገብ",
+    "reason": "ምክንያት"
+  },
+  "verify": {
+    "okTitle": "የኦዲት መዝገቡ ሳይነካ ቀርቷል",
+    "okBody": "{at} ላይ {count, plural, one {# መዝገብ} other {# መዝገቦች}} ተረጋግጠዋል። ምንም መዝገብ አልተለወጠም፣ አልተሰረዘም ወይም አልተጨመረም።",
+    "brokenTitle": "በኦዲት መዝገቡ ላይ ጣልቃ ገብነት ተፈጽሟል",
+    "brokenBody": "{count, plural, one {# መዝገብ} other {# መዝገቦች}} ከተረጋገጡ በኋላ ሰንሰለቱ በመዝገብ ቁጥር {seq} (መታወቂያ {id}) ላይ ይበጠሳል። እባክዎ አስተዳዳሪውን ያነጋግሩ፤ ይህንንም መልእክት ያስቀምጡ።"
+  },
+  "sheet": {
+    "description": "የመዝገብ ቁጥር {number}",
+    "when": "ሰዓት",
+    "user": "ሰው",
+    "entity": "መዝገብ",
+    "reason": "ምክንያት",
+    "ip": "IP",
+    "hash": "የመዝገብ አሻራ",
+    "changes": "ለውጦች",
+    "noChanges": "ይህ መዝገብ የቀድሞና የአዲስ እሴቶች የሉትም።",
+    "before": "በፊት",
+    "after": "በኋላ",
+    "empty": "(ባዶ)",
+    "whole": "ሙሉ መዝገብ",
+    "kind": {
+      "added": "ተጨምሯል",
+      "removed": "ተወግዷል",
+      "changed": "ተለውጧል"
+    },
+    "raw": {
+      "summary": "የማጠቃለያ መረጃ",
+      "before": "በፊት",
+      "after": "በኋላ"
+    }
+  },
+  "fields": {
+    "fullName": "ሙሉ ስም",
+    "username": "የተጠቃሚ ስም",
+    "email": "ኢሜይል",
+    "locale": "ቋንቋ",
+    "roles": "ሚናዎች",
+    "permissions": "ፈቃዶች",
+    "isActive": "ንቁ",
+    "names": "ስሞች",
+    "description": "መግለጫ",
+    "key": "ቁልፍ",
+    "status": "ሁኔታ",
+    "name": "ስም",
+    "quantity": "ብዛት",
+    "note": "ማስታወሻ",
+    "mustChangePassword": "የይለፍ ቃል መቀየር ግዴታ"
+  },
+  "validation": {
+    "date_invalid": "እባክዎ ትክክለኛ ቀን ያስገቡ።",
+    "cursor_invalid": "የገጽ ምልክቱ ትክክል አይደለም።"
+  }
+}

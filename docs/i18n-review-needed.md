@@ -52,3 +52,4 @@
 - `users.status.inactive` am "የታገደ" (blocked) and om "Dhaabbateera" for "deactivated": confirm preferred wording with a native speaker.
 - `matrix.changes` om uses the same form for one and many.
 - Oromiffa/Amharic phrasing of `users.secret.*` and `roles.matrix.adminFixed` is a best effort; please have a native reader check.
+- `audit` namespace (Step 09): "record fingerprint" (hash) and "chain breaks" wording in `audit.verify.brokenBody` for am and om; "tampered with" in the verify banner (all three non-English languages). Please have a native reader confirm.
