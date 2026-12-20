@@ -1,0 +1,87 @@
+{
+  "errors": {
+    "invalid_input": "Gatiiwwan tokko tokko sirrii miti. Iddoowwan sakatta'aatii irra deebi'ii yaalaa.",
+    "permission_denied": "Kana gochuuf hayyama hin qabdu.",
+    "batch_not_found": "Baachiin hin argamne.",
+    "batch_not_awaiting_qc": "Baachiin qorannoo qulqullinaa eegaa hin jiru.",
+    "inspection_open_exists": "Baachii kanaaf qorannoon banaan duraanuu jira.",
+    "template_not_found": "Foormiin hin argamne.",
+    "no_template": "Oomishaa kanaaf foormiin qulqullinaa hojii irra jiru hin jiru. Duraan tokko uumaa.",
+    "template_inactive": "Foormiin kun cufameera.",
+    "duplicate_sample": "Lakkoofsonni fakkeenyaa adda addaa ta'uu qabu.",
+    "inspection_not_found": "Qorannoon hin argamne.",
+    "inspection_locked": "Qorannoon kun dhiyaateera; amma ciminaan sirreessuun hin danda'amu.",
+    "values_incomplete": "Gatiiwwan tokko tokko hin guutamne. Osoo hin dhiyeessin fakkeenya hundaa keessatti gatii barbaachisaa hunda guutaa.",
+    "inspection_not_submitted": "Qorannoon ilaalamuuf eegaa hin jiru.",
+    "separation_of_duties": "Namni bu'aa galche isa mirkaneessuu yookaan irratti murteessuu hin danda'u.",
+    "approve_requires_pass": "Qorannoon darbe qofti mirkanaa'uu danda'a. Kan kufe murtii barbaada.",
+    "decision_not_needed": "Murtiin kan barbaachisu qorannoo kufeef qofa.",
+    "formula_not_allowed": "Safartuun herregamu qofti foormulaa qabaachuu danda'a.",
+    "formula_required": "Safartuun herregamu foormulaa barbaada.",
+    "formula_invalid": "Foormulaan sirrii miti.",
+    "formula_unknown_ref": "Foormulaan safartuu hin jirre fayyadama.",
+    "formula_input_missing": "Foormulaan {key} safartuu foormii kana keessa hin jirre barbaada.",
+    "parameter_key_taken": "Furtuun {key} duraanuu fayyadamameera.",
+    "parameter_not_found": "Safartuun hin argamne.",
+    "parameter_in_use": "Safartuun {key} foormii keessatti fayyadameera yookaan bu'aa qaba; haqamuu hin danda'u.",
+    "duplicate_parameter": "Safartuun tokko foormii keessatti altokko lama dhufeera.",
+    "template_target_taken": "Oomishaa yookaan gosa kanaaf foormiin hojii irra jiru duraanuu jira.",
+    "template_target_required": "Oomishaa yookaan gosa tokko filadhaa.",
+    "example_key_conflict": "Safartuun furtuu {key} qabu gosa yookaan foormulaa adda ta'een duraanuu jira.",
+    "limit_not_allowed": "Safartuuwwan barruu fi darbe/kufe gatii eegamu qofa fudhatu.",
+    "limit_missing": "Daangaan {key} dhabameera.",
+    "limit_range_invalid": "Daangaan gadii daangaa olii caalu hin qabu ({key}).",
+    "value_not_number": "{key}: lakkoofsa salphaa galchaa.",
+    "value_not_pass_fail": "{key}: darbe yookaan kufe galchaa."
+  },
+  "notify": {
+    "failedTitle": "Qorannoon qulqullinaa kufe",
+    "failedBody": "Qorannoon {number} baachii {batchNo} kufe. Baachiin dhaabbateera."
+  },
+  "settings": {
+    "separationOfDuties": {
+      "label": "Bu'aa galchuu fi mirkaneessuu addaan baasuu",
+      "description": "Yeroo banamu, namni bu'aa galche isa mirkaneessuu yookaan bu'aa kufe irratti murteessuu hin danda'u."
+    }
+  },
+  "status": {
+    "entered": "Galchamaa jira",
+    "submitted": "Ilaalamuuf eegaa jira",
+    "approved": "Mirkanaa'eera",
+    "rejected": "Didameera"
+  },
+  "overall": {
+    "pass": "Darbeera",
+    "fail": "Kufeera",
+    "pending": "Hin xumuramne"
+  },
+  "result": {
+    "pass": "Darbe",
+    "fail": "Kufe",
+    "reported": "Gabaasuuf qofa"
+  },
+  "decision": {
+    "release": "Garaagarummaan gadi lakkisi",
+    "reject": "Baachii didi",
+    "rework": "Deebisanii hojjechuuf deebisi"
+  },
+  "group": {
+    "chemical": "Keemikaalaa",
+    "mechanical": "Makaanikaalaa",
+    "physical": "Fiiziikaalaa",
+    "other": "Kan biroo"
+  },
+  "valueType": {
+    "numeric": "Lakkoofsa",
+    "text": "Barruu",
+    "pass_fail": "Darbe / kufe",
+    "computed": "Kan herregamu"
+  },
+  "comparison": {
+    "min": "Xiqqaan",
+    "max": "Hamma guddaan",
+    "range": "Gidduu",
+    "reported_only": "Gabaasuuf qofa",
+    "equals": "Wal qixa"
+  }
+}

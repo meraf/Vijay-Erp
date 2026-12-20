@@ -14,6 +14,8 @@ import { LabelsDialog, ReverseDialog, StatusDialog } from './BatchDialogs';
 import { BatchStatusPill } from './BatchStatusPill';
 import { useBatError, useDateTime, useNameOf } from './use-bat';
 
+const KG = 'kg';
+
 type Dlg = { kind: 'status' } | { kind: 'labels'; selected?: string[] } | { kind: 'reverse'; what: 'consumption' | 'output'; id: string; label: string } | null;
 
 export function BatchDetailScreen({ id }: { id: string }) {
@@ -101,7 +103,7 @@ function Detail({ detail }: { detail: BatchDetail }) {
                 <li key={b.id} className={`flex items-center justify-between gap-3 rounded-lg border border-border p-3 ${b.voidedAt ? 'opacity-60' : ''}`}>
                   <div className="min-w-0">
                     <p className="break-all font-mono text-sm font-semibold">{b.bundleNo}</p>
-                    <p className="text-sm text-muted-foreground tabular-nums">{b.pieces} {t('pcs')} · {b.weightKg} kg{b.lengthM ? ` · ${b.lengthM} m` : ''}</p>
+                    <p className="text-sm text-muted-foreground tabular-nums">{b.pieces} {t('pcs')} · {b.weightKg} {KG}{b.lengthM ? ` · ${b.lengthM} m` : ''}</p>
                     {b.voidedAt ? <Badge tone="danger">{t('voided')}</Badge> : b.labelPrintedCount > 0 ? <Badge tone="success">{t('printedTimes', { count: b.labelPrintedCount })}</Badge> : null}
                   </div>
                   {canLabels && !b.voidedAt ? <Button size="sm" variant="outline" aria-label={t('printBundle', { no: b.bundleNo })} onClick={() => setDlg({ kind: 'labels', selected: [b.id] })}><Printer aria-hidden="true" className="size-4" /></Button> : null}
@@ -138,7 +140,7 @@ function Detail({ detail }: { detail: BatchDetail }) {
               {outputs.map((o) => (
                 <li key={o.id} className={`flex flex-wrap items-center justify-between gap-2 rounded-lg border border-border p-3 ${o.reversedAt ? 'opacity-60' : ''}`}>
                   <div className="min-w-0">
-                    <p className="font-medium tabular-nums">{o.weightKg} kg · {o.pieces} {t('pcs')}</p>
+                    <p className="font-medium tabular-nums">{o.weightKg} {KG} · {o.pieces} {t('pcs')}</p>
                     <p className="text-sm text-muted-foreground">{when(o.recordedAt)}{o.shiftKey ? ` · ${o.shiftKey}` : ''}{o.notes ? ` · ${o.notes}` : ''}</p>
                     {o.reversedAt ? <p className="text-sm text-danger">{t('reversedWhy', { reason: o.reverseReason ?? '' })}</p> : null}
                   </div>

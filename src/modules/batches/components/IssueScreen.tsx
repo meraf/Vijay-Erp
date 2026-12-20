@@ -91,7 +91,7 @@ export function IssueScreen({ batchId }: { batchId: string }) {
   );
 }
 
-function IssueLine({ index, line, errors, items, lots, lotsLoading, allowManual, canRemove, onChange, onRemove, name, when }: {
+function IssueLine({ index, line, errors, items, lots, lotsLoading, allowManual, canRemove, onChange, onRemove, when }: {
   index: number; line: IssueLineForm; errors: Record<string, string>; items: PickerItem[]; lots: LotOption[]; lotsLoading: boolean; allowManual: boolean; canRemove: boolean;
   onChange: (p: Partial<IssueLineForm>) => void; onRemove: () => void; name: ReturnType<typeof useNameOf>; when: ReturnType<typeof useDateTime>;
 }) {

@@ -1,0 +1,87 @@
+{
+  "errors": {
+    "invalid_input": "Some values are not valid. Check the fields and try again.",
+    "permission_denied": "You do not have permission to do this.",
+    "batch_not_found": "Batch not found.",
+    "batch_not_awaiting_qc": "The batch is not waiting for a quality check.",
+    "inspection_open_exists": "This batch already has an open inspection.",
+    "template_not_found": "Template not found.",
+    "no_template": "No active quality template exists for this product. Create one first.",
+    "template_inactive": "This template is switched off.",
+    "duplicate_sample": "Sample numbers must be unique.",
+    "inspection_not_found": "Inspection not found.",
+    "inspection_locked": "This inspection has been submitted and can no longer be edited.",
+    "values_incomplete": "Some values are still missing. Fill in every required value in every sample before submitting.",
+    "inspection_not_submitted": "The inspection is not waiting for review.",
+    "separation_of_duties": "The person who entered the results cannot approve or decide on them.",
+    "approve_requires_pass": "Only a passed inspection can be approved. A failed one needs a decision.",
+    "decision_not_needed": "A decision is only needed for a failed inspection.",
+    "formula_not_allowed": "Only computed parameters can have a formula.",
+    "formula_required": "A computed parameter needs a formula.",
+    "formula_invalid": "The formula is not valid.",
+    "formula_unknown_ref": "The formula uses a parameter that does not exist.",
+    "formula_input_missing": "The formula of {key} needs parameters that are not in this template.",
+    "parameter_key_taken": "The key {key} is already used.",
+    "parameter_not_found": "Parameter not found.",
+    "parameter_in_use": "Parameter {key} is used in a template or has results and cannot be deleted.",
+    "duplicate_parameter": "A parameter appears twice in the template.",
+    "template_target_taken": "An active template already exists for this product or category.",
+    "template_target_required": "Choose either a product or a category.",
+    "example_key_conflict": "A parameter with key {key} already exists with a different type or formula.",
+    "limit_not_allowed": "Text and pass/fail parameters only accept an expected value.",
+    "limit_missing": "A limit is missing for {key}.",
+    "limit_range_invalid": "The lower limit must not be above the upper limit for {key}.",
+    "value_not_number": "{key}: enter a plain number.",
+    "value_not_pass_fail": "{key}: enter pass or fail."
+  },
+  "notify": {
+    "failedTitle": "Quality test failed",
+    "failedBody": "Inspection {number} of batch {batchNo} failed. The batch is on hold."
+  },
+  "settings": {
+    "separationOfDuties": {
+      "label": "Separate entering and approving results",
+      "description": "When on, the person who entered the results cannot approve them or decide on a failed result."
+    }
+  },
+  "status": {
+    "entered": "In entry",
+    "submitted": "Waiting for review",
+    "approved": "Approved",
+    "rejected": "Rejected"
+  },
+  "overall": {
+    "pass": "Passed",
+    "fail": "Failed",
+    "pending": "Not complete"
+  },
+  "result": {
+    "pass": "Pass",
+    "fail": "Fail",
+    "reported": "Reported only"
+  },
+  "decision": {
+    "release": "Release with deviation",
+    "reject": "Reject the batch",
+    "rework": "Send back for rework"
+  },
+  "group": {
+    "chemical": "Chemical",
+    "mechanical": "Mechanical",
+    "physical": "Physical",
+    "other": "Other"
+  },
+  "valueType": {
+    "numeric": "Number",
+    "text": "Text",
+    "pass_fail": "Pass / fail",
+    "computed": "Computed"
+  },
+  "comparison": {
+    "min": "At least",
+    "max": "At most",
+    "range": "Between",
+    "reported_only": "Reported only",
+    "equals": "Equals"
+  }
+}

@@ -233,3 +233,8 @@ Done: `batches/dashboard.tsx` (two cards), `BatchWidgets.tsx`, `CustomFieldsEdit
 Seen passing here: `npm install`, `npm run registries`, `npm run i18n:build`, `npx tsc --noEmit` (only the existing error in `src/adapters/storage/storage.test.ts` line 112), `npx vitest run src/modules/batches src/modules/settings src/modules/auth` (223 passed, 43 database tests skipped), `npm run i18n:check` (only the existing print.paper.Letter / reports.viewer.excel entries).
 NOT run: screens in a browser (360/768/1440 px, dark mode, Amharic wrap), the acceptance walk-through over HTTP (create, issue, output with 12 bundles, labels PDF x2 and ZPL, hold/release, trace, refused dispatch), database tests (`PG_TEST_URL`), `next build`.
 RESUME POINT: none for Fix 10; run the acceptance walk-through against a real database.
+
+## Chapter 8, Fix 11 part 1 (step 27): quality server
+Done: parameters CRUD, versioned templates, example B500B 16 mm template (labelled example only), inspections (draft, judge, submit with hold + notification on fail), `approveInspection`, `decideHold`, separation-of-duties setting, `quality` messages in 4 languages, `template.test.ts`. Also fixed the Vercel lint failures in `batches/components/{BatchDetailScreen,IssueScreen,TraceViews}.tsx`.
+Seen passing here: `quality-lib.test.ts` and `template.test.ts` (19 tests) in isolation. NOT run: `tsc` on the full project, database tests, `i18n:check`, `next build`.
+RESUME POINT: Fix 11 part 2 - signing keys, certificates, routes (`apiRoute`), screens.

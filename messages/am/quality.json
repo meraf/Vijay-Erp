@@ -1,0 +1,87 @@
+{
+  "errors": {
+    "invalid_input": "አንዳንድ እሴቶች ትክክል አይደሉም። መስኮቹን ፈትሸው እንደገና ይሞክሩ።",
+    "permission_denied": "ይህን ለማድረግ ፈቃድ የለዎትም።",
+    "batch_not_found": "ባች አልተገኘም።",
+    "batch_not_awaiting_qc": "ባቹ የጥራት ምርመራ እየጠበቀ አይደለም።",
+    "inspection_open_exists": "ለዚህ ባች ክፍት ምርመራ አስቀድሞ አለ።",
+    "template_not_found": "ቅጹ አልተገኘም።",
+    "no_template": "ለዚህ ምርት ንቁ የጥራት ቅጽ የለም። መጀመሪያ አንድ ይፍጠሩ።",
+    "template_inactive": "ይህ ቅጽ ጠፍቷል።",
+    "duplicate_sample": "የናሙና ቁጥሮች ልዩ መሆን አለባቸው።",
+    "inspection_not_found": "ምርመራው አልተገኘም።",
+    "inspection_locked": "ይህ ምርመራ ገብቷል፤ ከእንግዲህ ማስተካከል አይቻልም።",
+    "values_incomplete": "አንዳንድ እሴቶች ገና ይጎድላሉ። ከማስገባትዎ በፊት በእያንዳንዱ ናሙና ያሉትን ሁሉንም ተፈላጊ እሴቶች ይሙሉ።",
+    "inspection_not_submitted": "ምርመራው ግምገማ እየጠበቀ አይደለም።",
+    "separation_of_duties": "ውጤቱን ያስገባው ሰው ማጽደቅም ሆነ መወሰን አይችልም።",
+    "approve_requires_pass": "ያለፈ ምርመራ ብቻ ሊጸድቅ ይችላል። የወደቀ ምርመራ ውሳኔ ያስፈልገዋል።",
+    "decision_not_needed": "ውሳኔ የሚያስፈልገው ለወደቀ ምርመራ ብቻ ነው።",
+    "formula_not_allowed": "ቀመር ሊኖረው የሚችለው የሚሰላ መለኪያ ብቻ ነው።",
+    "formula_required": "የሚሰላ መለኪያ ቀመር ያስፈልገዋል።",
+    "formula_invalid": "ቀመሩ ትክክል አይደለም።",
+    "formula_unknown_ref": "ቀመሩ የሌለ መለኪያ ይጠቀማል።",
+    "formula_input_missing": "የ{key} ቀመር በዚህ ቅጽ ውስጥ የሌሉ መለኪያዎችን ይፈልጋል።",
+    "parameter_key_taken": "ቁልፉ {key} አስቀድሞ ጥቅም ላይ ውሏል።",
+    "parameter_not_found": "መለኪያው አልተገኘም።",
+    "parameter_in_use": "መለኪያ {key} በቅጽ ውስጥ ጥቅም ላይ ውሏል ወይም ውጤት አለው፤ መሰረዝ አይቻልም።",
+    "duplicate_parameter": "አንድ መለኪያ በቅጹ ውስጥ ሁለት ጊዜ ተደግሟል።",
+    "template_target_taken": "ለዚህ ምርት ወይም ምድብ ንቁ ቅጽ አስቀድሞ አለ።",
+    "template_target_required": "ምርት ወይም ምድብ አንዱን ይምረጡ።",
+    "example_key_conflict": "ቁልፍ {key} ያለው መለኪያ በተለየ ዓይነት ወይም ቀመር አስቀድሞ አለ።",
+    "limit_not_allowed": "የጽሑፍ እና ማለፍ/መውደቅ መለኪያዎች የሚጠበቅ እሴት ብቻ ይቀበላሉ።",
+    "limit_missing": "ለ{key} ገደብ ይጎድላል።",
+    "limit_range_invalid": "ለ{key} የታችኛው ገደብ ከላይኛው ገደብ መብለጥ የለበትም።",
+    "value_not_number": "{key}፦ ተራ ቁጥር ያስገቡ።",
+    "value_not_pass_fail": "{key}፦ ማለፍ ወይም መውደቅ ያስገቡ።"
+  },
+  "notify": {
+    "failedTitle": "የጥራት ምርመራ ወደቀ",
+    "failedBody": "የባች {batchNo} ምርመራ {number} ወደቀ። ባቹ ተይዟል።"
+  },
+  "settings": {
+    "separationOfDuties": {
+      "label": "ውጤት ማስገባትና ማጽደቅን መለየት",
+      "description": "ሲበራ፣ ውጤቱን ያስገባው ሰው ማጽደቅም ሆነ በወደቀ ውጤት ላይ መወሰን አይችልም።"
+    }
+  },
+  "status": {
+    "entered": "በመግባት ላይ",
+    "submitted": "ግምገማ በመጠበቅ ላይ",
+    "approved": "ጸድቋል",
+    "rejected": "ውድቅ ሆኗል"
+  },
+  "overall": {
+    "pass": "አልፏል",
+    "fail": "ወድቋል",
+    "pending": "አልተጠናቀቀም"
+  },
+  "result": {
+    "pass": "ማለፍ",
+    "fail": "መውደቅ",
+    "reported": "ለመግለጽ ብቻ"
+  },
+  "decision": {
+    "release": "በልዩነት ልቀቅ",
+    "reject": "ባቹን ውድቅ አድርግ",
+    "rework": "ለድጋሚ ሥራ መልስ"
+  },
+  "group": {
+    "chemical": "ኬሚካል",
+    "mechanical": "መካኒካል",
+    "physical": "ፊዚካል",
+    "other": "ሌላ"
+  },
+  "valueType": {
+    "numeric": "ቁጥር",
+    "text": "ጽሑፍ",
+    "pass_fail": "ማለፍ / መውደቅ",
+    "computed": "የሚሰላ"
+  },
+  "comparison": {
+    "min": "ቢያንስ",
+    "max": "ቢበዛ",
+    "range": "መካከል",
+    "reported_only": "ለመግለጽ ብቻ",
+    "equals": "እኩል"
+  }
+}

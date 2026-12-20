@@ -62,12 +62,13 @@ export function TraceFlow({ flow, rtl }: { flow: Flow; rtl: boolean }) {
         ))}
         {layout.boxes.map((b) => {
           const n = nodes.get(b.id)!;
+          const tip = `${t(n.labelKey as never)}: ${n.title}`;
           const inner = (
             <g>
               <rect x={b.x} y={b.y} width={FLOW.nodeW} height={FLOW.nodeH} rx="8" className={n.kind === 'batch' ? 'fill-primary/15 stroke-primary' : 'fill-muted stroke-border-strong'} strokeWidth="1.5" />
               <text x={b.x + 10} y={b.y + 20} fontSize="10" fill="currentColor" opacity="0.7">{t(n.labelKey as never)}</text>
               <text x={b.x + 10} y={b.y + 39} fontSize="13" fontWeight="600" fill="currentColor" className="font-mono">{n.title.length > 20 ? `${n.title.slice(0, 19)}…` : n.title}</text>
-              <title>{`${t(n.labelKey as never)}: ${n.title}`}</title>
+              <title>{tip}</title>
             </g>
           );
           return n.href ? <a key={b.id} href={n.href}>{inner}</a> : <g key={b.id}>{inner}</g>;
