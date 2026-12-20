@@ -25,5 +25,7 @@
   "inventoryDispatch": "Dispatch",
   "inventoryAdjust": "Adjustments",
   "inventoryCounts": "Stock counts",
-  "inventoryAlerts": "Stock alerts"
+  "inventoryAlerts": "Stock alerts",
+  "batches": "Batches",
+  "batchesTrace": "Traceability"
 }

@@ -25,5 +25,7 @@
   "inventoryDispatch": "ዕቃ ማስወጣት",
   "inventoryAdjust": "ማስተካከያዎች",
   "inventoryCounts": "የክምችት ቆጠራ",
-  "inventoryAlerts": "የክምችት ማንቂያዎች"
+  "inventoryAlerts": "የክምችት ማንቂያዎች",
+  "batches": "ባቾች",
+  "batchesTrace": "ክትትል"
 }

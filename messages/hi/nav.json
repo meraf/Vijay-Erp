@@ -25,5 +25,7 @@
   "inventoryDispatch": "प्रेषण",
   "inventoryAdjust": "समायोजन",
   "inventoryCounts": "स्टॉक गणना",
-  "inventoryAlerts": "स्टॉक अलर्ट"
+  "inventoryAlerts": "स्टॉक अलर्ट",
+  "batches": "बैच",
+  "batchesTrace": "ट्रेसेबिलिटी"
 }

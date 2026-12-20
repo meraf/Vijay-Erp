@@ -25,5 +25,7 @@
   "inventoryDispatch": "Erguu",
   "inventoryAdjust": "Sirreeffamawwan",
   "inventoryCounts": "Lakkaa'insa kuusaa",
-  "inventoryAlerts": "Akeekkachiisa kuusaa"
+  "inventoryAlerts": "Akeekkachiisa kuusaa",
+  "batches": "Baachiiwwan",
+  "batchesTrace": "Hordoffii"
 }
