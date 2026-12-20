@@ -435,3 +435,10 @@ Weighbridge links in the trace stay hidden until `'/weighbridge/reports/[id]'` i
 
 ## Chapter 8 / Fix 11 part 1 (step 27): quality server
 `src/modules/quality/server/{common,settings,parameters,templates,inspections,review,index}.ts`, `lib/{template,schema,types,example-template}.ts`, `permissions.ts` (all ten roles), `settings.ts` (`quality.separation_of_duties`), messages `messages/<locale>/quality.json` (errors, notify, settings, labels). Services are `fn(tx, input, { actor, now? })`; errors are `QualityError` (`quality.errors.<code>`). Routes, signing and screens are later parts.
+
+## Chapter 8, Fix 11 part 2 (step 28): quality certificates, signing, API
+- `quality/lib/signing.ts` (Ed25519 sign/verify, AES-256-GCM key wrap, `CERT_SIGNING_PRIVATE_KEY` parsing, 128-bit tokens), `quality/lib/certificate.ts` (content types, `hashContent`, `checkAuthenticity`, status machine, zod schemas), `quality/lib/api-schemas.ts`.
+- `quality/server/keys.ts` (`loadSigner`: key pair created on first use into `signing_keys`, or taken from the environment), `server/certificates.ts` (`issueCertificate`, `supersedeCertificate`, `revokeCertificate`, `verifyCertificateToken`, `checkCertificate`, `listCertificates`, `getCertificate`), `server/certificate-pdf.tsx` (`renderCertificatePdf`), `server/routes.ts` (all handlers).
+- Routes `src/app/api/quality/{parameters,templates,inspections,certificates,settings}/**` and public `GET /api/verify/[token]` (30 requests per minute per address, DB counter).
+- Migration `0801_certificate_customer_optional.sql` (customer optional, index by inspection).
+- Chain: `prev_certificate_hash` = content hash of the newest certificate (zeros for the first); the signature covers number, version, content hash and chain link. Advisory locks 727276 (chain) and 727277 (key).

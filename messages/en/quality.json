@@ -32,7 +32,20 @@
     "limit_missing": "A limit is missing for {key}.",
     "limit_range_invalid": "The lower limit must not be above the upper limit for {key}.",
     "value_not_number": "{key}: enter a plain number.",
-    "value_not_pass_fail": "{key}: enter pass or fail."
+    "value_not_pass_fail": "{key}: enter pass or fail.",
+    "signing_not_configured": "Signing is not set up: set APP_SECRET (or CERT_SIGNING_PRIVATE_KEY) on the server.",
+    "signing_key_invalid": "CERT_SIGNING_PRIVATE_KEY is not a valid Ed25519 private key.",
+    "signing_key_env_missing": "The active signing key is kept in the environment, but CERT_SIGNING_PRIVATE_KEY is not set.",
+    "signing_key_unreadable": "The stored signing key cannot be opened. APP_SECRET has changed since it was created.",
+    "inspection_not_approved": "Only an approved inspection can get a certificate.",
+    "bundle_not_in_batch": "One or more bundles do not belong to this batch.",
+    "bundle_range_invalid": "The bundle range is not valid: the first number must not come after the last.",
+    "no_bundles": "No bundles match this selection.",
+    "customer_not_found": "Customer not found.",
+    "certificate_not_found": "Certificate not found.",
+    "certificate_not_valid": "Only a valid certificate can be replaced by a new version.",
+    "certificate_revoked": "This certificate is already revoked and cannot change.",
+    "certificate_altered": "This certificate does not match its signature and cannot be printed."
   },
   "notify": {
     "failedTitle": "Quality test failed",
@@ -83,5 +96,46 @@
     "range": "Between",
     "reported_only": "Reported only",
     "equals": "Equals"
+  },
+  "cert": {
+    "title": "Test Certificate",
+    "issuedOn": "Issue date",
+    "customer": "Customer",
+    "order": "Order",
+    "product": "Product",
+    "heat": "Heat number",
+    "batch": "Rolling batch",
+    "standard": "Standard",
+    "inspection": "Inspection",
+    "covers": "Covers",
+    "coversValue": "{bundles, plural, one {# bundle} other {# bundles}}, {pieces} pcs, {kg} kg",
+    "chemical": "Chemical composition",
+    "mechanical": "Mechanical properties",
+    "other": "Other tests",
+    "parameter": "Parameter",
+    "limit": "Requirement",
+    "result": "Result",
+    "verdict": "Verdict",
+    "decisions": "Quality decisions",
+    "decision": "Decision",
+    "reason": "Reason",
+    "bundles": "Bundles covered",
+    "bundleNo": "Bundle",
+    "pieces": "Pieces",
+    "weightKg": "Weight (kg)",
+    "total": "Total",
+    "replaces": "Replaces",
+    "approvedBy": "Approved by (Quality)",
+    "scan": "Scan to verify",
+    "status": {
+      "valid": "VALID",
+      "superseded": "REPLACED",
+      "revoked": "REVOKED"
+    },
+    "verdictValue": {
+      "pass": "Pass",
+      "fail": "Fail",
+      "reported": "Reported"
+    }
   }
 }

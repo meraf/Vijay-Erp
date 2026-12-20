@@ -32,7 +32,20 @@
     "limit_missing": "Daangaan {key} dhabameera.",
     "limit_range_invalid": "Daangaan gadii daangaa olii caalu hin qabu ({key}).",
     "value_not_number": "{key}: lakkoofsa salphaa galchaa.",
-    "value_not_pass_fail": "{key}: darbe yookaan kufe galchaa."
+    "value_not_pass_fail": "{key}: darbe yookaan kufe galchaa.",
+    "signing_not_configured": "Mallattoon qophaa'uu hin dandeenye: sarvara irratti APP_SECRET (yookaan CERT_SIGNING_PRIVATE_KEY) kaa'i.",
+    "signing_key_invalid": "CERT_SIGNING_PRIVATE_KEY furtuu dhuunfaa Ed25519 sirrii miti.",
+    "signing_key_env_missing": "Furtuun mallattoo hojiirra jiru naannoo keessa kaa'ameera, garuu CERT_SIGNING_PRIVATE_KEY hin kaa'amne.",
+    "signing_key_unreadable": "Furtuun mallattoo kaa'ame banamuu hin dandeenye. Erga uumamee APP_SECRET jijjiirameera.",
+    "inspection_not_approved": "Sakatta'iinsi mirkanaa'e qofti ragaa qulqullina argachuu danda'a.",
+    "bundle_not_in_batch": "Kuusaan tokko ykn isaa ol batch kanaaf kan ta'e miti.",
+    "bundle_range_invalid": "Hangi kuusaa sirrii miti: lakkoofsi jalqabaa lakkoofsa xumuraa booda ta'uu hin qabu.",
+    "no_bundles": "Filannoo kanaan kuusaan tokkollee hin argamne.",
+    "customer_not_found": "Maamilli hin argamne.",
+    "certificate_not_found": "Ragaan qulqullina hin argamne.",
+    "certificate_not_valid": "Ragaan seera qabeessa ta'e qofti gara maxxansa haaraatiin bakka bu'uu danda'a.",
+    "certificate_revoked": "Ragaan kun duraan haqameera; jijjiiramuu hin danda'u.",
+    "certificate_altered": "Ragaan kun mallattoo isaa waliin wal hin simu; maxxanfamuu hin danda'u."
   },
   "notify": {
     "failedTitle": "Qorannoon qulqullinaa kufe",
@@ -83,5 +96,46 @@
     "range": "Gidduu",
     "reported_only": "Gabaasuuf qofa",
     "equals": "Wal qixa"
+  },
+  "cert": {
+    "title": "Ragaa Qorannoo",
+    "issuedOn": "Guyyaa kenname",
+    "customer": "Maamila",
+    "order": "Ajaja",
+    "product": "Oomisha",
+    "heat": "Lakkoofsa heat",
+    "batch": "Batch rolling",
+    "standard": "Sadarkaa",
+    "inspection": "Sakatta'iinsa",
+    "covers": "Kan haguugu",
+    "coversValue": "{bundles, plural, one {kuusaa #} other {kuusaa #}}, {pieces} cuunfaa, {kg} kg",
+    "chemical": "Qabiyyee keemikaalaa",
+    "mechanical": "Amala makaanikaa",
+    "other": "Qorannoo biroo",
+    "parameter": "Safartuu",
+    "limit": "Ulaagaa",
+    "result": "Bu'aa",
+    "verdict": "Murtii",
+    "decisions": "Murtii qulqullinaa",
+    "decision": "Murtii",
+    "reason": "Sababa",
+    "bundles": "Kuusaalee haguugaman",
+    "bundleNo": "Kuusaa",
+    "pieces": "Cuunfaa",
+    "weightKg": "Ulfaatina (kg)",
+    "total": "Waliigala",
+    "replaces": "Kan bakka bu'u",
+    "approvedBy": "Kan mirkaneesse (Qulqullina)",
+    "scan": "Mirkaneessuuf iskaan godhi",
+    "status": {
+      "valid": "SIRRII",
+      "superseded": "BAKKA BU'AME",
+      "revoked": "HAQAME"
+    },
+    "verdictValue": {
+      "pass": "Darbe",
+      "fail": "Kufe",
+      "reported": "Galmaa'e"
+    }
   }
 }

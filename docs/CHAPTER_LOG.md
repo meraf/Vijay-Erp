@@ -238,3 +238,10 @@ RESUME POINT: none for Fix 10; run the acceptance walk-through against a real da
 Done: parameters CRUD, versioned templates, example B500B 16 mm template (labelled example only), inspections (draft, judge, submit with hold + notification on fail), `approveInspection`, `decideHold`, separation-of-duties setting, `quality` messages in 4 languages, `template.test.ts`. Also fixed the Vercel lint failures in `batches/components/{BatchDetailScreen,IssueScreen,TraceViews}.tsx`.
 Seen passing here: `quality-lib.test.ts` and `template.test.ts` (19 tests) in isolation. NOT run: `tsc` on the full project, database tests, `i18n:check`, `next build`.
 RESUME POINT: Fix 11 part 2 - signing keys, certificates, routes (`apiRoute`), screens.
+
+## Chapter 8, Fix 11 part 2 (step 28): certificates, signing, quality API
+Done: certificate issue / supersede (new version, old one marked superseded) / revoke, Ed25519 signing with encrypted key (`APP_SECRET`) or `CERT_SIGNING_PRIVATE_KEY`, hash chain, public verification by token, certificate PDF with QR, all `/api/quality/**` routes, 13 new error messages and the `quality.cert.*` PDF texts in 4 languages, tests `signing.test.ts`, `certificate.test.ts`, `quality.db.test.ts`.
+Seen here: the signing, encryption and hash/tamper logic executed standalone with Node 22 (intact: authentic; one changed byte: hash mismatch; recomputed hash: signature invalid).
+NOT run (no node_modules or network in this sandbox): `npx tsc --noEmit`, `vitest`, the PostgreSQL test (`PG_TEST_URL`), `npm run i18n:check`, routes over HTTP, the certificate PDF render.
+Public QR link currently opens `/api/verify/<token>` (JSON); the human verify page comes with the screens in Fix 12.
+RESUME POINT: Fix 12 - quality screens, nav, dashboard, search; add the verify page.

@@ -11,3 +11,8 @@ export type {
   ParameterRow, TemplateRow, TemplateVersionRow, InspectionRow, InspectionValueRow, InspectionDetail, FrozenParam, QualitySettings, Decision, InspectionStatus, Overall,
 } from '../lib/types';
 export { judgeSamples, computeSample } from '../lib/template';
+export {
+  issueCertificate, supersedeCertificate, revokeCertificate, verifyCertificateToken, checkCertificate, getCertificate, listCertificates, type CertificateRow, type VerifyResult,
+} from './certificates';
+export { loadSigner, listPublicKeys } from './keys';
+export { renderCertificatePdf } from './certificate-pdf';

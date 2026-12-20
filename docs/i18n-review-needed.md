@@ -91,3 +91,4 @@
 - om: `trace.tabFlow` uses "Imala" (journey) for "flow"; `trace.collapse` "Walitti qabi". Please review.
 
 - quality.json (step 27): "template" (टेम्पलेट / ቅጽ / foormii), "release with deviation", "separate entering and approving" - confirm wording with the QC Manager. Setting group label `quality` must exist in settings messages.
+- quality.cert.* (hi, am, om): "heat number" (हीट नंबर / የሂት ቁጥር / lakkoofsa heat), "rolling batch" and "verdict" wording; please have a plant engineer check.

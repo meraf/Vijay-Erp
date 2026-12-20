@@ -32,7 +32,20 @@
     "limit_missing": "ለ{key} ገደብ ይጎድላል።",
     "limit_range_invalid": "ለ{key} የታችኛው ገደብ ከላይኛው ገደብ መብለጥ የለበትም።",
     "value_not_number": "{key}፦ ተራ ቁጥር ያስገቡ።",
-    "value_not_pass_fail": "{key}፦ ማለፍ ወይም መውደቅ ያስገቡ።"
+    "value_not_pass_fail": "{key}፦ ማለፍ ወይም መውደቅ ያስገቡ።",
+    "signing_not_configured": "ፊርማ አልተዘጋጀም፤ በሰርቨሩ ላይ APP_SECRET (ወይም CERT_SIGNING_PRIVATE_KEY) ያዘጋጁ።",
+    "signing_key_invalid": "CERT_SIGNING_PRIVATE_KEY ትክክለኛ የ Ed25519 የግል ቁልፍ አይደለም።",
+    "signing_key_env_missing": "ንቁው የፊርማ ቁልፍ በአካባቢ ቅንብር ውስጥ ተቀምጧል፤ ግን CERT_SIGNING_PRIVATE_KEY አልተዘጋጀም።",
+    "signing_key_unreadable": "የተቀመጠው የፊርማ ቁልፍ ሊከፈት አልቻለም። ከተፈጠረ በኋላ APP_SECRET ተለውጧል።",
+    "inspection_not_approved": "የጸደቀ ምርመራ ብቻ የጥራት ማረጋገጫ ሊያገኝ ይችላል።",
+    "bundle_not_in_batch": "አንድ ወይም ከዚያ በላይ ጥቅሎች የዚህ ባች አይደሉም።",
+    "bundle_range_invalid": "የጥቅል ክልሉ ትክክል አይደለም፤ የመጀመሪያው ቁጥር ከመጨረሻው በኋላ መሆን የለበትም።",
+    "no_bundles": "ከዚህ ምርጫ ጋር የሚገጥም ጥቅል የለም።",
+    "customer_not_found": "ደንበኛው አልተገኘም።",
+    "certificate_not_found": "የጥራት ማረጋገጫው አልተገኘም።",
+    "certificate_not_valid": "ትክክለኛ የሆነ ማረጋገጫ ብቻ በአዲስ ስሪት ሊተካ ይችላል።",
+    "certificate_revoked": "ይህ ማረጋገጫ ቀድሞውኑ ተሽሯል፤ ሊለወጥ አይችልም።",
+    "certificate_altered": "ይህ ማረጋገጫ ከፊርማው ጋር አይመሳሰልም፤ ሊታተም አይችልም።"
   },
   "notify": {
     "failedTitle": "የጥራት ምርመራ ወደቀ",
@@ -83,5 +96,46 @@
     "range": "መካከል",
     "reported_only": "ለመግለጽ ብቻ",
     "equals": "እኩል"
+  },
+  "cert": {
+    "title": "የምርመራ ማረጋገጫ ሰርተፊኬት",
+    "issuedOn": "የተሰጠበት ቀን",
+    "customer": "ደንበኛ",
+    "order": "ትዕዛዝ",
+    "product": "ምርት",
+    "heat": "የሂት ቁጥር",
+    "batch": "የሮሊንግ ባች",
+    "standard": "ደረጃ",
+    "inspection": "ምርመራ",
+    "covers": "የሚሸፍነው",
+    "coversValue": "{bundles, plural, one {# ጥቅል} other {# ጥቅሎች}}፣ {pieces} ቁርጥራጭ፣ {kg} kg",
+    "chemical": "የኬሚካል ስብጥር",
+    "mechanical": "የሜካኒካል ባህሪያት",
+    "other": "ሌሎች ምርመራዎች",
+    "parameter": "መለኪያ",
+    "limit": "መስፈርት",
+    "result": "ውጤት",
+    "verdict": "ውሳኔ",
+    "decisions": "የጥራት ውሳኔዎች",
+    "decision": "ውሳኔ",
+    "reason": "ምክንያት",
+    "bundles": "የተሸፈኑ ጥቅሎች",
+    "bundleNo": "ጥቅል",
+    "pieces": "ቁርጥራጭ",
+    "weightKg": "ክብደት (kg)",
+    "total": "ድምር",
+    "replaces": "የሚተካው",
+    "approvedBy": "ያጸደቀው (ጥራት)",
+    "scan": "ለማረጋገጥ ይቃኙ",
+    "status": {
+      "valid": "ትክክለኛ",
+      "superseded": "የተተካ",
+      "revoked": "የተሻረ"
+    },
+    "verdictValue": {
+      "pass": "ተቀባይነት አግኝቷል",
+      "fail": "አልተሳካም",
+      "reported": "ተመዝግቧል"
+    }
   }
 }
