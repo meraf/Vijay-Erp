@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any -- ReportDef is invariant in its filter type; the registry mixes them */
 import { AppError } from '@/lib/api/errors';
 import type { ReportContext, ReportDef, ReportRow } from '@/lib/registry-types';
 import { reportsEntries } from '@/generated/reports.gen';

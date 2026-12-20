@@ -1,4 +1,4 @@
-import { createContext, useContext } from 'react';
+import type { Context } from 'react';
 import type { CompanyProfile, Copies, Locale, Margins, PaperSize, Watermark } from '../lib/types';
 import { pdfT, type Params } from './translate';
 
@@ -15,8 +15,22 @@ export interface RenderState {
   generatedAt: Date;
   watermark: Watermark | null;
 }
-const RenderContext = createContext<RenderState | null>(null);
-const CopyContext = createContext<string | null>(null);
+
+/**
+ * Route handlers are bundled with React's server-only build, which has no createContext/useContext, so Next refuses a
+ * static `import { createContext } from 'react'` here. @react-pdf/renderer is an external package and renders with the
+ * full React from node_modules; the contexts must come from that same copy, so it is loaded at runtime, outside the
+ * bundler. (webpack rewrites `createRequire(import.meta.url)` into its own require, so the builtin is fetched through
+ * `process.getBuiltinModule`, which it does not analyse.)
+ */
+type NodeModule = { createRequire: (url: string) => (id: string) => unknown };
+const getBuiltin = (process as unknown as { getBuiltinModule: (id: string) => unknown }).getBuiltinModule;
+const nodeModule = getBuiltin('node:module') as NodeModule;
+const React = nodeModule.createRequire(import.meta.url)('react') as typeof import('react');
+const { createContext, useContext } = React;
+
+const RenderContext: Context<RenderState | null> = createContext<RenderState | null>(null);
+const CopyContext: Context<string | null> = createContext<string | null>(null);
 export const RenderProvider = RenderContext.Provider;
 export const CopyProvider = CopyContext.Provider;
 export const useCopyLabel = () => useContext(CopyContext);
