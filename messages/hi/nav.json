@@ -27,5 +27,10 @@
   "inventoryCounts": "स्टॉक गणना",
   "inventoryAlerts": "स्टॉक अलर्ट",
   "batches": "बैच",
-  "batchesTrace": "ट्रेसेबिलिटी"
+  "batchesTrace": "ट्रेसेबिलिटी",
+  "qualityInspections": "निरीक्षण",
+  "qualityApprovals": "स्वीकृतियाँ",
+  "qualityHeld": "रोके गए बैच",
+  "qualityCertificates": "प्रमाणपत्र",
+  "qualityTemplates": "परीक्षण टेम्पलेट"
 }

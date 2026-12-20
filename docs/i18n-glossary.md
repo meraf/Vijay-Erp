@@ -297,3 +297,8 @@
 | Ledger (item) | खाता-बही | መዝገብ | Galmee |
 | Supplier lot | आपूर्तिकर्ता का लॉट | የአቅራቢ ሎት | Lootii dhiyeessaa |
 | Muted (rule) | म्यूट | ተዘግቷል | Cuqqaalame |
+| inspection | निरीक्षण | ምርመራ | sakatta’iinsa |
+| test template | परीक्षण टेम्पलेट | የፈተና አብነት | dhaabbata qorannoo |
+| held batch | रोका गया बैच | የታገደ ባች | baachii qabame |
+| superseded | प्रतिस्थापित | የተተካ | bakka bu’ame |
+| revoked | रद्द | የተሻረ | haqame |

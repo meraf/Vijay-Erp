@@ -27,5 +27,10 @@
   "inventoryCounts": "Lakkaa'insa kuusaa",
   "inventoryAlerts": "Akeekkachiisa kuusaa",
   "batches": "Baachiiwwan",
-  "batchesTrace": "Hordoffii"
+  "batchesTrace": "Hordoffii",
+  "qualityInspections": "Sakatta’iinsa",
+  "qualityApprovals": "Raggaasisa",
+  "qualityHeld": "Baachiiwwan qabaman",
+  "qualityCertificates": "Waraqaa ragaa",
+  "qualityTemplates": "Dhaabbilee qorannoo"
 }

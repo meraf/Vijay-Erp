@@ -442,3 +442,10 @@ Weighbridge links in the trace stay hidden until `'/weighbridge/reports/[id]'` i
 - Routes `src/app/api/quality/{parameters,templates,inspections,certificates,settings}/**` and public `GET /api/verify/[token]` (30 requests per minute per address, DB counter).
 - Migration `0801_certificate_customer_optional.sql` (customer optional, index by inspection).
 - Chain: `prev_certificate_hash` = content hash of the newest certificate (zeros for the first); the signature covers number, version, content hash and chain link. Advisory locks 727276 (chain) and 727277 (key).
+
+## Chapter 8, Fix 12 part 1 (step 29): quality screens
+- Pages `src/app/[locale]/(app)/quality/{page,templates,inspections,inspections/[id],approvals,approvals/[id],held,certificates}` (each re-checks its permission on the server); `/quality` redirects to inspections.
+- Components `src/modules/quality/components/*` (templates + parameter library, template builder with live formula check, example loader with warning, inspection grid with live pass/fail, approvals/review with separation-of-duties message and hold decision, held board with ageing, certificate register with issue / supersede / revoke dialogs); `qc-client.ts`, `use-qc.ts` (`useOfflineMutation` for entry forms).
+- `quality/lib/screen-logic.ts` (pure helpers, tested in `screen-logic.test.ts`), `quality/server/{held,held-route}.ts` + `GET /api/quality/held`, `quality/nav.ts`.
+- Messages: new namespace `qc` (4 languages, 288 identical keys), `nav.quality*` labels.
+- Not in this step: certificate PDF layout polish and the public verification page (later parts of Fix 12).

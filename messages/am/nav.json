@@ -27,5 +27,10 @@
   "inventoryCounts": "የክምችት ቆጠራ",
   "inventoryAlerts": "የክምችት ማንቂያዎች",
   "batches": "ባቾች",
-  "batchesTrace": "ክትትል"
+  "batchesTrace": "ክትትል",
+  "qualityInspections": "ምርመራዎች",
+  "qualityApprovals": "ማጽደቂያዎች",
+  "qualityHeld": "የታገዱ ባቾች",
+  "qualityCertificates": "የምስክር ወረቀቶች",
+  "qualityTemplates": "የፈተና አብነቶች"
 }

@@ -245,3 +245,9 @@ Seen here: the signing, encryption and hash/tamper logic executed standalone wit
 NOT run (no node_modules or network in this sandbox): `npx tsc --noEmit`, `vitest`, the PostgreSQL test (`PG_TEST_URL`), `npm run i18n:check`, routes over HTTP, the certificate PDF render.
 Public QR link currently opens `/api/verify/<token>` (JSON); the human verify page comes with the screens in Fix 12.
 RESUME POINT: Fix 12 - quality screens, nav, dashboard, search; add the verify page.
+
+## Chapter 8, Fix 12 part 1 (step 29): quality screens
+Done: all quality screens listed above, `qc` messages in 4 languages (key parity of en/hi/am/om checked, every key used by the components found), `nav.quality*` labels, `screen-logic.test.ts`.
+Seen here: JSON validity and key parity of the four `qc.json` files; every static `t('...')` key used by the components exists; all relative and `@/` imports of the new files resolve.
+NOT run (no node_modules or network in this sandbox): `npx tsc --noEmit`, `npx vitest run src/modules/quality/lib/screen-logic.test.ts`, `npm run i18n:build`, `npm run i18n:check`, `npm run registries`, screens in a browser.
+RESUME POINT: Fix 12 part 2 - certificate PDF review and the human verify page (`/verify/<token>`).

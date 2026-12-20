@@ -27,5 +27,10 @@
   "inventoryCounts": "Stock counts",
   "inventoryAlerts": "Stock alerts",
   "batches": "Batches",
-  "batchesTrace": "Traceability"
+  "batchesTrace": "Traceability",
+  "qualityInspections": "Inspections",
+  "qualityApprovals": "Approvals",
+  "qualityHeld": "Held batches",
+  "qualityCertificates": "Certificates",
+  "qualityTemplates": "Test templates"
 }
