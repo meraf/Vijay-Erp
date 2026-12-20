@@ -9,7 +9,9 @@ export type CertificateStatus = 'valid' | 'superseded' | 'revoked';
 export const CERT_CONTENT_VERSION = 1;
 
 const uuid = z.string().uuid();
-export const issueCertificateSchema = z.object({
+const bundlesOrRange = (v: { bundleIds?: unknown; range?: unknown }) => !(v.bundleIds && v.range);
+/** Plain object (no refinement) so it can still be `.omit()`ted; zod 4 refuses `.omit()` on refined objects. */
+const issueCertificateBase = z.object({
   inspectionId: uuid,
   customerPartyId: uuid.nullish(),
   orderRef: z.string().trim().max(120).nullish(),
@@ -17,11 +19,12 @@ export const issueCertificateSchema = z.object({
   range: z.object({ from: z.string().trim().min(1).max(40), to: z.string().trim().min(1).max(40) }).optional(),
   /** Client-generated id so a retried request cannot issue twice. */
   id: uuid.optional(),
-}).refine((v) => !(v.bundleIds && v.range), { message: 'bundles_both' });
-export const supersedeCertificateSchema = issueCertificateSchema.omit({ inspectionId: true, id: true }).extend({
+});
+export const issueCertificateSchema = issueCertificateBase.refine(bundlesOrRange, { message: 'bundles_both' });
+export const supersedeCertificateSchema = issueCertificateBase.omit({ inspectionId: true, id: true }).extend({
   reason: z.string().trim().min(3).max(500),
   id: uuid.optional(),
-});
+}).refine(bundlesOrRange, { message: 'bundles_both' });
 export const revokeCertificateSchema = z.object({ reason: z.string().trim().min(3).max(500) });
 
 export interface CertParamLine {
