@@ -285,3 +285,15 @@
 | Reload | पुनः लोड करें | እንደገና ጫን | Irra deebiin fe'i |
 | Document language | दस्तावेज़ की भाषा | የሰነዱ ቋንቋ | Afaan sanadaa |
 | Driver copy / Office copy | ड्राइवर प्रति / कार्यालय प्रति | የአሽከርካሪ ቅጂ / የቢሮ ቅጂ | Garagalcha konkolaachisaa / waajjiraa |
+
+## Step 22 (inventory screens)
+| English | hi | am | om |
+|---|---|---|---|
+| Stock alert | स्टॉक अलर्ट | የክምችት ማንቂያ | Akeekkachiisa kuusaa |
+| Minimum level | न्यूनतम स्तर | ዝቅተኛ መጠን | Sadarkaa gadi aanaa |
+| Blind count | ब्लाइंड गणना | ድብቅ ቆጠራ | Lakkaa'insa dhoksaa |
+| Reverse (a movement) | उलटें | ሻር | Deebisi |
+| On hand | उपलब्ध | በእጅ ያለ | Kan jiru |
+| Ledger (item) | खाता-बही | መዝገብ | Galmee |
+| Supplier lot | आपूर्तिकर्ता का लॉट | የአቅራቢ ሎት | Lootii dhiyeessaa |
+| Muted (rule) | म्यूट | ተዘግቷል | Cuqqaalame |

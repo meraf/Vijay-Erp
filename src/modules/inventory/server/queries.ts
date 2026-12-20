@@ -98,7 +98,7 @@ export interface MovementDetail {
   siblings: { id: string; number: string; lotId: string | null; lotNo: string | null; qtyBase: string }[];
   lot: { id: string; lotNo: string; qtyReceived: string; qtyRemaining: string; closed: boolean } | null;
   audit: { id: string; at: string; actorLabel: string; action: string; reason: string | null }[];
-  attachments: { id: string; mime: string; size: number }[];
+  attachments: { id: string; key: string; mime: string; size: number }[];
 }
 
 export async function getMovement(ex: Executor, id: string): Promise<MovementDetail> {
@@ -113,7 +113,7 @@ export async function getMovement(ex: Executor, id: string): Promise<MovementDet
     movement.lotId ? one<NonNullable<MovementDetail['lot']>>(ex, sql`SELECT id, lot_no AS "lotNo", qty_received::text AS "qtyReceived", qty_remaining::text AS "qtyRemaining", closed FROM stock_lots WHERE id = ${movement.lotId}::uuid`) : Promise.resolve(undefined),
     rows<MovementDetail['audit'][number]>(ex, sql`
       SELECT id, at::text AS at, actor_label AS "actorLabel", action, reason FROM audit_log WHERE entity_type = 'stock_movement' AND entity_id = ${id} ORDER BY seq`),
-    movement.attachments.length ? rows<MovementDetail['attachments'][number]>(ex, sql`SELECT id, mime, size::int AS size FROM files WHERE id IN (SELECT jsonb_array_elements_text(${jsonb(movement.attachments)})::uuid)`) : Promise.resolve([]),
+    movement.attachments.length ? rows<MovementDetail['attachments'][number]>(ex, sql`SELECT id, key, mime, size::int AS size FROM files WHERE id IN (SELECT jsonb_array_elements_text(${jsonb(movement.attachments)})::uuid)`) : Promise.resolve([]),
   ]);
   return { movement, reversedBy: reversedBy ?? null, reversalOfNumber: original?.number ?? null, siblings, lot: lot ?? null, audit, attachments };
 }

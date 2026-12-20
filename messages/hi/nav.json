@@ -19,5 +19,11 @@
   "masterdataParties": "आपूर्तिकर्ता और ग्राहक",
   "masterdataUnits": "इकाइयाँ और रूपांतरण",
   "reports": "रिपोर्ट",
-  "pdfSelftest": "PDF स्व-परीक्षण"
+  "pdfSelftest": "PDF स्व-परीक्षण",
+  "inventoryStock": "स्टॉक",
+  "inventoryReceive": "माल की प्राप्ति",
+  "inventoryDispatch": "प्रेषण",
+  "inventoryAdjust": "समायोजन",
+  "inventoryCounts": "स्टॉक गणना",
+  "inventoryAlerts": "स्टॉक अलर्ट"
 }

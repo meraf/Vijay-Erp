@@ -203,3 +203,10 @@ NOT run (no node_modules, no network): `npm install`, `npm run registries` (need
 Done: all inventory routes (stock, ledger, movements, receive/dispatch/adjust/reverse, lots, counts, alert rules, reason codes), `permissions.ts` grants for all ten roles, attachment file purpose, 7 new error messages in 4 languages, tests `routes.test.ts` and `lib/api-schemas.test.ts`.
 NOT run (no node_modules or network in the build sandbox): `npx tsc --noEmit`, `vitest`, `npm run i18n:check`. New files were only syntax-checked. Run them first.
 RESUME POINT: Fix 09 part 2 - screens: next file = `src/modules/inventory/nav.ts`, then components and pages under `src/app/[locale]/(app)/inventory/`, then `settings.ts`, `dashboard.ts`, `search.ts`.
+
+## Chapter 6, Fix 09 part 2 (step 22): inventory screens
+Done: all nine screens plus the pages, nav, search, dashboard card, `inv` messages in 4 languages, glossary and review notes, tests.
+Seen passing here: `npm install`, `npm run registries`, `npm run i18n:build`, `npx tsc --noEmit` (only the existing error in `src/adapters/storage/storage.test.ts` line 112), `npx vitest run src/modules/inventory src/modules/auth src/modules/settings src/modules/reports` (236 passed, 42 database tests skipped), `npm run i18n:check` (only the existing `print.paper.Letter` and `reports.viewer.excel` entries).
+Fixed on the way: tonne view rounded small quantities to 0; `inventory/permissions.ts` broke three earlier auth tests (explicit `admin` key, manager without `inventory.settings`).
+NOT run: any database test or route call, the screens in a browser at 360/768/1440 px, dark mode, `next build`.
+Not in this step: later parts of Fix 09 (see the step list).

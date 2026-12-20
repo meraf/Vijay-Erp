@@ -19,5 +19,11 @@
   "masterdataParties": "Suppliers and customers",
   "masterdataUnits": "Units and conversions",
   "reports": "Reports",
-  "pdfSelftest": "PDF self-test"
+  "pdfSelftest": "PDF self-test",
+  "inventoryStock": "Stock",
+  "inventoryReceive": "Receive goods",
+  "inventoryDispatch": "Dispatch",
+  "inventoryAdjust": "Adjustments",
+  "inventoryCounts": "Stock counts",
+  "inventoryAlerts": "Stock alerts"
 }

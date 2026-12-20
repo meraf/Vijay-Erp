@@ -19,5 +19,11 @@
   "masterdataParties": "Dhiyeessitoota fi maamiltoota",
   "masterdataUnits": "Tokkoowwan fi jijjiirraa",
   "reports": "Gabaasawwan",
-  "pdfSelftest": "Qoranno ofiin PDF"
+  "pdfSelftest": "Qoranno ofiin PDF",
+  "inventoryStock": "Kuusaa",
+  "inventoryReceive": "Meeshaa fudhachuu",
+  "inventoryDispatch": "Erguu",
+  "inventoryAdjust": "Sirreeffamawwan",
+  "inventoryCounts": "Lakkaa'insa kuusaa",
+  "inventoryAlerts": "Akeekkachiisa kuusaa"
 }

@@ -81,3 +81,7 @@
 ## Step 20 (report viewer, PDF self-test)
 - `reports.viewer.*`, `reports.filters.*`, `print.selftest.*` in hi/am/om: natural phrasing written without a native-speaker review; please check "saved filters" (सहेजे गए फ़िल्टर / የተቀመጡ ማጣሪያዎች / Calleewwan kuufaman) and "self-test" (स्व-परीक्षण / ራስ-ሙከራ / Qoranno ofiin).
 - The ID filters (`itemId`, `partyId`, `batchId`, ...) are plain ID fields; the glossary has no entry for "ID" in am/om (used መለያ / Eenyummaa).
+
+## Step 22 (inventory screens, namespace `inv`)
+- All `inv.*` strings in hi/am/om are written without a native-speaker review. Please check: "blind count" (ब्लाइंड गणना / ድብቅ ቆጠራ / Lakkaa'insa dhoksaa), "reverse a movement" (उलटें / ሻር / Deebisi), "muted rule" (म्यूट / ተዘግቷል / Cuqqaalame) and the role names in `inv.alerts.roles` (store keeper = ንብረት ክፍል ሠራተኛ / Kuusaa eegaa).
+- `inv.stock.attention` uses a plain "Low: n · Out of stock: n" layout instead of plural sentences, to avoid broken grammar in am/om.

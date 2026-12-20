@@ -15,13 +15,12 @@ export const permissions = [
 const all = permissions.map((p) => p.key);
 
 /**
- * Defaults per system role (admin is implicit). Roles without any stock duty get no grant.
+ * Defaults per system role (`admin` is implicit and has no entry). Roles without any stock duty get no grant.
  * `auditor` only gets read access; no write permission is ever granted to it.
  */
 export const roleGrants: Record<string, string[]> = {
-  admin: all,
-  // Everything operational; settings and the weighbridge override stay with admin (manager keeps count approval and reversal).
-  manager: all.filter((k) => k !== 'inventory.settings'),
+  // Manager: everything operational, including count approval, reversal and the weighbridge override.
+  manager: all,
   supervisor: ['inventory.view', 'inventory.receive', 'inventory.dispatch', 'inventory.adjust', 'inventory.count', 'inventory.alerts'],
   store_keeper: ['inventory.view', 'inventory.receive', 'inventory.dispatch', 'inventory.count'],
   weighbridge_operator: ['inventory.view'],

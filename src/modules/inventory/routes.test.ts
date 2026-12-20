@@ -151,9 +151,9 @@ describe('inventory routes: blind counts', () => {
 });
 
 describe('inventory role grants', () => {
-  const ROLES = ['admin', 'manager', 'supervisor', 'store_keeper', 'weighbridge_operator', 'production', 'quality_technician', 'qc_manager', 'hr', 'auditor'];
+  const ROLES = ['manager', 'supervisor', 'store_keeper', 'weighbridge_operator', 'production', 'quality_technician', 'qc_manager', 'hr', 'auditor'];
   const known = new Set(permissions.map((p) => p.key));
-  it('covers all ten system roles with known permissions only', () => {
+  it('covers the nine non-admin system roles (admin is implicit) with known permissions only', () => {
     for (const role of ROLES) {
       expect(roleGrants, role).toHaveProperty(role);
       for (const key of roleGrants[role]!) expect(known.has(key), `${role}:${key}`).toBe(true);

@@ -19,5 +19,11 @@
   "masterdataParties": "አቅራቢዎችና ደንበኞች",
   "masterdataUnits": "አሃዶችና ልወጣዎች",
   "reports": "ሪፖርቶች",
-  "pdfSelftest": "የPDF ራስ-ሙከራ"
+  "pdfSelftest": "የPDF ራስ-ሙከራ",
+  "inventoryStock": "ክምችት",
+  "inventoryReceive": "ዕቃ መቀበል",
+  "inventoryDispatch": "ዕቃ ማስወጣት",
+  "inventoryAdjust": "ማስተካከያዎች",
+  "inventoryCounts": "የክምችት ቆጠራ",
+  "inventoryAlerts": "የክምችት ማንቂያዎች"
 }
