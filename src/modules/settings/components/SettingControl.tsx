@@ -5,6 +5,7 @@ import { Input, NumberField, Select, Switch, TranslatableInput } from '@/compone
 import type { Names } from '@/modules/masterdata/lib/names';
 import type { SettingMeta } from '../lib/registry';
 import { BlockCloseEditor, JsonEditor, LabelSizeEditor } from './SimpleEditors';
+import { CustomFieldsEditor, type CustomFieldsValue } from './CustomFieldsEditor';
 import { ShiftsEditor, type ShiftValue } from './ShiftsEditor';
 
 /** Decimal places and unit of settings stored as numbers or decimal text. */
@@ -22,6 +23,7 @@ export function SettingControl({ meta, value, onChange, disabled, invalid, id }:
   switch (meta.key) {
     case 'batches.shifts': return <ShiftsEditor value={value as ShiftValue[]} onChange={onChange} disabled={disabled} />;
     case 'batches.label': return <LabelSizeEditor value={value as { widthMm: number; heightMm: number }} onChange={onChange} disabled={disabled} />;
+    case 'batches.custom_fields': return <CustomFieldsEditor value={(value ?? {}) as CustomFieldsValue} onChange={onChange} disabled={disabled} />;
     case 'weighbridge.block_close': return <BlockCloseEditor value={value as never} onChange={onChange} disabled={disabled} />;
     default:
   }

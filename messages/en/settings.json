@@ -65,6 +65,24 @@
     "json": {
       "hint": "Structured value in JSON. It is checked when you save.",
       "broken": "This text is not valid JSON yet."
+    },
+    "customFields": {
+      "empty": "No product has extra batch fields yet.",
+      "unknownProduct": "Product no longer available",
+      "removeProduct": "Remove product",
+      "key": "Code",
+      "type": "Type",
+      "types": {
+        "text": "Text",
+        "number": "Number",
+        "date": "Date"
+      },
+      "removeField": "Remove field",
+      "name": "Field name",
+      "required": "Required when creating a batch",
+      "addField": "Add field",
+      "addProduct": "Add a product",
+      "hint": "Up to 12 fields per product. The code uses lowercase letters, digits and underscores."
     }
   },
   "items": {

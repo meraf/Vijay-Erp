@@ -251,5 +251,16 @@
     "pieces_invalid": "Enter a whole number of pieces.",
     "count_invalid": "Enter a number from 1 to 500.",
     "length_invalid": "Enter a length in metres, for example 12."
+  },
+  "dashboard": {
+    "noOutput": "No output recorded today.",
+    "tonnes": "t",
+    "batches": "Batches",
+    "bundles": "Bundles",
+    "pieces": "Pieces",
+    "open": "Open batches",
+    "noneHeld": "No batch is on hold.",
+    "since": "since {when}",
+    "more": "{n} more on hold"
   }
 }

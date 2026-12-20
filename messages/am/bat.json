@@ -251,5 +251,16 @@
     "pieces_invalid": "የቁራጮችን ሙሉ ቁጥር ያስገቡ።",
     "count_invalid": "ከ1 እስከ 500 ያለ ቁጥር ያስገቡ።",
     "length_invalid": "ርዝመቱን በሜትር ያስገቡ፣ ለምሳሌ 12።"
+  },
+  "dashboard": {
+    "noOutput": "ዛሬ የተመዘገበ ምርት የለም።",
+    "tonnes": "ቶን",
+    "batches": "ባች",
+    "bundles": "ጥቅሎች",
+    "pieces": "ቁርጥራጮች",
+    "open": "ባቾችን ክፈት",
+    "noneHeld": "በእግድ ላይ ያለ ባች የለም።",
+    "since": "ከ{when} ጀምሮ",
+    "more": "{n} ተጨማሪ በእግድ ላይ"
   }
 }

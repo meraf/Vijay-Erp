@@ -251,5 +251,16 @@
     "pieces_invalid": "Lakkoofsa guutuu cittuu galchi.",
     "count_invalid": "Lakkoofsa 1 hanga 500 galchi.",
     "length_invalid": "Dheerina mitiriin galchi, fknf 12."
+  },
+  "dashboard": {
+    "noOutput": "Har'a oomishni galmaa'e hin jiru.",
+    "tonnes": "tonii",
+    "batches": "Baachii",
+    "bundles": "Hidhaawwan",
+    "pieces": "Cuunfaawwan",
+    "open": "Baachii bani",
+    "noneHeld": "Baachiin dhaabbate hin jiru.",
+    "since": "{when} irraa eegalee",
+    "more": "{n} kan biraa dhaabbataniiru"
   }
 }

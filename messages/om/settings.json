@@ -65,6 +65,24 @@
     "json": {
       "hint": "Gatii caasaa qabu JSON keessatti. Yeroo olkaa'amu ni sakatta'ama.",
       "broken": "Barreeffamni kun amma JSON sirrii miti."
+    },
+    "customFields": {
+      "empty": "Oomishni ammaaf kutaa baachii dabalataa hin qabu.",
+      "unknownProduct": "Oomishni kun hin jiru",
+      "removeProduct": "Oomisha balleessi",
+      "key": "Koodii",
+      "type": "Gosa",
+      "types": {
+        "text": "Barruu",
+        "number": "Lakkoofsa",
+        "date": "Guyyaa"
+      },
+      "removeField": "Kutaa balleessi",
+      "name": "Maqaa kutaa",
+      "required": "Baachii uumuu yeroo barbaachisaa",
+      "addField": "Kutaa dabali",
+      "addProduct": "Oomisha dabali",
+      "hint": "Oomisha tokkoof kutaa 12 ol hin taane. Koodiin qubee xiqqaa, lakkoofsaa fi sarara jala (_) fayyadama."
     }
   },
   "items": {

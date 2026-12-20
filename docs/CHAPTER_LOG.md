@@ -227,3 +227,9 @@ Done: register, detail, issue, output, traceability, labels/status/reverse dialo
 Seen passing here: `npm install`, `npm run registries`, `npm run i18n:build`, `npx tsc --noEmit` (only the existing error in `src/adapters/storage/storage.test.ts` line 112), `npx vitest run src/modules/batches/lib/screen-logic.test.ts src/modules/auth src/components/layout`, `npm run i18n:check` (only existing print.paper.Letter / reports.viewer.excel entries).
 NOT run: screens in a browser (360/768/1440 px, dark mode, Amharic wrap), routes over HTTP, database tests, `next build`.
 RESUME POINT: Fix 10 part 3; batch dashboard card registration (`batches/dashboard.ts`) not yet done.
+
+## Chapter 7, Fix 10 part 3 (step 26): batch dashboard, custom-fields editor, checks
+Done: `batches/dashboard.tsx` (two cards), `BatchWidgets.tsx`, `CustomFieldsEditor.tsx` wired into `SettingControl.tsx`, `bat.dashboard.*` and `settings.editors.customFields.*` in 4 languages, `part3.test.ts` (11 tests).
+Seen passing here: `npm install`, `npm run registries`, `npm run i18n:build`, `npx tsc --noEmit` (only the existing error in `src/adapters/storage/storage.test.ts` line 112), `npx vitest run src/modules/batches src/modules/settings src/modules/auth` (223 passed, 43 database tests skipped), `npm run i18n:check` (only the existing print.paper.Letter / reports.viewer.excel entries).
+NOT run: screens in a browser (360/768/1440 px, dark mode, Amharic wrap), the acceptance walk-through over HTTP (create, issue, output with 12 bundles, labels PDF x2 and ZPL, hold/release, trace, refused dispatch), database tests (`PG_TEST_URL`), `next build`.
+RESUME POINT: none for Fix 10; run the acceptance walk-through against a real database.
