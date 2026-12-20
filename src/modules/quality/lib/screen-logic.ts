@@ -162,3 +162,5 @@ export function selectionBody(mode: BundleMode, v: { from: string; to: string; i
 }
 export const reasonError = (reason: string): string | null => (reason.trim().length >= 3 ? null : 'reason_required');
 export const decimalText = (v: string) => (isNumberText(v) ? new Decimal(v).toString() : v);
+/** Short version tag shown next to a certificate number, e.g. `v2`. Kept out of JSX because visible strings must not be literals there. */
+export const versionTag = (version: number): string => `v${version}`;

@@ -3,6 +3,7 @@
 import { useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
 import type { InspectionDetail } from '../lib/types';
+import { versionTag } from '../lib/screen-logic';
 import { CertificateStatusPill } from './QcShared';
 import type { CertificateListRow } from './qc-client';
 import { useQcDate } from './use-qc';
@@ -29,7 +30,7 @@ export function InspectionDecisions({ detail }: { detail: { inspection: Inspecti
           <h3 className="mb-2 font-semibold">{t('certificates')}</h3>
           <ul className="flex flex-col gap-2 text-sm">
             {certificates.map((c) => (
-              <li key={c.id} className="flex flex-wrap items-center gap-2"><Link className="font-mono underline" href={`/quality/certificates?search=${encodeURIComponent(c.number)}`}>{c.number} v{c.version}</Link><CertificateStatusPill status={c.status} /></li>
+              <li key={c.id} className="flex flex-wrap items-center gap-2"><Link className="font-mono underline" href={`/quality/certificates?search=${encodeURIComponent(c.number)}`}>{c.number} {versionTag(c.version)}</Link><CertificateStatusPill status={c.status} /></li>
             ))}
           </ul>
         </section>

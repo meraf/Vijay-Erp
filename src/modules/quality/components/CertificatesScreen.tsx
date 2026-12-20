@@ -8,6 +8,7 @@ import { Button, Checkbox, DataTable, EmptyState, FilterBar, IconButton, PageHea
 import { useCan, useSessionUser } from '@/modules/auth/client';
 import { PrintDialog } from '@/modules/print/client';
 import type { CertificateStatus } from '../lib/certificate';
+import { versionTag } from '../lib/screen-logic';
 import { IssueCertificateDialog, RevokeDialog, SupersedeDialog } from './CertificateDialogs';
 import { CertificateStatusPill } from './QcShared';
 import { certificatePdfUrl, fetchCertificates, qcKeys, type CertificateListRow } from './qc-client';
@@ -36,7 +37,7 @@ export function CertificatesScreen({ initialSearch = '' }: { initialSearch?: str
   const list = useQuery({ queryKey: qcKeys.certificates(query), queryFn: () => fetchCertificates(query), placeholderData: keepPreviousData });
 
   const columns: DataColumn<CertificateListRow>[] = [
-    { id: 'number', header: t('columns.number'), mobile: 'title', hideable: false, accessor: (r) => r.number, cell: (r) => <span className="break-all font-mono text-sm font-semibold">{r.number} · v{r.version}</span> },
+    { id: 'number', header: t('columns.number'), mobile: 'title', hideable: false, accessor: (r) => r.number, cell: (r) => <span className="break-all font-mono text-sm font-semibold">{r.number} · {versionTag(r.version)}</span> },
     { id: 'status', header: t('columns.status'), accessor: (r) => r.status, cell: (r) => <CertificateStatusPill status={r.status} /> },
     { id: 'batch', header: t('columns.batch'), accessor: (r) => r.batchNo, cell: (r) => <span className="break-all font-mono text-sm">{r.batchNo}</span> },
     { id: 'order', header: t('columns.order'), accessor: (r) => r.orderRef ?? '', cell: (r) => <span className="break-words">{r.orderRef ?? ''}</span> },

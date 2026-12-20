@@ -13,7 +13,7 @@ import { InspectionGrid } from './InspectionGrid';
 import { InspectionDecisions } from './InspectionDecisions';
 import { InspectionStatusPill, OverallPill } from './QcShared';
 import { fetchInspection, inspectionSubmitRoute, inspectionValuesRoute, qcKeys } from './qc-client';
-import { fe, useQcError } from './use-qc';
+import { useQcError } from './use-qc';
 
 /**
  * Entry form of one inspection. A draft (`entered`) is editable by people with `quality.enter`; every other state is read-only.
