@@ -215,3 +215,9 @@ Not in this step: later parts of Fix 09 (see the step list).
 Done: stock-by-type dashboard card, lot and movement search providers, messages in 4 languages, `overview.test.ts`.
 Seen passing here: `npm install`, `npm run registries`, `npm run i18n:build`, `npx tsc --noEmit` (only the existing error in `src/adapters/storage/storage.test.ts` line 112), `npx vitest run src/modules/inventory src/modules/auth` (211 passed, 42 database tests skipped), `npm run i18n:check` (only existing print.paper.Letter / reports.viewer.excel entries).
 NOT run: database tests, route calls, browser checks at 360/768/1440 px, offline receive round trip, `next build`.
+
+## Chapter 7, Fix 10 part 1 (step 24): batches API routes
+Done: 14 route files under `src/app/api/batches/**`, handlers `batches/server/routes.ts`, `batches/lib/api-schemas.ts` (+ 12 tests), `batches/permissions.ts` for all roles, `batches.errors.code_not_found` in 4 languages.
+Seen passing here: `npm install`, `npm run registries`, `npm run i18n:build`, `npx tsc --noEmit` (only the existing error in `src/adapters/storage/storage.test.ts` line 112), `npx vitest run src/modules/batches src/modules/auth/role-grants.test.ts` (68 passed, 16 database tests skipped; the label-height test passes after install, no fix needed), `npm run i18n:check` (only existing print.paper.Letter / reports.viewer.excel entries).
+NOT run: routes over HTTP, database tests (`PG_TEST_URL`), `next build`.
+RESUME POINT: Fix 10 part 2 - screens: next file = `src/modules/batches/nav.ts`, then pages under `src/app/[locale]/(app)/batches/`, then `settings.ts` registration check, `dashboard.ts`, `search.ts`; part 3 follows.

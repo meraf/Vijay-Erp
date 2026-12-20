@@ -42,6 +42,7 @@
     "consumption_not_found": "Issue entry not found.",
     "output_not_found": "Output entry not found.",
     "nothing_to_print": "There is nothing to print for this selection.",
+    "code_not_found": "This code was not found. Scan the label again or type the batch or bundle number.",
     "bundle_not_found": "A selected bundle was not found.",
     "label_size_invalid": "The label must be between 40 and 210 mm in width and height.",
     "shifts_required": "Define at least one shift.",

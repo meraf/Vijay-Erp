@@ -42,6 +42,7 @@
     "consumption_not_found": "የዕቃ ወጪ መግቢያው አልተገኘም።",
     "output_not_found": "የምርት መግቢያው አልተገኘም።",
     "nothing_to_print": "ለዚህ ምርጫ የሚታተም ነገር የለም።",
+    "code_not_found": "ይህ ኮድ አልተገኘም። መለያውን እንደገና ይቃኙ ወይም የባቹን ወይም የእስሩን ቁጥር ይጻፉ።",
     "bundle_not_found": "ከተመረጡት እስሮች አንዱ አልተገኘም።",
     "label_size_invalid": "የመለያው ስፋትና ቁመት ከ40 እስከ 210 mm መካከል መሆን አለበት።",
     "shifts_required": "ቢያንስ አንድ ፈረቃ ይግለጹ።",
