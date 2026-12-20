@@ -308,9 +308,15 @@
     "low": "Low",
     "out": "Out of stock",
     "more": "{n, plural, one {and 1 more} other {and # more}}",
-    "open": "Open stock"
+    "open": "Open stock",
+    "typeTitle": "Stock by item type",
+    "noItems": "No items yet.",
+    "itemCount": "{n, plural, one {# item} other {# items}}",
+    "okShort": "All above minimum"
   },
   "search": {
-    "items": "Stock"
+    "items": "Stock",
+    "lots": "Stock lots",
+    "movements": "Stock movements"
   }
 }

@@ -308,9 +308,15 @@
     "low": "Xiqqaate",
     "out": "Kuusaan dhumeera",
     "more": "{n, plural, one {fi 1 kan biraa} other {fi # kan biraa}}",
-    "open": "Kuusaa bani"
+    "open": "Kuusaa bani",
+    "typeTitle": "Kuusaa gosa meeshaatiin",
+    "noItems": "Ammatti meeshaan tokko iyyuu hin jiru.",
+    "itemCount": "{n, plural, one {meeshaa #} other {meeshaalee #}}",
+    "okShort": "Hundi gadi-aanaa ol jiru"
   },
   "search": {
-    "items": "Kuusaa"
+    "items": "Kuusaa",
+    "lots": "Lootii kuusaa",
+    "movements": "Sochii kuusaa"
   }
 }

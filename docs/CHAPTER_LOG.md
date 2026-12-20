@@ -210,3 +210,8 @@ Seen passing here: `npm install`, `npm run registries`, `npm run i18n:build`, `n
 Fixed on the way: tonne view rounded small quantities to 0; `inventory/permissions.ts` broke three earlier auth tests (explicit `admin` key, manager without `inventory.settings`).
 NOT run: any database test or route call, the screens in a browser at 360/768/1440 px, dark mode, `next build`.
 Not in this step: later parts of Fix 09 (see the step list).
+
+## Chapter 6, Fix 09 part 3 (step 23): dashboard by type, lot and movement search
+Done: stock-by-type dashboard card, lot and movement search providers, messages in 4 languages, `overview.test.ts`.
+Seen passing here: `npm install`, `npm run registries`, `npm run i18n:build`, `npx tsc --noEmit` (only the existing error in `src/adapters/storage/storage.test.ts` line 112), `npx vitest run src/modules/inventory src/modules/auth` (211 passed, 42 database tests skipped), `npm run i18n:check` (only existing print.paper.Letter / reports.viewer.excel entries).
+NOT run: database tests, route calls, browser checks at 360/768/1440 px, offline receive round trip, `next build`.

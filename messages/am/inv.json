@@ -308,9 +308,15 @@
     "low": "አነስተኛ",
     "out": "ክምችት አልቋል",
     "more": "{n, plural, one {እና 1 ተጨማሪ} other {እና # ተጨማሪ}}",
-    "open": "ክምችቱን ክፈት"
+    "open": "ክምችቱን ክፈት",
+    "typeTitle": "ክምችት በዕቃ ዓይነት",
+    "noItems": "እስካሁን ምንም ዕቃ የለም።",
+    "itemCount": "{n, plural, one {# ዕቃ} other {# ዕቃዎች}}",
+    "okShort": "ሁሉም ከዝቅተኛው ደረጃ በላይ ናቸው"
   },
   "search": {
-    "items": "ክምችት"
+    "items": "ክምችት",
+    "lots": "የክምችት ሎቶች",
+    "movements": "የክምችት እንቅስቃሴዎች"
   }
 }

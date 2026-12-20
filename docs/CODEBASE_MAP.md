@@ -409,3 +409,8 @@ Contracts:
 - Registries: `inventory/nav.ts` (6 entries), `inventory/search.ts` (stock search to the ledger), `inventory/dashboard.tsx` + `components/StockAlertsWidget.tsx` (low and out-of-stock card, permission `inventory.view`).
 - Messages: new namespace `inv` (stock, ledger, receive, dispatch, adjust, counts, count, alerts, movement, posted, picker, source, fieldErrors, dashboard, search) and `nav.inventory*` in 4 languages.
 - Edited: `server/queries.ts` (movement attachments carry `key`), `permissions.ts` (no `admin` key, manager gets every inventory permission, as the auth tests require), `routes.test.ts` (nine non-admin roles), `lib/screen-logic.ts` (tonne view shows 6 decimals, 0.1 kg is 0.0001 t, not 0).
+
+## Chapter 6 (Fix 09, step 23): inventory dashboard and search
+- `inventory/dashboard.tsx`: second card `inventory-by-type` (`components/StockByTypeWidget.tsx`, pure `lib/overview.ts` `typeSummary`, tested in `lib/overview.test.ts`); permission `inventory.view`.
+- `inventory/search.ts`: providers `inventory-stock`, `inventory-lots` (opens item ledger), `inventory-movements` (opens `/inventory/movements/<id>`).
+- Messages: `inv.dashboard.{typeTitle,noItems,itemCount,okShort}`, `inv.search.{lots,movements}` in 4 languages. Nav, settings, notification link `/inventory/stock?item=<id>` and role grants were already complete from steps 21-22.
