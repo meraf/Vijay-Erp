@@ -198,3 +198,8 @@ Not in this step: report viewer and PDF self-test page (next part of Fix 08).
 ## Step 20 (Fix 08 part 2 of 2) - report viewer, PDF self-test
 Written: migration 0501, report viewer (filters from schema, sortable paged table, totals, presets, Excel/PDF/CSV/Print), reports index, report API routes (view, export, presets), PDF self-test route and page, nav entries, role grants for `reports.view`, `reports`/`print`/`nav` messages in 4 languages, `viewer-logic.test.ts`.
 NOT run (no node_modules, no network): `npm install`, `npm run registries` (needed for the new nav entries), `npx tsc --noEmit`, `npx vitest run src/modules/reports`, `npm run i18n:build`, `npm run i18n:check`, migration 0501, any route call, any browser check (self-test pages, 360/768/1440 px, Chrome print). Key parity of the three changed namespaces was checked with a script (identical in 4 languages).
+
+## Chapter 6, Fix 09 part 1 (step 21): inventory API routes
+Done: all inventory routes (stock, ledger, movements, receive/dispatch/adjust/reverse, lots, counts, alert rules, reason codes), `permissions.ts` grants for all ten roles, attachment file purpose, 7 new error messages in 4 languages, tests `routes.test.ts` and `lib/api-schemas.test.ts`.
+NOT run (no node_modules or network in the build sandbox): `npx tsc --noEmit`, `vitest`, `npm run i18n:check`. New files were only syntax-checked. Run them first.
+RESUME POINT: Fix 09 part 2 - screens: next file = `src/modules/inventory/nav.ts`, then components and pages under `src/app/[locale]/(app)/inventory/`, then `settings.ts`, `dashboard.ts`, `search.ts`.

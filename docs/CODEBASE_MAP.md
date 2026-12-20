@@ -395,3 +395,9 @@ Contracts:
 - Pages: `/reports`, `/reports/<id>` (report permission), `/system/pdf-selftest` (`system.diagnostics`, API `GET /api/system/pdf-selftest?locale&copies&rows&paper&disposition`).
 - Nav: `reports/nav.ts` (needs `reports.view`), `print/nav.ts` (self-test). `print/permissions.ts` now grants `reports.view` to every operational role. Messages: `reports.{viewer,index,filters,values,groups}`, `print.selftest`, `nav.{reports,pdfSelftest}` in 4 languages.
 - Inventory (5) and batches (5) reports were already exported as `reports` and collected in `reports.gen.ts`; no change needed.
+
+## Chapter 6 (Fix 09, step 21): inventory API
+- `@/modules/inventory/server/routes`: `stockRoute`, `itemLedgerRoute`, `movementsListRoute`, `movementGetRoute`, `lotsListRoute`, `receiveRoute`, `dispatchRoute` (guard, post, `afterDispatch` in one transaction), `adjustRoute`, `reverseRoute`, `countsListRoute`, `countCreateRoute`, `countGetRoute` (hides expected quantities in blind counts), `countStartRoute|RecordRoute|SubmitRoute|ReopenRoute|ApproveRoute|CancelRoute`, `alertRulesListRoute`, `alertRuleSaveRoute`, `alertRuleDeleteRoute`, `reasonsListRoute`, `reasonCreateRoute`, `reasonUpdateRoute`.
+- `@/modules/inventory/server/queries`: `stockOverview`, `itemLedger` (running balance), `listMovements`, `getMovement`, `listLotsPage`, `listCountSessions`, `countLineItems`, `listAlertRules`, `saveAlertRule`, `deleteAlertRule`, `listReasonCodes`, `createReasonCode`, `updateReasonCode`, `assertAttachments`.
+- `@/modules/inventory/lib/api-schemas`: query schemas and `receiveSchema`, `dispatchSchema`, `adjustSchema` (reason code and note required).
+- Routes under `src/app/api/inventory/**` (21 files, thin re-exports). File purpose `inventory-attachment` (write `inventory.receive`, read `inventory.view`) added in `files/lib/purposes.ts`.

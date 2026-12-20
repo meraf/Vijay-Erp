@@ -17,6 +17,7 @@ export const FILE_PURPOSES = {
   'company-image': { mimes: ['image/png', 'image/jpeg'], maxBytes: 1_000_000, write: 'settings.manage', read: 'settings.view' },
   'weighbridge-photo': { mimes: IMAGES, maxBytes: 3_500_000, write: 'weighbridge.operate', read: 'weighbridge.view' },
   'attendance-photo': { mimes: IMAGES, maxBytes: 3_500_000, write: 'attendance.enter', read: 'attendance.view' },
+  'inventory-attachment': { mimes: [...IMAGES, 'application/pdf'], maxBytes: 3_500_000, write: 'inventory.receive', read: 'inventory.view' },
   attachment: { mimes: [...IMAGES, 'application/pdf'], maxBytes: 3_500_000, write: 'masterdata.manage', read: 'masterdata.view' },
 } as const satisfies Record<string, PurposeRule>;
 

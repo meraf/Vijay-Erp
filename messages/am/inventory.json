@@ -103,6 +103,13 @@
     "count_invalid_state": "ቆጠራው \"{status}\" በሆነበት ጊዜ ይህ አይቻልም።",
     "count_incomplete": "ቆጠራውን ለግምገማ ከመላክዎ በፊት በእያንዳንዱ መስመር መጠን ያስገቡ።",
     "count_no_lines": "ለመቁጠር ቢያንስ አንድ ዕቃ ይምረጡ።",
-    "reason_code_missing": "ለክምችት ቆጠራ የምክንያት ኮድ አልተዘጋጀም።"
+    "reason_code_missing": "ለክምችት ቆጠራ የምክንያት ኮድ አልተዘጋጀም።",
+    "unknown_role": "ከተመረጡት ሚናዎች አንዱ የለም።",
+    "alert_rule_not_found": "የማስጠንቀቂያ ደንቡ አልተገኘም።",
+    "default_rule_cannot_be_deleted": "ነባሪውን የማስጠንቀቂያ ደንብ መሰረዝ አይቻልም። በምትኩ ያጥፉት።",
+    "reason_code_exists": "በዚህ ኮድ የተመዘገበ ምክንያት አስቀድሞ አለ።",
+    "reason_code_not_found": "ምክንያቱ አልተገኘም።",
+    "system_reason_locked": "አብሮ የተሰሩ ምክንያቶች የሚመለከቱባቸውን የእንቅስቃሴ አይነቶች ይዘው ይቆያሉ። ስማቸውን መቀየር ወይም ማጥፋት ይችላሉ።",
+    "attachment_not_found": "የተያያዘው ፋይል አልተገኘም። እንደገና ይስቀሉት።"
   }
 }

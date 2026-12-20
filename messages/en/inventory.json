@@ -103,6 +103,13 @@
     "count_invalid_state": "This is not possible while the count is {status}.",
     "count_incomplete": "Enter a quantity for every line before sending the count for review.",
     "count_no_lines": "Choose at least one item to count.",
-    "reason_code_missing": "The reason code for stock counts is not set up."
+    "reason_code_missing": "The reason code for stock counts is not set up.",
+    "unknown_role": "One of the selected roles does not exist.",
+    "alert_rule_not_found": "Alert rule not found.",
+    "default_rule_cannot_be_deleted": "The default alert rule cannot be deleted. Switch it off instead.",
+    "reason_code_exists": "A reason with this code already exists.",
+    "reason_code_not_found": "Reason not found.",
+    "system_reason_locked": "Built-in reasons keep the movement types they apply to. You can change their names or switch them off.",
+    "attachment_not_found": "An attached file was not found. Upload it again."
   }
 }

@@ -103,6 +103,13 @@
     "count_invalid_state": "Lakkaa'insi \"{status}\" yeroo ta'u kun hin danda'amu.",
     "count_incomplete": "Lakkaa'insa ilaalchaaf erguun dura sarara hundaaf hanga galchi.",
     "count_no_lines": "Lakkaa'uuf yoo xiqqaate meeshaa tokko filadhu.",
-    "reason_code_missing": "Koodiin sababa lakkaa'insa kuusaa hin qophaa'ine."
+    "reason_code_missing": "Koodiin sababa lakkaa'insa kuusaa hin qophaa'ine.",
+    "unknown_role": "Gahee filatamanii keessaa tokko hin jiru.",
+    "alert_rule_not_found": "Seerri akeekkachiisaa hin argamne.",
+    "default_rule_cannot_be_deleted": "Seerri akeekkachiisaa durtii haqamuu hin danda'u. Haqaa dhiisii cufi.",
+    "reason_code_exists": "Sababni koodii kanaan jiru duraanuu ni jira.",
+    "reason_code_not_found": "Sababni hin argamne.",
+    "system_reason_locked": "Sababoonni ijaaramanii gosa sochii isaan ilaalan ni qabatu. Maqaa isaanii jijjiiruu ykn cufuu dandeessa.",
+    "attachment_not_found": "Faayiliin maxxanfame hin argamne. Irra deebi'ii olkaa'i."
   }
 }
