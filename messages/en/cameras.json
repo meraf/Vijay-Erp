@@ -48,5 +48,21 @@
       "capture_failed": "Could not take the picture",
       "too_large": "Picture is too large"
     }
+  },
+  "nav": "Cameras",
+  "health": "Cameras connected: {online} of {total}",
+  "dialog": {
+    "title": "New camera detected",
+    "replace": "Replace",
+    "notNow": "Not now"
+  },
+  "setup": {
+    "loading": "Loading cameras…",
+    "test": "Test capture",
+    "reconnect": "Reconnect",
+    "clear": "Clear slot",
+    "assign": "Assign camera: {name}",
+    "shot": "Test photo",
+    "unsupported": "This browser cannot use cameras. Open the app over HTTPS in an up-to-date browser."
   }
 }

@@ -48,5 +48,21 @@
       "capture_failed": "Suuraa kaasuun hin danda’amne",
       "too_large": "Suurichi baay’ee guddaadha"
     }
+  },
+  "nav": "Kaameraalee",
+  "health": "Kaameraalee walqabatan: {total} keessaa {online}",
+  "dialog": {
+    "title": "Kaameraan haaraan argameera",
+    "replace": "Bakka buusi",
+    "notNow": "Amma miti"
+  },
+  "setup": {
+    "loading": "Kaameraaleen fe’amaa jiru…",
+    "test": "Suuraa yaalii kaasi",
+    "reconnect": "Deebisii walqunnamsiisi",
+    "clear": "Iddoo qulqulleessi",
+    "assign": "Kaameraa ramadi: {name}",
+    "shot": "Suuraa yaalii",
+    "unsupported": "Biraawzarri kun kaameraa fayyadamuu hin danda’u. Appicha biraawzara haaraatiin HTTPS dhaan banaa."
   }
 }

@@ -48,5 +48,21 @@
       "capture_failed": "ፎቶ ማንሳት አልተቻለም",
       "too_large": "ፎቶው በጣም ትልቅ ነው"
     }
+  },
+  "nav": "ካሜራዎች",
+  "health": "የተገናኙ ካሜራዎች፦ ከ{total} {online}",
+  "dialog": {
+    "title": "አዲስ ካሜራ ተገኝቷል",
+    "replace": "ተካ",
+    "notNow": "አሁን አይደለም"
+  },
+  "setup": {
+    "loading": "ካሜራዎች በመጫን ላይ…",
+    "test": "የሙከራ ፎቶ አንሳ",
+    "reconnect": "እንደገና አገናኝ",
+    "clear": "ቦታውን አጽዳ",
+    "assign": "ካሜራ መድብ፦ {name}",
+    "shot": "የሙከራ ፎቶ",
+    "unsupported": "ይህ አሳሽ ካሜራ መጠቀም አይችልም። መተግበሪያውን በዘመናዊ አሳሽ በHTTPS ይክፈቱ።"
   }
 }

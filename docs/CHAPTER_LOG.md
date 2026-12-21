@@ -267,3 +267,6 @@ Not done: settings for certificate footer text and default standard text. Not ru
 Done: hook, new-camera notice, 640x360 preview, reconnect, simultaneous `captureAll()`, workstation prompt, `cameras.workstation.*` and `cameras.capture.*` in 4 languages.
 Seen passing: `tsc --noEmit`, `vitest run src/modules/cameras` (9 tests), `i18n:check`.
 NOT run: real cameras or a browser, routes against a database, `next build`.
+
+## Step 34: partial
+Added dialog, setup page, health widget, role grants. Open: ROI tool, purpose selector, settings.ts, `gateway` namespace, gateway status area, tests.
