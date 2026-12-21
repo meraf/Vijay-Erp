@@ -1,0 +1,31 @@
+{
+  "errors": {
+    "station_not_found": "Buufatni hin argamne.",
+    "station_in_use": "Buufatni kun galmee kaameraa qaba, haquun hin danda’amu.",
+    "camera_already_assigned": "Kaameraan kun dursee bakka biraatiif ramadameera."
+  },
+  "slots": {
+    "front": "Fuuldura",
+    "rear": "Duuba",
+    "middle": "Giddu",
+    "fourth": "Afraffaa"
+  },
+  "purposes": {
+    "plate": "Lakkoofsa gabatee",
+    "scale_display": "Agarsiistuu madaalii",
+    "overall": "Mul’ata waliigalaa",
+    "none": "Hin fayyadu"
+  },
+  "states": {
+    "unassigned": "Hin ramadamne",
+    "connecting": "Wal qunnamaa jira",
+    "connected": "Wal qunnameera",
+    "reconnecting": "Irra deebiin wal qunnamaa jira",
+    "lost": "Walqunnamtiin citeera"
+  },
+  "kinds": {
+    "weighbridge": "Madaalii konkolaataa",
+    "gate": "Karra",
+    "other": "Kan biraa"
+  }
+}

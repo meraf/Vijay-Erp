@@ -1,0 +1,31 @@
+{
+  "errors": {
+    "station_not_found": "स्टेशन नहीं मिला।",
+    "station_in_use": "इस स्टेशन के कैमरा रिकॉर्ड हैं, इसलिए इसे हटाया नहीं जा सकता।",
+    "camera_already_assigned": "यह कैमरा पहले से किसी दूसरे स्लॉट में लगा है।"
+  },
+  "slots": {
+    "front": "आगे",
+    "rear": "पीछे",
+    "middle": "बीच",
+    "fourth": "चौथा"
+  },
+  "purposes": {
+    "plate": "नंबर प्लेट",
+    "scale_display": "तौल डिस्प्ले",
+    "overall": "पूरा दृश्य",
+    "none": "उपयोग में नहीं"
+  },
+  "states": {
+    "unassigned": "निर्धारित नहीं",
+    "connecting": "जुड़ रहा है",
+    "connected": "जुड़ा हुआ",
+    "reconnecting": "दोबारा जुड़ रहा है",
+    "lost": "कनेक्शन टूट गया"
+  },
+  "kinds": {
+    "weighbridge": "वेब्रिज",
+    "gate": "गेट",
+    "other": "अन्य"
+  }
+}

@@ -259,3 +259,6 @@ Not verified here (no node_modules or network): `tsc`, vitest, PDF render, the p
 ## Chapter 8, Fix 12 part 3 (step 31)
 Added: public key at `/.well-known/certificate-key`; verify page newer-version link, revoke reason, key fingerprint; quality search, dashboard, four reports; texts in 4 languages.
 Not done: settings for certificate footer text and default standard text. Not run: tsc, vitest, registries, browser.
+
+## Step 32 (Chapter 9, part 1)
+- Camera API and browser manager added. No UI yet; API not tested against a database.

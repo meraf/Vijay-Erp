@@ -455,3 +455,6 @@ Weighbridge links in the trace stay hidden until `'/weighbridge/reports/[id]'` i
 
 ## Step 31
 `src/modules/quality/{search,dashboard,reports}.ts`, `src/modules/quality/lib/fingerprint.ts`, `src/app/.well-known/certificate-key/route.ts`.
+
+## Step 32: cameras, part 1
+- `modules/cameras/server/routes.ts` (stations, slot assignments, heartbeat, event log; `/api/stations/**`, `/api/cameras/**`), `client/manager.ts` (`createCameraManager`), `lib/schemas.ts`, `cameras` messages in 4 languages. No pages or dialog yet.

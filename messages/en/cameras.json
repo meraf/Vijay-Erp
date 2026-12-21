@@ -1,0 +1,31 @@
+{
+  "errors": {
+    "station_not_found": "Station not found.",
+    "station_in_use": "This station has camera records and cannot be deleted.",
+    "camera_already_assigned": "This camera is already assigned to another slot."
+  },
+  "slots": {
+    "front": "Front",
+    "rear": "Rear",
+    "middle": "Middle",
+    "fourth": "Fourth"
+  },
+  "purposes": {
+    "plate": "Number plate",
+    "scale_display": "Scale display",
+    "overall": "Overall view",
+    "none": "Not used"
+  },
+  "states": {
+    "unassigned": "Not assigned",
+    "connecting": "Connecting",
+    "connected": "Connected",
+    "reconnecting": "Reconnecting",
+    "lost": "Connection lost"
+  },
+  "kinds": {
+    "weighbridge": "Weighbridge",
+    "gate": "Gate",
+    "other": "Other"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "errors": {
+    "station_not_found": "ጣቢያው አልተገኘም።",
+    "station_in_use": "ይህ ጣቢያ የካሜራ መዝገቦች ስላሉት ሊሰረዝ አይችልም።",
+    "camera_already_assigned": "ይህ ካሜራ አስቀድሞ ለሌላ ቦታ ተመድቧል።"
+  },
+  "slots": {
+    "front": "ፊት",
+    "rear": "ኋላ",
+    "middle": "መሃል",
+    "fourth": "አራተኛ"
+  },
+  "purposes": {
+    "plate": "የታርጋ ቁጥር",
+    "scale_display": "የሚዛን ማሳያ",
+    "overall": "አጠቃላይ እይታ",
+    "none": "ጥቅም ላይ አይውልም"
+  },
+  "states": {
+    "unassigned": "አልተመደበም",
+    "connecting": "በመገናኘት ላይ",
+    "connected": "ተገናኝቷል",
+    "reconnecting": "እንደገና በመገናኘት ላይ",
+    "lost": "ግንኙነት ተቋርጧል"
+  },
+  "kinds": {
+    "weighbridge": "የመኪና ሚዛን",
+    "gate": "በር",
+    "other": "ሌላ"
+  }
+}
