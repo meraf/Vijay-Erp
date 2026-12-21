@@ -255,3 +255,7 @@ RESUME POINT: Fix 12 part 2 - certificate PDF review and the human verify page (
 ## Chapter 8, Fix 12 part 2 (step 30): certificate PDF and public verify page
 Done: PDF layout with grade, conform/decision banner, signature fingerprint, previous-certificate reference, QR to `/{locale}/verify/{token}`, customer/office copy labels, A4/Letter, stored through `saveGeneratedDocument`; public verify page; `quality.cert.*` and `quality.verify.*` in 4 languages.
 Not verified here (no node_modules or network): `tsc`, vitest, PDF render, the page in a browser.
+
+## Chapter 8, Fix 12 part 3 (step 31)
+Added: public key at `/.well-known/certificate-key`; verify page newer-version link, revoke reason, key fingerprint; quality search, dashboard, four reports; texts in 4 languages.
+Not done: settings for certificate footer text and default standard text. Not run: tsc, vitest, registries, browser.

@@ -452,3 +452,6 @@ Weighbridge links in the trace stay hidden until `'/weighbridge/reports/[id]'` i
 
 ## Quality certificates (step 30)
 `quality/lib/certificate-view.ts` (verify URL, short hash, conform rule), `quality/server/certificate-document.ts` (stored PDF), public page `app/[locale]/verify/[token]`.
+
+## Step 31
+`src/modules/quality/{search,dashboard,reports}.ts`, `src/modules/quality/lib/fingerprint.ts`, `src/app/.well-known/certificate-key/route.ts`.

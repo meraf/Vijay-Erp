@@ -194,6 +194,38 @@
         "title": "Mirkaneessi hin jiru",
         "text": "Amma waraqaa ragaa mirkaneessuun hin danda'amne. Yeroo gabaabaa booda irra deebiin yaalaa."
       }
+    },
+    "openNewer": "Gosa yeroo ammaa bani",
+    "reason": "Sababa: {reason}",
+    "fingerprint": "Mallattoo quba furtuu mallattoo:",
+    "publicKey": "Furtuu ummataa"
+  },
+  "search": {
+    "certificates": "Waraqaalee ragaa",
+    "inspections": "Qorannoowwan"
+  },
+  "dashboard": {
+    "passRate": "Saffisa darbuu qulqullinaa (guyyaa 30)",
+    "held": "Baachiiwwan dhorkaman"
+  },
+  "reports": {
+    "results": "Bu'aa qorannoo qulqullinaa",
+    "pass_rate": "Saffisa darbuu oomishaan",
+    "held_ageing": "Turtii baachii dhorkamee",
+    "certificates": "Galmee waraqaa ragaa",
+    "col": {
+      "number": "Lakkoofsa",
+      "batchNo": "Lakkoofsa baachii",
+      "product": "Oomisha",
+      "date": "Guyyaa",
+      "overall": "Bu'aa",
+      "status": "Haala",
+      "tested": "Qoratame",
+      "passed": "Darbe",
+      "percent": "Darbuu %",
+      "days": "Guyyaa dhorkame",
+      "version": "Gosa",
+      "customer": "Maamila"
     }
   }
 }

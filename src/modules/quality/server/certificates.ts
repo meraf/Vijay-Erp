@@ -1,3 +1,4 @@
+import { keyFingerprint } from '../lib/fingerprint';
 import { newId } from '@/lib/ids';
 import { loadCompany } from '@/modules/company/server';
 import { listBundles } from '@/modules/batches/server';
@@ -167,6 +168,7 @@ export async function revokeCertificate(tx: Executor, certificateId: string, inp
 
 export interface VerifyResult {
   found: boolean;
+  revokedReason?: string | null; newerToken?: string | null; keyFingerprint?: string | null;
   status?: CertificateStatus;
   authenticity?: Authenticity;
   number?: string; version?: number; currentVersion?: number; issuedAt?: string;
@@ -186,9 +188,13 @@ export async function verifyCertificateToken(tx: Executor, token: string): Promi
   if (!row) return { found: false };
   const { authenticity } = checkAuthenticity(row, row.publicKey);
   if (authenticity === 'altered') return { found: true, status: row.status, authenticity, number: row.number, version: row.version };
-  const latest = await one<{ v: number }>(tx, sql`SELECT max(version)::int AS v FROM certificates WHERE number = ${row.number}`);
+  const latest = await one<{ v: number; token: string }>(tx, sql`SELECT version::int AS v, verify_token AS token FROM certificates WHERE number = ${row.number} ORDER BY version DESC LIMIT 1`);
+  const revoked = row.status === 'revoked' ? await one<{ reason: string }>(tx, sql`SELECT revoked_reason AS reason FROM certificates WHERE id = ${row.id}::uuid`) : undefined;
   const c = row.content;
   return {
+    revokedReason: revoked?.reason ?? null,
+    newerToken: latest && latest.v > row.version ? latest.token : null,
+    keyFingerprint: row.publicKey ? keyFingerprint(row.publicKey) : null,
     found: true, status: row.status, authenticity, number: row.number, version: row.version, currentVersion: latest?.v ?? row.version, issuedAt: row.issuedAt,
     company: c.company.legalName, customer: c.customer?.names ?? null, product: c.product.names, grade: c.product.grade, heatNumber: c.batch.heatNumber, batchNo: c.batch.batchNo,
     bundlesCovered: row.bundlesCovered, orderRef: c.orderRef,

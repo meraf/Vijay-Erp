@@ -194,6 +194,38 @@
         "title": "ማረጋገጫ አይገኝም",
         "text": "የምስክር ወረቀቱን አሁን ማረጋገጥ አልተቻለም። ከጥቂት ጊዜ በኋላ እንደገና ይሞክሩ።"
       }
+    },
+    "openNewer": "የአሁኑን ስሪት ክፈት",
+    "reason": "ምክንያት፦ {reason}",
+    "fingerprint": "የፊርማ ቁልፍ አሻራ፦",
+    "publicKey": "የይፋ ቁልፍ"
+  },
+  "search": {
+    "certificates": "የምስክር ወረቀቶች",
+    "inspections": "ምርመራዎች"
+  },
+  "dashboard": {
+    "passRate": "የጥራት ማለፊያ መጠን (30 ቀናት)",
+    "held": "የታገዱ ባቾች"
+  },
+  "reports": {
+    "results": "የጥራት ምርመራ ውጤቶች",
+    "pass_rate": "በምርት የማለፊያ መጠን",
+    "held_ageing": "የታገዱ ባቾች ቆይታ",
+    "certificates": "የምስክር ወረቀት መዝገብ",
+    "col": {
+      "number": "ቁጥር",
+      "batchNo": "የባች ቁጥር",
+      "product": "ምርት",
+      "date": "ቀን",
+      "overall": "ውጤት",
+      "status": "ሁኔታ",
+      "tested": "የተመረመሩ",
+      "passed": "ያለፉ",
+      "percent": "ማለፊያ %",
+      "days": "የታገደባቸው ቀናት",
+      "version": "ስሪት",
+      "customer": "ደንበኛ"
     }
   }
 }

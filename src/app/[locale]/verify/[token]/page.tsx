@@ -80,6 +80,8 @@ export default async function VerifyPage({ params }: Props) {
         <h2 className="text-lg font-bold">{t(`verdict.${verdict}.title`)}</h2>
         <p className="mt-1 text-sm">{t(`verdict.${verdict}.text`)}</p>
         {verdict === 'superseded' && result?.currentVersion ? <p className="mt-2 text-sm font-medium">{t('currentVersion', { version: result.currentVersion })}</p> : null}
+        {result?.newerToken ? <a className="mt-2 inline-flex min-h-11 items-center font-medium underline" href={`/${locale}/verify/${result.newerToken}`}>{t('openNewer')}</a> : null}
+        {result?.revokedReason ? <p className="mt-2 break-words text-sm font-medium">{t('reason', { reason: result.revokedReason })}</p> : null}
       </section>
       {rows.length > 0 ? (
         <dl className="divide-y rounded-lg border">
@@ -92,6 +94,12 @@ export default async function VerifyPage({ params }: Props) {
         </dl>
       ) : null}
       {result ? <p className="text-xs text-muted-foreground">{t('compare')}</p> : null}
+      {result?.keyFingerprint ? (
+        <p className="text-xs text-muted-foreground">
+          {t('fingerprint')} <span className="break-all">{result.keyFingerprint}</span>{' '}
+          <a className="underline" href="/.well-known/certificate-key">{t('publicKey')}</a>
+        </p>
+      ) : null}
     </main>
   );
 }

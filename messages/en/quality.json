@@ -194,6 +194,38 @@
         "title": "Verification unavailable",
         "text": "The certificate could not be checked just now. Try again shortly."
       }
+    },
+    "openNewer": "Open the current version",
+    "reason": "Reason: {reason}",
+    "fingerprint": "Signing key fingerprint:",
+    "publicKey": "Public key"
+  },
+  "search": {
+    "certificates": "Certificates",
+    "inspections": "Inspections"
+  },
+  "dashboard": {
+    "passRate": "QC pass rate (30 days)",
+    "held": "Batches on hold"
+  },
+  "reports": {
+    "results": "QC results",
+    "pass_rate": "Pass rate by product",
+    "held_ageing": "Held batch ageing",
+    "certificates": "Certificates register",
+    "col": {
+      "number": "Number",
+      "batchNo": "Batch number",
+      "product": "Product",
+      "date": "Date",
+      "overall": "Result",
+      "status": "Status",
+      "tested": "Tested",
+      "passed": "Passed",
+      "percent": "Pass %",
+      "days": "Days held",
+      "version": "Version",
+      "customer": "Customer"
     }
   }
 }
