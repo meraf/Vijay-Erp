@@ -13,5 +13,31 @@
       "title": "अपना खाता जाँचें",
       "description": "अपना नाम और भूमिकाएँ जाँचें, और यदि आपको अस्थायी पासवर्ड मिला था तो उसे बदलें।"
     }
+  },
+  "overview": {
+    "kpiLabel": "मुख्य आँकड़े",
+    "outputToday": "आज का उत्पादन",
+    "itemsTracked": "{count, plural, one {# आइटम ट्रैक किया गया} other {# आइटम ट्रैक किए गए}}",
+    "belowMin": "{count, plural, one {# आइटम न्यूनतम से कम} other {# आइटम न्यूनतम से कम}}",
+    "allAbove": "सभी न्यूनतम से ऊपर",
+    "onHoldQty": "{qty} टन रोके हुए",
+    "nothingHeld": "कुछ भी रोका नहीं गया",
+    "batchesToday": "आज {count, plural, one {# बैच} other {# बैच}}",
+    "chartTitle": "उत्पादन आउटपुट",
+    "chartSub": "प्रति दिन दर्ज टन · पिछले 14 दिन",
+    "chartEmpty": "पिछले 14 दिनों में कोई उत्पादन दर्ज नहीं हुआ।",
+    "chartTotal": "14 दिनों में {qty} टन",
+    "qualityTitle": "गुणवत्ता कतार",
+    "qualitySub": "निर्णय की प्रतीक्षा में बैच",
+    "qualityEmpty": "गुणवत्ता के लिए कुछ भी प्रतीक्षा में नहीं है।"
+  },
+  "weighbridge": {
+    "title": "आज वेब्रिज",
+    "onSite": "परिसर में",
+    "arrived": "आए",
+    "departed": "गए",
+    "bought": "खरीदा",
+    "sold": "बेचा",
+    "empty": "आज अभी तक कोई वाहन नहीं।"
   }
 }

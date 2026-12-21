@@ -49,7 +49,12 @@ function render(reg, modules) {
   modules.forEach((m, i) => lines.push(`import * as m${i} from '@/modules/${m}/${reg.file}';`));
   lines.push(HELPER);
   lines.push(`const sources: Mod[] = [${modules.map((_, i) => `m${i} as Mod`).join(', ')}];`);
-  lines.push(`export const ${reg.constName}: readonly ${reg.type}[] = sources.flatMap((mod) => pick<${reg.type}>(mod, '${reg.exportName}'));`);
+  if (reg.out === 'permissions') {
+    // A permission may be declared by two modules (auth lists the product table, a module lists its own): it is registered once, first declaration wins.
+    lines.push(`export const ${reg.constName}: readonly ${reg.type}[] = sources\n  .flatMap((mod) => pick<${reg.type}>(mod, '${reg.exportName}'))\n  .filter((entry, index, all) => all.findIndex((other) => other.key === entry.key) === index);`);
+  } else {
+    lines.push(`export const ${reg.constName}: readonly ${reg.type}[] = sources.flatMap((mod) => pick<${reg.type}>(mod, '${reg.exportName}'));`);
+  }
   if (reg.out === 'permissions') {
     lines.push(`
 export const roleGrantEntries: Readonly<Record<string, readonly string[]>> = sources.reduce<Record<string, string[]>>((acc, mod) => {

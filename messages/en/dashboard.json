@@ -13,5 +13,31 @@
       "title": "Check your account",
       "description": "Confirm your name and roles, and change your password if you were given a temporary one."
     }
+  },
+  "overview": {
+    "kpiLabel": "Key figures",
+    "outputToday": "Output today",
+    "itemsTracked": "{count, plural, one {# item tracked} other {# items tracked}}",
+    "belowMin": "{count, plural, one {# item below minimum} other {# items below minimum}}",
+    "allAbove": "All above minimum",
+    "onHoldQty": "{qty} t on hold",
+    "nothingHeld": "Nothing on hold",
+    "batchesToday": "{count, plural, one {# batch} other {# batches}} today",
+    "chartTitle": "Production output",
+    "chartSub": "Tonnes recorded per day · last 14 days",
+    "chartEmpty": "No output recorded in the last 14 days.",
+    "chartTotal": "{qty} t in 14 days",
+    "qualityTitle": "Quality queue",
+    "qualitySub": "Batches waiting for a decision",
+    "qualityEmpty": "Nothing is waiting for quality."
+  },
+  "weighbridge": {
+    "title": "Weighbridge today",
+    "onSite": "On site",
+    "arrived": "Arrived",
+    "departed": "Departed",
+    "bought": "Bought",
+    "sold": "Sold",
+    "empty": "No vehicles yet today."
   }
 }

@@ -10,12 +10,13 @@ import { Link, useRouter } from '@/i18n/navigation';
 import { useCan } from '@/modules/auth/client';
 import { fetchStock, invKeys, type StockParams } from './inv-client';
 import { STOCK_TABS, groupDigits, levelTone, showQuantity, stockTabType, type StockTab, type UnitView } from '../lib/screen-logic';
-import type { StockRow } from '../server/queries';
+import type { StockOverview, StockRow } from '../server/queries';
 import { useInvName } from './use-inv';
 
 const SORTABLE: Record<string, StockParams['sort']> = { code: 'code', name: 'name', onHand: 'onHand', level: 'level' };
 
-export function StockScreen() {
+/** `initial` is the first page of the default view, fetched on the server so the screen shows data on first paint (no extra round trip). */
+export function StockScreen({ initial }: { initial?: StockOverview }) {
   const t = useTranslations('inv.stock');
   const tt = useTranslations('inventory.types');
   const ts = useTranslations('inventory.stockStatus');
@@ -40,7 +41,8 @@ export function StockScreen() {
   useEffect(() => { if (itemParam) router.replace(`/inventory/stock/${itemParam}`); }, [itemParam, router]);
 
   const query: StockParams = { q: q.trim(), type: stockTabType(tab), level, sort: sort && SORTABLE[sort.id] ? SORTABLE[sort.id] : 'code', dir: sort?.dir ?? 'asc', page, pageSize };
-  const list = useQuery({ queryKey: invKeys.stock(query), queryFn: () => fetchStock(query), placeholderData: keepPreviousData, refetchInterval: 60_000 });
+  const isDefaultView = !query.q && !query.type && query.level === 'all' && query.sort === 'code' && query.dir === 'asc' && query.page === 1 && query.pageSize === 25;
+  const list = useQuery({ queryKey: invKeys.stock(query), queryFn: () => fetchStock(query), placeholderData: keepPreviousData, refetchInterval: 60_000, ...(initial && isDefaultView ? { initialData: initial } : {}) });
   const reset = <T,>(set: (v: T) => void) => (v: T) => { set(v); setPage(1); };
   const show = (row: StockRow, qty: string) => { const s = showQuantity(qty, row.unit, view); return `${groupDigits(s.value)} ${s.unit}`; };
   const toneClass = (row: StockRow) => (row.level === 'out' ? 'text-danger' : row.level === 'low' ? 'text-warning' : '');

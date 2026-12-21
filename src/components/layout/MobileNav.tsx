@@ -8,6 +8,7 @@ import { Link } from '@/i18n/navigation';
 import { cn } from '@/lib/cn';
 import { NavIcon } from './icon';
 import { NavList } from './NavList';
+import { SidebarStatus } from './SidebarStatus';
 import type { NavSection } from './nav-logic';
 import type { NavItem } from '@/lib/registry-types';
 
@@ -16,15 +17,16 @@ export function MobileDrawer({ sections, active, open, onOpenChange }: { section
   const t = useTranslations('layout');
   return (
     <Sheet open={open} onOpenChange={onOpenChange}>
-      <SheetContent side="left" className="lg:hidden">
-        <SheetHeader>
-          <SheetTitle>{t('brand')}</SheetTitle>
+      <SheetContent side="left" className="border-sidebar-active bg-sidebar text-sidebar-foreground lg:hidden">
+        <SheetHeader className="border-sidebar-active">
+          <SheetTitle className="text-white">{t('brand')}</SheetTitle>
           <SheetDescription className="sr-only">{t('mainNav')}</SheetDescription>
         </SheetHeader>
         <SheetBody>
           <nav aria-label={t('mainNav')}>
             <NavList sections={sections} active={active} onNavigate={() => onOpenChange(false)} />
           </nav>
+          <div className="mt-6"><SidebarStatus /></div>
         </SheetBody>
       </SheetContent>
     </Sheet>

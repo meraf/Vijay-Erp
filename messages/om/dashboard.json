@@ -13,5 +13,31 @@
       "title": "Akkaawuntii kee ilaali",
       "description": "Maqaa fi gahee kee mirkaneessi; jecha darbii yeroo yoo siif kennameef jijjiiri."
     }
+  },
+  "overview": {
+    "kpiLabel": "Lakkoofsota ijoo",
+    "outputToday": "Oomisha har'aa",
+    "itemsTracked": "{count, plural, one {Meeshaan # hordofama} other {Meeshaan # hordofamu}}",
+    "belowMin": "{count, plural, one {Meeshaan # gadi aanaa gadi jira} other {Meeshaan # gadi aanaa gadi jiru}}",
+    "allAbove": "Hundi gadi aanaa ol jira",
+    "onHoldQty": "Tonni {qty} dhaabbatee jira",
+    "nothingHeld": "Wanti dhaabbate hin jiru",
+    "batchesToday": "Har'a {count, plural, one {baachii #} other {baachiiwwan #}}",
+    "chartTitle": "Bu'aa oomishaa",
+    "chartSub": "Tonni guyyaa guyyaan galmaa'e · guyyoota 14 darban",
+    "chartEmpty": "Guyyoota 14 darban keessa oomishni galmaa'e hin jiru.",
+    "chartTotal": "Guyyoota 14 keessatti tonni {qty}",
+    "qualityTitle": "Tarree qulqullina",
+    "qualitySub": "Baachiiwwan murtii eegan",
+    "qualityEmpty": "Qulqullinaaf wanti eegu hin jiru."
+  },
+  "weighbridge": {
+    "title": "Madaallii har'aa",
+    "onSite": "Dhaabbata keessa",
+    "arrived": "Dhufan",
+    "departed": "Bahan",
+    "bought": "Bitame",
+    "sold": "Gurgurame",
+    "empty": "Har'a hanga ammaatti konkolaataan hin jiru."
   }
 }

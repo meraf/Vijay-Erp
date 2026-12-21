@@ -14,7 +14,7 @@ export const TabsList = forwardRef<ElementRef<typeof TabsPrimitive.List>, Compon
   return (
     <TabsPrimitive.List
       ref={ref}
-      className={cn('flex w-full gap-1 overflow-x-auto border-b border-border [scrollbar-width:thin]', className)}
+      className={cn('inline-flex max-w-full gap-0.5 overflow-x-auto rounded-lg bg-muted p-[3px] [scrollbar-width:none]', className)}
       {...props}
     />
   );
@@ -26,9 +26,9 @@ export const TabsTrigger = forwardRef<ElementRef<typeof TabsPrimitive.Trigger>, 
       <TabsPrimitive.Trigger
         ref={ref}
         className={cn(
-          '-mb-px inline-flex min-h-touch shrink-0 items-center justify-center gap-2 whitespace-nowrap border-b-2 border-transparent px-4 text-base font-medium text-muted-foreground transition-colors',
+          'inline-flex min-h-touch shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-md border border-transparent px-3.5 text-[13px] font-semibold text-muted-foreground transition-colors',
           'hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring',
-          'disabled:pointer-events-none disabled:opacity-55 data-[state=active]:border-primary data-[state=active]:font-semibold data-[state=active]:text-foreground',
+          'disabled:pointer-events-none disabled:opacity-55 data-[state=active]:border-border data-[state=active]:bg-card data-[state=active]:text-foreground',
           className,
         )}
         {...props}

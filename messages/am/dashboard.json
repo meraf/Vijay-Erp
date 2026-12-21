@@ -13,5 +13,31 @@
       "title": "መለያዎን ይመልከቱ",
       "description": "ስምዎንና ሚናዎን ያረጋግጡ፤ ጊዜያዊ የይለፍ ቃል ከተሰጠዎት ይቀይሩት።"
     }
+  },
+  "overview": {
+    "kpiLabel": "ዋና ቁጥሮች",
+    "outputToday": "የዛሬ ምርት",
+    "itemsTracked": "{count, plural, one {# ዕቃ ይከታተላል} other {# ዕቃዎች ይከታተላሉ}}",
+    "belowMin": "{count, plural, one {# ዕቃ ከዝቅተኛው በታች} other {# ዕቃዎች ከዝቅተኛው በታች}}",
+    "allAbove": "ሁሉም ከዝቅተኛው በላይ ናቸው",
+    "onHoldQty": "{qty} ቶን ተይዟል",
+    "nothingHeld": "የተያዘ ነገር የለም",
+    "batchesToday": "ዛሬ {count, plural, one {# ባች} other {# ባቾች}}",
+    "chartTitle": "የምርት ውጤት",
+    "chartSub": "በቀን የተመዘገበ ቶን · ያለፉት 14 ቀናት",
+    "chartEmpty": "ባለፉት 14 ቀናት ምንም ምርት አልተመዘገበም።",
+    "chartTotal": "በ14 ቀናት {qty} ቶን",
+    "qualityTitle": "የጥራት ወረፋ",
+    "qualitySub": "ውሳኔ የሚጠብቁ ባቾች",
+    "qualityEmpty": "ለጥራት የሚጠብቅ ምንም ነገር የለም።"
+  },
+  "weighbridge": {
+    "title": "የዛሬ ሚዛን",
+    "onSite": "በግቢ ውስጥ",
+    "arrived": "የገቡ",
+    "departed": "የወጡ",
+    "bought": "የተገዛ",
+    "sold": "የተሸጠ",
+    "empty": "ዛሬ እስካሁን ምንም ተሽከርካሪ የለም።"
   }
 }

@@ -4,7 +4,8 @@
     "company-image": "Suuraa kampaanii",
     "weighbridge-photo": "Suuraa mallattoo ulfaatinaa",
     "attendance-photo": "Suuraa argama",
-    "attachment": "Faayilii dabalataa"
+    "attachment": "Faayilii dabalataa",
+    "inventory-attachment": "Maxxansa sochii kuusaa"
   },
   "errors": {
     "unknown_purpose": "Gosti faayilii kanaa hin fudhatamu.",

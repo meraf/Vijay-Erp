@@ -5,7 +5,8 @@ import { serverEnv } from '@/config/env';
 function connect() {
   const env = serverEnv();
   if (!env.DATABASE_URL) throw new Error('database_url_missing');
-  const sql = postgres(env.DATABASE_URL, { max: env.DATABASE_POOL_MAX, prepare: env.DATABASE_PREPARE, idle_timeout: 20 });
+  // Short connect timeout (a sleeping Neon database wakes in about a second), connections recycled before the pooler drops them.
+  const sql = postgres(env.DATABASE_URL, { max: env.DATABASE_POOL_MAX, prepare: env.DATABASE_PREPARE, idle_timeout: 20, max_lifetime: 60 * 30, connect_timeout: 15, connection: { application_name: 'vijay-erp' } });
   process.once('SIGTERM', () => void closeDb().finally(() => {
     if (process.listenerCount('SIGTERM') === 0) process.kill(process.pid, 'SIGTERM');
   }));

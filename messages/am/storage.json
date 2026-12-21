@@ -4,7 +4,8 @@
     "company-image": "የኩባንያ ምስል",
     "weighbridge-photo": "የሚዛን ጣቢያ ፎቶ",
     "attendance-photo": "የመገኘት ፎቶ",
-    "attachment": "አባሪ ፋይል"
+    "attachment": "አባሪ ፋይል",
+    "inventory-attachment": "የክምችት እንቅስቃሴ አባሪ"
   },
   "errors": {
     "unknown_purpose": "ይህ ዓይነት ፋይል አይቀበልም።",

@@ -41,11 +41,11 @@ export function Stepper({ steps, current, onStepClick, vertical = false, label, 
           <span
             aria-hidden="true"
             className={cn(
-              'inline-flex size-9 shrink-0 items-center justify-center rounded-full border-2 text-sm font-bold',
-              status === 'complete' && 'border-success bg-success text-success-foreground',
+              'inline-flex size-7 shrink-0 items-center justify-center rounded-full border-2 text-xs font-bold',
+              status === 'complete' && 'border-success-solid bg-success-solid text-white',
               status === 'current' && 'border-primary bg-primary text-primary-foreground',
-              status === 'upcoming' && 'border-border-strong bg-card text-muted-foreground',
-              status === 'error' && 'border-danger bg-danger text-danger-foreground',
+              status === 'upcoming' && 'border-transparent bg-muted text-muted-foreground',
+              status === 'error' && 'border-danger-solid bg-danger-solid text-white',
             )}
           >
             {status === 'complete' ? <Check className="size-5" /> : status === 'error' ? <AlertTriangle className="size-5" /> : i + 1}
@@ -53,7 +53,7 @@ export function Stepper({ steps, current, onStepClick, vertical = false, label, 
         );
         const text = (
           <span className="flex min-w-0 flex-col text-start">
-            <span className={cn('break-words text-base font-semibold leading-snug', status === 'upcoming' && 'text-muted-foreground')}>{step.label}</span>
+            <span className={cn('break-words text-sm font-semibold leading-snug', status === 'upcoming' && 'text-muted-foreground')}>{step.label}</span>
             {step.description ? <span className="break-words text-sm text-muted-foreground">{step.description}</span> : null}
             <span className="sr-only">
               {t('stepper.stepOf', { n: i + 1, total: steps.length })}, {t(`stepper.${status}`)}

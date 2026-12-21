@@ -134,7 +134,7 @@ describe.skipIf(!url)('platform services on PostgreSQL', () => {
       expect(await sqlPorts.allocateNumber(ex(), 'stock_movement', T0)).toBe('SM-2026-000003');
     });
     it('restarts each year and fails for an unknown key', async () => {
-      expect(await allocateNumber(ex(), 'batch', new Date('2027-03-01T08:00:00Z'))).toBe('B-2027-000001');
+      expect(await allocateNumber(ex(), 'stock_movement', new Date('2027-03-01T08:00:00Z'))).toBe('SM-2027-000001');
       await expect(allocateNumber(ex(), 'nope', T0)).rejects.toThrow('number_format_missing');
     });
     it('allocates distinct numbers under parallel transactions', async () => {

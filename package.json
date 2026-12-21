@@ -32,7 +32,11 @@
     "pdf:selftest": "tsx --tsconfig tsconfig.scripts.json scripts/pdf-selftest.tsx",
     "storage:copy": "node --env-file=.env scripts/storage-copy.mjs",
     "backup": "node --env-file=.env scripts/backup.mjs",
-    "restore": "node --env-file=.env scripts/restore.mjs"
+    "restore": "node --env-file=.env scripts/restore.mjs",
+    "predb:demo": "npm run registries",
+    "db:demo": "tsx --tsconfig tsconfig.scripts.json scripts/demo.mjs",
+    "smoke": "node scripts/smoke.mjs",
+    "db:reset": "node scripts/reset.mjs"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "3.700.0",
@@ -42,12 +46,9 @@
     "@hookform/resolvers": "5.2.1",
     "@radix-ui/react-checkbox": "1.3.3",
     "@radix-ui/react-dialog": "1.1.15",
-    "@radix-ui/react-dropdown-menu": "2.1.16",
     "@radix-ui/react-popover": "1.1.15",
     "@radix-ui/react-radio-group": "1.3.8",
-    "@radix-ui/react-scroll-area": "1.2.10",
     "@radix-ui/react-select": "2.2.6",
-    "@radix-ui/react-separator": "1.1.7",
     "@radix-ui/react-slot": "1.2.3",
     "@radix-ui/react-switch": "1.2.6",
     "@radix-ui/react-tabs": "1.1.13",

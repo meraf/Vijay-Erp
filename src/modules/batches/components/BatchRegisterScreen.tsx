@@ -9,7 +9,7 @@ import { Link, useRouter } from '@/i18n/navigation';
 import { useCan } from '@/modules/auth/client';
 import { useItems } from '@/modules/inventory/components/pickers';
 import { BATCH_STATUSES, type BatchStatus } from '../lib/types';
-import { batKeys, fetchBatches, type BatchView, type ListParams } from './batches-client';
+import { batKeys, fetchBatches, type BatchListPage, type BatchView, type ListParams } from './batches-client';
 import { BatchStatusPill } from './BatchStatusPill';
 import { NewBatchDialog } from './NewBatchDialog';
 import { useDateTime, useNameOf } from './use-bat';
@@ -17,7 +17,8 @@ import { useDateTime, useNameOf } from './use-bat';
 const SORTABLE: Record<string, ListParams['sort']> = { batchNo: 'batch_no', date: 'production_date' };
 
 /** Batch register: filters by status, product and date; a table on desktop, cards on phones (DataTable `layout="auto"`). */
-export function BatchRegisterScreen() {
+/** `initial` is the first page of the default register, fetched on the server so the screen shows data on first paint. */
+export function BatchRegisterScreen({ initial }: { initial?: BatchListPage }) {
   const t = useTranslations('bat.register');
   const ts = useTranslations('batches.status');
   const c = useTranslations('common');
@@ -41,7 +42,8 @@ export function BatchRegisterScreen() {
     search: q.trim(), status: status === 'all' ? [] : [status], productItemId: product, from, to,
     sort: sort && SORTABLE[sort.id] ? SORTABLE[sort.id]! : 'production_date', dir: sort?.dir ?? 'desc', page, pageSize,
   };
-  const list = useQuery({ queryKey: batKeys.list(query), queryFn: () => fetchBatches(query), placeholderData: keepPreviousData, refetchInterval: 60_000 });
+  const isDefaultView = !query.search && query.status.length === 0 && !query.productItemId && !query.from && !query.to && query.sort === 'production_date' && query.dir === 'desc' && query.page === 1 && query.pageSize === 25;
+  const list = useQuery({ queryKey: batKeys.list(query), queryFn: () => fetchBatches(query), placeholderData: keepPreviousData, refetchInterval: 60_000, ...(initial && isDefaultView ? { initialData: initial } : {}) });
   const reset1 = <T,>(set: (v: T) => void) => (v: T) => { set(v); setPage(1); };
   const active = (status !== 'all' ? 1 : 0) + (product ? 1 : 0) + (from ? 1 : 0) + (to ? 1 : 0);
   const statusOptions = useMemo(() => [{ value: 'all', label: c('states.all') }, ...BATCH_STATUSES.map((s) => ({ value: s, label: ts(s) }))], [c, ts]);

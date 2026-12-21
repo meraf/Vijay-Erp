@@ -11,14 +11,14 @@ export interface TableProps extends HTMLAttributes<HTMLTableElement> {
 /** Styled table inside a wrapper that scrolls sideways, so the page itself never does. */
 export const Table = forwardRef<HTMLTableElement, TableProps>(function Table({ className, containerClassName, containerStyle, ...props }, ref) {
   return (
-    <div className={cn('relative w-full overflow-auto rounded-lg border border-border bg-card', containerClassName)} style={containerStyle}>
-      <table ref={ref} className={cn('w-full caption-bottom border-collapse text-start text-base', className)} {...props} />
+    <div className={cn('relative w-full overflow-auto rounded-xl border border-border bg-card', containerClassName)} style={containerStyle}>
+      <table ref={ref} className={cn('w-full caption-bottom border-collapse text-start text-sm', className)} {...props} />
     </div>
   );
 });
 
 export const TableHeader = forwardRef<HTMLTableSectionElement, HTMLAttributes<HTMLTableSectionElement>>(function TableHeader({ className, ...props }, ref) {
-  return <thead ref={ref} className={cn('bg-muted text-sm text-muted-foreground', className)} {...props} />;
+  return <thead ref={ref} className={cn('bg-muted text-[11px] uppercase tracking-wide text-muted-foreground', className)} {...props} />;
 });
 
 export const TableBody = forwardRef<HTMLTableSectionElement, HTMLAttributes<HTMLTableSectionElement>>(function TableBody({ className, ...props }, ref) {
@@ -26,7 +26,7 @@ export const TableBody = forwardRef<HTMLTableSectionElement, HTMLAttributes<HTML
 });
 
 export const TableRow = forwardRef<HTMLTableRowElement, HTMLAttributes<HTMLTableRowElement>>(function TableRow({ className, ...props }, ref) {
-  return <tr ref={ref} className={cn('border-b border-border transition-colors data-[selected=true]:bg-primary-soft', className)} {...props} />;
+  return <tr ref={ref} className={cn('border-b border-border transition-colors hover:bg-muted/40 data-[selected=true]:bg-primary-soft', className)} {...props} />;
 });
 
 export interface TableHeadProps extends ThHTMLAttributes<HTMLTableCellElement> {
@@ -38,7 +38,7 @@ export const TableHead = forwardRef<HTMLTableCellElement, TableHeadProps>(functi
     <th
       ref={ref}
       scope={scope}
-      className={cn('whitespace-nowrap bg-muted px-3 py-2 text-start align-middle font-semibold', sticky && 'sticky top-0 z-10 shadow-[inset_0_-1px_0_rgb(var(--border))]', className)}
+      className={cn('whitespace-nowrap bg-muted px-3 py-2.5 text-start align-middle font-semibold', sticky && 'sticky top-0 z-10 shadow-[inset_0_-1px_0_rgb(var(--border))]', className)}
       {...props}
     />
   );

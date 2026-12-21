@@ -27,8 +27,8 @@ export function NotificationBell() {
     <Popover open={open} onOpenChange={(next) => { setOpen(next); if (next) void refresh(); }}>
       <PopoverTrigger asChild>
         <span className="relative inline-flex">
-          <IconButton label={count > 0 ? t('bell.labelUnread', { count }) : t('bell.label')} icon={<Bell aria-hidden="true" className="size-5" />} />
-          {count > 0 ? <span aria-hidden="true" className="pointer-events-none absolute -end-0.5 -top-0.5 min-w-5 rounded-full bg-red-600 px-1 text-center text-xs font-semibold leading-5 text-white">{badgeText(count)}</span> : null}
+          <IconButton variant="outline" className="size-10 min-w-0 [@media(pointer:coarse)]:size-11" label={count > 0 ? t('bell.labelUnread', { count }) : t('bell.label')} icon={<Bell aria-hidden="true" className="size-5" />} />
+          {count > 0 ? <span aria-hidden="true" className="pointer-events-none absolute -end-0.5 -top-0.5 min-w-5 rounded-full bg-danger-solid px-1 text-center text-[11px] font-semibold leading-5 text-white">{badgeText(count)}</span> : null}
         </span>
       </PopoverTrigger>
       <PopoverContent align="end" className="w-[26rem] p-0">

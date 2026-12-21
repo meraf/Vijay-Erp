@@ -2,7 +2,7 @@ import { cva, type VariantProps } from 'class-variance-authority';
 import { cn } from '@/lib/cn';
 
 const fillVariants = cva('h-full rounded-full transition-[width] duration-300', {
-  variants: { tone: { primary: 'bg-primary', success: 'bg-success', warning: 'bg-warning', danger: 'bg-danger' } },
+  variants: { tone: { primary: 'bg-primary', success: 'bg-success-solid', warning: 'bg-warning-solid', danger: 'bg-danger-solid' } },
   defaultVariants: { tone: 'primary' },
 });
 
@@ -28,7 +28,7 @@ export function ProgressBar({ value, max = 100, label, tone, showValue = false, 
         aria-valuemin={0}
         aria-valuemax={max}
         aria-valuenow={determinate ? Math.min(max, Math.max(0, value)) : undefined}
-        className="h-2.5 w-full overflow-hidden rounded-full bg-muted"
+        className="h-2 w-full overflow-hidden rounded-full bg-muted"
       >
         <div className={cn(fillVariants({ tone }), determinate ? '' : 'w-full animate-pulse')} style={determinate ? { width: `${pct}%` } : undefined} />
       </div>

@@ -42,7 +42,7 @@ export function SegmentedControl({ value, onValueChange, options, size = 'lg', f
       aria-invalid={f['aria-invalid']}
       aria-describedby={f['aria-describedby']}
       className={cn(
-        'inline-flex flex-wrap gap-1 rounded-lg border bg-muted p-1',
+        'inline-flex flex-wrap gap-1 rounded-lg border bg-muted p-[3px]',
         f.invalid ? 'border-danger' : 'border-border',
         fullWidth ? 'w-full' : 'w-fit',
         className,
@@ -57,7 +57,7 @@ export function SegmentedControl({ value, onValueChange, options, size = 'lg', f
             'inline-flex flex-1 basis-0 items-center justify-center gap-2 rounded-md px-4 text-center font-semibold leading-tight transition-colors',
             'min-w-[6rem] text-foreground hover:bg-card/70 disabled:cursor-not-allowed disabled:opacity-50',
             'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1 focus-visible:ring-offset-background',
-            'data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground data-[state=checked]:shadow-md',
+            'data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground',
             size === 'lg' ? 'min-h-[3.5rem] text-lg' : 'min-h-touch text-base',
           )}
         >

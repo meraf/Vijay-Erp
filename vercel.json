@@ -2,7 +2,9 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "nextjs",
   "installCommand": "npm install",
-  "buildCommand": "npm run build",
+  "buildCommand": "node scripts/vercel-prepare.mjs && npm run build",
   "outputDirectory": null,
+  "regions": ["iad1"],
+  "functions": { "src/app/api/**/*.ts": { "maxDuration": 60 } },
   "crons": [{ "path": "/api/auth/cleanup", "schedule": "0 3 * * *" }]
 }

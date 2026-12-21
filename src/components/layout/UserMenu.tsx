@@ -23,7 +23,8 @@ export function UserMenu() {
   if (!user) return null;
 
   const roleName = (key: string) => (roles.has(`${key}.name` as never) ? roles(`${key}.name` as never) : key);
-  const initial = Array.from(user.fullName.trim())[0]?.toUpperCase() ?? '?';
+  const parts = user.fullName.trim().split(/\s+/).filter(Boolean);
+  const initials = (parts.length > 1 ? [parts[0], parts[parts.length - 1]] : [parts[0] ?? '?']).map((p) => Array.from(p!)[0]?.toUpperCase() ?? '').join('').slice(0, 2) || '?';
 
   async function run() {
     try {
@@ -38,9 +39,12 @@ export function UserMenu() {
   return (
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger asChild>
-        <Button variant="ghost" aria-label={t('menu', { name: user.fullName })} className="min-w-control gap-2 px-1 sm:px-2">
-          <span aria-hidden="true" className="grid size-8 place-items-center rounded-full bg-primary text-sm font-semibold text-primary-foreground">{initial}</span>
-          <span className="hidden max-w-32 truncate text-sm font-medium md:inline">{user.fullName}</span>
+        <Button variant="ghost" aria-label={t('menu', { name: user.fullName })} className="h-auto min-w-control gap-2.5 px-1 py-1 sm:px-2">
+          <span aria-hidden="true" className="grid size-9 place-items-center rounded-full bg-primary-soft text-xs font-bold text-primary-dark">{initials}</span>
+          <span className="hidden min-w-0 flex-col items-start text-start leading-tight xl:flex">
+            <span className="max-w-36 truncate text-[13px] font-semibold">{user.fullName}</span>
+            <span className="max-w-36 truncate text-[11px] font-normal text-muted-foreground">{user.roles.length === 0 ? t('noRoles') : user.roles.map(roleName).join(', ')}</span>
+          </span>
         </Button>
       </PopoverTrigger>
       <PopoverContent align="end" className="w-72 p-2">

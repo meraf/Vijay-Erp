@@ -40,9 +40,12 @@ const config: NextConfig = {
   poweredByHeader: false,
   ...(plantServer ? { output: 'standalone' as const } : {}),
   serverExternalPackages: ['@react-pdf/renderer', 'exceljs', 'postgres'],
+  // Only the routes that draw PDFs carry the (large) TTF files; every other function stays small and starts faster.
   outputFileTracingIncludes: {
-    '/**': ['./assets/fonts/*.ttf', './messages/**/*.json'],
+    '/api/**': ['./assets/fonts/*.ttf'],
+    '/[locale]/system/pdf-selftest': ['./assets/fonts/*.ttf'],
   },
+  experimental: { optimizePackageImports: ['lucide-react', '@radix-ui/react-select', '@radix-ui/react-popover', '@radix-ui/react-dialog'] },
   async headers() {
     return [
       { source: '/:path*', headers: securityHeaders },

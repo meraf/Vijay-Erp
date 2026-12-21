@@ -11,5 +11,13 @@
     "profile": "የእኔ መለያ",
     "changePassword": "የይለፍ ቃል ቀይር",
     "noRoles": "እስካሁን ሚና የለም"
+  },
+  "tagline": "የብረት ዘንግ ማምረቻ ፋብሪካ",
+  "status": {
+    "online": "አገልጋይ በመስመር ላይ",
+    "unreachable": "አገልጋዩ አይደረስም",
+    "offline": "ያለ በይነመረብ በመሥራት ላይ",
+    "synced": "ሁሉም ለውጦች ተቀምጠዋል",
+    "waiting": "{count, plural, one {# ለውጥ ለማመሳሰል እየጠበቀ ነው} other {# ለውጦች ለማመሳሰል እየጠበቁ ነው}}"
   }
 }

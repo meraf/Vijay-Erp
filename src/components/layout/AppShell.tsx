@@ -47,7 +47,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         <TopBar crumb={view.crumb} onOpenMenu={() => setDrawer(true)} />
         <ShellBanners />
         <RouteAnnouncer label={view.crumb ? t2(view.crumb.item.labelKey as never) : t('productName')} />
-        <main id="main" tabIndex={-1} className="min-w-0 flex-1 px-3 pb-24 pt-4 focus:outline-none sm:px-6 lg:pb-8">
+        <main id="main" tabIndex={-1} className="min-w-0 flex-1 px-3 pb-24 pt-5 focus:outline-none sm:px-6 lg:px-8 lg:pb-10 lg:pt-7">
           {children}
         </main>
       </div>

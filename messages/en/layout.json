@@ -11,5 +11,13 @@
     "profile": "My account",
     "changePassword": "Change password",
     "noRoles": "No role yet"
+  },
+  "tagline": "Rebar manufacturing plant",
+  "status": {
+    "online": "Server online",
+    "unreachable": "Server not reachable",
+    "offline": "Working offline",
+    "synced": "All changes saved",
+    "waiting": "{count, plural, one {# change waiting to sync} other {# changes waiting to sync}}"
   }
 }

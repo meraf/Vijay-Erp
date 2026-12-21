@@ -23,7 +23,7 @@ export interface PageHeaderProps {
 export function PageHeader({ title, description, breadcrumbs, actions, className }: PageHeaderProps) {
   const t = useTranslations('ui');
   return (
-    <header className={cn('flex flex-col gap-3 pb-4 sm:flex-row sm:items-start sm:justify-between', className)}>
+    <header className={cn('flex flex-col gap-3 pb-2 sm:flex-row sm:items-start sm:justify-between', className)}>
       <div className="flex min-w-0 flex-col gap-1">
         {breadcrumbs && breadcrumbs.length > 0 ? (
           <nav aria-label={t('breadcrumb.label')}>
@@ -46,8 +46,8 @@ export function PageHeader({ title, description, breadcrumbs, actions, className
             </ol>
           </nav>
         ) : null}
-        <h1 className="break-words text-2xl font-bold leading-tight sm:text-3xl">{title}</h1>
-        {description ? <p className="max-w-3xl text-base text-muted-foreground">{description}</p> : null}
+        <h1 className="break-words text-xl font-semibold leading-tight sm:text-[22px]">{title}</h1>
+        {description ? <p className="max-w-3xl text-[13px] text-muted-foreground">{description}</p> : null}
       </div>
       {actions ? <div className="flex flex-wrap items-center gap-2 sm:justify-end">{actions}</div> : null}
     </header>

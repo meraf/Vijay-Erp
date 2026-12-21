@@ -23,7 +23,7 @@ export function ShellBanners() {
   return (
     <div className="flex flex-col">
       {expired ? (
-        <div role="alert" className="flex flex-col gap-2 border-b border-border bg-danger px-4 py-3 text-danger-foreground sm:flex-row sm:items-center sm:justify-between">
+        <div role="alert" className="flex flex-col gap-2 border-b border-danger-solid/40 bg-danger-soft px-4 py-3 text-danger sm:flex-row sm:items-center sm:justify-between">
           <div className="min-w-0">
             <p className="font-semibold">{t('session.title')}</p>
             <p className="text-sm">{t('session.description')}</p>
@@ -35,7 +35,7 @@ export function ShellBanners() {
         </div>
       ) : null}
       {offline ? (
-        <div role="status" className="flex items-start gap-3 border-b border-border bg-warning px-4 py-2 text-warning-foreground">
+        <div role="status" className="flex items-start gap-3 border-b border-warning-solid/40 bg-warning-soft px-4 py-2.5 text-warning">
           <CloudOff className="mt-0.5 size-5 shrink-0" aria-hidden="true" />
           <div className="min-w-0 text-sm">
             <p className="font-semibold">{status === 'offline' ? t('offline.offlineTitle') : t('offline.unreachableTitle')}</p>

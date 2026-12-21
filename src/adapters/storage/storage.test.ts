@@ -109,7 +109,7 @@ describe('vercel-blob driver (SDK faked)', () => {
     const fetchMock = vi.fn(async (url: string, init?: { headers?: Record<string, string> }) => {
       const body = blobs.get(String(url).replace('https://blob.test/', ''))!;
       const range = /bytes=(\d+)-(\d+)/.exec(init?.headers?.Range ?? '');
-      return new Response(range ? body.subarray(Number(range[1]), Number(range[2]) + 1) : body, { status: range ? 206 : 200 });
+      return new Response(new Uint8Array(range ? body.subarray(Number(range[1]), Number(range[2]) + 1) : body), { status: range ? 206 : 200 });
     });
     vi.stubGlobal('fetch', fetchMock);
     const { createBlobStorage } = await import('./vercel-blob');

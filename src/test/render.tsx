@@ -7,12 +7,14 @@ import ui from '../../messages/en/ui.json';
 
 const messages = { ui, lang, errors };
 
-/** Renders with the English messages the UI kit needs. */
+const withIntl = (element: ReactElement) => (
+  <NextIntlClientProvider locale="en" messages={messages} timeZone="UTC">
+    {element}
+  </NextIntlClientProvider>
+);
+
+/** Renders with the English messages the UI kit needs. `rerender` keeps the provider, so a re-render never loses the messages. */
 export function renderWithIntl(element: ReactElement, options?: RenderOptions) {
-  return render(
-    <NextIntlClientProvider locale="en" messages={messages} timeZone="UTC">
-      {element}
-    </NextIntlClientProvider>,
-    options,
-  );
+  const result = render(withIntl(element), options);
+  return { ...result, rerender: (next: ReactElement) => result.rerender(withIntl(next)) };
 }

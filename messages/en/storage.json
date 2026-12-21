@@ -4,7 +4,8 @@
     "company-image": "Company picture",
     "weighbridge-photo": "Weighbridge photo",
     "attendance-photo": "Attendance photo",
-    "attachment": "Attachment"
+    "attachment": "Attachment",
+    "inventory-attachment": "Stock movement attachment"
   },
   "errors": {
     "unknown_purpose": "This kind of file is not accepted.",

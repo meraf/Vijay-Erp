@@ -4,7 +4,8 @@
     "company-image": "कंपनी की तस्वीर",
     "weighbridge-photo": "वेब्रिज फ़ोटो",
     "attendance-photo": "उपस्थिति फ़ोटो",
-    "attachment": "संलग्न फ़ाइल"
+    "attachment": "संलग्न फ़ाइल",
+    "inventory-attachment": "स्टॉक मूवमेंट अटैचमेंट"
   },
   "errors": {
     "unknown_purpose": "इस प्रकार की फ़ाइल स्वीकार नहीं है।",

@@ -16,6 +16,8 @@ import { db } from '@/db/client';
 import { loadSetupStatus } from '@/modules/setup/server';
 import { showsSetupBanner } from '@/modules/setup/lib/steps';
 import { SetupBanner } from '@/modules/setup/components/SetupBanner';
+import { OverviewSection } from '@/modules/dashboard/components/OverviewSection';
+import { loadOverview } from '@/modules/dashboard/server/overview';
 import { GettingStarted } from '@/modules/dashboard/components/GettingStarted';
 import { composeWidgets } from '@/modules/dashboard/lib/compose';
 import { gettingStarted, WIDGET_SPAN } from '@/modules/dashboard/lib/getting-started';
@@ -38,21 +40,24 @@ export default async function DashboardPage({ params }: { params: Promise<{ loca
   const sorted = [...dashboardEntries].sort((a, b) => a.order - b.order || a.id.localeCompare(b.id));
   const granted = new Set(sorted.filter((w) => can(user, w.permission)).map((w) => w.permission));
   const widgets = composeWidgets(sorted, granted, { order: sorted.map((w) => w.id), hidden: [] });
-  const loaded = await Promise.all(
-    widgets.map(async (widget) => {
-      try {
-        return { widget, data: await widget.load(ctx), failed: false as const };
-      } catch (error) {
-        console.error(`dashboard widget ${widget.id} failed`, error);
-        return { widget, data: null, failed: true as const };
-      }
-    }),
-  );
-
-  // Admin and manager see the setup banner until every step is done; a failed lookup never blocks the dashboard.
-  const setup = can(user, 'settings.view') && (user.roles.includes('admin') || user.roles.includes('manager'))
-    ? await loadSetupStatus(db).catch((error) => { console.error('setup status failed', error); return null; })
-    : null;
+  const canOverview = can(user, 'inventory.view') || can(user, 'batches.view');
+  const wantsSetup = can(user, 'settings.view') && (user.roles.includes('admin') || user.roles.includes('manager'));
+  // Widgets, the overview numbers and the setup status are independent: run them side by side.
+  const [loaded, overview, setup] = await Promise.all([
+    Promise.all(
+      widgets.map(async (widget) => {
+        try {
+          return { widget, data: await widget.load(ctx), failed: false as const };
+        } catch (error) {
+          console.error(`dashboard widget ${widget.id} failed`, error);
+          return { widget, data: null, failed: true as const };
+        }
+      }),
+    ),
+    canOverview ? loadOverview({ timeZone }).catch((error) => { console.error('dashboard overview failed', error); return null; }) : Promise.resolve(null),
+    // Admin and manager see the setup banner until every step is done; a failed lookup never blocks the dashboard.
+    wantsSetup ? loadSetupStatus(db).catch((error) => { console.error('setup status failed', error); return null; }) : Promise.resolve(null),
+  ]);
 
   const client = toClientUser(user);
   const steps = gettingStarted(visibleNav(navEntries, client), landingFor({ roles: user.roles, permissions: user.permissions }));
@@ -63,10 +68,11 @@ export default async function DashboardPage({ params }: { params: Promise<{ loca
     <div className="flex flex-col gap-4">
       <PageHeader title={t('title')} description={t('welcome', { name: user.fullName })} />
       {setup && showsSetupBanner(user.roles, setup) ? <SetupBanner status={setup} /> : null}
-      {loaded.length === 0 ? (
+      {overview ? <OverviewSection data={overview} canBatches={can(user, 'batches.view')} canQuality={can(user, 'quality.approve')} /> : null}
+      {loaded.length === 0 && !overview ? (
         <GettingStarted steps={steps} roleLabel={roleLabel} />
       ) : (
-        <section aria-label={t('widgetsLabel')} className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+        <section aria-label={t('widgetsLabel')} className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
           {loaded.map(({ widget, data, failed }) => (
             <Card key={widget.id} className={cn('min-w-0', WIDGET_SPAN[widget.size])}>
               <CardHeader><CardTitle as="h2">{all(widget.titleKey as never)}</CardTitle></CardHeader>

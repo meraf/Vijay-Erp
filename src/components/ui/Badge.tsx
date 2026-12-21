@@ -5,14 +5,14 @@ import { cn } from '@/lib/cn';
 export const badgeVariants = cva('inline-flex items-center gap-1 whitespace-nowrap rounded-full border font-medium leading-none', {
   variants: {
     tone: {
-      neutral: 'border-border bg-muted text-foreground',
-      primary: 'border-primary/30 bg-primary-soft text-foreground',
-      accent: 'border-accent/30 bg-accent-soft text-foreground',
-      success: 'border-success/30 bg-success-soft text-foreground',
-      warning: 'border-warning/40 bg-warning-soft text-foreground',
-      danger: 'border-danger/30 bg-danger-soft text-foreground',
+      neutral: 'border-transparent bg-muted text-muted-foreground',
+      primary: 'border-transparent bg-primary-soft text-primary-dark',
+      accent: 'border-transparent bg-accent-soft text-accent',
+      success: 'border-transparent bg-success-soft text-success',
+      warning: 'border-transparent bg-warning-soft text-warning',
+      danger: 'border-transparent bg-danger-soft text-danger',
     },
-    size: { sm: 'min-h-5 px-2 py-0.5 text-xs', md: 'min-h-6 px-2.5 py-1 text-sm' },
+    size: { sm: 'min-h-5 px-2 py-0.5 text-xs', md: 'min-h-6 px-2.5 py-1 text-xs font-semibold' },
   },
   defaultVariants: { tone: 'neutral', size: 'md' },
 });

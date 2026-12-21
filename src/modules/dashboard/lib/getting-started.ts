@@ -24,4 +24,4 @@ export function gettingStarted(visible: readonly NavItem[], landing: string): St
 }
 
 /** Widget grid span by size: sm is one column, md two, lg the full row. */
-export const WIDGET_SPAN = { sm: '', md: 'md:col-span-2', lg: 'md:col-span-2 xl:col-span-4' } as const;
+export const WIDGET_SPAN = { sm: '', md: '', lg: 'md:col-span-2 xl:col-span-3' } as const;

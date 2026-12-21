@@ -2,7 +2,7 @@ import { forwardRef, type HTMLAttributes } from 'react';
 import { cn } from '@/lib/cn';
 
 export const Card = forwardRef<HTMLDivElement, HTMLAttributes<HTMLDivElement>>(function Card({ className, ...props }, ref) {
-  return <div ref={ref} className={cn('rounded-xl border border-border bg-card text-card-foreground shadow-sm', className)} {...props} />;
+  return <div ref={ref} className={cn('rounded-xl border border-border bg-card text-card-foreground', className)} {...props} />;
 });
 
 export function CardHeader({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
@@ -14,7 +14,7 @@ export interface CardTitleProps extends HTMLAttributes<HTMLHeadingElement> {
 }
 
 export function CardTitle({ as: Tag = 'h3', className, ...props }: CardTitleProps) {
-  return <Tag className={cn('text-lg font-semibold leading-snug', className)} {...props} />;
+  return <Tag className={cn('text-base font-semibold leading-snug', className)} {...props} />;
 }
 
 export function CardDescription({ className, ...props }: HTMLAttributes<HTMLParagraphElement>) {

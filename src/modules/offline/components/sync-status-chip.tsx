@@ -15,8 +15,8 @@ const icons: Record<ChipLevel, typeof CheckCircle2> = {
   ok: CheckCircle2, pending: UploadCloud, failed: AlertTriangle, offline: CloudOff, unreachable: ServerOff,
 };
 const tint: Record<ChipLevel, string> = {
-  ok: 'border-success/40 bg-success-soft', pending: 'border-primary/40 bg-primary-soft', failed: 'border-danger/40 bg-danger-soft',
-  offline: 'border-warning/50 bg-warning-soft', unreachable: 'border-warning/50 bg-warning-soft',
+  ok: 'bg-success-soft text-success', pending: 'bg-primary-soft text-primary-dark', failed: 'bg-danger-soft text-danger',
+  offline: 'bg-warning-soft text-warning', unreachable: 'bg-warning-soft text-warning',
 };
 
 /** Header widget: connection, items waiting and items that need attention, with details in a popover. */
@@ -55,14 +55,14 @@ export function SyncStatusChip() {
           aria-label={`${t('chip.label')}: ${stateText}`}
           data-level={level}
           className={cn(
-            'inline-flex min-h-touch min-w-touch items-center justify-center gap-2 rounded-full border px-3 text-sm font-semibold text-foreground',
+            'inline-flex min-h-9 min-w-9 items-center justify-center gap-2 rounded-full px-3 text-xs font-semibold [@media(pointer:coarse)]:min-h-touch',
             'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background',
             tint[level],
           )}
         >
-          <Icon aria-hidden="true" className="size-5 shrink-0" />
-          <span className="hidden max-w-40 truncate lg:inline">{stateText}</span>
-          {count > 0 ? <span aria-hidden="true" className="min-w-5 rounded-full bg-foreground px-1.5 text-center text-xs font-bold leading-5 text-background">{count > 99 ? '99+' : count}</span> : null}
+          <Icon aria-hidden="true" className="size-4 shrink-0" />
+          <span className="hidden max-w-56 truncate xl:inline">{stateText}</span>
+          {count > 0 ? <span aria-hidden="true" className="min-w-5 rounded-full bg-foreground px-1.5 text-center text-[11px] font-bold leading-5 text-background">{count > 99 ? '99+' : count}</span> : null}
         </button>
       </PopoverTrigger>
       <PopoverContent align="end" className="w-[22rem] space-y-3">

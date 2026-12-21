@@ -13,17 +13,17 @@ export const buttonVariants = cva(
   {
     variants: {
       variant: {
-        primary: 'bg-primary text-primary-foreground shadow-sm hover:bg-primary/90',
-        accent: 'bg-accent text-accent-foreground shadow-sm hover:bg-accent/90',
+        primary: 'bg-primary text-primary-foreground hover:bg-primary-dark',
+        accent: 'bg-accent text-accent-foreground hover:bg-accent/90',
         secondary: 'bg-muted text-foreground hover:bg-muted/70 border border-border',
-        outline: 'border border-input bg-card text-foreground hover:bg-muted',
+        outline: 'border border-border-strong bg-card text-foreground hover:bg-muted',
         ghost: 'text-foreground hover:bg-muted',
-        danger: 'bg-danger text-danger-foreground shadow-sm hover:bg-danger/90',
+        danger: 'bg-danger text-danger-foreground hover:bg-danger/90',
       },
       size: {
-        sm: 'min-h-touch px-3 text-sm',
-        md: 'min-h-control px-4 text-base',
-        lg: 'min-h-control-lg px-6 text-lg',
+        sm: 'min-h-touch px-3 text-[13px]',
+        md: 'min-h-control px-4 text-sm',
+        lg: 'min-h-control-lg px-6 text-base',
       },
       fullWidth: { true: 'w-full', false: '' },
     },

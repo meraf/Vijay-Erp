@@ -11,5 +11,13 @@
     "profile": "Akkaawuntii koo",
     "changePassword": "Jecha icciitii jijjiiri",
     "noRoles": "Ammaaf gahee hin qabu"
+  },
+  "tagline": "Warshaa oomisha sibiila rebar",
+  "status": {
+    "online": "Sarvarri toora irra jira",
+    "unreachable": "Sarvarri hin argamu",
+    "offline": "Toora malee hojjechaa jira",
+    "synced": "Jijjiirama hundi kuufameera",
+    "waiting": "{count, plural, one {Jijjiirama # sinkii eegaa jira} other {Jijjiirama # sinkii eegaa jira}}"
   }
 }
