@@ -97,7 +97,8 @@ export default async function VerifyPage({ params }: Props) {
       {result?.keyFingerprint ? (
         <p className="text-xs text-muted-foreground">
           {t('fingerprint')} <span className="break-all">{result.keyFingerprint}</span>{' '}
-          <a className="underline" href="/.well-known/certificate-key">{t('publicKey')}</a>
+          {/* A JSON route, not a page, so <Link> is wrong here. A new tab keeps the certificate result open. */}
+          <a className="underline" href="/.well-known/certificate-key" target="_blank" rel="noopener noreferrer">{t('publicKey')}</a>
         </p>
       ) : null}
     </main>

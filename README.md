@@ -3,7 +3,7 @@
 Production ERP for a reinforcing-steel (rebar) plant: inventory (raw, scrap, finished), weighbridge with four cameras, OCR and per-truck PDF, batches and traceability, quality with signed QR certificates, attendance and payroll, users, roles and audit, offline-first PWA and head-office sync. Languages: English, Hindi, Amharic, Oromiffa.
 
 ## Install
-Requires Node 20 or newer and PostgreSQL 16 (not needed just to look at the UI).
+Requires Node 26 (the version pinned in package.json, used by Vercel) and PostgreSQL 16 (not needed just to look at the UI).
 ```bash
 npm install          # also copies the Noto fonts to assets/fonts (npm run fonts)
 cp .env.example .env # then edit it
