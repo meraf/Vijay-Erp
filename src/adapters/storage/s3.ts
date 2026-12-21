@@ -25,6 +25,9 @@ export function createS3Transport(config: S3Config): ObjectTransport {
       region: config.region,
       endpoint: config.endpoint,
       forcePathStyle: config.forcePathStyle ?? false,
+      // Newer SDKs add checksums by default, which some S3-compatible servers reject. Send them only when S3 requires it.
+      requestChecksumCalculation: 'WHEN_REQUIRED',
+      responseChecksumValidation: 'WHEN_REQUIRED',
       credentials: config.accessKeyId && config.secretAccessKey ? { accessKeyId: config.accessKeyId, secretAccessKey: config.secretAccessKey } : undefined,
     });
     return { sdk, client };

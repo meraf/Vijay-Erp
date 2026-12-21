@@ -71,6 +71,7 @@ function s3Driver(side) {
     sdk,
     client: new sdk.S3Client({
       region: setting(side, 'S3_REGION') ?? 'us-east-1', endpoint: setting(side, 'S3_ENDPOINT'), forcePathStyle: setting(side, 'S3_FORCE_PATH_STYLE') === 'true',
+      requestChecksumCalculation: 'WHEN_REQUIRED', responseChecksumValidation: 'WHEN_REQUIRED',
       credentials: setting(side, 'S3_ACCESS_KEY_ID') && setting(side, 'S3_SECRET_ACCESS_KEY') ? { accessKeyId: setting(side, 'S3_ACCESS_KEY_ID'), secretAccessKey: setting(side, 'S3_SECRET_ACCESS_KEY') } : undefined,
     }),
   })));
