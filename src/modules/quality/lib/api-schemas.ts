@@ -21,6 +21,6 @@ export const inspectionListQuery = z.object({
 export const certificateListQuery = z.object({
   batchId: optId, inspectionId: optId, search: text(60), status: z.preprocess(empty, z.enum(['valid', 'superseded', 'revoked']).optional()), currentOnly: flag, ...page,
 });
-export const pdfQuery = z.object({ locale: z.preprocess(empty, printLocaleSchema.optional()), copies: z.preprocess(empty, z.coerce.number().int().min(1).max(2).optional()) });
+export const pdfQuery = z.object({ locale: z.preprocess(empty, printLocaleSchema.optional()), copies: z.preprocess(empty, z.coerce.number().int().min(1).max(2).optional()), paper: z.preprocess(empty, z.enum(['A4', 'LETTER']).optional()), disposition: z.preprocess(empty, z.enum(['inline', 'attachment']).optional()) });
 export const qualitySettingsBody = z.object({ separationOfDuties: z.boolean() });
 export { DECISIONS };

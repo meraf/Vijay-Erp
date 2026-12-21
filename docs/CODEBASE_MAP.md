@@ -449,3 +449,6 @@ Weighbridge links in the trace stay hidden until `'/weighbridge/reports/[id]'` i
 - `quality/lib/screen-logic.ts` (pure helpers, tested in `screen-logic.test.ts`), `quality/server/{held,held-route}.ts` + `GET /api/quality/held`, `quality/nav.ts`.
 - Messages: new namespace `qc` (4 languages, 288 identical keys), `nav.quality*` labels.
 - Not in this step: certificate PDF layout polish and the public verification page (later parts of Fix 12).
+
+## Quality certificates (step 30)
+`quality/lib/certificate-view.ts` (verify URL, short hash, conform rule), `quality/server/certificate-document.ts` (stored PDF), public page `app/[locale]/verify/[token]`.

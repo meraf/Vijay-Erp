@@ -136,6 +136,64 @@
       "pass": "Pass",
       "fail": "Fail",
       "reported": "Reported"
+    },
+    "grade": "Grade",
+    "conform": "ALL TESTS CONFORM",
+    "byDecision": "ACCEPTED BY RECORDED QUALITY DECISION",
+    "signature": "Digital signature",
+    "signatureValue": "Signed electronically (Ed25519). Fingerprint {hash}",
+    "previous": "Previous certificate reference",
+    "firstInChain": "First certificate in the chain",
+    "copy": {
+      "customer": "Customer copy",
+      "office": "Office copy"
+    }
+  },
+  "verify": {
+    "title": "Certificate verification",
+    "currentVersion": "The current version is {version}.",
+    "compare": "Compare these details with the printed certificate. Do not accept it if they differ.",
+    "field": {
+      "number": "Certificate number",
+      "version": "Version",
+      "issuedOn": "Issue date",
+      "customer": "Customer",
+      "order": "Order",
+      "product": "Product",
+      "grade": "Grade",
+      "heat": "Heat number",
+      "batch": "Batch",
+      "bundles": "Bundles covered"
+    },
+    "verdict": {
+      "valid": {
+        "title": "Valid certificate",
+        "text": "The record is genuine and in force."
+      },
+      "superseded": {
+        "title": "Replaced certificate",
+        "text": "This version has been replaced by a newer one. Ask the supplier for it."
+      },
+      "revoked": {
+        "title": "Revoked certificate",
+        "text": "This certificate has been withdrawn and must not be used."
+      },
+      "altered": {
+        "title": "Record altered",
+        "text": "The stored record fails its signature check. Do not accept this certificate; contact the supplier."
+      },
+      "notFound": {
+        "title": "Certificate not found",
+        "text": "No certificate matches this code. Scan the QR code again or contact the supplier."
+      },
+      "busy": {
+        "title": "Too many checks",
+        "text": "Wait a minute, then reload the page."
+      },
+      "unavailable": {
+        "title": "Verification unavailable",
+        "text": "The certificate could not be checked just now. Try again shortly."
+      }
     }
   }
 }

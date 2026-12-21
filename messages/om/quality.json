@@ -136,6 +136,64 @@
       "pass": "Darbe",
       "fail": "Kufe",
       "reported": "Galmaa'e"
+    },
+    "grade": "Sadarkaa",
+    "conform": "QORANNOON HUNDI ULAAGAA GUUTEERA",
+    "byDecision": "MURTOO QULQULLINAA GALMAA'EEN FUDHATAMEERA",
+    "signature": "Mallattoo dijitaalaa",
+    "signatureValue": "Karaa elektirooniksiin mallattaa'e (Ed25519). Ashaaraa {hash}",
+    "previous": "Wabii waraqaa ragaa duraa",
+    "firstInChain": "Waraqaa ragaa jalqabaa sansalata keessaa",
+    "copy": {
+      "customer": "Kooppii maamilaa",
+      "office": "Kooppii waajjiraa"
+    }
+  },
+  "verify": {
+    "title": "Mirkaneessa waraqaa ragaa",
+    "currentVersion": "Gosti yeroo ammaa {version} dha.",
+    "compare": "Odeeffannoo kana waraqaa ragaa maxxanfame waliin wal bira qabaa ilaalaa. Garaagarummaa yoo qabaate hin fudhatinaa.",
+    "field": {
+      "number": "Lakkoofsa waraqaa ragaa",
+      "version": "Gosa fooyya'aa",
+      "issuedOn": "Guyyaa kenname",
+      "customer": "Maamila",
+      "order": "Ajaja",
+      "product": "Oomisha",
+      "grade": "Sadarkaa",
+      "heat": "Lakkoofsa hiitii",
+      "batch": "Baachii",
+      "bundles": "Hidhaawwan hammataman"
+    },
+    "verdict": {
+      "valid": {
+        "title": "Waraqaa ragaa sirrii",
+        "text": "Galmeen kun dhugaa fi hojiirra kan jiruudha."
+      },
+      "superseded": {
+        "title": "Waraqaa ragaa bakka buufame",
+        "text": "Kun gosa haaraadhaan bakka buufameera. Dhiyeessaa irraa isa haaraa gaafadhaa."
+      },
+      "revoked": {
+        "title": "Waraqaa ragaa haqame",
+        "text": "Waraqaan ragaa kun haqameera; itti fayyadamuun hin danda'amu."
+      },
+      "altered": {
+        "title": "Galmeen jijjiirameera",
+        "text": "Galmeen kuufame qorannoo mallattoo hin darbine. Waraqaa ragaa kana hin fudhatinaa; dhiyeessaa qunnamaa."
+      },
+      "notFound": {
+        "title": "Waraqaan ragaa hin argamne",
+        "text": "Waraqaan ragaa koodii kanaan walsimu hin jiru. Koodii QR irra deebiin skaanii godhaa yookiin dhiyeessaa qunnamaa."
+      },
+      "busy": {
+        "title": "Qorannoo baay'ee",
+        "text": "Daqiiqaa tokko eegaa, sana booda fuula kana irra deebiin fe'aa."
+      },
+      "unavailable": {
+        "title": "Mirkaneessi hin jiru",
+        "text": "Amma waraqaa ragaa mirkaneessuun hin danda'amne. Yeroo gabaabaa booda irra deebiin yaalaa."
+      }
     }
   }
 }

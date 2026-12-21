@@ -251,3 +251,7 @@ Done: all quality screens listed above, `qc` messages in 4 languages (key parity
 Seen here: JSON validity and key parity of the four `qc.json` files; every static `t('...')` key used by the components exists; all relative and `@/` imports of the new files resolve.
 NOT run (no node_modules or network in this sandbox): `npx tsc --noEmit`, `npx vitest run src/modules/quality/lib/screen-logic.test.ts`, `npm run i18n:build`, `npm run i18n:check`, `npm run registries`, screens in a browser.
 RESUME POINT: Fix 12 part 2 - certificate PDF review and the human verify page (`/verify/<token>`).
+
+## Chapter 8, Fix 12 part 2 (step 30): certificate PDF and public verify page
+Done: PDF layout with grade, conform/decision banner, signature fingerprint, previous-certificate reference, QR to `/{locale}/verify/{token}`, customer/office copy labels, A4/Letter, stored through `saveGeneratedDocument`; public verify page; `quality.cert.*` and `quality.verify.*` in 4 languages.
+Not verified here (no node_modules or network): `tsc`, vitest, PDF render, the page in a browser.

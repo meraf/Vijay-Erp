@@ -6,7 +6,7 @@ import { getSetting, setSetting } from '@/modules/settings/server';
 import { activeBody, certificateListQuery, idParams, inspectionListQuery, parameterListQuery, pdfQuery, qualitySettingsBody, templateListQuery, tokenParams } from '../lib/api-schemas';
 import { issueCertificateSchema, revokeCertificateSchema, supersedeCertificateSchema } from '../lib/certificate';
 import { SETTING_KEYS, QualityError } from '../lib/types';
-import { renderCertificatePdf } from './certificate-pdf';
+import { certificateDocument } from './certificate-document';
 import { checkCertificate, issueCertificate, listCertificates, revokeCertificate, supersedeCertificate, verifyCertificateToken } from './certificates';
 import { approveInspection, decideHold } from './review';
 import { createInspection, getInspection, listInspections, saveInspectionValues, submitInspection } from './inspections';
@@ -80,10 +80,13 @@ export const certificatePdfRoute = apiRoute(
     const asked = c.query.locale ?? c.user.locale;
     const locale = ((LOCALES as readonly string[]).includes(asked) ? asked : 'en') as Locale;
     const zone = await getSetting<string>(db as never, LOCALIZATION_KEYS.timeZone);
-    const pdf = await renderCertificatePdf(certificate, certificate.publicKey, { locale, timeZone: typeof zone === 'string' && zone ? zone : undefined, copies: c.query.copies === 2 ? 2 : 1 });
+    const pdf = await certificateDocument(c.tx, certificate, {
+      locale, timeZone: typeof zone === 'string' && zone ? zone : undefined,
+      copies: c.query.copies === 2 ? 2 : 1, paper: c.query.paper ?? 'A4', userId: c.user.id,
+    });
     return new Response(new Blob([new Uint8Array(pdf)]).stream(), {
       headers: {
-        'Content-Type': 'application/pdf', 'Content-Disposition': contentDisposition(`${certificate.number}-v${certificate.version}.pdf`, 'inline'),
+        'Content-Type': 'application/pdf', 'Content-Disposition': contentDisposition(`${certificate.number}-v${certificate.version}.pdf`, c.query.disposition ?? 'inline'),
         'Cache-Control': 'private, no-store', 'X-Content-Type-Options': 'nosniff',
       },
     });
