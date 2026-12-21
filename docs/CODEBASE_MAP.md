@@ -458,3 +458,6 @@ Weighbridge links in the trace stay hidden until `'/weighbridge/reports/[id]'` i
 
 ## Step 32: cameras, part 1
 - `modules/cameras/server/routes.ts` (stations, slot assignments, heartbeat, event log; `/api/stations/**`, `/api/cameras/**`), `client/manager.ts` (`createCameraManager`), `lib/schemas.ts`, `cameras` messages in 4 languages. No pages or dialog yet.
+
+## Step 33: cameras, browser side
+`modules/cameras/client/{manager,capture,station,use-camera-manager}.ts` (`useCameraManager(stationId)`: `slots`, `newCamera`, `captureAll()`, `reconnect()`, `reload()`), `components/WorkstationGate.tsx` (first-run workstation name; takes `canConfigure`), `client/manager.test.ts`. Not yet mounted on a page.

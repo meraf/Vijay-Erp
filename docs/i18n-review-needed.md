@@ -93,3 +93,5 @@
 - quality.json (step 27): "template" (टेम्पलेट / ቅጽ / foormii), "release with deviation", "separate entering and approving" - confirm wording with the QC Manager. Setting group label `quality` must exist in settings messages.
 - quality.cert.* (hi, am, om): "heat number" (हीट नंबर / የሂት ቁጥር / lakkoofsa heat), "rolling batch" and "verdict" wording; please have a plant engineer check.
 - qc: "supersede / superseded" (am የተተካ, om bakka bu'ame) and "revoke" (am ሻር, om haqi) need a native check for certificate wording; "raggaasisa" as the Approvals menu label.
+
+- Step 33: confirm with plant staff "workstation" (am የሥራ ጣቢያ, om buufata hojii) and om "Gate cabin" (kutaa karraa).

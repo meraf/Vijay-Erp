@@ -27,5 +27,26 @@
     "weighbridge": "Madaalii konkolaataa",
     "gate": "Karra",
     "other": "Kan biraa"
+  },
+  "workstation": {
+    "title": "Buufata hojii kana moggaasi",
+    "help": "Buufata hojii jiru filadhu yookiin haaraa dabali. Kaameraawwan isa jalatti olkaa’amu.",
+    "pick": "Buufata hojii meeshaan kun itti tajaajilu filadhu.",
+    "askSupervisor": "Ammaaf buufanni hojii hin qophoofne. To’ataan akka dabalu gaafadhu.",
+    "existing": "Buufataalee hojii jiran",
+    "name": "Maqaa buufata hojii",
+    "placeholder": "Fakkeenyaaf: Kompiitara kutaa karraa",
+    "save": "Buufata hojii olkaa’i",
+    "loading": "Buufataaleen hojii fe’amaa jiru…",
+    "retry": "Irra deebi’ii yaali"
+  },
+  "capture": {
+    "missing": {
+      "not_connected": "Kaameraan wal hin qunnamne",
+      "permission_denied": "Hayyamni kaameraa biraawzara kana irratti dhorkameera",
+      "timeout": "Kaameraan yeroodhaan deebii hin kennine",
+      "capture_failed": "Suuraa kaasuun hin danda’amne",
+      "too_large": "Suurichi baay’ee guddaadha"
+    }
   }
 }

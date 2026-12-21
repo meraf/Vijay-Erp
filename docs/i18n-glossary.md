@@ -302,3 +302,4 @@
 | held batch | रोका गया बैच | የታገደ ባች | baachii qabame |
 | superseded | प्रतिस्थापित | የተተካ | bakka bu’ame |
 | revoked | रद्द | የተሻረ | haqame |
+| workstation | वर्कस्टेशन | የሥራ ጣቢያ | buufata hojii |

@@ -27,5 +27,26 @@
     "weighbridge": "Weighbridge",
     "gate": "Gate",
     "other": "Other"
+  },
+  "workstation": {
+    "title": "Name this workstation",
+    "help": "Choose an existing workstation or add a new one. Cameras are saved against it.",
+    "pick": "Choose the workstation this device is used at.",
+    "askSupervisor": "No workstation is set up yet. Ask a supervisor to add one.",
+    "existing": "Existing workstations",
+    "name": "Workstation name",
+    "placeholder": "For example: Gate cabin PC",
+    "save": "Save workstation",
+    "loading": "Loading workstations…",
+    "retry": "Try again"
+  },
+  "capture": {
+    "missing": {
+      "not_connected": "Camera is not connected",
+      "permission_denied": "Camera access is blocked in this browser",
+      "timeout": "Camera did not respond in time",
+      "capture_failed": "Could not take the picture",
+      "too_large": "Picture is too large"
+    }
   }
 }

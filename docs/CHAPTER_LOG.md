@@ -262,3 +262,8 @@ Not done: settings for certificate footer text and default standard text. Not ru
 
 ## Step 32 (Chapter 9, part 1)
 - Camera API and browser manager added. No UI yet; API not tested against a database.
+
+## Step 33 (Chapter 9, camera sandbox)
+Done: hook, new-camera notice, 640x360 preview, reconnect, simultaneous `captureAll()`, workstation prompt, `cameras.workstation.*` and `cameras.capture.*` in 4 languages.
+Seen passing: `tsc --noEmit`, `vitest run src/modules/cameras` (9 tests), `i18n:check`.
+NOT run: real cameras or a browser, routes against a database, `next build`.
