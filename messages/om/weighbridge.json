@@ -299,6 +299,10 @@
     "batch_item_mismatch": "Baachiin kun oomisha biraa dha.",
     "departure_required": "Dura ulfaatina ba'uu madaaluu qabda.",
     "cancel_not_allowed": "Imalli cufame haquu hin danda'amu.",
-    "weight_limits_invalid": "Ulfaatinni gadi aanaan isa olaanaa irra xiqqaa ta'uu qaba."
+    "weight_limits_invalid": "Ulfaatinni gadi aanaan isa olaanaa irra xiqqaa ta'uu qaba.",
+    "console_weight_invalid": "Ulfaatina zeeroo ol galchi.",
+    "console_manual_forbidden": "Ulfaatina harkaan galchuuf hayyama hin qabdu.",
+    "console_manual_reason": "Ulfaatinni maaliif harkaan akka galu ibsi.",
+    "console_camera_reason": "Suuraa kaameraa hanqate hundaaf sababa kenni."
   }
 }

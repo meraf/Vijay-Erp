@@ -494,3 +494,6 @@ Added `@/modules/ocr/client` (uploadEvidence, readCapture, OcrVerifyCard) and `o
 
 ## Weighbridge screens
 /weighbridge/{on-site,transactions}: components/VisitList.tsx.
+
+## Step 45 (partial)
+- weighbridge/lib/console.ts: buildPass() + tests, console_* errors in 4 languages. Gate console screen not built yet.

@@ -299,6 +299,10 @@
     "batch_item_mismatch": "ይህ ባች የሌላ ምርት ነው።",
     "departure_required": "መጀመሪያ የመውጫ ክብደት መመዘን አለበት።",
     "cancel_not_allowed": "የተዘጋ ጉዞ መሰረዝ አይቻልም።",
-    "weight_limits_invalid": "ዝቅተኛው ክብደት ከከፍተኛው ክብደት ያነሰ መሆን አለበት።"
+    "weight_limits_invalid": "ዝቅተኛው ክብደት ከከፍተኛው ክብደት ያነሰ መሆን አለበት።",
+    "console_weight_invalid": "ከዜሮ በላይ ክብደት ያስገቡ።",
+    "console_manual_forbidden": "ክብደትን በእጅ ለማስገባት ፈቃድ የለዎትም።",
+    "console_manual_reason": "ክብደቱ በእጅ የገባበትን ምክንያት ይግለጹ።",
+    "console_camera_reason": "ለእያንዳንዱ የጎደለ የካሜራ ምስል ምክንያት ይስጡ።"
   }
 }

@@ -306,3 +306,6 @@ Routes, role grants and route tests added. `tsc --noEmit` and weighbridge tests 
 ## Step 44 (partial): weighbridge lists
 On-site board, transactions list, nav; store_keeper weighbridge grant removed. tsc passed. 2 shell-roles tests fail with or without this change.
 RESUME: transactions/[id] detail + cancel dialog, vehicles, drivers, today strip, search.ts.
+
+## Step 45 (partial)
+- weighbridge/lib/console.ts: buildPass() + tests, console_* errors in 4 languages. Gate console screen not built yet.

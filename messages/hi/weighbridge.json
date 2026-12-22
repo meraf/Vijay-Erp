@@ -299,6 +299,10 @@
     "batch_item_mismatch": "यह बैच किसी दूसरे उत्पाद का है।",
     "departure_required": "पहले प्रस्थान वज़न करना होगा।",
     "cancel_not_allowed": "बंद हो चुका फेरा रद्द नहीं किया जा सकता।",
-    "weight_limits_invalid": "सबसे कम वज़न सबसे अधिक वज़न से कम होना चाहिए।"
+    "weight_limits_invalid": "सबसे कम वज़न सबसे अधिक वज़न से कम होना चाहिए।",
+    "console_weight_invalid": "शून्य से अधिक वज़न दर्ज करें।",
+    "console_manual_forbidden": "आपको हाथ से वज़न दर्ज करने की अनुमति नहीं है।",
+    "console_manual_reason": "वज़न हाथ से दर्ज करने का कारण बताएँ।",
+    "console_camera_reason": "हर छूटी हुई कैमरा तस्वीर का कारण बताएँ।"
   }
 }

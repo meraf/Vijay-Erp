@@ -299,6 +299,10 @@
     "batch_item_mismatch": "This batch is of a different product.",
     "departure_required": "The departure weighing must be done first.",
     "cancel_not_allowed": "A closed visit cannot be cancelled.",
-    "weight_limits_invalid": "The lowest weight must be lower than the highest."
+    "weight_limits_invalid": "The lowest weight must be lower than the highest.",
+    "console_weight_invalid": "Enter a weight above zero.",
+    "console_manual_forbidden": "You are not allowed to type the weight.",
+    "console_manual_reason": "Say why the weight is typed by hand.",
+    "console_camera_reason": "Give a reason for each missing camera picture."
   }
 }
