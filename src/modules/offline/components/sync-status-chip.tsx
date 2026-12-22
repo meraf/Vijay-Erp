@@ -4,7 +4,7 @@ import { AlertTriangle, CheckCircle2, CloudOff, RefreshCw, ServerOff, UploadClou
 import { useFormatter, useTranslations } from 'next-intl';
 import { useState } from 'react';
 import { Button, Popover, PopoverContent, PopoverTrigger, StatusPill } from '@/components/ui';
-import { buttonVariants } from '@/components/ui/Button';
+import { buttonVariants } from '@/components/ui/button-variants';
 import { cn } from '@/lib/cn';
 import { Link } from '@/i18n/navigation';
 import { useConnectivity, useHeadOfficeStatus, useOutbox } from '../client/hooks';

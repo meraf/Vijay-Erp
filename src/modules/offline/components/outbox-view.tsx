@@ -8,7 +8,7 @@ import {
   Button, Card, CardContent, Dialog, DialogBody, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle,
   EmptyState, formatBytes, PageHeader, ProgressBar, Skeleton, StatusPill, toast, useConfirm, type StatusTone,
 } from '@/components/ui';
-import { buttonVariants } from '@/components/ui/Button';
+import { buttonVariants } from '@/components/ui/button-variants';
 import { Link, usePathname } from '@/i18n/navigation';
 import { cn } from '@/lib/cn';
 import { useSessionUser } from '@/modules/auth/client';

@@ -2,7 +2,7 @@
 
 import { CloudOff, LogIn } from 'lucide-react';
 import { useTranslations } from 'next-intl';
-import { buttonVariants } from '@/components/ui/Button';
+import { buttonVariants } from '@/components/ui/button-variants';
 import { Link, usePathname } from '@/i18n/navigation';
 import { nextQuery } from '@/modules/auth/lib/public-paths';
 import { useSessionExpired } from '@/modules/auth/client';

@@ -20,13 +20,14 @@ export interface RenderState {
  * Route handlers are bundled with React's server-only build, which has no createContext/useContext, so Next refuses a
  * static `import { createContext } from 'react'` here. @react-pdf/renderer is an external package and renders with the
  * full React from node_modules; the contexts must come from that same copy, so it is loaded at runtime, outside the
- * bundler. (webpack rewrites `createRequire(import.meta.url)` into its own require, so the builtin is fetched through
+ * bundler. The base path is the runtime folder: `import.meta.url` is frozen to the build machine's
+ * path, which does not exist on Vercel (500 on every PDF). (webpack rewrites `createRequire(import.meta.url)` into its own require, so the builtin is fetched through
  * `process.getBuiltinModule`, which it does not analyse.)
  */
 type NodeModule = { createRequire: (url: string) => (id: string) => unknown };
 const getBuiltin = (process as unknown as { getBuiltinModule: (id: string) => unknown }).getBuiltinModule;
 const nodeModule = getBuiltin('node:module') as NodeModule;
-const React = nodeModule.createRequire(import.meta.url)('react') as typeof import('react');
+const React = nodeModule.createRequire(`${process.cwd()}/package.json`)('react') as typeof import('react');
 const { createContext, useContext } = React;
 
 const RenderContext: Context<RenderState | null> = createContext<RenderState | null>(null);

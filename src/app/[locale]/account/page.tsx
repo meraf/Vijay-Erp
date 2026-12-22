@@ -3,7 +3,7 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import { Link } from '@/i18n/navigation';
 import { routing } from '@/i18n/routing';
-import { buttonVariants } from '@/components/ui/Button';
+import { buttonVariants } from '@/components/ui/button-variants';
 import { AuthShell } from '@/modules/auth/components/AuthShell';
 import { SignOutButton } from '@/modules/auth/components/SignOutButton';
 import { pageAccess } from '@/modules/auth/server/guard';

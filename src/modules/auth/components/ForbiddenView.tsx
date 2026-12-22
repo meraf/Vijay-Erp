@@ -1,7 +1,7 @@
 import { ShieldOff } from 'lucide-react';
 import { getTranslations } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
-import { buttonVariants } from '@/components/ui/Button';
+import { buttonVariants } from '@/components/ui/button-variants';
 import { landingPath } from '../server/landing';
 import type { SessionUser } from '../lib/types';
 
