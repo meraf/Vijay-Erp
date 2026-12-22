@@ -1,9 +1,10 @@
-import { env } from '@/config/env';
+import { serverEnv } from '@/config/env';
 import { apiRoute } from '@/lib/api/route';
 import { OcrError } from '@/modules/ocr/server/service';
 
 export const runtime = 'nodejs';
 export const POST = apiRoute({ permission: 'ocr.read', raw: true, maxBodyBytes: 4_100_000 }, async (c) => {
+  const env = serverEnv();
   const form = await c.request.formData().catch(() => null);
   if (!form || !env.OCR_WORKER_URL) throw new OcrError('worker_unavailable', {}, 503);
   const res = await fetch(`${env.OCR_WORKER_URL}/read`, {

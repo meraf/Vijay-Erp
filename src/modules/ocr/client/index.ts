@@ -11,7 +11,7 @@ export async function uploadEvidence(c: EvidenceCapture, label: string) {
   const fields: Record<string, string> = { id, capturedAt: c.capturedAt ?? new Date().toISOString() };
   if (c.stationId) fields.stationId = c.stationId;
   if (c.slot) fields.slot = c.slot;
-  await queueBlobUpload(c.blob, { route: '/api/evidence', fileName: `${id}.jpg`, label, fields });
+  await queueBlobUpload(c.blob, { route: '/api/evidence', fileName: `${id}.jpg`, label, fields, holdForRecord: false });
   return id;
 }
 
