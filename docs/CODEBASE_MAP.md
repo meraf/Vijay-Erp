@@ -470,3 +470,6 @@ Weighbridge links in the trace stay hidden until `'/weighbridge/reports/[id]'` i
 
 ## Device gateway modules
 `services/device-gateway/src/modules/{camera,discovery,simulator}`, each exports `register(app)`.
+
+## Device gateway, ERP side
+`createGatewayClient(url, token)` in `src/adapters/gateway`; `stillUrl()` maps preview to snapshot URL. No UI yet.

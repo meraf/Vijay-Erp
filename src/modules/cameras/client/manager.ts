@@ -1,3 +1,4 @@
+import { stillUrl } from '@/adapters/gateway';
 import { fingerprint, matchCameras, type SeenCamera } from '../lib/match';
 import { backoffMs, nextLink, type CameraEvent, type Link } from '../lib/reconnect';
 import { CAMERA_SLOTS, type CameraSlotKey } from '../lib/slots';
@@ -138,7 +139,7 @@ export function createCameraManager(stationId: string, assigned: Assigned[], onC
       }
       return {
         ...base,
-        prepare: () => options.prepare?.(a.slot, view) ?? (view.stream ? prepareStream(view.stream) : prepareUrl(view.url!)),
+        prepare: () => options.prepare?.(a.slot, view) ?? (view.stream ? prepareStream(view.stream) : prepareUrl(stillUrl(view.url!))),
         // An unplugged USB camera reports itself; a URL camera only fails when asked for a picture.
         onFail: a.sourceType === 'usb' ? undefined : () => fail(a),
       };

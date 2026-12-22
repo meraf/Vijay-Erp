@@ -276,3 +276,6 @@ Gateway core added; tsc and 3 unit tests passed in the service. Discovery and ER
 
 ## Step 36 (partial)
 Gateway: simulator, ONVIF/Bonjour discovery, packaging. NOT run: tsc, vitest, a live gateway (no packages offline). Open: handler and reconnect tests, ERP discovery UI.
+
+## Step 37 (partial)
+Added `src/adapters/gateway` (typed client, token, SSE with reconnect, tests). Manager takes stills from `snapshot.jpg` for MJPEG sources. Open: ERP discovery UI, add-by-address dialog, status panel, settings, `gateway` translations, live acceptance.
