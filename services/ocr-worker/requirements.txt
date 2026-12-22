@@ -13,3 +13,7 @@ opencv-python-headless==4.10.0.84
 setuptools==80.9.0
 paddlepaddle==2.6.2
 paddleocr==2.10.0
+# Plate ensemble. torch comes from the CPU index (see Dockerfile).
+fast-alpr[onnx]==0.4.0
+easyocr==1.7.2
+requests

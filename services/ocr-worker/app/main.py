@@ -13,6 +13,7 @@ from starlette.formparsers import MultiPartParser
 
 from .config import Settings, load_settings
 from .engines import Candidate, Engines, build_engines
+from .ensemble import Ensemble
 from .images import RequestError, crop, decode_image, parse_roi
 from .plate import read_plate
 from .security import Gate
@@ -41,6 +42,8 @@ def serialise(candidate: Candidate, roi) -> dict:
         "confidence": round(min(1.0, max(0.0, candidate.confidence)), 4),
         "characters": [{"char": c.char, "confidence": round(min(1.0, max(0.0, c.confidence)), 4)} for c in candidate.chars[:100]],
     }
+    if candidate.sources:
+        out["sources"] = list(candidate.sources)
     if candidate.bbox:
         x, y, w, h = candidate.bbox
         rx, ry, rw, rh = roi or (0.0, 0.0, 1.0, 1.0)
@@ -55,6 +58,7 @@ def error(status: int, code: str, params: dict | None = None) -> JSONResponse:
 
 def create_app(settings: Settings | None = None, engines: Engines | None = None) -> FastAPI:
     settings = settings or load_settings()
+    ensemble = Ensemble(settings.models_dir) if engines is None else None
     engines = engines or build_engines(settings.engine, settings.models_dir)
     # Starlette spools large uploads to a temporary file; keep every accepted upload in memory.
     MultiPartParser.spool_max_size = settings.max_upload_bytes + 1
@@ -100,7 +104,8 @@ def create_app(settings: Settings | None = None, engines: Engines | None = None)
         if not slots.acquire(timeout=15):
             raise RequestError("busy", 503)
         try:
-            found = pipeline(engines, frame, top_n=top_n, language=language)
+            run = ensemble.read if kind == "plate" and ensemble and ensemble.available else pipeline
+            found = run(engines, frame, top_n=top_n, language=language)
         except Exception as exc:
             log.error("read failed: %s", type(exc).__name__)
             return error(500, "read_failed")

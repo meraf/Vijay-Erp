@@ -163,7 +163,7 @@ export function OcrLab() {
                   <ul className="divide-y divide-border rounded-lg border border-border" aria-label={t('lab.candidates')}>
                     {result.candidates.map((c, i) => (
                       <li key={`${i}-${c.text}`} className="flex justify-between gap-3 p-3">
-                        <span className="break-all font-mono">{c.text}</span>
+                        <span className="break-all font-mono">{c.text}{c.sources ? <span className="block text-sm text-muted-foreground">{c.sources.join(' + ')}</span> : null}</span>
                         <span className="shrink-0 tabular-nums">{Math.round(c.confidence * 100)}%</span>
                       </li>
                     ))}

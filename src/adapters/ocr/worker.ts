@@ -30,6 +30,7 @@ export const rawReadSchema = z.object({
     text: z.string().max(100),
     confidence: unit,
     characters: z.array(z.object({ char: z.string(), confidence: unit })).optional(),
+    sources: z.array(z.string().max(30)).max(8).optional(),
     bbox: z.object({ x: unit, y: unit, w: unit, h: unit }).optional(),
   })).max(20),
 });

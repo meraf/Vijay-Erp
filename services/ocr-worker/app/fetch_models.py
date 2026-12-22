@@ -6,6 +6,7 @@ import sys
 from pathlib import Path
 
 from .engines import PaddleEngine
+from .ensemble import Ensemble
 
 
 def main(root: Path) -> None:
@@ -16,6 +17,9 @@ def main(root: Path) -> None:
     paddleocr.PaddleOCR(lang="en", use_angle_cls=False, show_log=False, **dirs)
     if not PaddleEngine.models_present(root):
         raise SystemExit(f"Model download incomplete in {root}")
+    extra = Ensemble(root, download=True)
+    if not (extra.alpr and extra.easy):
+        raise SystemExit("FastALPR or EasyOCR failed to load")
 
 
 if __name__ == "__main__":

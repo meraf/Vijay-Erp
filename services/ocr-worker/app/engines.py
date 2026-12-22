@@ -44,6 +44,7 @@ class Candidate:
     engine: str
     version: str
     bbox: tuple[float, float, float, float] | None = None  # x, y, w, h in 0..1 of the image given
+    sources: tuple[str, ...] = ()  # engines that read this text
 
 
 def mean_confidence(chars: list[Char], default: float = 0.0) -> float:

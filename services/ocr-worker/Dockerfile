@@ -5,7 +5,7 @@ RUN apt-get update \
  && rm -rf /var/lib/apt/lists/*
 WORKDIR /srv
 COPY requirements.txt .
-RUN pip install -r requirements.txt
+RUN pip install -r requirements.txt --extra-index-url https://download.pytorch.org/whl/cpu
 COPY app ./app
 # Models are baked in here, so the running service never needs the internet.
 RUN python -m app.fetch_models /models && chmod -R a+rX /models

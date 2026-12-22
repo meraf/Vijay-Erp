@@ -82,3 +82,14 @@ pip install -r requirements-dev.txt
 pytest
 OCR_WORKER_TOKEN=dev-token-0123456789 uvicorn app.main:create_app --factory --port 8090
 ```
+
+## Plate ensemble (FastALPR, PaddleOCR, EasyOCR, Plate Recognizer)
+
+Plate reads run every available engine and vote. To start on a plant PC, from the repository root:
+
+    OCR_WORKER_TOKEN=<16+ chars> PLATE_RECOGNIZER_TOKEN=<token> OCR_CORS_ORIGINS=https://<your-erp> \
+      docker compose -f services/ocr-worker/compose.yml up -d --build
+
+Then set on the ERP: `OCR_DRIVER=worker`, `OCR_WORKER_ACCESS=browser`, `OCR_WORKER_URL=http://localhost:8090`,
+`OCR_WORKER_TOKEN=<same token>`. `localhost` works only in a browser on the PC that runs the worker.
+Plate Recognizer is optional and sends the photo to its cloud; `PLATE_RECOGNIZER_REGIONS=in,et` can narrow regions.
