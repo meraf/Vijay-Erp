@@ -1,0 +1,12 @@
+{
+  "errors": {
+    "invalid_upload": "The upload is incomplete. Take the photo again.",
+    "invalid_image": "The photo is not a valid JPEG or is too large.",
+    "hash_mismatch": "The photo was damaged during upload. Send it again.",
+    "evidence_conflict": "A different photo is already saved under this ID.",
+    "evidence_not_found": "Photo not found.",
+    "reading_not_found": "Reading not found.",
+    "confirm_mismatch": "The confirmed value does not match the chosen action.",
+    "reason_required": "Enter a reason for changing the value."
+  }
+}

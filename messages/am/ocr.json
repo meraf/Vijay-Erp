@@ -1,0 +1,12 @@
+{
+  "errors": {
+    "invalid_upload": "ጭነቱ አልተሟላም። ፎቶውን እንደገና ያንሱ።",
+    "invalid_image": "ፎቶው ትክክለኛ JPEG አይደለም ወይም በጣም ትልቅ ነው።",
+    "hash_mismatch": "ፎቶው በጭነት ጊዜ ተበላሽቷል። እንደገና ይላኩ።",
+    "evidence_conflict": "በዚህ ID ሌላ ፎቶ አስቀድሞ ተቀምጧል።",
+    "evidence_not_found": "ፎቶው አልተገኘም።",
+    "reading_not_found": "ንባቡ አልተገኘም።",
+    "confirm_mismatch": "የተረጋገጠው እሴት ከተመረጠው እርምጃ ጋር አይዛመድም።",
+    "reason_required": "እሴቱን የቀየሩበትን ምክንያት ያስገቡ።"
+  }
+}

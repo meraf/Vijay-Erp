@@ -279,3 +279,6 @@ Gateway: simulator, ONVIF/Bonjour discovery, packaging. NOT run: tsc, vitest, a 
 
 ## Step 37 (partial)
 Added `src/adapters/gateway` (typed client, token, SSE with reconnect, tests). Manager takes stills from `snapshot.jpg` for MJPEG sources. Open: ERP discovery UI, add-by-address dialog, status panel, settings, `gateway` translations, live acceptance.
+
+## Step 38 (partial)
+Added OCR server core. Open: settings, worker proxy, thumb, list for pass, weighbridge writeConfirmations still writes its own rows.

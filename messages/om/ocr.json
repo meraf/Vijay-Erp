@@ -1,0 +1,12 @@
+{
+  "errors": {
+    "invalid_upload": "Ol fe'iinsi guutuu miti. Suuraa irra deebiin kaasaa.",
+    "invalid_image": "Suurichi JPEG sirrii miti yookiin baay'ee guddaadha.",
+    "hash_mismatch": "Suurichi yeroo ol fe'amu miidhameera. Irra deebiin ergaa.",
+    "evidence_conflict": "ID kanaan suuraan biraa duraan olkaa'ameera.",
+    "evidence_not_found": "Suurichi hin argamne.",
+    "reading_not_found": "Dubbisni hin argamne.",
+    "confirm_mismatch": "Gatiin mirkanaa'e gocha filatame wajjin wal hin simu.",
+    "reason_required": "Sababa gatii jijjiirtaniif galchaa."
+  }
+}

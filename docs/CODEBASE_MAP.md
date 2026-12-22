@@ -473,3 +473,6 @@ Weighbridge links in the trace stay hidden until `'/weighbridge/reports/[id]'` i
 
 ## Device gateway, ERP side
 `createGatewayClient(url, token)` in `src/adapters/gateway`; `stillUrl()` maps preview to snapshot URL. No UI yet.
+
+## Step 38 (partial): OCR server core
+modules/ocr: permissions, server/service + routes; POST /api/evidence, GET /api/evidence/[id]/image, POST /api/ocr/readings, /api/ocr/confirm.
