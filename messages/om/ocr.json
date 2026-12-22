@@ -9,5 +9,17 @@
     "confirm_mismatch": "Gatiin mirkanaa'e gocha filatame wajjin wal hin simu.",
     "reason_required": "Sababa gatii jijjiirtaniif galchaa.",
     "worker_unavailable": "Dubbisaan barreeffamaa hin argamu. Gatii harkaan barreessi."
+  },
+  "verify": {
+    "photo": "Suuraa kaafame",
+    "zoom": "Guddisi",
+    "value": "Gatii",
+    "confidence": "Amanamummaa: {percent}%",
+    "reason": "Sababa jijjiiramaa",
+    "confirm": "Mirkaneessi",
+    "override": "Sirreeffama olkaa’i",
+    "saved": "Olkaa’ameera",
+    "failed": "Olkaa’uun hin danda’amne. Irra deebi’ii yaali.",
+    "notSaved": "Hin olkaa’amne. Suuraan ammallee fe’amaa jiraachuu danda’a. Irra deebi’ii yaali."
   }
 }

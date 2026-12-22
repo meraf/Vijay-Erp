@@ -479,3 +479,6 @@ modules/ocr: permissions, server/service + routes; POST /api/evidence, GET /api/
 
 ## Step 39 (part 2)
 Added `src/adapters/ocr` (browser and worker drivers, persist), `/api/ocr/worker`, `scripts/copy-ocr.mjs`. Verify UI and OCR lab not built.
+
+## Step 40 (partial)
+Added `@/modules/ocr/client` (uploadEvidence, readCapture, OcrVerifyCard) and `ocr.verify.*` in 4 languages. tsc and tests NOT run. Open: OcrVerifyList, detected box, OCR Lab, nav.ts, settings.ts, evidence namespace.

@@ -285,3 +285,6 @@ Added OCR server core. Open: settings, worker proxy, thumb, list for pass, weigh
 
 ## Step 39 (part 2)
 Browser/worker OCR driver written. tsc and vitest NOT run (no package registry access).
+
+## Step 40 (partial)
+Added `@/modules/ocr/client` (uploadEvidence, readCapture, OcrVerifyCard) and `ocr.verify.*` in 4 languages. tsc and tests NOT run. Open: OcrVerifyList, detected box, OCR Lab, nav.ts, settings.ts, evidence namespace.

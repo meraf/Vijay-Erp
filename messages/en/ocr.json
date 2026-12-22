@@ -9,5 +9,17 @@
     "confirm_mismatch": "The confirmed value does not match the chosen action.",
     "reason_required": "Enter a reason for changing the value.",
     "worker_unavailable": "The text reader is not reachable. Type the value by hand."
+  },
+  "verify": {
+    "photo": "Captured photo",
+    "zoom": "Zoom",
+    "value": "Value",
+    "confidence": "Confidence: {percent}%",
+    "reason": "Reason for change",
+    "confirm": "Confirm",
+    "override": "Save correction",
+    "saved": "Saved",
+    "failed": "Could not save. Try again.",
+    "notSaved": "Not saved. The photo may still be uploading. Try again."
   }
 }
