@@ -1,0 +1,15 @@
+# Python 3.11. Web layer
+fastapi==0.165.0
+uvicorn==0.54.0
+python-multipart==0.0.34
+pydantic==2.14.3
+# Images. The three OpenCV builds must stay on one version (PaddleOCR requires the first two).
+numpy==1.26.4
+Pillow==12.3.0
+opencv-python==4.10.0.84
+opencv-contrib-python==4.10.0.84
+opencv-python-headless==4.10.0.84
+# PaddleOCR 2.x line (x86_64). Paddle imports setuptools without declaring it.
+setuptools==80.9.0
+paddlepaddle==2.6.2
+paddleocr==2.10.0

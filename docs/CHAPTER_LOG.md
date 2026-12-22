@@ -288,3 +288,8 @@ Browser/worker OCR driver written. tsc and vitest NOT run (no package registry a
 
 ## Step 40 (partial)
 Added `@/modules/ocr/client` (uploadEvidence, readCapture, OcrVerifyCard) and `ocr.verify.*` in 4 languages. tsc and tests NOT run. Open: OcrVerifyList, detected box, OCR Lab, nav.ts, settings.ts, evidence namespace.
+
+## Step 41: Python OCR worker
+Seen passing: `pytest` (57 tests, Python 3.11, Tesseract 5.3.4), `tsc --noEmit`, live uvicorn read on a simulator frame.
+NOT run: PaddleOCR inference (models unavailable offline; only its decoder wrapper was checked), `docker build`, real camera images.
+Known: Tesseract misreads the slashed zeros on the simulator's bitmap plate. `package-lock.json` is out of sync with `package.json` (tesseract.js); run `npm install`.
