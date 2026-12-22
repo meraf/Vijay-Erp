@@ -181,7 +181,10 @@
     "to": "እስከ",
     "empty": "የሚመሳሰል ጉዞ የለም።",
     "count": "{count, plural, one {# ጉዞ} other {# ጉዞዎች}}",
-    "sort": "ደርድር በ"
+    "sort": "ደርድር በ",
+    "allStatuses": "ሁኔታ: ሁሉም",
+    "allTypes": "አቅጣጫ: ሁሉም",
+    "netWeight": "የተጣራ ክብደት: {weight} ኪ.ግ"
   },
   "columns": {
     "reportNo": "ሪፖርት",

@@ -49,11 +49,11 @@ export function VisitList({ mode }: { mode: 'onSite' | 'all' }) {
         <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-6">
           <input type="search" className={`${FIELD} lg:col-span-2`} value={filters.q} onChange={(e) => set('q', e.target.value)} placeholder={t('list.search')} aria-label={t('list.search')} />
           <select className={FIELD} value={filters.status} onChange={(e) => set('status', e.target.value)} aria-label={t('columns.status')}>
-            <option value="">{`${t('columns.status')}: ${t('list.all')}`}</option>
+            <option value="">{t('list.allStatuses')}</option>
             {STATUS.map((s) => <option key={s} value={s}>{t(`status.${s}`)}</option>)}
           </select>
           <select className={FIELD} value={filters.type} onChange={(e) => set('type', e.target.value)} aria-label={t('columns.type')}>
-            <option value="">{`${t('columns.type')}: ${t('list.all')}`}</option>
+            <option value="">{t('list.allTypes')}</option>
             {TYPE.map((s) => <option key={s} value={s}>{t(`type.${s}`)}</option>)}
           </select>
           <input type="date" className={FIELD} value={filters.from} onChange={(e) => set('from', e.target.value)} aria-label={t('list.from')} title={t('list.from')} />
@@ -80,14 +80,14 @@ export function VisitList({ mode }: { mode: 'onSite' | 'all' }) {
               <li key={row.id} className="space-y-1 break-words rounded-lg border border-current/15 p-4">
                 <p className="text-xl font-bold">{row.plate ?? row.plateFront ?? row.plateRear ?? row.reportNo}</p>
                 <p>{localizedName(row.partyNames, locale as never)}</p>
-                <p className="text-sm">{`${row.reportNo} · ${t(`type.${row.type}`)} · ${t(`status.${row.status}`)}`}</p>
+                <p className="text-sm">{row.reportNo} · {t(`type.${row.type}`)} · {t(`status.${row.status}`)}</p>
                 {row.status === 'departure_done' && (
                   <Link href={`/weighbridge/transactions/${row.id}/review`} className="inline-flex min-h-11 items-center font-semibold underline">{t('steps.review')}</Link>
                 )}
                 <p className="text-sm">{format.dateTime(new Date(row.arrivedAt ?? row.openedAt), { dateStyle: 'medium', timeStyle: 'short' })}</p>
                 {row.driverName && <p className="text-sm">{row.driverName}</p>}
                 {all
-                  ? row.netKg && <p className="font-semibold">{`${t('columns.net')}: ${row.netKg} kg`}</p>
+                  ? row.netKg && <p className="font-semibold">{t('list.netWeight', { weight: row.netKg })}</p>
                   : <p className="font-semibold">{t('onSite.elapsed', { time: elapsed(row.arrivedAt!, dataUpdatedAt) })}</p>}
               </li>
             ))}

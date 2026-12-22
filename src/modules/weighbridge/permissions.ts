@@ -13,7 +13,6 @@ export const permissions = [
 ];
 
 export const roleGrants: Record<string, string[]> = {
-  admin: permissions.map((p) => p.key),
   manager: permissions.map((p) => p.key),
   supervisor: ['weighbridge.view', 'weighbridge.operate', 'weighbridge.close', 'weighbridge.cancel', 'weighbridge.override', 'weighbridge.manual_weight', 'weighbridge.reports', 'weighbridge.reprint'],
   store_keeper: [],
@@ -22,5 +21,5 @@ export const roleGrants: Record<string, string[]> = {
   quality_technician: [],
   qc_manager: [],
   hr: [],
-  auditor: ['weighbridge.view', 'weighbridge.integrity', 'weighbridge.reports'],
+  auditor: ['weighbridge.view', 'weighbridge.integrity'],
 };

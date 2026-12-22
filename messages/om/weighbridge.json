@@ -181,7 +181,10 @@
     "to": "Hanga",
     "empty": "Imalli wal fakkaatu hin jiru.",
     "count": "{count, plural, one {Imala #} other {Imala #}}",
-    "sort": "Tartiiba"
+    "sort": "Tartiiba",
+    "allStatuses": "Haala: Hunda",
+    "allTypes": "Kallattii: Hunda",
+    "netWeight": "Ulfaatina qulqulluu: {weight} kg"
   },
   "columns": {
     "reportNo": "Gabaasa",

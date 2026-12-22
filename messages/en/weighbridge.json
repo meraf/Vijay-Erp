@@ -181,7 +181,10 @@
     "to": "To",
     "empty": "No visits match.",
     "count": "{count, plural, one {# visit} other {# visits}}",
-    "sort": "Sort by"
+    "sort": "Sort by",
+    "allStatuses": "Status: All",
+    "allTypes": "Direction: All",
+    "netWeight": "Net weight: {weight} kg"
   },
   "columns": {
     "reportNo": "Report",

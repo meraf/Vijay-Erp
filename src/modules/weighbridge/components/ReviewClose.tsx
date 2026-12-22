@@ -19,6 +19,7 @@ async function get<T>(url: string): Promise<T> {
 
 export function ReviewClose({ id, canClose, canOverride }: { id: string; canClose: boolean; canOverride: boolean }) {
   const t = useTranslations('weighbridge');
+  const tCommon = useTranslations('common');
   const [lines, setLines] = useState<{ batchId: string; weightKg: string }[]>([]);
   const [notes, setNotes] = useState('');
   const [reason, setReason] = useState('');
@@ -76,7 +77,7 @@ export function ReviewClose({ id, canClose, canOverride }: { id: string; canClos
             {(['gross', 'tare', 'net'] as const).map((k) => (
               <div key={k}>
                 <dt className="text-sm">{t(`weight.${k}`)}</dt>
-                <dd className="text-3xl font-bold tabular-nums">{weights[`${k}Kg`]} kg</dd>
+                <dd className="text-3xl font-bold tabular-nums">{weights[`${k}Kg`]} {tCommon('units.kg')}</dd>
               </div>
             ))}
           </dl>

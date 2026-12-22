@@ -59,6 +59,7 @@ function Slots({ stationId, canConfigure }: { stationId: string; canConfigure: b
               <span role="status" className="text-sm">{t(`states.${cameras.slots[s].state}`)}</span>
             </div>
             <Video stream={cameras.slots[s].stream} label={t(`slots.${s}`)} />
+            {/* eslint-disable-next-line @next/next/no-img-element -- local blob: URL, next/image cannot optimise it */}
             {shots[s] && <img src={shots[s]} alt={t('setup.shot')} className="w-full rounded-md" />}
             {canConfigure && cameras.slots[s].state !== 'unassigned' && <Button variant="secondary" onClick={() => clear(s)}>{t('setup.clear')}</Button>}
           </section>

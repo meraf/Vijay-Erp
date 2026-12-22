@@ -62,6 +62,7 @@ export function OcrVerifyCard({ image, evidenceId, read, onDone }: {
   return (
     <form onSubmit={submit} className="space-y-3 rounded-lg border p-3">
       <div className="max-h-72 overflow-auto rounded-md">
+        {/* eslint-disable-next-line @next/next/no-img-element -- local blob: URL, next/image cannot optimise it */}
         {url && <img src={url} alt={t('verify.photo')} style={{ width: `${zoom * 100}%`, maxWidth: 'none' }} />}
       </div>
       <button type="button" className={`${button} w-full`} onClick={() => setZoom((z) => (z >= 4 ? 1 : z * 2))}>{t('verify.zoom')}</button>

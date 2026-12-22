@@ -181,7 +181,10 @@
     "to": "तक",
     "empty": "कोई फेरा नहीं मिला।",
     "count": "{count, plural, one {# फेरा} other {# फेरे}}",
-    "sort": "क्रमबद्ध करें"
+    "sort": "क्रमबद्ध करें",
+    "allStatuses": "स्थिति: सभी",
+    "allTypes": "दिशा: सभी",
+    "netWeight": "शुद्ध वज़न: {weight} किग्रा"
   },
   "columns": {
     "reportNo": "रिपोर्ट",

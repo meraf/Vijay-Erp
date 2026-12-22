@@ -7,7 +7,7 @@ const compat = new FlatCompat({ baseDirectory: dirname(fileURLToPath(import.meta
 
 const config = [
   {
-    ignores: ['.next/**', 'node_modules/**', 'assets/**', 'src/generated/**', 'src/i18n/generated/**', 'next-env.d.ts', 'db/**', '.data/**'],
+    ignores: ['.next/**', 'node_modules/**', 'assets/**', 'src/generated/**', 'src/i18n/generated/**', 'next-env.d.ts', 'db/**', '.data/**', 'public/**'],
   },
   ...compat.extends('next/core-web-vitals', 'next/typescript'),
   {
@@ -32,6 +32,11 @@ const config = [
       // A leading underscore marks a value that is deliberately left out (rest-sibling or unused parameter).
       '@typescript-eslint/no-unused-vars': ['warn', { argsIgnorePattern: '^_', varsIgnorePattern: '^_', ignoreRestSiblings: true }],
     },
+  },
+  {
+    // CommonJS scripts load modules with require().
+    files: ['**/*.cjs'],
+    rules: { '@typescript-eslint/no-require-imports': 'off' },
   },
   {
     // @react-pdf/renderer's <Image> is not an HTML <img>: it has no alt attribute.
