@@ -1,5 +1,6 @@
 import { createWorker, PSM } from 'tesseract.js';
 import type { RawRead, ReadRequest } from './index';
+import { readPlateModel } from './plate-model';
 import { binarize, cropBox } from './preprocess';
 
 const WHITELIST = { plate: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789', weight: '0123456789.', text: '' };
@@ -20,6 +21,11 @@ async function prepare({ image, roi }: ReadRequest) {
 }
 
 export async function readInBrowser(req: ReadRequest): Promise<RawRead> {
+  if (req.kind === 'plate') {
+    // If the model cannot run or sees no plate, Tesseract below still reads.
+    const candidates = await readPlateModel(req).catch(() => []);
+    if (candidates.length) return { engine: 'fast-alpr-web', engineVersion: 'cct-xs-v2', candidates };
+  }
   const canvas = await prepare(req);
   const worker = await createWorker('eng', 1, { workerPath: '/ocr/worker.min.js', corePath: '/ocr/core', langPath: '/ocr/lang' });
   try {

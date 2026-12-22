@@ -56,7 +56,11 @@ export function OcrLab() {
     setConfigFailed(false);
     loadOcrConfig().then(
       (cfg) => { setConfig(cfg); setDriver(cfg.workerConfigured ? cfg.driver : 'browser'); void check(cfg); },
-      () => setConfigFailed(true),
+      () => {
+        // Offline: the settings cannot be fetched, so this device reads.
+        if (!navigator.onLine) setConfig({ driver: 'browser', workerAccess: 'server', workerConfigured: false });
+        else setConfigFailed(true);
+      },
     );
   }, [check]);
   useEffect(load, [load]);

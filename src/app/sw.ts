@@ -31,7 +31,7 @@ const runtimeCaching: RuntimeCaching[] = [
   },
   {
     matcher: when('page'),
-    handler: new NetworkFirst({ cacheName: 'pages-v1', networkTimeoutSeconds: 4, plugins: [new ExpirationPlugin({ maxEntries: 40, maxAgeSeconds: 24 * 3600, purgeOnQuotaError: true })] }),
+    handler: new NetworkFirst({ cacheName: 'pages-v1', networkTimeoutSeconds: 4, plugins: [new ExpirationPlugin({ maxEntries: 40, maxAgeSeconds: 30 * 24 * 3600, purgeOnQuotaError: true })] }),
   },
 ];
 

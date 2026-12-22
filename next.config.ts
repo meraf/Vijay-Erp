@@ -1,3 +1,4 @@
+import { existsSync, readFileSync } from 'node:fs';
 import type { NextConfig } from 'next';
 import withSerwistInit from '@serwist/next';
 import createNextIntlPlugin from 'next-intl/plugin';
@@ -10,6 +11,8 @@ const withNextIntl = createNextIntlPlugin('./src/i18n/request.ts');
  */
 const swEnabled = process.env.DISABLE_SW !== '1' && (process.env.NODE_ENV === 'production' || process.env.ENABLE_SW_DEV === '1');
 const buildRevision = process.env.VERCEL_GIT_COMMIT_SHA ?? process.env.BUILD_ID ?? String(Date.now());
+// Offline plate reader files, listed by scripts/copy-ocr.mjs.
+const ocrFiles: { url: string; revision: string }[] = existsSync('public/ocr/files.json') ? JSON.parse(readFileSync('public/ocr/files.json', 'utf8')) : [];
 const withSerwist = withSerwistInit({
   swSrc: 'src/app/sw.ts',
   swDest: 'public/sw.js',
@@ -18,7 +21,7 @@ const withSerwist = withSerwistInit({
   cacheOnNavigation: false,
   reloadOnOnline: false,
   // The translated offline pages must be on the device from the first visit.
-  additionalPrecacheEntries: ['en', 'hi', 'am', 'om'].map((l) => ({ url: `/${l}/offline`, revision: buildRevision })),
+  additionalPrecacheEntries: [...['en', 'hi', 'am', 'om'].map((l) => ({ url: `/${l}/offline`, revision: buildRevision })), ...ocrFiles],
 });
 
 /** Same code on Vercel (stateless functions) and on the plant server (`next start` or standalone output). */

@@ -1,7 +1,7 @@
 import { rankPlateCandidates } from '@/modules/ocr/lib';
 import { readInBrowser } from './browser';
 import type { Roi } from './preprocess';
-import { readOnWorker } from './worker';
+import { readOnWorker, WorkerError } from './worker';
 
 export type OcrKind = 'plate' | 'weight' | 'text';
 export interface OcrConfig { driver: 'browser' | 'worker'; workerAccess: 'server' | 'browser'; workerUrl?: string; workerToken?: string }
@@ -11,8 +11,17 @@ export interface Box { x: number; y: number; w: number; h: number }
 export interface Candidate { text: string; confidence: number; characters?: { char: string; confidence: number }[]; bbox?: Box; sources?: string[] }
 export interface RawRead { engine: string; engineVersion: string; candidates: Candidate[] }
 
+/** The worker when it can be reached; otherwise this device reads. */
+async function read(req: ReadRequest, config: OcrConfig): Promise<RawRead> {
+  if (config.driver !== 'worker' || (typeof navigator !== 'undefined' && !navigator.onLine)) return readInBrowser(req);
+  return readOnWorker(req, config).catch((error) => {
+    if (error instanceof WorkerError && error.code === 'worker_unavailable') return readInBrowser(req);
+    throw error;
+  });
+}
+
 export async function readImage(req: ReadRequest, config: OcrConfig) {
-  const raw = config.driver === 'worker' ? await readOnWorker(req, config) : await readInBrowser(req);
+  const raw = await read(req, config);
   const best = raw.candidates[0];
   // A voted result (it has `sources`) is already ranked: do not let plate presets reorder it.
   const normalized = req.kind === 'plate' ? (best?.sources ? best.text : rankPlateCandidates(raw.candidates)[0]?.value) : best?.text.replace(/\s/g, '');

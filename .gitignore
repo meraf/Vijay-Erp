@@ -9,3 +9,6 @@ src/i18n/generated/
 public/sw.js
 public/sw.js.map
 public/swe-worker-*.js
+
+# Built by scripts/copy-ocr.mjs
+public/ocr/
