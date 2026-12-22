@@ -282,3 +282,6 @@ Added `src/adapters/gateway` (typed client, token, SSE with reconnect, tests). M
 
 ## Step 38 (partial)
 Added OCR server core. Open: settings, worker proxy, thumb, list for pass, weighbridge writeConfirmations still writes its own rows.
+
+## Step 39 (part 2)
+Browser/worker OCR driver written. tsc and vitest NOT run (no package registry access).

@@ -7,6 +7,7 @@
     "evidence_not_found": "Photo not found.",
     "reading_not_found": "Reading not found.",
     "confirm_mismatch": "The confirmed value does not match the chosen action.",
-    "reason_required": "Enter a reason for changing the value."
+    "reason_required": "Enter a reason for changing the value.",
+    "worker_unavailable": "The text reader is not reachable. Type the value by hand."
   }
 }

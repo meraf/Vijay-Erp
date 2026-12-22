@@ -7,6 +7,7 @@
     "evidence_not_found": "ፎቶው አልተገኘም።",
     "reading_not_found": "ንባቡ አልተገኘም።",
     "confirm_mismatch": "የተረጋገጠው እሴት ከተመረጠው እርምጃ ጋር አይዛመድም።",
-    "reason_required": "እሴቱን የቀየሩበትን ምክንያት ያስገቡ።"
+    "reason_required": "እሴቱን የቀየሩበትን ምክንያት ያስገቡ።",
+    "worker_unavailable": "የጽሑፍ አንባቢውን ማግኘት አልተቻለም። ዋጋውን በእጅ ይጻፉ።"
   }
 }

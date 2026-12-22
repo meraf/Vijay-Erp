@@ -476,3 +476,6 @@ Weighbridge links in the trace stay hidden until `'/weighbridge/reports/[id]'` i
 
 ## Step 38 (partial): OCR server core
 modules/ocr: permissions, server/service + routes; POST /api/evidence, GET /api/evidence/[id]/image, POST /api/ocr/readings, /api/ocr/confirm.
+
+## Step 39 (part 2)
+Added `src/adapters/ocr` (browser and worker drivers, persist), `/api/ocr/worker`, `scripts/copy-ocr.mjs`. Verify UI and OCR lab not built.
