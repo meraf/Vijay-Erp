@@ -270,3 +270,6 @@ NOT run: real cameras or a browser, routes against a database, `next build`.
 
 ## Step 34: partial
 Added dialog, setup page, health widget, role grants. Open: ROI tool, purpose selector, settings.ts, `gateway` namespace, gateway status area, tests.
+
+## Step 35 (partial)
+Gateway core added; tsc and 3 unit tests passed in the service. Discovery and ERP pairing UI remain.

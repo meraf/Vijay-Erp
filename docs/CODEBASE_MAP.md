@@ -464,3 +464,6 @@ Weighbridge links in the trace stay hidden until `'/weighbridge/reports/[id]'` i
 
 ## Step 34 (partial): camera UI
 `/cameras`, `CameraHeader` (single camera manager, health, new-camera dialog), `modules/cameras/{permissions,nav,header}.ts`, `client/store.ts`.
+
+## Step 35 (partial): device gateway
+`services/device-gateway` (own package): pairing token, CORS/private-network, add camera by address, encrypted logins, MJPEG + snapshot, SSE, health. Not done: auto discovery (ONVIF, SSDP, mDNS, subnet), ERP pairing screen and its translations.
