@@ -8,7 +8,13 @@
     "reading_not_found": "Reading not found.",
     "confirm_mismatch": "The confirmed value does not match the chosen action.",
     "reason_required": "Enter a reason for changing the value.",
-    "worker_unavailable": "The text reader is not reachable. Type the value by hand."
+    "worker_unavailable": "The text reader is not reachable. Type the value by hand.",
+    "worker_unauthorized": "The text reader refused the access token. Tell the administrator.",
+    "worker_busy": "The text reader is busy. Try again in a moment.",
+    "worker_rejected": "The text reader could not use this photo.",
+    "worker_not_configured": "The text reader is not set up on this system.",
+    "read_failed": "The photo could not be read. Type the value by hand.",
+    "image_unreadable": "This file is not a usable photo."
   },
   "verify": {
     "photo": "Captured photo",
@@ -21,5 +27,55 @@
     "saved": "Saved",
     "failed": "Could not save. Try again.",
     "notSaved": "Not saved. The photo may still be uploading. Try again."
+  },
+  "nav": "OCR Lab",
+  "lab": {
+    "title": "OCR Lab",
+    "description": "Check the text reader and test it with a photo. Nothing here is saved.",
+    "status": "Reader status",
+    "configured": "Set on the server",
+    "access": "Connection",
+    "worker": "Plant text reader",
+    "accessModes": {
+      "server": "Through the ERP server",
+      "browser": "Direct from this computer"
+    },
+    "drivers": {
+      "browser": "In this browser",
+      "worker": "Plant server"
+    },
+    "health": {
+      "ok": "Ready",
+      "unauthorized": "Wrong access token",
+      "unreachable": "Not reachable",
+      "not_configured": "Not set up"
+    },
+    "hints": {
+      "unauthorized": "Give the ERP and the text reader the same access token, then restart both.",
+      "unreachable": "Check that the reader service is running and its address is correct.",
+      "not_configured": "Set the reader address on the server to use the plant server."
+    },
+    "engine": "{engine} · {ms} ms",
+    "checkAgain": "Check again",
+    "test": "Test a photo",
+    "driver": "Where to read",
+    "kind": "What to read",
+    "kinds": {
+      "plate": "Number plate",
+      "weight": "Weight display",
+      "text": "Truck lettering"
+    },
+    "language": "Lettering language",
+    "languages": {
+      "eng": "English",
+      "hin": "Hindi",
+      "amh": "Amharic"
+    },
+    "noPhoto": "No photo chosen yet.",
+    "read": "Read photo",
+    "nothing": "No text was found. Move closer and take the photo again.",
+    "candidates": "Other readings",
+    "loadFailed": "The reader settings could not be loaded.",
+    "retry": "Try again"
   }
 }

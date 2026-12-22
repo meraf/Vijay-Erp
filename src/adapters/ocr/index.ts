@@ -6,7 +6,10 @@ import { readOnWorker } from './worker';
 export type OcrKind = 'plate' | 'weight' | 'text';
 export interface OcrConfig { driver: 'browser' | 'worker'; workerAccess: 'server' | 'browser'; workerUrl?: string; workerToken?: string }
 export interface ReadRequest { image: Blob; kind: OcrKind; roi?: Roi | null; hints?: { language?: string } }
-export interface RawRead { engine: string; engineVersion: string; candidates: { text: string; confidence: number }[] }
+export interface Box { x: number; y: number; w: number; h: number }
+/** `characters` and `bbox` come from the worker only; `bbox` is in fractions of the image. */
+export interface Candidate { text: string; confidence: number; characters?: { char: string; confidence: number }[]; bbox?: Box }
+export interface RawRead { engine: string; engineVersion: string; candidates: Candidate[] }
 
 export async function readImage(req: ReadRequest, config: OcrConfig) {
   const raw = config.driver === 'worker' ? await readOnWorker(req, config) : await readInBrowser(req);

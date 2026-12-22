@@ -1,5 +1,6 @@
 'use client';
 import { readImage, type OcrConfig, type OcrKind } from '@/adapters/ocr';
+import { apiFetch } from '@/lib/api/client';
 import { newId } from '@/lib/ids';
 import { queueBlobUpload } from '@/modules/offline/client';
 
@@ -15,7 +16,20 @@ export async function uploadEvidence(c: EvidenceCapture, label: string) {
   return id;
 }
 
-export const readCapture = (image: Blob, kind: OcrKind, config: OcrConfig = { driver: 'browser', workerAccess: 'server' }) =>
-  readImage({ image, kind }, config);
+export interface OcrClientConfig extends OcrConfig { workerConfigured: boolean }
+
+const BROWSER: OcrConfig = { driver: 'browser', workerAccess: 'server' };
+let cached: Promise<OcrClientConfig> | null = null;
+
+/** The server's driver choice (`OCR_DRIVER`), kept for the page's lifetime. */
+export function loadOcrConfig() {
+  cached ??= apiFetch<OcrClientConfig>('/api/ocr/config').catch((error) => { cached = null; throw error; });
+  return cached;
+}
+
+/** Reads with the configured driver; offline, when the choice cannot be loaded, the browser reads. */
+export async function readCapture(image: Blob, kind: OcrKind, config?: OcrConfig) {
+  return readImage({ image, kind }, config ?? (await loadOcrConfig().catch(() => BROWSER)));
+}
 
 export { OcrVerifyCard } from './OcrVerifyCard';

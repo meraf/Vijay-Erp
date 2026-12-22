@@ -8,7 +8,13 @@
     "reading_not_found": "Dubbisni hin argamne.",
     "confirm_mismatch": "Gatiin mirkanaa'e gocha filatame wajjin wal hin simu.",
     "reason_required": "Sababa gatii jijjiirtaniif galchaa.",
-    "worker_unavailable": "Dubbisaan barreeffamaa hin argamu. Gatii harkaan barreessi."
+    "worker_unavailable": "Dubbisaan barreeffamaa hin argamu. Gatii harkaan barreessi.",
+    "worker_unauthorized": "Dubbiftuun barreeffamaa tookinii seensaa hin fudhanne. Bulchaatti himaa.",
+    "worker_busy": "Dubbiftuun barreeffamaa hojii irra jira. Xiqqoo turtanii irra deebi’aa yaalaa.",
+    "worker_rejected": "Dubbiftuun barreeffamaa suuraa kana fayyadamuu hin dandeenye.",
+    "worker_not_configured": "Sirna kana irratti dubbiftuun barreeffamaa hin qindaa’in jira.",
+    "read_failed": "Suuraan dubbifamuu hin dandeenye. Gatii harkaan barreessaa.",
+    "image_unreadable": "Faayiliin kun suuraa fayyadu miti."
   },
   "verify": {
     "photo": "Suuraa kaafame",
@@ -21,5 +27,55 @@
     "saved": "Olkaa’ameera",
     "failed": "Olkaa’uun hin danda’amne. Irra deebi’ii yaali.",
     "notSaved": "Hin olkaa’amne. Suuraan ammallee fe’amaa jiraachuu danda’a. Irra deebi’ii yaali."
+  },
+  "nav": "Laaboraatorii OCR",
+  "lab": {
+    "title": "Laaboraatorii OCR",
+    "description": "Dubbiftuu barreeffamaa mirkaneessaa, suuraanis yaalaa. Wanti asii olkaa’amu hin jiru.",
+    "status": "Haala dubbiftuu",
+    "configured": "Sarvara irratti kan filatame",
+    "access": "Walqunnamtii",
+    "worker": "Dubbiftuu barreeffamaa warshaa",
+    "accessModes": {
+      "server": "Karaa sarvara ERP",
+      "browser": "Kompiitara kana irraa kallattiin"
+    },
+    "drivers": {
+      "browser": "Biraawzarii kana keessatti",
+      "worker": "Sarvara warshaa"
+    },
+    "health": {
+      "ok": "Qophiidha",
+      "unauthorized": "Tookinii seensaa dogoggoraa",
+      "unreachable": "Qaqqabuun hin danda’amne",
+      "not_configured": "Hin qindaa’in"
+    },
+    "hints": {
+      "unauthorized": "ERP fi dubbiftuu barreeffamaatiif tookinii seensaa tokko kennaa; ergasii lamaan isaanii irra deebi’aa kaasaa.",
+      "unreachable": "Tajaajilli dubbiftuu hojjechaa jiraachuu fi teessoon isaa sirrii ta’uu mirkaneessaa.",
+      "not_configured": "Sarvara warshaa fayyadamuuf teessoo dubbiftuu sarvara irratti galchaa."
+    },
+    "engine": "{engine} · milisekondii {ms}",
+    "checkAgain": "Irra deebi’ii mirkaneessi",
+    "test": "Suuraan yaali",
+    "driver": "Eessatti haa dubbifamu",
+    "kind": "Maaltu haa dubbifamu",
+    "kinds": {
+      "plate": "Gabatee lakkoofsaa",
+      "weight": "Agarsiistuu ulfaatinaa",
+      "text": "Barreeffama konkolaataa fe’umsaa"
+    },
+    "language": "Afaan barreeffamaa",
+    "languages": {
+      "eng": "Afaan Ingilizii",
+      "hin": "Afaan Hindii",
+      "amh": "Afaan Amaaraa"
+    },
+    "noPhoto": "Hanga ammaatti suuraan hin filatamne.",
+    "read": "Suuraa dubbisi",
+    "nothing": "Barreeffamni hin argamne. Itti dhiyaadhaa irra deebi’aa suuraa kaasaa.",
+    "candidates": "Dubbisa biroo",
+    "loadFailed": "Qindaa’inni dubbiftuu fe’amuu hin dandeenye.",
+    "retry": "Irra deebi’ii yaali"
   }
 }

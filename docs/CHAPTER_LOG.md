@@ -293,3 +293,9 @@ Added `@/modules/ocr/client` (uploadEvidence, readCapture, OcrVerifyCard) and `o
 Seen passing: `pytest` (57 tests, Python 3.11, Tesseract 5.3.4), `tsc --noEmit`, live uvicorn read on a simulator frame.
 NOT run: PaddleOCR inference (models unavailable offline; only its decoder wrapper was checked), `docker build`, real camera images.
 Known: Tesseract misreads the slashed zeros on the simulator's bitmap plate. `package-lock.json` is out of sync with `package.json` (tesseract.js); run `npm install`.
+
+## Step 42: OCR worker wiring (Chapter 10, Fix 16 part 2)
+Done: server and browser-direct drivers, proxy, health, OCR Lab, 4 languages, docs, compose.
+Seen passing: `tsc --noEmit`, `i18n:check`, `vitest run src/modules/ocr` (11), `pytest` (58, Python 3.12, Tesseract 5.3.4).
+Live uvicorn through the ERP proxy code: weight 18250, plate MH12AB1234, wrong token rejected.
+NOT run: OCR Lab in a browser (no database), `docker build`, PaddleOCR inference, `next build`, real camera photos.

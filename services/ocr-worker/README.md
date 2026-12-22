@@ -42,7 +42,8 @@ that an HTTPS ERP page needs the worker behind HTTPS too.
 
 ## API
 
-`GET /health` (no token) returns `{ok, engine, engineVersion}`.
+`GET /health` (no token needed) returns `{ok, engine, engineVersion, auth}`; `auth` is `none`,
+`ok` or `rejected` for the token sent with the call. Plant install: `docs/OCR_WORKER.md`.
 
 `POST /v1/read` (alias `/read`), `Authorization: Bearer <token>`, multipart:
 

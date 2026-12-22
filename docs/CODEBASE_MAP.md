@@ -485,3 +485,6 @@ Added `@/modules/ocr/client` (uploadEvidence, readCapture, OcrVerifyCard) and `o
 
 ## Step 41: OCR worker (Chapter 10, part 2)
 `services/ocr-worker` (Python 3.11, FastAPI, own package): `app/{main,security,config,images,engines,plate,weight,text,fetch_models}.py`, `tests/`, `Dockerfile`, `README.md`. `GET /health`; `POST /v1/read`, alias `/read` (used by `src/adapters/ocr/worker.ts`). PaddleOCR 2.10 with local models, Tesseract fallback, OpenCV seven-segment decoder. Returns `RawRead` plus `characters` and `bbox`. No app code or messages changed (`ocr.errors.worker_unavailable` already covers failures).
+
+## Step 42: OCR worker wiring
+`src/adapters/ocr/worker.ts` (`callWorkerRead`, `checkWorker`, `WorkerError`); `modules/ocr/server/worker-proxy.ts`; `POST /api/ocr/read` (`/api/ocr/worker` is an alias), `GET /api/ocr/health` (`ocr.diagnostics`), `GET /api/ocr/config`; OCR Lab at `/system/ocr-lab` (`ocr.nav`); `readCapture()` now follows `OCR_DRIVER`. Worker `/health` returns `auth`. Docs `OCR_WORKER.md`, compose `services/ocr-worker/compose.yml`.

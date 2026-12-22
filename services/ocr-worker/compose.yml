@@ -1,0 +1,14 @@
+# Snippet for the plant-server stack. Run from the repository root:
+#   OCR_WORKER_TOKEN=... docker compose -f services/ocr-worker/compose.yml up -d --build
+services:
+  ocr-worker:
+    build: .
+    image: rebar-ocr
+    restart: unless-stopped
+    read_only: true
+    tmpfs: [/tmp]
+    ports: ["8090:8090"]
+    environment:
+      OCR_WORKER_TOKEN: ${OCR_WORKER_TOKEN:?set a token of 16 or more characters}
+      # Only for OCR_WORKER_ACCESS=browser, e.g. https://erp.plant.example
+      OCR_CORS_ORIGINS: ${OCR_CORS_ORIGINS:-}

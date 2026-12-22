@@ -91,3 +91,17 @@ def test_cors_only_for_configured_origin(client):
 def test_token_is_required():
     with pytest.raises(ValueError):
         Settings(token="")
+
+
+def test_health_says_whether_the_sent_token_is_right():
+    from fastapi.testclient import TestClient
+
+    from app.config import Settings
+    from app.engines import build_engines
+    from app.main import create_app
+
+    token = "health-token-0123456789"
+    client = TestClient(create_app(Settings(token=token), build_engines("tesseract", Settings(token=token).models_dir)))
+    assert client.get("/health").json()["auth"] == "none"
+    assert client.get("/health", headers={"Authorization": f"Bearer {token}"}).json()["auth"] == "ok"
+    assert client.get("/health", headers={"Authorization": "Bearer wrong"}).json()["auth"] == "rejected"

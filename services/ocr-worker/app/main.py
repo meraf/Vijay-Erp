@@ -1,11 +1,12 @@
 """Plant-LAN OCR service. `uvicorn app.main:create_app --factory`."""
 from __future__ import annotations
 
+import hmac
 import json
 import logging
 import threading
 
-from fastapi import FastAPI, File, Form, Request, UploadFile
+from fastapi import FastAPI, File, Form, Header, Request, UploadFile
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from starlette.formparsers import MultiPartParser
@@ -70,8 +71,13 @@ def create_app(settings: Settings | None = None, engines: Engines | None = None)
         return error(422, "invalid_request")
 
     @app.get("/health")
-    def health() -> dict:
-        return {"ok": True, "engine": engines.name, "engineVersion": engines.version}
+    def health(authorization: str | None = Header(None)) -> dict:
+        # Open for container health checks. A caller that sends a token learns whether it is the right one.
+        auth = "none"
+        if authorization is not None:
+            expected = f"Bearer {settings.token}".encode()
+            auth = "ok" if hmac.compare_digest(authorization.encode(), expected) else "rejected"
+        return {"ok": True, "engine": engines.name, "engineVersion": engines.version, "auth": auth}
 
     @app.post("/v1/read")
     @app.post("/read")  # path used by the ERP's worker driver
