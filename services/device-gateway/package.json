@@ -1,4 +1,4 @@
 {"name":"device-gateway","private":true,"type":"module",
-"scripts":{"start":"tsx src/server.ts","typecheck":"tsc --noEmit","test":"vitest run --root ."},
-"dependencies":{"fastify":"5.2.1","ffmpeg-static":"5.2.0","tsx":"4.19.2"},
+"scripts":{"start":"tsx src/server.ts","typecheck":"tsc --noEmit","build":"tsc --noEmit","test":"vitest run --root ."},
+"dependencies":{"fastify":"5.2.1","ffmpeg-static":"5.2.0","tsx":"4.19.2","bonjour-service":"1.3.0"},
 "devDependencies":{"typescript":"5.7.3","@types/node":"22.10.7","vitest":"3.0.5"}}

@@ -1,0 +1,13 @@
+[Unit]
+Description=ERP device gateway
+After=network-online.target
+Wants=network-online.target
+[Service]
+User=gateway
+WorkingDirectory=/opt/device-gateway
+Environment=GATEWAY_DATA_DIR=/var/lib/device-gateway
+StateDirectory=device-gateway
+ExecStart=/usr/bin/npm start
+Restart=always
+[Install]
+WantedBy=multi-user.target

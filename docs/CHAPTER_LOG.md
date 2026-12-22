@@ -273,3 +273,6 @@ Added dialog, setup page, health widget, role grants. Open: ROI tool, purpose se
 
 ## Step 35 (partial)
 Gateway core added; tsc and 3 unit tests passed in the service. Discovery and ERP pairing UI remain.
+
+## Step 36 (partial)
+Gateway: simulator, ONVIF/Bonjour discovery, packaging. NOT run: tsc, vitest, a live gateway (no packages offline). Open: handler and reconnect tests, ERP discovery UI.

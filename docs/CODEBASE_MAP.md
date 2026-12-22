@@ -467,3 +467,6 @@ Weighbridge links in the trace stay hidden until `'/weighbridge/reports/[id]'` i
 
 ## Step 35 (partial): device gateway
 `services/device-gateway` (own package): pairing token, CORS/private-network, add camera by address, encrypted logins, MJPEG + snapshot, SSE, health. Not done: auto discovery (ONVIF, SSDP, mDNS, subnet), ERP pairing screen and its translations.
+
+## Device gateway modules
+`services/device-gateway/src/modules/{camera,discovery,simulator}`, each exports `register(app)`.
