@@ -299,3 +299,6 @@ Done: server and browser-direct drivers, proxy, health, OCR Lab, 4 languages, do
 Seen passing: `tsc --noEmit`, `i18n:check`, `vitest run src/modules/ocr` (11), `pytest` (58, Python 3.12, Tesseract 5.3.4).
 Live uvicorn through the ERP proxy code: weight 18250, plate MH12AB1234, wrong token rejected.
 NOT run: OCR Lab in a browser (no database), `docker build`, PaddleOCR inference, `next build`, real camera photos.
+
+## Step 43 (Chapter 11, part 1): API complete
+Routes, role grants and route tests added. `tsc --noEmit` and weighbridge tests passed (database tests skipped: no PG_TEST_URL). Next: screens (part 2).

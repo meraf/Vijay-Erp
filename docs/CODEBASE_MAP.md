@@ -488,3 +488,6 @@ Added `@/modules/ocr/client` (uploadEvidence, readCapture, OcrVerifyCard) and `o
 
 ## Step 42: OCR worker wiring
 `src/adapters/ocr/worker.ts` (`callWorkerRead`, `checkWorker`, `WorkerError`); `modules/ocr/server/worker-proxy.ts`; `POST /api/ocr/read` (`/api/ocr/worker` is an alias), `GET /api/ocr/health` (`ocr.diagnostics`), `GET /api/ocr/config`; OCR Lab at `/system/ocr-lab` (`ocr.nav`); `readCapture()` now follows `OCR_DRIVER`. Worker `/health` returns `auth`. Docs `OCR_WORKER.md`, compose `services/ocr-worker/compose.yml`.
+
+## Step 43: weighbridge API
+`src/modules/weighbridge/server/routes.ts` holds every handler; `src/app/api/weighbridge/**` re-exports them (POST saves vehicles/drivers, PUT saves settings). New keys `weighbridge.reports`, `weighbridge.reprint`. No screens yet.

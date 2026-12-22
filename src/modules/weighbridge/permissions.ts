@@ -8,16 +8,19 @@ export const permissions = [
   { key: 'weighbridge.manual_weight', group: 'weighbridge' },
   { key: 'weighbridge.settings', group: 'weighbridge' },
   { key: 'weighbridge.integrity', group: 'weighbridge' },
+  { key: 'weighbridge.reports', group: 'weighbridge' },
+  { key: 'weighbridge.reprint', group: 'weighbridge' },
 ];
 
 export const roleGrants: Record<string, string[]> = {
+  admin: permissions.map((p) => p.key),
   manager: permissions.map((p) => p.key),
-  supervisor: ['weighbridge.view', 'weighbridge.operate', 'weighbridge.close', 'weighbridge.cancel', 'weighbridge.override', 'weighbridge.manual_weight'],
-  store_keeper: [],
+  supervisor: ['weighbridge.view', 'weighbridge.operate', 'weighbridge.close', 'weighbridge.cancel', 'weighbridge.override', 'weighbridge.manual_weight', 'weighbridge.reports', 'weighbridge.reprint'],
+  store_keeper: ['weighbridge.view'],
   weighbridge_operator: ['weighbridge.view', 'weighbridge.operate', 'weighbridge.close', 'weighbridge.manual_weight'],
   production: [],
   quality_technician: [],
   qc_manager: [],
   hr: [],
-  auditor: ['weighbridge.view', 'weighbridge.integrity'],
+  auditor: ['weighbridge.view', 'weighbridge.integrity', 'weighbridge.reports'],
 };

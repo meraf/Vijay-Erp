@@ -142,6 +142,8 @@
     "override": "Override weighbridge checks",
     "manual_weight": "Enter weight by hand",
     "settings": "Change weighbridge settings",
-    "integrity": "Check weighing evidence integrity"
+    "integrity": "Check weighing evidence integrity",
+    "reports": "View weighbridge reports",
+    "reprint": "Reprint weighing reports"
   }
 }
