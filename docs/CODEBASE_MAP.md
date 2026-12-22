@@ -491,3 +491,6 @@ Added `@/modules/ocr/client` (uploadEvidence, readCapture, OcrVerifyCard) and `o
 
 ## Step 43: weighbridge API
 `src/modules/weighbridge/server/routes.ts` holds every handler; `src/app/api/weighbridge/**` re-exports them (POST saves vehicles/drivers, PUT saves settings). New keys `weighbridge.reports`, `weighbridge.reprint`. No screens yet.
+
+## Weighbridge screens
+/weighbridge/{on-site,transactions}: components/VisitList.tsx.

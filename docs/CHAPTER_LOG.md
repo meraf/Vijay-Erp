@@ -302,3 +302,7 @@ NOT run: OCR Lab in a browser (no database), `docker build`, PaddleOCR inference
 
 ## Step 43 (Chapter 11, part 1): API complete
 Routes, role grants and route tests added. `tsc --noEmit` and weighbridge tests passed (database tests skipped: no PG_TEST_URL). Next: screens (part 2).
+
+## Step 44 (partial): weighbridge lists
+On-site board, transactions list, nav; store_keeper weighbridge grant removed. tsc passed. 2 shell-roles tests fail with or without this change.
+RESUME: transactions/[id] detail + cancel dialog, vehicles, drivers, today strip, search.ts.
