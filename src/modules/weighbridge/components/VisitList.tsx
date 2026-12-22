@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { useFormatter, useLocale, useTranslations } from 'next-intl';
 import { Pagination } from '@/components/ui/Pagination';
+import { Link } from '@/i18n/navigation';
 import { localizedName } from '@/modules/masterdata/lib/names';
 import { elapsed } from '../lib/elapsed';
 
@@ -80,6 +81,9 @@ export function VisitList({ mode }: { mode: 'onSite' | 'all' }) {
                 <p className="text-xl font-bold">{row.plate ?? row.plateFront ?? row.plateRear ?? row.reportNo}</p>
                 <p>{localizedName(row.partyNames, locale as never)}</p>
                 <p className="text-sm">{`${row.reportNo} · ${t(`type.${row.type}`)} · ${t(`status.${row.status}`)}`}</p>
+                {row.status === 'departure_done' && (
+                  <Link href={`/weighbridge/transactions/${row.id}/review`} className="inline-flex min-h-11 items-center font-semibold underline">{t('steps.review')}</Link>
+                )}
                 <p className="text-sm">{format.dateTime(new Date(row.arrivedAt ?? row.openedAt), { dateStyle: 'medium', timeStyle: 'short' })}</p>
                 {row.driverName && <p className="text-sm">{row.driverName}</p>}
                 {all

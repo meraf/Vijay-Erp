@@ -309,3 +309,7 @@ RESUME: transactions/[id] detail + cancel dialog, vehicles, drivers, today strip
 
 ## Step 45 (partial)
 - weighbridge/lib/console.ts: buildPass() + tests, console_* errors in 4 languages. Gate console screen not built yet.
+
+## Step 46 (partial)
+- Review and close screen. `tsc --noEmit` and review tests (2) passed. Full suite and build not run.
+RESUME: weighbridge/components/GateConsole.tsx (arrival capture from Step 45, then departure pass).

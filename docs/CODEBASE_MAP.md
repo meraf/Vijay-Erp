@@ -497,3 +497,6 @@ Added `@/modules/ocr/client` (uploadEvidence, readCapture, OcrVerifyCard) and `o
 
 ## Step 45 (partial)
 - weighbridge/lib/console.ts: buildPass() + tests, console_* errors in 4 languages. Gate console screen not built yet.
+
+## Step 46 (partial): Review and close
+`/weighbridge/transactions/[id]/review` (ReviewClose): weights and formula, flag override, batch allocations, close. Linked from the on-site list. Not built: arrival/departure capture console.
