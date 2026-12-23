@@ -507,3 +507,6 @@ RESUME: weighbridge/components/GateConsole.tsx (start form, deriveStep, OCR, nav
 
 ## Step 48 (partial: Chapter 12 PDFs)
 - weighbridge/pdf (model, document, route): GET /api/weighbridge/transactions/[id]/report. PDF render and 1/2-copy page counts not tested.
+
+## Weighbridge report storage (Step 49)
+- pdf/generate.tsx: generateReport(); server/report-hook.ts: storeReport(), used by hooks.ts and passes.ts.

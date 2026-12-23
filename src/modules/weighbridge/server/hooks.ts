@@ -10,6 +10,7 @@ import { sql, type Executor } from '@/modules/inventory/server/sql';
 import type { Actor } from '@/modules/inventory/lib/types';
 import type { TransactionType } from '../lib/constants';
 import { addEvent } from './common';
+import { storeReport } from './report-hook';
 
 /** A stock movement the close posted (a subset of the ledger's `StockMovement`). */
 export interface PostedLine { id: string; number: string; kind: string; itemId: string; batchId: string | null; lotId: string | null; qtyBase: string }
@@ -40,4 +41,12 @@ export const stockBookkeeping: AfterCloseHook = {
   },
 };
 
-export const afterCloseHooks: AfterCloseHook[] = [stockBookkeeping];
+/** Runs after the stock links exist, so the stored report includes them. */
+export const fullReport: AfterCloseHook = {
+  key: 'full_report',
+  async run({ tx, transactionId, actor }) {
+    await storeReport(tx, transactionId, 'full', actor.userId);
+  },
+};
+
+export const afterCloseHooks: AfterCloseHook[] = [stockBookkeeping, fullReport];

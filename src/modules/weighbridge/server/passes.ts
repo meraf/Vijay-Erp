@@ -10,6 +10,7 @@ import { overrideSchema, passSchema, verifySchema, type PassValues, type VerifyV
 import { checkRequiredSlots, type SlotState } from '../lib/slots';
 import { checkPass, isFinal } from '../lib/status';
 import { addEvent, iso, loadPasses, loadPurposes, lockTransaction, need, PASS_COLS, type Ctx, type PassRow, type TransactionRow } from './common';
+import { storeReport } from './report-hook';
 import { refreshFlags } from './flags';
 import { loadWeighbridgeSettings } from './settings';
 import { ensureVehicle } from './vehicles';
@@ -152,6 +153,7 @@ export async function recordPass(tx: Executor, raw: unknown, ctx: Ctx, ports: Le
     action: `weighbridge.pass.${v.kind}`, entityType: 'weighbridge_transaction', entityId: t.id,
     summary: { reportNo: t.reportNo, passId: id, weightKg: v.weightKg, weightSource: v.weightSource, flags: pass.flags.map((f) => f.code) }, reason: manualReason, actor: ctx.actor, at: now,
   });
+  if (v.kind === 'arrival' && unresolvedBlocking(pass.flags).length === 0) await storeReport(tx, t.id, 'arrival_slip', ctx.actor.userId);
   return { pass, transaction: await lockTransaction(tx, t.id), flags: pass.flags, blocking: unresolvedBlocking(pass.flags), replayed: false };
 }
 
@@ -200,6 +202,7 @@ export async function verifyPass(tx: Executor, raw: unknown, ctx: Ctx, ports: Le
     before: { weightKg: pass.weightKg, weightSource: pass.weightSource, plateFront: pass.plateFront, plateRear: pass.plateRear },
     after: { weightKg, weightSource: source, plateFront: front, plateRear: rear }, summary: { reportNo: t.reportNo, passId: pass.id }, reason: manualReason, actor: ctx.actor, at: now,
   });
+  if (pass.kind === 'arrival' && unresolvedBlocking(updated.flags).length === 0) await storeReport(tx, t.id, 'arrival_slip', ctx.actor.userId);
   return { pass: updated, transaction: await lockTransaction(tx, t.id), flags: updated.flags, blocking: unresolvedBlocking(updated.flags), replayed: false };
 }
 
@@ -232,6 +235,9 @@ export async function overrideFlags(tx: Executor, raw: unknown, ctx: Ctx, ports:
   if (resolved.size === 0) throw new WeighbridgeError(refused.size > 0 ? 'override_not_allowed' : 'nothing_to_override', { codes: [...refused].join(',') }, 409);
   await addEvent(tx, t.id, 'flag_overridden', ctx.actor, now, { codes: [...resolved], reason: v.reason });
   await ports.writeAudit(tx, { action: 'weighbridge.flags.override', entityType: 'weighbridge_transaction', entityId: t.id, summary: { reportNo: t.reportNo, codes: [...resolved] }, reason: v.reason, actor: ctx.actor, at: now });
-  return { transaction: await lockTransaction(tx, t.id), passes: await loadPasses(tx, t.id), resolved: [...resolved] };
+  const after = await loadPasses(tx, t.id);
+  const arrival = after.find((x) => x.kind === 'arrival');
+  if (arrival && unresolvedBlocking(arrival.flags).length === 0) await storeReport(tx, t.id, 'arrival_slip', ctx.actor.userId);
+  return { transaction: await lockTransaction(tx, t.id), passes: after, resolved: [...resolved] };
 }
 

@@ -1,15 +1,9 @@
-import sharp from 'sharp';
 import { z } from 'zod';
-import { getStorage } from '@/adapters/storage';
 import { apiRoute } from '@/lib/api/route';
-import { getPrintOptions } from '@/modules/company/server/print-options';
-import { renderPdf } from '@/modules/print/server/render';
-import { saveGeneratedDocument } from '@/modules/print/server/documents';
 import { pdfResponse } from '@/modules/print/server/response';
 import { getReportData } from '../server/detail';
+import { generateReport } from './generate';
 import { WeighbridgeError } from '../lib/constants';
-import { buildReportModel } from './model';
-import { ReportDocument, type Photos } from './ReportDocument';
 
 export const reportRoute = apiRoute(
   {
@@ -23,21 +17,7 @@ export const reportRoute = apiRoute(
     const data = await getReportData(c.params.id);
     if (!data) throw new WeighbridgeError('report_not_found', {}, 404);
     if (!data.passes.some((p) => p.kind === (kind === 'full' ? 'departure' : 'arrival'))) throw new WeighbridgeError('report_not_ready', {}, 409);
-    const options = await getPrintOptions(locale, { copies: c.query.copies === '2' ? 2 : 1, documentNumber: data.reportNo });
-    const model = buildReportModel(data, { locale, kind, timeZone: options.timeZone ?? 'UTC' });
-    const storage = getStorage();
-    const photos: Photos = {};
-    await Promise.all(model.passes.flatMap((p) => p.images.map(async (i) => {
-      if (!i.key) return;
-      try {
-        photos[`${p.kind}:${i.slot}`] = await sharp(await storage.get(i.key)).rotate().resize({ width: 800, withoutEnlargement: true }).jpeg({ quality: 70 }).toBuffer();
-      } catch (error) {
-        console.error('report photo unreadable', i.key, error); // the PDF says so in place of the photo
-      }
-    })));
-    const url = `${new URL(c.request.url).origin}/${locale}/weighbridge/transactions/${data.id}/review`;
-    const pdf = await renderPdf(<ReportDocument model={model} photos={photos} url={url} />, options);
-    await saveGeneratedDocument({ kind: 'weighbridge_report', entityType: kind === 'full' ? 'weighbridge_transaction' : 'weighbridge_arrival_slip', entityId: data.id, locale, body: pdf, createdBy: c.actor.userId }, { storage });
+    const pdf = await generateReport(data, { locale, kind, copies: c.query.copies === '2' ? 2 : 1, userId: c.actor.userId, baseUrl: new URL(c.request.url).origin });
     return pdfResponse(pdf, { fileName: `${data.reportNo.replace(/[^\w.-]+/g, '-')}-${kind}.pdf` });
   },
 );
