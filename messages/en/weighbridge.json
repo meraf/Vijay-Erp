@@ -306,7 +306,9 @@
     "console_weight_invalid": "Enter a weight above zero.",
     "console_manual_forbidden": "You are not allowed to type the weight.",
     "console_manual_reason": "Say why the weight is typed by hand.",
-    "console_camera_reason": "Give a reason for each missing camera picture."
+    "console_camera_reason": "Give a reason for each missing camera picture.",
+    "report_not_ready": "Weighbridge report is not available yet",
+    "report_not_found": "Record not found"
   },
   "console": {
     "arrival": "Arrival weighing",
@@ -320,5 +322,39 @@
     "queued": "Saved on this device. It will be sent when the network returns.",
     "failed": "That did not work. Try again.",
     "keys": "F2: capture · Ctrl+Enter: save"
+  },
+  "report": {
+    "title": "Weighbridge movement report",
+    "slipTitle": "Arrival slip / gate pass",
+    "type": "Movement type",
+    "plates": "Plates (front / rear)",
+    "matched": "match",
+    "mismatch": "mismatch",
+    "party": "Party",
+    "item": "Material",
+    "allocations": "Batch allocations",
+    "driver": "Driver",
+    "operator": "Operator",
+    "supervisor": "Supervisor",
+    "notes": "Notes",
+    "readings": "Readings",
+    "pass": "Pass",
+    "time": "Time",
+    "weight": "Weight (kg)",
+    "ocr": "OCR value",
+    "confidence": "Confidence",
+    "status": "Status",
+    "confirmed": "Confirmed",
+    "corrected": "Corrected by operator",
+    "manual": "Entered by hand",
+    "gross": "Gross",
+    "tare": "Tare",
+    "net": "Net weight",
+    "stock": "Stock effect",
+    "noStock": "No stock movement",
+    "photos": "Photo evidence",
+    "missing": "No photo: {reason}",
+    "unreadable": "Photo file could not be read",
+    "integrity": "Every image and value hashed SHA-256 at capture · Audit trail: {events} events, {corrections} operator corrections"
   }
 }

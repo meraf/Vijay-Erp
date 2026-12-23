@@ -306,7 +306,9 @@
     "console_weight_invalid": "ከዜሮ በላይ ክብደት ያስገቡ።",
     "console_manual_forbidden": "ክብደትን በእጅ ለማስገባት ፈቃድ የለዎትም።",
     "console_manual_reason": "ክብደቱ በእጅ የገባበትን ምክንያት ይግለጹ።",
-    "console_camera_reason": "ለእያንዳንዱ የጎደለ የካሜራ ምስል ምክንያት ይስጡ።"
+    "console_camera_reason": "ለእያንዳንዱ የጎደለ የካሜራ ምስል ምክንያት ይስጡ።",
+    "report_not_ready": "የሚዛን ሪፖርቱ ገና አልተዘጋጀም",
+    "report_not_found": "መዝገቡ አልተገኘም"
   },
   "console": {
     "arrival": "የመግቢያ ምዘና",
@@ -320,5 +322,39 @@
     "queued": "በዚህ መሣሪያ ላይ ተቀምጧል። ኔትወርክ ሲመለስ ይላካል።",
     "failed": "አልተሳካም። እንደገና ይሞክሩ።",
     "keys": "F2፦ ፎቶ አንሳ · Ctrl+Enter፦ አስቀምጥ"
+  },
+  "report": {
+    "title": "የሚዛን ድልድይ እንቅስቃሴ ሪፖርት",
+    "slipTitle": "የመግቢያ ወረቀት / የበር ፈቃድ",
+    "type": "የእንቅስቃሴ ዓይነት",
+    "plates": "ሰሌዳ (ፊት / ኋላ)",
+    "matched": "ይዛመዳሉ",
+    "mismatch": "አይዛመዱም",
+    "party": "ተገበያይ",
+    "item": "ቁሳቁስ",
+    "allocations": "የባች ድልድል",
+    "driver": "ሾፌር",
+    "operator": "ኦፕሬተር",
+    "supervisor": "ተቆጣጣሪ",
+    "notes": "ማስታወሻ",
+    "readings": "ንባቦች",
+    "pass": "ምዘና",
+    "time": "ሰዓት",
+    "weight": "ክብደት (kg)",
+    "ocr": "የOCR ዋጋ",
+    "confidence": "የእርግጠኝነት ደረጃ",
+    "status": "ሁኔታ",
+    "confirmed": "ተረጋግጧል",
+    "corrected": "በኦፕሬተር ታርሟል",
+    "manual": "በእጅ የገባ",
+    "gross": "ጠቅላላ ክብደት",
+    "tare": "የባዶ ተሽከርካሪ ክብደት",
+    "net": "የተጣራ ክብደት",
+    "stock": "በክምችት ላይ ያለው ውጤት",
+    "noStock": "የክምችት እንቅስቃሴ የለም",
+    "photos": "የፎቶ ማስረጃ",
+    "missing": "ፎቶ የለም፦ {reason}",
+    "unreadable": "የፎቶ ፋይሉ ሊነበብ አልቻለም",
+    "integrity": "እያንዳንዱ ፎቶና ዋጋ ሲወሰድ በSHA-256 ታሽጓል · የኦዲት መዝገብ፦ {events} ክስተቶች፣ {corrections} የኦፕሬተር እርማቶች"
   }
 }

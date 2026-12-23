@@ -306,7 +306,9 @@
     "console_weight_invalid": "Ulfaatina zeeroo ol galchi.",
     "console_manual_forbidden": "Ulfaatina harkaan galchuuf hayyama hin qabdu.",
     "console_manual_reason": "Ulfaatinni maaliif harkaan akka galu ibsi.",
-    "console_camera_reason": "Suuraa kaameraa hanqate hundaaf sababa kenni."
+    "console_camera_reason": "Suuraa kaameraa hanqate hundaaf sababa kenni.",
+    "report_not_ready": "Gabaasni madaalii ammatti hin qophoofne",
+    "report_not_found": "Galmeen hin argamne"
   },
   "console": {
     "arrival": "Madaallii galumsaa",
@@ -320,5 +322,39 @@
     "queued": "Meeshaa kana irratti olkaa’ameera. Yeroo neetworkiin deebi’u ni ergama.",
     "failed": "Hin milkoofne. Irra deebi’ii yaali.",
     "keys": "F2: suuraa kaasi · Ctrl+Enter: olkaa’i"
+  },
+  "report": {
+    "title": "Gabaasa sochii madaalii konkolaataa",
+    "slipTitle": "Waraqaa galumsaa / hayyama balbalaa",
+    "type": "Gosa sochii",
+    "plates": "Gabatee (fuulduraa / duubaa)",
+    "matched": "wal simu",
+    "mismatch": "wal hin siman",
+    "party": "Qaama daldalaa",
+    "item": "Meeshaa",
+    "allocations": "Ramaddii baachii",
+    "driver": "Konkolaachisaa",
+    "operator": "Hojjetaa madaalii",
+    "supervisor": "To’ataa",
+    "notes": "Yaadannoo",
+    "readings": "Dubbisoota",
+    "pass": "Madaallii",
+    "time": "Yeroo",
+    "weight": "Ulfaatina (kg)",
+    "ocr": "Gatii OCR",
+    "confidence": "Sadarkaa amanamummaa",
+    "status": "Haala",
+    "confirmed": "Mirkanaa’eera",
+    "corrected": "Hojjetaan sirreeffameera",
+    "manual": "Harkaan galfame",
+    "gross": "Ulfaatina waliigalaa",
+    "tare": "Ulfaatina konkolaataa duwwaa",
+    "net": "Ulfaatina qulqulluu",
+    "stock": "Dhiibbaa kuusaa irratti",
+    "noStock": "Sochiin kuusaa hin jiru",
+    "photos": "Ragaa suuraa",
+    "missing": "Suuraan hin jiru: {reason}",
+    "unreadable": "Faayiliin suuraa dubbifamuu hin dandeenye",
+    "integrity": "Suuraan fi gatiin hundi yeroo fudhatamu SHA-256’n mallatteeffameera · Galmee odiitii: taateewwan {events}, sirreeffama hojjetaa {corrections}"
   }
 }

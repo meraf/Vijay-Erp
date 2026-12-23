@@ -317,3 +317,6 @@ RESUME: weighbridge/components/GateConsole.tsx (arrival capture from Step 45, th
 ## Step 47 (partial)
 - PassCapture + /weighbridge/gate/[id]?pass=arrival|departure. Manual weight only. No start form, scale/plate OCR, nav entry.
 RESUME: weighbridge/components/GateConsole.tsx (start form, deriveStep, OCR, nav).
+
+## Step 48 (partial: Chapter 12 PDFs)
+- weighbridge/pdf (model, document, route): GET /api/weighbridge/transactions/[id]/report. PDF render and 1/2-copy page counts not tested.

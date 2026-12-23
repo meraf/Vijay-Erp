@@ -1,0 +1,54 @@
+import { PdfDocument, PdfImageGrid, PdfKeyValueGrid, PdfPage, PdfQr, PdfSection, PdfSignatureBlock, PdfTable, PdfTitle, ScriptText, useT } from '@/modules/print/pdf';
+import type { ReportModel } from './model';
+
+/** Keyed by pass kind and slot; absent when there is no readable photo. */
+export type Photos = Record<string, Uint8Array>;
+
+export function ReportDocument({ model: m, photos, url }: { model: ReportModel; photos: Photos; url: string }) {
+  return <PdfDocument title={m.number}><Body model={m} photos={photos} url={url} /></PdfDocument>;
+}
+
+function Body({ model: m, photos, url }: { model: ReportModel; photos: Photos; url: string }) {
+  const t = useT();
+  const r = (key: string, params?: Record<string, string | number>) => t(`weighbridge.report.${key}`, params);
+  const item = (label: string, value: string) => ({ label: r(label), value });
+  return (
+    <PdfPage>
+      <PdfTitle title={r(m.kind === 'full' ? 'title' : 'slipTitle')} subtitle={m.number}>
+        <PdfQr value={url} size={70} caption={m.number} />
+      </PdfTitle>
+      <PdfKeyValueGrid columns={3} items={[
+        item('type', t(`weighbridge.type.${m.type}`)),
+        item('plates', m.plateMatch ? `${m.plates} (${r(m.plateMatch)})` : m.plates),
+        item('party', m.party), item('item', m.item), item('allocations', m.allocations),
+        item('driver', m.driver), item('operator', m.operator), item('notes', m.notes),
+      ]} />
+      <PdfSection title={r('readings')}>
+        <PdfTable
+          columns={['pass', 'time', 'weight', 'ocr', 'confidence', 'status'].map((key) => ({ key, header: r(key) }))}
+          rows={m.passes.map((p) => ({ pass: t(`weighbridge.kind.${p.kind}`), time: p.time, weight: p.weight, ocr: p.ocr, confidence: p.confidence, status: r(p.status) }))}
+        />
+      </PdfSection>
+      {m.weights ? (
+        <PdfSection title={r('net')}>
+          <PdfKeyValueGrid columns={3} items={[item('gross', `${m.weights.gross} kg`), item('tare', `${m.weights.tare} kg`)]} />
+          <ScriptText style={{ fontSize: 20, fontWeight: 700 }}>{`${r('net')}: ${m.weights.net} kg`}</ScriptText>
+          <ScriptText>{`${r('stock')}: ${m.stock || r('noStock')}`}</ScriptText>
+        </PdfSection>
+      ) : null}
+      {m.passes.map((p) => {
+        const found = p.images.filter((i) => photos[`${p.kind}:${i.slot}`]);
+        return (
+          <PdfSection key={p.kind} title={`${r('photos')} - ${t(`weighbridge.kind.${p.kind}`)}`}>
+            <PdfImageGrid height={120} images={found.map((i) => ({ image: { data: photos[`${p.kind}:${i.slot}`]!, format: 'jpg' as const }, caption: `${t(`weighbridge.slot.${i.slot}`)} | ${i.time} | ${i.hash}` }))} />
+            {p.images.filter((i) => !found.includes(i)).map((i) => (
+              <ScriptText key={i.slot}>{`${t(`weighbridge.slot.${i.slot}`)}: ${i.key ? r('unreadable') : r('missing', { reason: i.reason })}`}</ScriptText>
+            ))}
+          </PdfSection>
+        );
+      })}
+      <ScriptText style={{ marginTop: 8 }}>{r('integrity', { events: m.events, corrections: m.corrections })}</ScriptText>
+      <PdfSignatureBlock signers={[{ role: r('driver') }, { role: r('operator') }, { role: r('supervisor') }]} />
+    </PdfPage>
+  );
+}
