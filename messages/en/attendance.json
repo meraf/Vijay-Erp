@@ -38,7 +38,8 @@
     "import_too_many_rows": "The file has more than {max} rows. Split it and import again.",
     "import_pin": "Missing or invalid PIN.",
     "import_time": "Date or time not understood.",
-    "import_direction": "In/out value not understood."
+    "import_direction": "In/out value not understood.",
+    "invalid_upload": "Attach a CSV or .xlsx file."
   },
   "status": {
     "present": "Present",

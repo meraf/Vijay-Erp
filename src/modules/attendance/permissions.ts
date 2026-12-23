@@ -14,7 +14,7 @@ export const permissions: PermissionDef[] = [
 ];
 
 export const roleGrants: Record<string, string[]> = {
-  manager: ['hr.employees.view', 'attendance.view', 'attendance.approve'],
+  manager: ['hr.employees.view', 'attendance.view', 'attendance.enter', 'attendance.sheets', 'attendance.approve', 'attendance.import'],
   supervisor: ['attendance.view', 'attendance.enter', 'attendance.sheets', 'attendance.approve'],
   store_keeper: [],
   weighbridge_operator: [],

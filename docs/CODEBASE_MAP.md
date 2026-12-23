@@ -521,3 +521,11 @@ Reprint rule (`lib/print.ts`): any recorded `print.document` audit row makes the
 - `lib/{windows,schema,rules,import}`; `engine` adds `lateMinutes`, `earlyMinutes`, `rules.deductBreak`. Migration 1301.
 - Permissions moved from `auth/permissions.ts` to `attendance/permissions.ts`; `hr.view/manage` renamed to `hr.employees.view/manage`.
 - Not yet: API routes, screens, nav (later parts).
+
+## Step 52: attendance API (Chapter 13 part 1)
+- Routes `/api/employees/**` and `/api/attendance/**`; handlers in `modules/attendance/server/routes.ts`, query shapes in `lib/api-schemas.ts`, extra reads in `server/lookups.ts`.
+- `GET /api/attendance/lookup` gives names and codes for people without `hr.employees.view`.
+- `POST /api/attendance/import/preview` and `/import`: multipart `file`, optional `pinMap` (JSON).
+- `POST /api/attendance/days/recompute`: at most 62 days per call.
+- `manager` also gets `attendance.enter`, `attendance.sheets`, `attendance.import`.
+- Not yet: screens, nav (next part).

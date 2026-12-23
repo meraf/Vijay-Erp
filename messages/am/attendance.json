@@ -38,7 +38,8 @@
     "import_too_many_rows": "ፋይሉ ከ{max} በላይ ረድፎች አሉት። ከፋፍለው እንደገና ያስገቡ።",
     "import_pin": "PIN የለም ወይም ትክክል አይደለም።",
     "import_time": "ቀኑ ወይም ሰዓቱ አልተነበበም።",
-    "import_direction": "የመግቢያ/መውጫ እሴቱ አልተነበበም።"
+    "import_direction": "የመግቢያ/መውጫ እሴቱ አልተነበበም።",
+    "invalid_upload": "CSV ወይም .xlsx ፋይል ያያይዙ።"
   },
   "status": {
     "present": "ተገኝቷል",

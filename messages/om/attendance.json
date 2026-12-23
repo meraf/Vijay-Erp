@@ -38,7 +38,8 @@
     "import_too_many_rows": "Faayiliin tarree {max} ol qaba. Qoodiitii irra deebiin galchi.",
     "import_pin": "PIN hin jiru ykn sirrii miti.",
     "import_time": "Guyyaan ykn sa'aatiin hin hubatamne.",
-    "import_direction": "Gatiin seensaa/ba'umsaa hin hubatamne."
+    "import_direction": "Gatiin seensaa/ba'umsaa hin hubatamne.",
+    "invalid_upload": "Faayilii CSV yookiin .xlsx maxxansaa."
   },
   "status": {
     "present": "Argameera",

@@ -334,3 +334,9 @@ Open: the print record is sent by the print dialog, so a PDF opened by direct UR
 Done: schema 1301, services, punch import, settings, permissions, translations (en/hi/am/om), tests.
 Seen passing: `tsc --noEmit`; `attendance.test.ts`; `attendance.db.test.ts` logic on in-process PGlite (not on a PostgreSQL server); `i18n:check`.
 Known failures that predate this step: two auditor/manager grant tests (`weighbridge.reports`).
+
+## Step 52: attendance API
+Done: API routes, permission-matrix and input tests, `attendance.errors.invalid_upload` (4 languages), manager grants.
+Seen passing: `tsc --noEmit`; `src/modules/attendance` vitest 58/58 including the database tests on PostgreSQL 16; `i18n:check`.
+Not run: `next build`, lint, the full test suite.
+Open: the same user may enter and approve a manual punch (no separation-of-duties rule). `package-lock.json` is out of step with `package.json` (`npm ci` fails on `@swc/helpers`).
