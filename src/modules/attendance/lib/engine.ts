@@ -4,7 +4,7 @@ export interface Punch {
   id: string; at: number; direction: 'in' | 'out' | 'auto';
   approval: 'pending' | 'approved' | 'rejected' | 'auto_approved'; correctsId?: string | null;
 }
-export interface Rules { duplicateMinutes: number; roundingMinutes: number; minSessionMinutes: number; overtimeThresholdMinutes: number }
+export interface Rules { duplicateMinutes: number; roundingMinutes: number; minSessionMinutes: number; overtimeThresholdMinutes: number; deductBreak?: boolean }
 export interface DayInput {
   punches: Punch[]; // already assigned to this work date
   shift: { start: number; end: number; breakMinutes: number; graceMinutes: number } | null;
@@ -55,11 +55,12 @@ export function computeDay({ punches, shift, dayKind, nightWindows, rules }: Day
   const gross = sessions.reduce((n, [a, b]) => n + mins(a, b), 0);
   const gaps = sessions.slice(1).reduce((n, [a], i) => n + mins(sessions[i]![1], a), 0);
   // Deduct only the part of the break not already punched out, and only on days longer than the break.
-  const brk = shift && gross > shift.breakMinutes ? Math.max(0, shift.breakMinutes - gaps) : 0;
+  const deduct = rules.deductBreak !== false;
+  const brk = shift && deduct && gross > shift.breakMinutes ? Math.max(0, shift.breakMinutes - gaps) : 0;
   const worked = gross - brk;
   const night = sessions.reduce(
     (n, [a, b]) => n + nightWindows.reduce((m, [s, e]) => m + mins(Math.max(a, s), Math.min(b, e)), 0), 0);
-  const scheduled = shift ? mins(shift.start, shift.end) - shift.breakMinutes : null;
+  const scheduled = shift ? mins(shift.start, shift.end) - (deduct ? shift.breakMinutes : 0) : null;
   const excess = dayKind !== 'work' ? worked : scheduled === null ? 0 : Math.max(0, worked - scheduled);
   const overtime = dayKind !== 'work' || excess >= rules.overtimeThresholdMinutes ? excess : 0;
   const incomplete = flags.has('missing_in') || flags.has('missing_out');
@@ -67,14 +68,17 @@ export function computeDay({ punches, shift, dayKind, nightWindows, rules }: Day
     : sessions.length ? 'present' as const
     : dayKind === 'work' ? 'absent' as const : dayKind;
   const grace = (shift?.graceMinutes ?? 0) * MIN;
+  const late = dayKind === 'work' && !!shift && firstIn !== null && firstIn > shift.start + grace;
+  const early = dayKind === 'work' && !!shift && lastOut !== null && lastOut < shift.end - grace;
   return {
     firstIn, lastOut, status,
     workedMinutes: worked,
     regularMinutes: worked - overtime,
     overtimeMinutes: overtime,
     nightMinutes: Math.min(night, worked),
-    late: dayKind === 'work' && !!shift && firstIn !== null && firstIn > shift.start + grace,
-    early: dayKind === 'work' && !!shift && lastOut !== null && lastOut < shift.end - grace,
+    late, early,
+    lateMinutes: late ? mins(shift!.start, firstIn!) : 0,
+    earlyMinutes: early ? mins(lastOut!, shift!.end) : 0,
     flags: [...flags].sort(),
     verified: !incomplete && !flags.has('pending_approval'),
   };

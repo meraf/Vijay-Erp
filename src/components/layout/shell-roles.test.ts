@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import type { NavItem } from '@/lib/registry-types';
 import { nav as dashboardNav } from '@/modules/dashboard/nav';
 import { gettingStarted } from '@/modules/dashboard/lib/getting-started';
+import * as attendance from '@/modules/attendance/permissions';
 import * as auth from '@/modules/auth/permissions';
 import * as batches from '@/modules/batches/permissions';
 import * as inventory from '@/modules/inventory/permissions';
@@ -9,7 +10,7 @@ import * as weighbridge from '@/modules/weighbridge/permissions';
 import { landingFor, resolveLanding, ROLE_KEYS, SYSTEM_ROLES } from '@/modules/auth/lib/roles';
 import { activeHref, groupNav, quickBar, visibleNav, type NavUser } from './nav-logic';
 
-const modules = [auth, inventory, batches, weighbridge];
+const modules = [auth, attendance, inventory, batches, weighbridge];
 const grantsOf = (role: string) => [...new Set(modules.flatMap((m) => m.roleGrants[role] ?? []))];
 const userFor = (role: string): NavUser & { permissions: string[] } => ({ isAdmin: role === 'admin', roles: [role], permissions: grantsOf(role) });
 
@@ -25,7 +26,7 @@ const FUTURE: NavItem[] = [
   entry('/batches/issues', 'batches.issue', 'production', 31), entry('/batches/output', 'batches.output', 'production', 32),
   entry('/quality/inspections', 'quality.view', 'quality', 40), entry('/quality/samples', 'quality.enter', 'quality', 41),
   entry('/quality/approvals', 'quality.approve', 'quality', 42), entry('/quality/certificates', 'quality.certificates', 'quality', 43),
-  entry('/attendance', 'attendance.view', 'people', 50), entry('/employees', 'hr.view', 'people', 51), entry('/payroll', 'payroll.view', 'people', 52),
+  entry('/attendance', 'attendance.view', 'people', 50), entry('/employees', 'hr.employees.view', 'people', 51), entry('/payroll', 'payroll.view', 'people', 52),
   entry('/reports', 'reports.view', 'reports', 60), entry('/audit', 'audit.view', 'administration', 70),
 ];
 const NAV: NavItem[] = [...dashboardNav, ...FUTURE];

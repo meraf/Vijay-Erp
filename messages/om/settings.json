@@ -11,7 +11,8 @@
     "security": "Nageenya",
     "inventory": "Kuusaa",
     "weighbridge": "Madaallii konkolaataa",
-    "batches": "Baachii"
+    "batches": "Baachii",
+    "attendance": "Argama"
   },
   "guard": {
     "title": "Osoo hin olkaa'in ba'uu?",

@@ -11,7 +11,8 @@
     "security": "Security",
     "inventory": "Inventory",
     "weighbridge": "Weighbridge",
-    "batches": "Batches"
+    "batches": "Batches",
+    "attendance": "Attendance"
   },
   "guard": {
     "title": "Leave without saving?",

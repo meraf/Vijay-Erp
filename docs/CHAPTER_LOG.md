@@ -329,3 +329,8 @@ RESUME: PrintDialog + reprint (watermark, counter, audit), archive, reports.ts, 
 Written: see CODEBASE_MAP. Seen passing: `lib/print.test.ts` (5, run with node:test), translation key/placeholder/script check for touched namespaces.
 NOT run: `tsc` with project dependencies, vitest, `next build`, PDF rendering (Hindi/Amharic not visually inspected), browser print, database (no npm registry or database available).
 Open: the print record is sent by the print dialog, so a PDF opened by direct URL is not counted. Gate console start form (Steps 45/47) is still missing.
+
+## Step 51: attendance server layer
+Done: schema 1301, services, punch import, settings, permissions, translations (en/hi/am/om), tests.
+Seen passing: `tsc --noEmit`; `attendance.test.ts`; `attendance.db.test.ts` logic on in-process PGlite (not on a PostgreSQL server); `i18n:check`.
+Known failures that predate this step: two auditor/manager grant tests (`weighbridge.reports`).

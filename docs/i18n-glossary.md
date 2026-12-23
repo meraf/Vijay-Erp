@@ -303,3 +303,5 @@
 | superseded | प्रतिस्थापित | የተተካ | bakka bu’ame |
 | revoked | रद्द | የተሻረ | haqame |
 | workstation | वर्कस्टेशन | የሥራ ጣቢያ | buufata hojii |
+| shift sheet | पाली पत्रक | የፈረቃ ሉህ | gabatee jijjiirraa |
+| correction (of a punch) | सुधार | እርማት | sirreeffama |

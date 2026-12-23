@@ -1,0 +1,139 @@
+{
+  "errors": {
+    "forbidden": "Kana gochuuf hayyama hin qabdu.",
+    "user_required": "Kana galmeessuuf akka fayyadamaatti seeni.",
+    "invalid_input": "Odeeffannoon galche tokko tokko sirrii miti ({field}).",
+    "not_found": "Wanti gaafatte hin argamne.",
+    "employee_not_found": "Hojjetaan hin argamne.",
+    "punch_in_future": "Yeroo gara fuulduraa galmeessuun hin danda'amu.",
+    "outside_employment": "Guyyaan kun yeroo hojii hojjetichaatiin ala.",
+    "reason_invalid": "Sababa hojiirra jiru filadhu.",
+    "punch_not_found": "Galmeen yeroo hin argamne.",
+    "punch_unmatched": "Dura galmee kana hojjetaatti ramadi.",
+    "punch_rejected": "Galmeen kufaa ta'e sirreeffamuu hin danda'u.",
+    "correction_pending": "Sirreeffamni galmee kanaa raggaasisuu eegaa jira.",
+    "already_corrected": "Galmeen kun duraan sirreeffameera. Galmee haaraa sirreessi.",
+    "note_required": "Sababa kuffisteef barreessi.",
+    "already_decided": "Galmeen kun duraan raggaafameera ykn kufaa ta'eera.",
+    "decide_via_sheet": "Galmee kana gabatee jijjiirraa isaa irraa raggaasisi ykn kuffisi.",
+    "already_matched": "Galmeewwan tokko tokko duraan hojjetaatti ramadamaniiru.",
+    "invalid_range": "Daangaa guyyaa sirrii guyyaa {max} hin caalle filadhu.",
+    "pin_in_use": "PIN meeshaa {pin} kan hojjetaa biraati.",
+    "supervisor_loop": "Filannoon to'ataa kanaa sarara gabaasaa marsaa uuma.",
+    "shift_not_found": "Jijjiirraan hin argamne ykn hojiirra hin jiru.",
+    "holiday_exists": "Guyyaa {date} irratti ayyaanni galmaa'eera.",
+    "sheet_not_found": "Gabateen jijjiirraa hin argamne.",
+    "date_in_future": "Guyyaan gara fuulduraa ta'uu hin danda'u.",
+    "sheet_exists": "Kutaa, guyyaa fi jijjiirraa kanaaf gabateen jira.",
+    "sheet_locked": "Gabatee wixinee qofatu jijjiiramuu danda'a.",
+    "duplicate_line": "Hojjetaan tokko gabaticha irratti si'a lama jira.",
+    "time_required": "Nama turuuf yeroo seensaa, hojii dabalataaf yeroo ba'umsaa galchi.",
+    "out_before_in": "Yeroon ba'umsaa yeroo seensaa booda ta'uu qaba.",
+    "sheet_empty": "Gabatichi hojjetaa hin qabu.",
+    "sheet_too_early": "Gabatichi erga yeroon ba'umsaa darbee qofa dhiyaata.",
+    "sheet_not_submitted": "Gabateen kun raggaasisuu eegaa hin jiru.",
+    "import_too_large": "Faayiliin baay'ee guddaadha (daangaa 3.5 MB).",
+    "import_unreadable": "Faayilicha dubbisuun hin danda'amne. CSV ykn .xlsx fayyadami.",
+    "import_columns": "Tarreen jalqabaa utubaa PIN fi utubaa guyyaa fi sa'aatii qabaachuu qaba.",
+    "import_too_many_rows": "Faayiliin tarree {max} ol qaba. Qoodiitii irra deebiin galchi.",
+    "import_pin": "PIN hin jiru ykn sirrii miti.",
+    "import_time": "Guyyaan ykn sa'aatiin hin hubatamne.",
+    "import_direction": "Gatiin seensaa/ba'umsaa hin hubatamne."
+  },
+  "status": {
+    "present": "Argameera",
+    "absent": "Hafeera",
+    "leave": "Boqonnaa hayyamaa",
+    "holiday": "Ayyaana",
+    "weekly_off": "Boqonnaa torbanii",
+    "incomplete": "Hin guutamne"
+  },
+  "flags": {
+    "duplicate_punch": "Galmee irra deddeebii",
+    "missing_in": "Galmeen seensaa hin jiru",
+    "missing_out": "Galmeen ba'umsaa hin jiru",
+    "pending_approval": "Raggaasisuu eegaa jira",
+    "short_session": "Turtii baay'ee gabaabaa"
+  },
+  "exceptions": {
+    "absent": "Hafeera",
+    "leave": "Boqonnaa hayyamaa",
+    "late": "Turtee",
+    "overtime": "Hojii dabalataa"
+  },
+  "approval": {
+    "pending": "Eegaa jira",
+    "approved": "Raggaafameera",
+    "rejected": "Kufaa ta'eera",
+    "auto_approved": "Ofumaan raggaafameera"
+  },
+  "source": {
+    "device": "Meeshaa galmee",
+    "manual": "Harkaan galmaa'e",
+    "shift_sheet": "Gabatee jijjiirraa",
+    "correction": "Sirreeffama"
+  },
+  "direction": {
+    "in": "Seensa",
+    "out": "Ba'umsa",
+    "auto": "Ofumaan"
+  },
+  "sheetStatus": {
+    "draft": "Wixinee",
+    "submitted": "Dhiyaateera",
+    "approved": "Raggaafameera",
+    "rejected": "Kufaa ta'eera"
+  },
+  "employeeStatus": {
+    "active": "Hojiirra jira",
+    "inactive": "Hojiirra hin jiru",
+    "terminated": "Hojii gadhiiseera"
+  },
+  "payType": {
+    "hourly": "Sa'aatiin",
+    "daily": "Guyyaan",
+    "monthly": "Ji'aan"
+  },
+  "settings": {
+    "grace_minutes": {
+      "label": "Yeroo obsaa (daqiiqaa)",
+      "description": "Jijjiirraan gatii mataa isaa yoo hin qabne, turuun ykn dursanii ba'uun yeroo kana keessatti hin lakkaa'amu."
+    },
+    "rounding_minutes": {
+      "label": "Galmee itti dhiyeessuu (daqiiqaa)",
+      "description": "Zeeroon yeroo sirrii eega."
+    },
+    "duplicate_minutes": {
+      "label": "Yeroo irra deddeebii (daqiiqaa)",
+      "description": "Galmeen lammataa kallattii wal fakkaataan yeroo kana keessatti hin lakkaa'amu."
+    },
+    "min_session_minutes": {
+      "label": "Turtii gabaabaa lakkaa'amu (daqiiqaa)",
+      "description": "Turtiin kanaa gadii mallattaa'ee akka hojiitti hin lakkaa'amu."
+    },
+    "overtime_threshold_minutes": {
+      "label": "Hojiin dabalataa kan eegalu (daqiiqaa)",
+      "description": "Guyyaa hojiitti yeroon dabalataa hamma kana yoo ga'e qofa lakkaa'ama."
+    },
+    "night_start": {
+      "label": "Jalqaba sa'aatii halkanii",
+      "description": "Sa'aatii warshaa bifa sa'aatii 24n, fakkeenyaaf 22:00."
+    },
+    "night_end": {
+      "label": "Dhuma sa'aatii halkanii",
+      "description": "Sa'aatii warshaa bifa sa'aatii 24n, fakkeenyaaf 06:00."
+    },
+    "weekly_off_days": {
+      "label": "Guyyoota boqonnaa torbanii",
+      "description": "Lakkoofsa guyyaa koomaadhaan addaan baafaman: 0 Dilbata, 6 Sanbata. Fakkeenya: 0,6"
+    },
+    "deduct_break": {
+      "label": "Boqonnaa jijjiirraa hir'isi",
+      "description": "Boqonnaan kaffaltii qabu yoo ta'e cufi."
+    },
+    "auto_approve_device": {
+      "label": "Galmee meeshaa ofumaan raggaasisi",
+      "description": "Galmee meeshaa fi galfame haaraa irratti hojjeta. Kan harkaan galmaa'e yeroo hunda raggaasisuu barbaada."
+    }
+  }
+}

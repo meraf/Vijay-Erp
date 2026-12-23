@@ -95,11 +95,14 @@
     "sheets": "Prepare attendance sheets",
     "approve": "Approve attendance",
     "devices": "Manage fingerprint devices",
-    "settings": "Change attendance settings"
+    "settings": "Change attendance settings",
+    "import": "Import punch files"
   },
   "hr": {
-    "view": "View employees",
-    "manage": "Add and edit employees"
+    "employees": {
+      "view": "View employees",
+      "manage": "Add and edit employees"
+    }
   },
   "payroll": {
     "view": "View payroll",

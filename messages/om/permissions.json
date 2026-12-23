@@ -95,11 +95,14 @@
     "sheets": "Gabatee argamaa qopheessuu",
     "approve": "Argama raggaasisuu",
     "devices": "Meeshaalee mallattoo quba to'achuu",
-    "settings": "Qindaa'ina argamaa jijjiiruu"
+    "settings": "Qindaa'ina argamaa jijjiiruu",
+    "import": "Faayiliiwwan galmee galchuu"
   },
   "hr": {
-    "view": "Hojjettoota ilaaluu",
-    "manage": "Hojjettoota dabaluu fi jijjiiruu"
+    "employees": {
+      "view": "Hojjettoota ilaaluu",
+      "manage": "Hojjettoota dabaluu fi jijjiiruu"
+    }
   },
   "payroll": {
     "view": "Kaffaltii mindaa ilaaluu",

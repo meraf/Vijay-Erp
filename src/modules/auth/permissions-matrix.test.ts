@@ -1,12 +1,13 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
+import * as attendance from '@/modules/attendance/permissions';
 import * as batches from '@/modules/batches/permissions';
 import * as inventory from '@/modules/inventory/permissions';
 import * as weighbridge from '@/modules/weighbridge/permissions';
 import { landingFor, ROLE_KEYS, SYSTEM_ROLES } from './lib/roles';
 import * as auth from './permissions';
 
-const modules = [auth, inventory, batches, weighbridge];
+const modules = [auth, attendance, inventory, batches, weighbridge];
 const registered = modules.flatMap((m) => m.permissions.map((p) => p.key));
 const grantsOf = (role: string) => new Set(modules.flatMap((m) => m.roleGrants[role] ?? []));
 const read = (locale: string, ns: string) => JSON.parse(readFileSync(new URL(`../../../messages/${locale}/${ns}.json`, import.meta.url), 'utf8')) as Record<string, unknown>;
@@ -23,7 +24,7 @@ const REQUIRED: Record<string, string[]> = {
   production: ['batches.view', 'batches.create', 'batches.issue', 'batches.output', 'batches.labels', 'batches.trace', 'inventory.view', 'masterdata.view', 'print.use'],
   quality_technician: ['quality.view', 'quality.enter', 'batches.view', 'batches.trace', 'print.use'],
   qc_manager: ['quality.view', 'quality.enter', 'quality.templates', 'quality.approve', 'quality.decide', 'quality.certificates', 'quality.revoke', 'batches.view', 'batches.trace', 'batches.status_override', 'print.use'],
-  hr: ['hr.view', 'hr.manage', 'attendance.view', 'attendance.enter', 'attendance.sheets', 'attendance.approve', 'payroll.view', 'payroll.profiles', 'payroll.advances', 'payroll.run', 'payroll.payslips', 'payroll.export', 'print.use'],
+  hr: ['hr.employees.view', 'hr.employees.manage', 'attendance.view', 'attendance.enter', 'attendance.sheets', 'attendance.approve', 'payroll.view', 'payroll.profiles', 'payroll.advances', 'payroll.run', 'payroll.payslips', 'payroll.export', 'print.use'],
   auditor: ['audit.view', 'audit.verify', 'batches.trace', 'weighbridge.integrity', 'reports.view', 'reports.export'],
   manager: ['settings.view', 'reports.view', 'reports.export', 'dashboard.view', 'weighbridge.operate', 'inventory.adjust', 'quality.approve', 'payroll.run'],
 };

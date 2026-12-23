@@ -11,7 +11,8 @@
     "security": "ደህንነት",
     "inventory": "ክምችት",
     "weighbridge": "የተሽከርካሪ ሚዛን",
-    "batches": "ባች"
+    "batches": "ባች",
+    "attendance": "ተገኝነት"
   },
   "guard": {
     "title": "ሳያስቀምጡ ይውጡ?",

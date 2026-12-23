@@ -1,0 +1,139 @@
+{
+  "errors": {
+    "forbidden": "You do not have permission to do this.",
+    "user_required": "Sign in as a user to record this.",
+    "invalid_input": "Some of the entered information is not valid ({field}).",
+    "not_found": "The item you asked for was not found.",
+    "employee_not_found": "Employee not found.",
+    "punch_in_future": "A punch cannot be in the future.",
+    "outside_employment": "This date is outside the employee’s period of employment.",
+    "reason_invalid": "Choose an active reason.",
+    "punch_not_found": "Punch not found.",
+    "punch_unmatched": "Assign this punch to an employee first.",
+    "punch_rejected": "A rejected punch cannot be corrected.",
+    "correction_pending": "A correction for this punch is already waiting for approval.",
+    "already_corrected": "This punch was already corrected. Correct the newest entry instead.",
+    "note_required": "Write a reason for the rejection.",
+    "already_decided": "This punch has already been approved or rejected.",
+    "decide_via_sheet": "Approve or reject this punch from its shift sheet.",
+    "already_matched": "Some punches are already assigned to an employee.",
+    "invalid_range": "Choose a valid date range of at most {max} days.",
+    "pin_in_use": "Device PIN {pin} belongs to another employee.",
+    "supervisor_loop": "This supervisor choice would create a circular reporting line.",
+    "shift_not_found": "Shift not found or not active.",
+    "holiday_exists": "A holiday already exists on {date}.",
+    "sheet_not_found": "Shift sheet not found.",
+    "date_in_future": "The date cannot be in the future.",
+    "sheet_exists": "A sheet for this department, date and shift already exists.",
+    "sheet_locked": "Only a draft sheet can be changed.",
+    "duplicate_line": "An employee appears twice on the sheet.",
+    "time_required": "Enter the arrival time for late arrivals and the leaving time for overtime.",
+    "out_before_in": "The leaving time must be after the arrival time.",
+    "sheet_empty": "The sheet has no employees.",
+    "sheet_too_early": "The sheet can be submitted only after the leaving times have passed.",
+    "sheet_not_submitted": "This sheet is not waiting for approval.",
+    "import_too_large": "The file is too large (limit 3.5 MB).",
+    "import_unreadable": "The file could not be read. Use CSV or .xlsx.",
+    "import_columns": "The first row needs a PIN column and a date and time column.",
+    "import_too_many_rows": "The file has more than {max} rows. Split it and import again.",
+    "import_pin": "Missing or invalid PIN.",
+    "import_time": "Date or time not understood.",
+    "import_direction": "In/out value not understood."
+  },
+  "status": {
+    "present": "Present",
+    "absent": "Absent",
+    "leave": "Leave",
+    "holiday": "Holiday",
+    "weekly_off": "Weekly off",
+    "incomplete": "Incomplete"
+  },
+  "flags": {
+    "duplicate_punch": "Duplicate punch",
+    "missing_in": "Arrival punch missing",
+    "missing_out": "Leaving punch missing",
+    "pending_approval": "Pending approval",
+    "short_session": "Very short session"
+  },
+  "exceptions": {
+    "absent": "Absent",
+    "leave": "Leave",
+    "late": "Late",
+    "overtime": "Overtime"
+  },
+  "approval": {
+    "pending": "Pending",
+    "approved": "Approved",
+    "rejected": "Rejected",
+    "auto_approved": "Approved automatically"
+  },
+  "source": {
+    "device": "Terminal",
+    "manual": "Manual entry",
+    "shift_sheet": "Shift sheet",
+    "correction": "Correction"
+  },
+  "direction": {
+    "in": "In",
+    "out": "Out",
+    "auto": "Automatic"
+  },
+  "sheetStatus": {
+    "draft": "Draft",
+    "submitted": "Submitted",
+    "approved": "Approved",
+    "rejected": "Rejected"
+  },
+  "employeeStatus": {
+    "active": "Active",
+    "inactive": "Inactive",
+    "terminated": "Left the company"
+  },
+  "payType": {
+    "hourly": "Hourly",
+    "daily": "Daily",
+    "monthly": "Monthly"
+  },
+  "settings": {
+    "grace_minutes": {
+      "label": "Grace time (minutes)",
+      "description": "Lateness or early leaving within this time is ignored, unless the shift sets its own value."
+    },
+    "rounding_minutes": {
+      "label": "Round punches to (minutes)",
+      "description": "Zero keeps the exact time."
+    },
+    "duplicate_minutes": {
+      "label": "Duplicate window (minutes)",
+      "description": "A second punch in the same direction within this time is ignored."
+    },
+    "min_session_minutes": {
+      "label": "Shortest counted session (minutes)",
+      "description": "A shorter stay is flagged and not counted as work."
+    },
+    "overtime_threshold_minutes": {
+      "label": "Overtime starts after (minutes)",
+      "description": "Extra time on a working day counts only when it reaches this amount."
+    },
+    "night_start": {
+      "label": "Night hours start",
+      "description": "Plant time in 24-hour form, for example 22:00."
+    },
+    "night_end": {
+      "label": "Night hours end",
+      "description": "Plant time in 24-hour form, for example 06:00."
+    },
+    "weekly_off_days": {
+      "label": "Weekly days off",
+      "description": "Day numbers separated by commas: 0 is Sunday, 6 is Saturday. Example: 0,6."
+    },
+    "deduct_break": {
+      "label": "Deduct the shift break",
+      "description": "Turn off when breaks are paid."
+    },
+    "auto_approve_device": {
+      "label": "Approve terminal punches automatically",
+      "description": "Applies to new terminal and imported punches. Manual entries always need approval."
+    }
+  }
+}

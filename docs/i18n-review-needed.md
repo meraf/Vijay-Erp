@@ -96,3 +96,7 @@
 
 - Step 33: confirm with plant staff "workstation" (am የሥራ ጣቢያ, om buufata hojii) and om "Gate cabin" (kutaa karraa).
 - Step 50 (hi/am/om): 'evidence integrity', 'fingerprint (hash)' and 'issued' wording in wb_report / wb_history needs a native-speaker check.
+
+## Step 51 (attendance)
+- om: "Hojii dabalataa" (overtime), "Boqonnaa hayyamaa" (leave), "Gabatee jijjiirraa" (shift sheet) need a native check.
+- am: "የምሕረት ጊዜ" (grace time) and "ማጠጋጊያ" (rounding) need a factory-floor check.

@@ -37,14 +37,6 @@ export const permissions: PermissionDef[] = [
   { key: 'quality.decide', group: 'quality' },
   { key: 'quality.certificates', group: 'quality' },
   { key: 'quality.revoke', group: 'quality' },
-  { key: 'attendance.view', group: 'attendance' },
-  { key: 'attendance.enter', group: 'attendance' },
-  { key: 'attendance.sheets', group: 'attendance' },
-  { key: 'attendance.approve', group: 'attendance' },
-  { key: 'attendance.devices', group: 'attendance' },
-  { key: 'attendance.settings', group: 'attendance' },
-  { key: 'hr.view', group: 'hr' },
-  { key: 'hr.manage', group: 'hr' },
   { key: 'payroll.view', group: 'payroll' },
   { key: 'payroll.profiles', group: 'payroll' },
   { key: 'payroll.advances', group: 'payroll' },
@@ -59,9 +51,8 @@ const all = permissions.map((p) => p.key);
 /** What a manager may not do: change users, roles, settings and numbering, run backups and maintenance, configure printing and sync. */
 const MANAGER_WITHHELD = new Set([
   'auth.sessions', 'users.manage', 'users.reset_password', 'roles.manage', 'numbering.manage', 'system.backup', 'system.maintenance',
-  'settings.manage', 'print.configure', 'attendance.settings', 'sync.manage',
+  'settings.manage', 'print.configure', 'sync.manage',
 ]);
-const ATTENDANCE_ALL = all.filter((k) => k.startsWith('attendance.'));
 const PAYROLL_ALL = all.filter((k) => k.startsWith('payroll.'));
 const QUALITY_ALL = all.filter((k) => k.startsWith('quality.'));
 
@@ -70,13 +61,12 @@ export const roleGrants: Record<string, string[]> = {
   manager: all.filter((k) => !MANAGER_WITHHELD.has(k)),
   supervisor: [
     'dashboard.view', 'cameras.view', 'cameras.configure', 'ocr.read', 'ocr.confirm', 'reports.view', 'masterdata.view', 'print.use',
-    'attendance.view', 'attendance.enter', 'attendance.sheets', 'attendance.approve',
   ],
   store_keeper: ['masterdata.view', 'print.use'],
   weighbridge_operator: ['ocr.read', 'ocr.confirm', 'cameras.view', 'masterdata.view', 'print.use'],
   production: ['masterdata.view', 'print.use'],
   quality_technician: ['quality.view', 'quality.enter', 'print.use'],
   qc_manager: [...QUALITY_ALL, 'print.use'],
-  hr: ['hr.view', 'hr.manage', ...ATTENDANCE_ALL, ...PAYROLL_ALL, 'print.use'],
+  hr: [...PAYROLL_ALL, 'print.use'],
   auditor: [...all.filter((k) => k.endsWith('.view')), 'audit.verify', 'audit.export', 'reports.export'],
 };

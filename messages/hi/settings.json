@@ -11,7 +11,8 @@
     "security": "सुरक्षा",
     "inventory": "इन्वेंटरी",
     "weighbridge": "वेब्रिज",
-    "batches": "बैच"
+    "batches": "बैच",
+    "attendance": "उपस्थिति"
   },
   "guard": {
     "title": "बिना सहेजे छोड़ें?",

@@ -1,0 +1,139 @@
+{
+  "errors": {
+    "forbidden": "ይህን ለማድረግ ፈቃድ የለዎትም።",
+    "user_required": "ይህን ለመመዝገብ እንደ ተጠቃሚ ይግቡ።",
+    "invalid_input": "ያስገቡት አንዳንድ መረጃ ትክክል አይደለም ({field})።",
+    "not_found": "የጠየቁት ነገር አልተገኘም።",
+    "employee_not_found": "ሠራተኛው አልተገኘም።",
+    "punch_in_future": "የወደፊት ሰዓት መመዝገብ አይቻልም።",
+    "outside_employment": "ይህ ቀን ከሠራተኛው የሥራ ዘመን ውጭ ነው።",
+    "reason_invalid": "ንቁ ምክንያት ይምረጡ።",
+    "punch_not_found": "የሰዓት ምዝገባው አልተገኘም።",
+    "punch_unmatched": "መጀመሪያ ይህን ምዝገባ ለሠራተኛ ይመድቡ።",
+    "punch_rejected": "ውድቅ የተደረገ ምዝገባ ሊታረም አይችልም።",
+    "correction_pending": "የዚህ ምዝገባ እርማት ማጽደቅ በመጠበቅ ላይ ነው።",
+    "already_corrected": "ይህ ምዝገባ ቀደም ሲል ታርሟል። አዲሱን ምዝገባ ያርሙ።",
+    "note_required": "ውድቅ ያደረጉበትን ምክንያት ይጻፉ።",
+    "already_decided": "ይህ ምዝገባ ቀደም ሲል ጸድቋል ወይም ውድቅ ተደርጓል።",
+    "decide_via_sheet": "ይህን ምዝገባ ከፈረቃ ሉሁ ያጽድቁ ወይም ውድቅ ያድርጉ።",
+    "already_matched": "አንዳንድ ምዝገባዎች ለሠራተኛ ተመድበዋል።",
+    "invalid_range": "ቢበዛ የ{max} ቀናት ትክክለኛ የቀን ክልል ይምረጡ።",
+    "pin_in_use": "የመሣሪያ PIN {pin} የሌላ ሠራተኛ ነው።",
+    "supervisor_loop": "ይህ የተቆጣጣሪ ምርጫ ክብ የሪፖርት ሰንሰለት ይፈጥራል።",
+    "shift_not_found": "ፈረቃው አልተገኘም ወይም ንቁ አይደለም።",
+    "holiday_exists": "በ{date} በዓል ተመዝግቧል።",
+    "sheet_not_found": "የፈረቃ ሉሁ አልተገኘም።",
+    "date_in_future": "ቀኑ የወደፊት ሊሆን አይችልም።",
+    "sheet_exists": "ለዚህ ክፍል፣ ቀን እና ፈረቃ ሉህ አስቀድሞ አለ።",
+    "sheet_locked": "ረቂቅ ሉህ ብቻ ሊቀየር ይችላል።",
+    "duplicate_line": "አንድ ሠራተኛ በሉሁ ላይ ሁለት ጊዜ ገብቷል።",
+    "time_required": "ለዘገየ የመግቢያ ሰዓት፣ ለትርፍ ሰዓት የመውጫ ሰዓት ያስገቡ።",
+    "out_before_in": "የመውጫ ሰዓት ከመግቢያ ሰዓት በኋላ መሆን አለበት።",
+    "sheet_empty": "ሉሁ ላይ ሠራተኛ የለም።",
+    "sheet_too_early": "ሉሁ የመውጫ ሰዓቶች ካለፉ በኋላ ብቻ ሊላክ ይችላል።",
+    "sheet_not_submitted": "ይህ ሉህ ማጽደቅ እየጠበቀ አይደለም።",
+    "import_too_large": "ፋይሉ በጣም ትልቅ ነው (ገደብ 3.5 MB)።",
+    "import_unreadable": "ፋይሉን ማንበብ አልተቻለም። CSV ወይም .xlsx ይጠቀሙ።",
+    "import_columns": "የመጀመሪያው ረድፍ PIN እና የቀንና ሰዓት ዓምድ ሊኖረው ይገባል።",
+    "import_too_many_rows": "ፋይሉ ከ{max} በላይ ረድፎች አሉት። ከፋፍለው እንደገና ያስገቡ።",
+    "import_pin": "PIN የለም ወይም ትክክል አይደለም።",
+    "import_time": "ቀኑ ወይም ሰዓቱ አልተነበበም።",
+    "import_direction": "የመግቢያ/መውጫ እሴቱ አልተነበበም።"
+  },
+  "status": {
+    "present": "ተገኝቷል",
+    "absent": "ቀርቷል",
+    "leave": "ፈቃድ",
+    "holiday": "በዓል",
+    "weekly_off": "ሳምንታዊ ዕረፍት",
+    "incomplete": "ያልተሟላ"
+  },
+  "flags": {
+    "duplicate_punch": "የተደገመ ምዝገባ",
+    "missing_in": "የመግቢያ ምዝገባ የለም",
+    "missing_out": "የመውጫ ምዝገባ የለም",
+    "pending_approval": "ማጽደቅ በመጠበቅ ላይ",
+    "short_session": "በጣም አጭር ቆይታ"
+  },
+  "exceptions": {
+    "absent": "ቀርቷል",
+    "leave": "ፈቃድ",
+    "late": "ዘግይቷል",
+    "overtime": "ትርፍ ሰዓት"
+  },
+  "approval": {
+    "pending": "በመጠበቅ ላይ",
+    "approved": "ጸድቋል",
+    "rejected": "ውድቅ ተደርጓል",
+    "auto_approved": "በራስ-ሰር ጸድቋል"
+  },
+  "source": {
+    "device": "የመመዝገቢያ መሣሪያ",
+    "manual": "በእጅ የተመዘገበ",
+    "shift_sheet": "የፈረቃ ሉህ",
+    "correction": "እርማት"
+  },
+  "direction": {
+    "in": "መግቢያ",
+    "out": "መውጫ",
+    "auto": "ራስ-ሰር"
+  },
+  "sheetStatus": {
+    "draft": "ረቂቅ",
+    "submitted": "ተልኳል",
+    "approved": "ጸድቋል",
+    "rejected": "ውድቅ ተደርጓል"
+  },
+  "employeeStatus": {
+    "active": "ንቁ",
+    "inactive": "ንቁ ያልሆነ",
+    "terminated": "ሥራ ለቋል"
+  },
+  "payType": {
+    "hourly": "በሰዓት",
+    "daily": "በቀን",
+    "monthly": "በወር"
+  },
+  "settings": {
+    "grace_minutes": {
+      "label": "የምሕረት ጊዜ (ደቂቃ)",
+      "description": "ፈረቃው የራሱ እሴት ከሌለው በዚህ ጊዜ ውስጥ መዘግየት ወይም ቀድሞ መውጣት አይቆጠርም።"
+    },
+    "rounding_minutes": {
+      "label": "የሰዓት ማጠጋጊያ (ደቂቃ)",
+      "description": "ዜሮ ትክክለኛውን ሰዓት ያቆያል።"
+    },
+    "duplicate_minutes": {
+      "label": "የተደገመ ምዝገባ ጊዜ (ደቂቃ)",
+      "description": "በዚህ ጊዜ ውስጥ በተመሳሳይ አቅጣጫ የተደገመ ምዝገባ አይቆጠርም።"
+    },
+    "min_session_minutes": {
+      "label": "ዝቅተኛ የሚቆጠር ቆይታ (ደቂቃ)",
+      "description": "ከዚህ ያነሰ ቆይታ ምልክት ይደረግበታል፤ እንደ ሥራ አይቆጠርም።"
+    },
+    "overtime_threshold_minutes": {
+      "label": "ትርፍ ሰዓት የሚጀምረው (ደቂቃ)",
+      "description": "በሥራ ቀን ተጨማሪ ጊዜ የሚቆጠረው እዚህ መጠን ሲደርስ ብቻ ነው።"
+    },
+    "night_start": {
+      "label": "የሌሊት ሰዓት መጀመሪያ",
+      "description": "የፋብሪካው ሰዓት በ24 ሰዓት አቆጣጠር፣ ለምሳሌ 22:00።"
+    },
+    "night_end": {
+      "label": "የሌሊት ሰዓት ማብቂያ",
+      "description": "የፋብሪካው ሰዓት በ24 ሰዓት አቆጣጠር፣ ለምሳሌ 06:00።"
+    },
+    "weekly_off_days": {
+      "label": "ሳምንታዊ የዕረፍት ቀናት",
+      "description": "በነጠላ ሰረዝ የተለዩ የቀን ቁጥሮች፦ 0 እሑድ፣ 6 ቅዳሜ። ምሳሌ፦ 0,6"
+    },
+    "deduct_break": {
+      "label": "የፈረቃ ዕረፍትን ቀንስ",
+      "description": "ዕረፍት የሚከፈልበት ከሆነ ያጥፉት።"
+    },
+    "auto_approve_device": {
+      "label": "የመሣሪያ ምዝገባዎችን በራስ-ሰር አጽድቅ",
+      "description": "ለአዳዲስ የመሣሪያ እና የገቡ ምዝገባዎች ይሠራል። በእጅ የተመዘገበ ሁልጊዜ ማጽደቅ ይፈልጋል።"
+    }
+  }
+}

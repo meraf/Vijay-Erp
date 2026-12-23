@@ -514,3 +514,10 @@ RESUME: weighbridge/components/GateConsole.tsx (start form, deriveStep, OCR, nav
 ## Weighbridge reports, archive, integrity (Step 50)
 Pages `/weighbridge/transactions/[id]` (visit + print), `/weighbridge/history`, `/weighbridge/integrity`. API `GET /api/weighbridge/{history,documents/[id],integrity,integrity/pdf}`; `transactions/[id]/report` now takes `locale, copies, paper, disposition, kind`.
 Reprint rule (`lib/print.ts`): any recorded `print.document` audit row makes the next render watermarked and requires `weighbridge.reprint`. Only the clean single copy is archived. `reports.ts`: `weighbridge.register`. Source links for visits point to the visit page.
+
+## Step 51: attendance server (Chapter 13 part 1)
+- `modules/attendance/server` (import from `./server`): employees (+ departments/designations), calendar (shifts, assignments, holidays, reason codes), punches (manual, correction, bulk decide, unmatched), sheets (create, lines, submit, decide), days (`recomputeDays`, `recomputeRange`, `getVerifiedAttendance`, `listUnverifiedDays`), import (`previewImport`, `commitImport`; CSV/XLSX).
+- All services are `fn(tx, input, ctx)` and check `ctx.actor.can`; errors are `AttendanceError` -> `attendance.errors.<code>`.
+- `lib/{windows,schema,rules,import}`; `engine` adds `lateMinutes`, `earlyMinutes`, `rules.deductBreak`. Migration 1301.
+- Permissions moved from `auth/permissions.ts` to `attendance/permissions.ts`; `hr.view/manage` renamed to `hr.employees.view/manage`.
+- Not yet: API routes, screens, nav (later parts).
