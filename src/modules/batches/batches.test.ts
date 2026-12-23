@@ -212,7 +212,7 @@ describe('labels and ZPL', () => {
 
 describe('source links', () => {
   it('returns the page of known source types', () => {
-    expect(resolveSourceLink('weighbridge_transaction', 'abc-1')).toBe('/weighbridge/reports/abc-1');
+    expect(resolveSourceLink('weighbridge_transaction', 'abc-1')).toBe('/weighbridge/transactions/abc-1');
     expect(resolveSourceLink('production_batch', 'x y')).toBe('/batches/x%20y');
     expect(KNOWN_SOURCE_TYPES).toContain('stock_count');
   });
@@ -221,7 +221,7 @@ describe('source links', () => {
     expect(resolveSourceLink('constructor', '1')).toBeNull();
     expect(resolveSourceLink('weighbridge_transaction', null)).toBeNull();
     expect(resolveSourceLink('weighbridge_transaction', '1', ['/batches/[id]'])).toBeNull();
-    expect(resolveSourceLink('weighbridge_transaction', '1', ['/weighbridge/reports/[id]'])).toBe('/weighbridge/reports/1');
+    expect(resolveSourceLink('weighbridge_transaction', '1', ['/weighbridge/transactions/[id]'])).toBe('/weighbridge/transactions/1');
   });
 });
 
@@ -251,7 +251,7 @@ describe('trace graph', () => {
     expect(backward!.children[2]!.reversed).toBe(true);
     const lotNode = backward!.children[0]!.children[0]!;
     expect(lotNode.children.map((c) => c.kind)).toEqual(['receipt', 'supplier', 'source']);
-    expect(lotNode.children[2]!.href).toBe('/weighbridge/reports/wb-1');
+    expect(lotNode.children[2]!.href).toBe('/weighbridge/transactions/wb-1');
     expect(forward!.children.map((d) => d.title)).toEqual(['LED-1', 'LED-2']);
     expect(forward!.children[0]!.children.map((c) => c.title)).toEqual(['BuildCo', 'wb-out']);
   });

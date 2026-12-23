@@ -308,7 +308,12 @@
     "console_manual_reason": "Ulfaatinni maaliif harkaan akka galu ibsi.",
     "console_camera_reason": "Suuraa kaameraa hanqate hundaaf sababa kenni.",
     "report_not_ready": "Gabaasni madaalii ammatti hin qophoofne",
-    "report_not_found": "Galmeen hin argamne"
+    "report_not_found": "Galmeen hin argamne",
+    "reprint_not_allowed": "Sanadni kun duraan maxxanfameera. Irra deebi’anii maxxansuuf to’ataa gaafadhaa.",
+    "document_not_found": "Garagalchi olkaa’ame hin argamne.",
+    "document_tampered": "Garagalchi olkaa’ame jijjiirameera, banamuus hin danda’u.",
+    "integrity_scope_invalid": "Lakkoofsa gabaasaa yookaan daangaa guyyaa sirrii galchaa.",
+    "integrity_range_too_long": "Yeroo tokkotti yoo baay’ate guyyaa {days} filadhaa."
   },
   "console": {
     "arrival": "Madaallii galumsaa",

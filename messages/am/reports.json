@@ -87,6 +87,7 @@
   },
   "groups": {
     "inventory": "ክምችት",
-    "batches": "ባች"
+    "batches": "ባች",
+    "weighbridge": "የተሽከርካሪ ሚዛን"
   }
 }

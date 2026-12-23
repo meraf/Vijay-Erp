@@ -308,7 +308,12 @@
     "console_manual_reason": "Say why the weight is typed by hand.",
     "console_camera_reason": "Give a reason for each missing camera picture.",
     "report_not_ready": "Weighbridge report is not available yet",
-    "report_not_found": "Record not found"
+    "report_not_found": "Record not found",
+    "reprint_not_allowed": "This document was already printed. Ask a supervisor to reprint it.",
+    "document_not_found": "The stored copy was not found.",
+    "document_tampered": "The stored copy has been changed and cannot be opened.",
+    "integrity_scope_invalid": "Enter a report number or a valid date range.",
+    "integrity_range_too_long": "Choose at most {days} days at a time."
   },
   "console": {
     "arrival": "Arrival weighing",

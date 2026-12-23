@@ -45,5 +45,13 @@
   "role_reserved_key": "This role key is reserved. Choose another.",
   "role_system_locked": "System roles cannot be renamed or deleted.",
   "role_admin_fixed": "The administrator role always holds every permission and cannot be edited.",
-  "role_in_use": "This role is still given to {count} users. Remove it from them first."
+  "role_in_use": "This role is still given to {count} users. Remove it from them first.",
+  "reprint_not_allowed": "This document was already printed. Ask a supervisor to reprint it.",
+  "report_not_found": "The report was not found.",
+  "report_not_ready": "The report is ready only after this weighing step is finished.",
+  "document_not_found": "The stored copy was not found.",
+  "document_tampered": "The stored copy has been changed and cannot be opened.",
+  "integrity_scope_invalid": "Enter a report number or a valid date range.",
+  "integrity_range_too_long": "Choose at most {days} days at a time.",
+  "transaction_not_found": "This visit does not exist."
 }

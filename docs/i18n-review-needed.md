@@ -95,3 +95,4 @@
 - qc: "supersede / superseded" (am የተተካ, om bakka bu'ame) and "revoke" (am ሻር, om haqi) need a native check for certificate wording; "raggaasisa" as the Approvals menu label.
 
 - Step 33: confirm with plant staff "workstation" (am የሥራ ጣቢያ, om buufata hojii) and om "Gate cabin" (kutaa karraa).
+- Step 50 (hi/am/om): 'evidence integrity', 'fingerprint (hash)' and 'issued' wording in wb_report / wb_history needs a native-speaker check.

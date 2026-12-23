@@ -23,6 +23,8 @@ export function MovementDetailScreen({ id }: { id: string }) {
   const format = useFormatter();
   const qc = useQueryClient();
   const canReverseRight = useCan('inventory.reverse');
+  const canWeighbridge = useCan('weighbridge.view');
+  const tw = useTranslations('wb_report');
   const [open, setOpen] = useState(false);
   const [reason, setReason] = useState('');
   const [reasonCodeId, setReasonCodeId] = useState('');
@@ -56,6 +58,7 @@ export function MovementDetailScreen({ id }: { id: string }) {
         breadcrumbs={[{ label: t('crumb'), href: `/inventory/stock/${m.itemId}` }]}
         actions={(
           <div className="flex flex-wrap items-center gap-2">
+            {canWeighbridge && m.sourceType === 'weighbridge_transaction' && m.sourceId ? <Link className="inline-flex min-h-11 items-center gap-2 rounded-md border border-border px-4 font-semibold" href={`/weighbridge/transactions/${m.sourceId}`}><FileText aria-hidden="true" className="size-5" />{tw('openFromMovement')}</Link> : null}
             {reversedBy ? <StatusPill tone="warning">{t('reversedBy', { number: reversedBy.number })}</StatusPill> : null}
             {m.reversalOf ? <StatusPill tone="neutral">{t('reversalOf', { number: reversalOfNumber ?? '' })}</StatusPill> : null}
             {canReverseRight && canReverse(m, reversedBy) ? <Button variant="danger" onClick={() => { setFormError(null); setOpen(true); }}><Undo2 aria-hidden="true" className="size-5" />{t('reverse')}</Button> : null}

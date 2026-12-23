@@ -87,6 +87,7 @@
   },
   "groups": {
     "inventory": "Inventory",
-    "batches": "Batches"
+    "batches": "Batches",
+    "weighbridge": "Weighbridge"
   }
 }

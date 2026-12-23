@@ -45,5 +45,13 @@
   "role_reserved_key": "ይህ የሚና ቁልፍ የተያዘ ነው። ሌላ ይምረጡ።",
   "role_system_locked": "የሲስተም ሚናዎችን ስም መቀየርም ሆነ መሰረዝ አይቻልም።",
   "role_admin_fixed": "የአስተዳዳሪ ሚና ሁልጊዜ ሁሉንም ፈቃዶች ይይዛል፤ መስተካከል አይችልም።",
-  "role_in_use": "ይህ ሚና አሁንም ለ{count} ተጠቃሚዎች ተሰጥቷል። መጀመሪያ ከእነሱ ያስወግዱ።"
+  "role_in_use": "ይህ ሚና አሁንም ለ{count} ተጠቃሚዎች ተሰጥቷል። መጀመሪያ ከእነሱ ያስወግዱ።",
+  "reprint_not_allowed": "ይህ ሰነድ ቀድሞ ታትሟል። እንደገና ለማተም ተቆጣጣሪን ይጠይቁ።",
+  "report_not_found": "ሪፖርቱ አልተገኘም።",
+  "report_not_ready": "ሪፖርቱ የሚዘጋጀው ይህ የምዘና ደረጃ ካለቀ በኋላ ብቻ ነው።",
+  "document_not_found": "የተቀመጠው ቅጂ አልተገኘም።",
+  "document_tampered": "የተቀመጠው ቅጂ ስለተቀየረ ሊከፈት አይችልም።",
+  "integrity_scope_invalid": "የሪፖርት ቁጥር ወይም ትክክለኛ የቀን ክልል ያስገቡ።",
+  "integrity_range_too_long": "በአንድ ጊዜ ቢበዛ {days} ቀናት ይምረጡ።",
+  "transaction_not_found": "ይህ ጉዞ የለም።"
 }

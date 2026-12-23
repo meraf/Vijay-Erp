@@ -25,6 +25,8 @@ export interface PrintDialogProps {
   fileName?: string;
   /** Needed to remember the last choice per user. */
   userId: string;
+  /** Called after a print, download or open is recorded, so the caller can ask for a freshly rendered (watermarked) copy. */
+  onIssued?: () => void;
 }
 
 type Mode = PrintAuditInput['mode'];
@@ -52,7 +54,7 @@ async function fetchPdf(url: string, signal?: AbortSignal): Promise<{ blob: Blob
   return { blob, fileName: response.headers.has('Content-Disposition') ? fileNameFromDisposition(response.headers.get('Content-Disposition'), '') || null : null };
 }
 
-export function PrintDialog({ open, onOpenChange, title, documentUrl, entityType, entityId, fileName = 'document.pdf', userId }: PrintDialogProps) {
+export function PrintDialog({ open, onOpenChange, title, documentUrl, entityType, entityId, fileName = 'document.pdf', userId, onIssued }: PrintDialogProps) {
   const t = useTranslations('print');
   const tl = useTranslations('lang');
   const uiLocale = useLocale();
@@ -90,6 +92,7 @@ export function PrintDialog({ open, onOpenChange, title, documentUrl, entityType
     const controller = new AbortController();
     setLoading(true);
     setError(null);
+    setPreviewUrl(null); // never print a copy rendered for an earlier choice
     const timer = window.setTimeout(() => {
       fetchPdf(buildPdfUrl(documentUrl, choice), controller.signal)
         .then(({ blob }) => {
@@ -141,6 +144,7 @@ export function PrintDialog({ open, onOpenChange, title, documentUrl, entityType
         action(url, name);
       }
       await audit(mode);
+      onIssued?.();
     } catch (e) {
       toast({ title: t('dialog.failed'), description: errorText(e).message, tone: 'danger' });
     } finally {

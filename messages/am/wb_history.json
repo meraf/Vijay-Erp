@@ -1,0 +1,34 @@
+{
+  "nav": "የሪፖርት ማህደር",
+  "title": "የሪፖርት ማህደር",
+  "description": "የተዘጉ የሚዛን ድልድይ ጉዞዎችና የተቀመጡ ሪፖርቶቻቸው።",
+  "search": "ሪፖርት፣ ሰሌዳ፣ ደንበኛ ወይም ሹፌር ፈልግ",
+  "allTypes": "ግዢና ሽያጭ",
+  "from": "ከቀን",
+  "to": "እስከ ቀን",
+  "sort": "ደርድር በ",
+  "sortDate": "የተዘጋበት ቀን",
+  "sortReport": "የሪፖርት ቁጥር",
+  "sortNet": "የተጣራ ክብደት",
+  "retry": "እንደገና ይሞክሩ",
+  "empty": "የሚዛመድ የተዘጋ ጉዞ የለም።",
+  "count": "{count, plural, one {# ጉዞ} other {# ጉዞዎች}}",
+  "net": "የተጣራ ክብደት፦ {weight} kg",
+  "printed": "{count, plural, =0 {ገና አልታተመም} one {# ጊዜ ወጥቷል} other {# ጊዜ ወጥቷል}}",
+  "print": "አትም",
+  "versions": "የተቀመጡ ቅጂዎች",
+  "version": "{language}፣ ስሪት {version}",
+  "report": {
+    "title": "የሚዛን ድልድይ መዝገብ"
+  },
+  "col": {
+    "reportNo": "የሪፖርት ቁጥር",
+    "openedAt": "የመግቢያ ሰዓት",
+    "closedAt": "የተዘጋበት ሰዓት",
+    "type": "የእንቅስቃሴ ዓይነት",
+    "party": "ደንበኛ/አቅራቢ",
+    "item": "ቁሳቁስ",
+    "plate": "ሰሌዳ",
+    "net": "የተጣራ ክብደት (kg)"
+  }
+}

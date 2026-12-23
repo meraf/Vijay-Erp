@@ -16,7 +16,7 @@ function valuesFor(text: string) {
 }
 const placeholders = (text: string) => [...new Set([...text.matchAll(/\{(\w+)\s*[,}]/g)].map((m) => m[1]!))].sort().join(',');
 
-describe.each(['weighbridge', 'vehicles'])('%s messages', (namespace) => {
+describe.each(['weighbridge', 'vehicles', 'wb_report', 'wb_history'])('%s messages', (namespace) => {
   const english = new Map(flatten(load('en', namespace)));
   it.each(['hi', 'am', 'om'])('%s has the same keys, is translated, keeps the placeholders and parses', (locale) => {
     const entries = flatten(load(locale, namespace));

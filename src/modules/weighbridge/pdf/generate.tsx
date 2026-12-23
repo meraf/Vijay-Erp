@@ -1,18 +1,22 @@
 import sharp from 'sharp';
 import { getStorage } from '@/adapters/storage';
 import { getPrintOptions } from '@/modules/company/server/print-options';
-import type { Executor } from '@/modules/inventory/server/sql';
+import { db } from '@/db/client';
+import { one, sql, type Executor } from '@/modules/inventory/server/sql';
 import { renderPdf } from '@/modules/print/server/render';
 import { saveGeneratedDocument, type DocumentDeps } from '@/modules/print/server/documents';
+import { PRINT_ENTITY } from '../lib/print';
 import type { ReportData } from '../server/detail';
 import { buildReportModel, type ReportKind } from './model';
 import { ReportDocument, type Photos } from './ReportDocument';
 
-export interface GenerateOptions { locale: 'en' | 'hi' | 'am' | 'om'; kind: ReportKind; copies?: 1 | 2; userId: string | null; baseUrl: string; tx?: Executor }
+export interface GenerateOptions { locale: 'en' | 'hi' | 'am' | 'om'; kind: ReportKind; copies?: 1 | 2; userId: string | null; baseUrl: string; tx?: Executor; paper?: 'A4' | 'LETTER'; watermark?: 'reprint';
+  /** `always` adds a new archive version; `first` only when this language has none yet. */
+  archive?: 'always' | 'first' }
 
 /** Renders the arrival slip or full report, stores it as the next document version and returns the PDF. */
-export async function generateReport(data: ReportData, { locale, kind, copies = 1, userId, baseUrl, tx }: GenerateOptions): Promise<Buffer> {
-  const options = await getPrintOptions(locale, { copies, documentNumber: data.reportNo }, tx);
+export async function generateReport(data: ReportData, { locale, kind, copies = 1, userId, baseUrl, tx, paper, watermark, archive = 'always' }: GenerateOptions): Promise<Buffer> {
+  const options = await getPrintOptions(locale, { copies, documentNumber: data.reportNo, ...(paper ? { paper } : {}), ...(watermark ? { watermark } : {}) }, tx);
   const model = buildReportModel(data, { locale, kind, timeZone: options.timeZone ?? 'UTC' });
   const storage = getStorage();
   const photos: Photos = {};
@@ -24,10 +28,15 @@ export async function generateReport(data: ReportData, { locale, kind, copies = 
       console.error('report photo unreadable', i.key, error); // the PDF says so in place of the photo
     }
   })));
-  const url = `${baseUrl}/${locale}/weighbridge/transactions/${data.id}/review`;
+  const url = `${baseUrl}/${locale}/weighbridge/transactions/${data.id}`;
   const pdf = await renderPdf(<ReportDocument model={model} photos={photos} url={url} />, options);
+  // Only the clean single original is archived: previews, two-copy prints and reprints are not new documents.
+  if (copies !== 1 || watermark) return pdf;
+  const entityType = PRINT_ENTITY[kind];
+  if (archive === 'first' && (await one(tx ?? (db as unknown as Executor), sql`SELECT 1 AS found FROM generated_documents
+      WHERE kind = 'weighbridge_report' AND entity_type = ${entityType} AND entity_id = ${data.id} AND locale = ${locale} LIMIT 1`))) return pdf;
   await saveGeneratedDocument(
-    { kind: 'weighbridge_report', entityType: kind === 'full' ? 'weighbridge_transaction' : 'weighbridge_arrival_slip', entityId: data.id, locale, body: pdf, createdBy: userId },
+    { kind: 'weighbridge_report', entityType, entityId: data.id, locale, body: pdf, createdBy: userId },
     { storage, tx: tx as DocumentDeps['tx'] },
   );
   return pdf;

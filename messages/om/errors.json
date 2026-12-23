@@ -45,5 +45,13 @@
   "role_reserved_key": "Furtuun gahee kun eegameera. Kan biraa filadhu.",
   "role_system_locked": "Gahee sirnaa maqaa jijjiiruu ykn haquun hin danda'amu.",
   "role_admin_fixed": "Gaheen bulchaa yeroo hundaa hayyama hundaa qaba; fooyyeffamuu hin danda'u.",
-  "role_in_use": "Gaheen kun amma illee fayyadamtoota {count}f kennameera. Dura isaan irraa balleessi."
+  "role_in_use": "Gaheen kun amma illee fayyadamtoota {count}f kennameera. Dura isaan irraa balleessi.",
+  "reprint_not_allowed": "Sanadni kun duraan maxxanfameera. Irra deebi’anii maxxansuuf to’ataa gaafadhaa.",
+  "report_not_found": "Gabaasni hin argamne.",
+  "report_not_ready": "Gabaasni kan qophaa’u sadarkaan madaalii kun erga xumuramee qofa.",
+  "document_not_found": "Garagalchi olkaa’ame hin argamne.",
+  "document_tampered": "Garagalchi olkaa’ame jijjiirameera, banamuus hin danda’u.",
+  "integrity_scope_invalid": "Lakkoofsa gabaasaa yookaan daangaa guyyaa sirrii galchaa.",
+  "integrity_range_too_long": "Yeroo tokkotti yoo baay’ate guyyaa {days} filadhaa.",
+  "transaction_not_found": "Imalli kun hin jiru."
 }

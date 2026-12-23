@@ -308,7 +308,12 @@
     "console_manual_reason": "वज़न हाथ से दर्ज करने का कारण बताएँ।",
     "console_camera_reason": "हर छूटी हुई कैमरा तस्वीर का कारण बताएँ।",
     "report_not_ready": "तौल रिपोर्ट अभी उपलब्ध नहीं है",
-    "report_not_found": "रिकॉर्ड नहीं मिला"
+    "report_not_found": "रिकॉर्ड नहीं मिला",
+    "reprint_not_allowed": "यह दस्तावेज़ पहले ही प्रिंट हो चुका है। दोबारा प्रिंट के लिए सुपरवाइज़र से कहें।",
+    "document_not_found": "सहेजी गई प्रति नहीं मिली।",
+    "document_tampered": "सहेजी गई प्रति बदल दी गई है, इसलिए खोली नहीं जा सकती।",
+    "integrity_scope_invalid": "रिपोर्ट संख्या या सही तारीख़ सीमा दर्ज करें।",
+    "integrity_range_too_long": "एक बार में अधिकतम {days} दिन चुनें।"
   },
   "console": {
     "arrival": "आगमन तौल",

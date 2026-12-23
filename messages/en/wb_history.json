@@ -1,0 +1,34 @@
+{
+  "nav": "Report archive",
+  "title": "Report archive",
+  "description": "Closed weighbridge visits and their stored reports.",
+  "search": "Search report, plate, party or driver",
+  "allTypes": "Buying and selling",
+  "from": "From date",
+  "to": "To date",
+  "sort": "Sort by",
+  "sortDate": "Closing date",
+  "sortReport": "Report number",
+  "sortNet": "Net weight",
+  "retry": "Try again",
+  "empty": "No closed visits match.",
+  "count": "{count, plural, one {# visit} other {# visits}}",
+  "net": "Net: {weight} kg",
+  "printed": "{count, plural, =0 {Not printed yet} one {Issued once} other {Issued # times}}",
+  "print": "Print",
+  "versions": "Stored copies",
+  "version": "{language}, version {version}",
+  "report": {
+    "title": "Weighbridge register"
+  },
+  "col": {
+    "reportNo": "Report number",
+    "openedAt": "Arrival time",
+    "closedAt": "Closing time",
+    "type": "Movement type",
+    "party": "Party",
+    "item": "Material",
+    "plate": "Plate",
+    "net": "Net weight (kg)"
+  }
+}

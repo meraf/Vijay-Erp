@@ -10,7 +10,7 @@ export const statusTone = (status: BatchStatus): Tone =>
   ({ draft: 'neutral', in_production: 'info', awaiting_qc: 'warning', on_hold: 'warning', released: 'success', partially_dispatched: 'info', dispatched: 'success', rejected: 'danger' } as const)[status];
 
 /** Route patterns that exist in the running app. Add '/weighbridge/reports/[id]' when the weighbridge screens ship, so the trace links to them. */
-export const EXISTING_ROUTES: readonly string[] = ['/batches/[id]', '/inventory/counts/[id]'];
+export const EXISTING_ROUTES: readonly string[] = ['/batches/[id]', '/inventory/counts/[id]', '/weighbridge/transactions/[id]'];
 
 /** Statuses in which the batch page offers issue / output / correction. Mirrors the engine's ISSUE / OUTPUT / CORRECTABLE lists. */
 export const canIssueIn = (s: BatchStatus) => s === 'draft' || s === 'in_production';

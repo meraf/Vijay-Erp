@@ -78,8 +78,8 @@ export function VisitList({ mode }: { mode: 'onSite' | 'all' }) {
           <ul className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
             {list.map((row) => (
               <li key={row.id} className="space-y-1 break-words rounded-lg border border-current/15 p-4">
-                <p className="text-xl font-bold">{row.plate ?? row.plateFront ?? row.plateRear ?? row.reportNo}</p>
-                <p>{localizedName(row.partyNames, locale as never)}</p>
+                <p className="text-xl font-bold"><Link href={`/weighbridge/transactions/${row.id}`} className="inline-flex min-h-11 items-center underline-offset-4 hover:underline">{row.plate ?? row.plateFront ?? row.plateRear ?? row.reportNo}</Link></p>
+                <p>{localizedName({ names: row.partyNames }, locale as never)}</p>
                 <p className="text-sm">{row.reportNo} · {t(`type.${row.type}`)} · {t(`status.${row.status}`)}</p>
                 {row.status === 'departure_done' && (
                   <Link href={`/weighbridge/transactions/${row.id}/review`} className="inline-flex min-h-11 items-center font-semibold underline">{t('steps.review')}</Link>

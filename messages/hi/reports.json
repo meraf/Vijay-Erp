@@ -87,6 +87,7 @@
   },
   "groups": {
     "inventory": "स्टॉक",
-    "batches": "बैच"
+    "batches": "बैच",
+    "weighbridge": "वेब्रिज"
   }
 }

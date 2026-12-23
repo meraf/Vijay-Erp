@@ -510,3 +510,7 @@ RESUME: weighbridge/components/GateConsole.tsx (start form, deriveStep, OCR, nav
 
 ## Weighbridge report storage (Step 49)
 - pdf/generate.tsx: generateReport(); server/report-hook.ts: storeReport(), used by hooks.ts and passes.ts.
+
+## Weighbridge reports, archive, integrity (Step 50)
+Pages `/weighbridge/transactions/[id]` (visit + print), `/weighbridge/history`, `/weighbridge/integrity`. API `GET /api/weighbridge/{history,documents/[id],integrity,integrity/pdf}`; `transactions/[id]/report` now takes `locale, copies, paper, disposition, kind`.
+Reprint rule (`lib/print.ts`): any recorded `print.document` audit row makes the next render watermarked and requires `weighbridge.reprint`. Only the clean single copy is archived. `reports.ts`: `weighbridge.register`. Source links for visits point to the visit page.

@@ -324,3 +324,8 @@ RESUME: weighbridge/components/GateConsole.tsx (start form, deriveStep, OCR, nav
 ## Step 49 (partial)
 - Full report stored on close; arrival slip stored when arrival is confirmed.
 RESUME: PrintDialog + reprint (watermark, counter, audit), archive, reports.ts, integrity screen.
+
+## Step 50: weighbridge reports, printing, archive, integrity (Chapter 12)
+Written: see CODEBASE_MAP. Seen passing: `lib/print.test.ts` (5, run with node:test), translation key/placeholder/script check for touched namespaces.
+NOT run: `tsc` with project dependencies, vitest, `next build`, PDF rendering (Hindi/Amharic not visually inspected), browser print, database (no npm registry or database available).
+Open: the print record is sent by the print dialog, so a PDF opened by direct URL is not counted. Gate console start form (Steps 45/47) is still missing.

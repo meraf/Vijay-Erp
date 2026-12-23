@@ -308,7 +308,12 @@
     "console_manual_reason": "ክብደቱ በእጅ የገባበትን ምክንያት ይግለጹ።",
     "console_camera_reason": "ለእያንዳንዱ የጎደለ የካሜራ ምስል ምክንያት ይስጡ።",
     "report_not_ready": "የሚዛን ሪፖርቱ ገና አልተዘጋጀም",
-    "report_not_found": "መዝገቡ አልተገኘም"
+    "report_not_found": "መዝገቡ አልተገኘም",
+    "reprint_not_allowed": "ይህ ሰነድ ቀድሞ ታትሟል። እንደገና ለማተም ተቆጣጣሪን ይጠይቁ።",
+    "document_not_found": "የተቀመጠው ቅጂ አልተገኘም።",
+    "document_tampered": "የተቀመጠው ቅጂ ስለተቀየረ ሊከፈት አይችልም።",
+    "integrity_scope_invalid": "የሪፖርት ቁጥር ወይም ትክክለኛ የቀን ክልል ያስገቡ።",
+    "integrity_range_too_long": "በአንድ ጊዜ ቢበዛ {days} ቀናት ይምረጡ።"
   },
   "console": {
     "arrival": "የመግቢያ ምዘና",

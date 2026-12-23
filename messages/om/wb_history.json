@@ -1,0 +1,34 @@
+{
+  "nav": "Kuusaa gabaasaa",
+  "title": "Kuusaa gabaasaa",
+  "description": "Imaltoota madaalii cufaman fi gabaasota isaanii olkaa’aman.",
+  "search": "Gabaasa, gabatee, qaama yookaan konkolaachisaa barbaadi",
+  "allTypes": "Bituu fi gurguruu",
+  "from": "Guyyaa irraa",
+  "to": "Guyyaa hanga",
+  "sort": "Tartiibessi",
+  "sortDate": "Guyyaa cufame",
+  "sortReport": "Lakkoofsa gabaasaa",
+  "sortNet": "Ulfaatina qulqulluu",
+  "retry": "Irra deebi’ii yaali",
+  "empty": "Imalli cufame walsimu hin jiru.",
+  "count": "{count, plural, one {Imala #} other {Imaltoota #}}",
+  "net": "Ulfaatina qulqulluu: {weight} kg",
+  "printed": "{count, plural, =0 {Ammaaf hin maxxanfamne} one {Si’a # kenname} other {Si’a # kenname}}",
+  "print": "Maxxansi",
+  "versions": "Garagalchawwan olkaa’aman",
+  "version": "{language}, maxxansa {version}",
+  "report": {
+    "title": "Galmee madaalii konkolaataa"
+  },
+  "col": {
+    "reportNo": "Lakkoofsa gabaasaa",
+    "openedAt": "Yeroo seensaa",
+    "closedAt": "Yeroo cufame",
+    "type": "Gosa sochii",
+    "party": "Qaama",
+    "item": "Meeshaa",
+    "plate": "Gabatee",
+    "net": "Ulfaatina qulqulluu (kg)"
+  }
+}

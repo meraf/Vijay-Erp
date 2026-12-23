@@ -21,5 +21,5 @@ export const roleGrants: Record<string, string[]> = {
   quality_technician: [],
   qc_manager: [],
   hr: [],
-  auditor: ['weighbridge.view', 'weighbridge.integrity'],
+  auditor: ['weighbridge.view', 'weighbridge.integrity', 'weighbridge.reports'],
 };
