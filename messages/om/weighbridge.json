@@ -307,5 +307,18 @@
     "console_manual_forbidden": "Ulfaatina harkaan galchuuf hayyama hin qabdu.",
     "console_manual_reason": "Ulfaatinni maaliif harkaan akka galu ibsi.",
     "console_camera_reason": "Suuraa kaameraa hanqate hundaaf sababa kenni."
+  },
+  "console": {
+    "arrival": "Madaallii galumsaa",
+    "departure": "Madaallii ba’umsaa",
+    "capture": "Kaameraa hundaan suuraa kaasi",
+    "missing": "Sababa suuraan hin jirreef",
+    "weight": "Ulfaatina (kg)",
+    "reason": "Sababa ulfaatinni harkaan galeef",
+    "save": "Madaallii olkaa’i",
+    "saved": "Madaalliin olkaa’ameera",
+    "queued": "Meeshaa kana irratti olkaa’ameera. Yeroo neetworkiin deebi’u ni ergama.",
+    "failed": "Hin milkoofne. Irra deebi’ii yaali.",
+    "keys": "F2: suuraa kaasi · Ctrl+Enter: olkaa’i"
   }
 }

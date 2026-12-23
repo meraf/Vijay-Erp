@@ -500,3 +500,7 @@ Added `@/modules/ocr/client` (uploadEvidence, readCapture, OcrVerifyCard) and `o
 
 ## Step 46 (partial): Review and close
 `/weighbridge/transactions/[id]/review` (ReviewClose): weights and formula, flag override, batch allocations, close. Linked from the on-site list. Not built: arrival/departure capture console.
+
+## Step 47 (partial)
+- PassCapture + /weighbridge/gate/[id]?pass=arrival|departure. Manual weight only. No start form, scale/plate OCR, nav entry.
+RESUME: weighbridge/components/GateConsole.tsx (start form, deriveStep, OCR, nav).

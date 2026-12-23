@@ -307,5 +307,18 @@
     "console_manual_forbidden": "You are not allowed to type the weight.",
     "console_manual_reason": "Say why the weight is typed by hand.",
     "console_camera_reason": "Give a reason for each missing camera picture."
+  },
+  "console": {
+    "arrival": "Arrival weighing",
+    "departure": "Departure weighing",
+    "capture": "Capture all cameras",
+    "missing": "Reason if there is no photo",
+    "weight": "Weight (kg)",
+    "reason": "Reason for manual weight",
+    "save": "Save weighing",
+    "saved": "Weighing saved",
+    "queued": "Saved on this device. It will be sent when the network returns.",
+    "failed": "That did not work. Try again.",
+    "keys": "F2: capture · Ctrl+Enter: save"
   }
 }

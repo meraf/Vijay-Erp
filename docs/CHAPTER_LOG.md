@@ -313,3 +313,7 @@ RESUME: transactions/[id] detail + cancel dialog, vehicles, drivers, today strip
 ## Step 46 (partial)
 - Review and close screen. `tsc --noEmit` and review tests (2) passed. Full suite and build not run.
 RESUME: weighbridge/components/GateConsole.tsx (arrival capture from Step 45, then departure pass).
+
+## Step 47 (partial)
+- PassCapture + /weighbridge/gate/[id]?pass=arrival|departure. Manual weight only. No start form, scale/plate OCR, nav entry.
+RESUME: weighbridge/components/GateConsole.tsx (start form, deriveStep, OCR, nav).
