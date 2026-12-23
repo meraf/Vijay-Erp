@@ -32,5 +32,13 @@
   "qualityApprovals": "Approvals",
   "qualityHeld": "Held batches",
   "qualityCertificates": "Certificates",
-  "qualityTemplates": "Test templates"
+  "qualityTemplates": "Test templates",
+  "attendance": "Daily attendance",
+  "attendanceManual": "Manual punch",
+  "attendanceSheets": "Shift sheets",
+  "attendanceApprovals": "Approvals",
+  "attendanceUnmatched": "Unmatched punches",
+  "attendanceCorrections": "Corrections",
+  "employees": "Employees",
+  "shifts": "Shifts and calendar"
 }

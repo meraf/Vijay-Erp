@@ -20,3 +20,8 @@ export async function countEmployees(tx: Executor, ids: string[]): Promise<numbe
   const row = await one<{ n: number }>(tx, sql`SELECT count(*)::int AS n FROM employees WHERE id IN (${sql.join(ids.map((id) => sql`${id}::uuid`), sql`, `)})`);
   return row?.n ?? 0;
 }
+
+export async function fileKey(tx: Executor, id: string | null): Promise<string | null> {
+  if (!id) return null;
+  return (await one<{ key: string }>(tx, sql`SELECT storage_key AS key FROM files WHERE id = ${id}::uuid`))?.key ?? null;
+}

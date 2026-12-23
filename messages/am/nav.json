@@ -32,5 +32,13 @@
   "qualityApprovals": "ማጽደቂያዎች",
   "qualityHeld": "የታገዱ ባቾች",
   "qualityCertificates": "የምስክር ወረቀቶች",
-  "qualityTemplates": "የፈተና አብነቶች"
+  "qualityTemplates": "የፈተና አብነቶች",
+  "attendance": "የዕለት መገኘት",
+  "attendanceManual": "በእጅ ምዝገባ",
+  "attendanceSheets": "የፈረቃ ወረቀቶች",
+  "attendanceApprovals": "ማጽደቂያዎች",
+  "attendanceUnmatched": "ያልተዛመዱ ምዝገባዎች",
+  "attendanceCorrections": "እርማቶች",
+  "employees": "ሠራተኞች",
+  "shifts": "ፈረቃዎች እና የቀን መቁጠሪያ"
 }

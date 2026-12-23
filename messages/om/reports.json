@@ -83,11 +83,18 @@
     "day": "Guyyaa",
     "shift": "Jijjiirraa",
     "kg": "kg",
-    "t": "t"
+    "t": "t",
+    "employee": "Hojjetaadhaan",
+    "supervisor": "To'ataadhaan",
+    "period": "Ji'aan",
+    "active": "Hojii irra",
+    "inactive": "Hojiin ala",
+    "terminated": "Hojii gadhiise"
   },
   "groups": {
     "inventory": "Kuusaa",
     "batches": "Baachii",
-    "weighbridge": "Madaalii konkolaataa"
+    "weighbridge": "Madaalii konkolaataa",
+    "attendance": "Argama"
   }
 }

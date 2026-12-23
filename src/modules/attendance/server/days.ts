@@ -147,6 +147,7 @@ export async function listDays(tx: Executor, f: DayFilter) {
   const total = await one<{ n: number }>(tx, sql`SELECT count(*)::int AS n FROM attendance_days d JOIN employees e ON e.id = d.employee_id WHERE ${where}`);
   const items = await rows<DayRow>(tx, sql`SELECT ${DAY} FROM attendance_days d JOIN employees e ON e.id = d.employee_id WHERE ${where}
     ORDER BY d.work_date ${f.dir === 'desc' ? sql`DESC` : sql`ASC`}, e.code LIMIT ${size} OFFSET ${(page - 1) * size}`);
-  return { items, total: total?.n ?? 0, page, pageSize: size };
+  const counts = await rows<{ status: string; n: number }>(tx, sql`SELECT d.status, count(*)::int AS n FROM attendance_days d JOIN employees e ON e.id = d.employee_id WHERE ${where} GROUP BY d.status`);
+  return { items, total: total?.n ?? 0, page, pageSize: size, summary: Object.fromEntries(counts.map((c) => [c.status, c.n])) as Record<string, number> };
 }
 export const listUnverifiedDays = (tx: Executor, f: DayFilter) => listDays(tx, { ...f, unverifiedOnly: true });

@@ -101,11 +101,11 @@ export async function assignUnmatched(tx: Executor, input: unknown, ctx: Ctx): P
 export interface PunchRow {
   id: string; employeeId: string | null; code: string | null; names: Record<string, string> | null; devicePin: string | null; at: string;
   direction: string; source: string; approval: string; reasonCode: string | null; note: string | null; correctsId: string | null;
-  sheetId: string | null; sheetLineId: string | null; decisionNote: string | null;
+  sheetId: string | null; sheetLineId: string | null; decisionNote: string | null; originalAt: string | null;
 }
 export interface PunchFilter {
   employeeId?: string; approval?: 'pending' | 'approved' | 'rejected' | 'auto_approved'; source?: 'device' | 'manual' | 'shift_sheet' | 'correction';
-  unmatched?: boolean; from?: string; to?: string; search?: string; page?: number; pageSize?: number; dir?: 'asc' | 'desc';
+  unmatched?: boolean; decidable?: boolean; departmentId?: string; from?: string; to?: string; search?: string; page?: number; pageSize?: number; dir?: 'asc' | 'desc';
 }
 export async function listPunches(tx: Executor, f: PunchFilter = {}) {
   const { page, pageSize, dir, search } = parse(pageInput, { page: f.page, pageSize: f.pageSize, dir: f.dir ?? 'desc', search: f.search });
@@ -115,13 +115,16 @@ export async function listPunches(tx: Executor, f: PunchFilter = {}) {
     ${f.approval ? sql`AND p.approval_status = ${f.approval}` : sql``}
     ${f.source ? sql`AND p.source = ${f.source}` : sql``}
     ${f.unmatched ? sql`AND p.employee_id IS NULL AND p.approval_status <> 'rejected'` : sql``}
+    ${f.decidable ? sql`AND p.source <> 'shift_sheet' AND p.employee_id IS NOT NULL` : sql``}
+    ${f.departmentId ? sql`AND e.department_id = ${f.departmentId}::uuid` : sql``}
     ${f.from ? sql`AND p.punched_at >= ${f.from}::timestamptz` : sql``}
     ${f.to ? sql`AND p.punched_at <= ${f.to}::timestamptz` : sql``}
     ${search ? sql`AND (e.code ILIKE ${like(search)} OR e.names::text ILIKE ${like(search)} OR p.device_pin ILIKE ${like(search)})` : sql``}`;
   const total = await one<{ n: number }>(tx, sql`SELECT count(*)::int AS n ${join} WHERE ${where}`);
   const items = await rows<PunchRow>(tx, sql`SELECT p.id, p.employee_id AS "employeeId", e.code, e.names, p.device_pin AS "devicePin", p.punched_at AS at,
       p.direction, p.source, p.approval_status AS approval, p.reason_code AS "reasonCode", p.note, p.corrects_id AS "correctsId",
-      l.sheet_id AS "sheetId", p.shift_sheet_line_id AS "sheetLineId", p.decision_note AS "decisionNote"
+      l.sheet_id AS "sheetId", p.shift_sheet_line_id AS "sheetLineId", p.decision_note AS "decisionNote",
+      (SELECT o.punched_at FROM attendance_punches o WHERE o.id = p.corrects_id) AS "originalAt"
     ${join} WHERE ${where} ORDER BY p.punched_at ${dir === 'desc' ? sql`DESC` : sql`ASC`}, p.id LIMIT ${pageSize} OFFSET ${(page - 1) * pageSize}`);
   return { items, total: total?.n ?? 0, page, pageSize };
 }

@@ -32,5 +32,13 @@
   "qualityApprovals": "Raggaasisa",
   "qualityHeld": "Baachiiwwan qabaman",
   "qualityCertificates": "Waraqaa ragaa",
-  "qualityTemplates": "Dhaabbilee qorannoo"
+  "qualityTemplates": "Dhaabbilee qorannoo",
+  "attendance": "Argama guyyaa",
+  "attendanceManual": "Galmee harkaa",
+  "attendanceSheets": "Waraqaa jijjiirraa",
+  "attendanceApprovals": "Mirkaneessa",
+  "attendanceUnmatched": "Galmee hin walsimne",
+  "attendanceCorrections": "Sirreeffamoota",
+  "employees": "Hojjettoota",
+  "shifts": "Jijjiirraa fi kaalandarii"
 }

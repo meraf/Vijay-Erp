@@ -21,7 +21,7 @@ import {
   listPunches, listReasonCodes, listSheets, listShifts, previewImport, recomputeRange, saveHoliday, saveOrgUnit, saveReasonCode,
   saveSheetLines, saveShift, submitSheet, updateEmployee, type ImportFile, type OrgKind,
 } from './index';
-import { countEmployees, listAssignments, lookupEmployees } from './lookups';
+import { countEmployees, fileKey, listAssignments, lookupEmployees } from './lookups';
 
 const HR_VIEW = { permission: 'hr.employees.view' } as const;
 const VIEW = { permission: 'attendance.view' } as const;
@@ -32,9 +32,10 @@ const write = (permission: string) => ({ permission, withTx: true }) as const;
 // ---------- employees ----------
 export const employeesListRoute = apiRoute({ ...HR_VIEW, query: employeesQuery }, (c) => listEmployees(c.tx, c.query));
 export const employeeCreateRoute = apiRoute({ ...write('hr.employees.manage'), body: employeeInput, successStatus: 201 }, (c) => createEmployee(c.tx, c.body, c));
-export const employeeGetRoute = apiRoute({ ...HR_VIEW, params: idParams }, async (c) => ({
-  ...(await getEmployee(c.tx, c.params.id)), assignments: await listAssignments(c.tx, c.params.id),
-}));
+export const employeeGetRoute = apiRoute({ ...HR_VIEW, params: idParams }, async (c) => {
+  const employee = await getEmployee(c.tx, c.params.id);
+  return { ...employee, photoKey: await fileKey(c.tx, employee.photoFileId), assignments: await listAssignments(c.tx, c.params.id) };
+});
 export const employeeUpdateRoute = apiRoute({ ...write('hr.employees.manage'), params: idParams, body: employeeInput }, (c) => updateEmployee(c.tx, c.params.id, c.body, c));
 export const assignShiftRoute = apiRoute({ ...write('hr.employees.manage'), body: assignmentInput }, (c) => assignShift(c.tx, c.body, c));
 export const lookupRoute = apiRoute({ ...EITHER, query: lookupQuery }, (c) => lookupEmployees(c.tx, c.query));

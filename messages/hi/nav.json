@@ -32,5 +32,13 @@
   "qualityApprovals": "स्वीकृतियाँ",
   "qualityHeld": "रोके गए बैच",
   "qualityCertificates": "प्रमाणपत्र",
-  "qualityTemplates": "परीक्षण टेम्पलेट"
+  "qualityTemplates": "परीक्षण टेम्पलेट",
+  "attendance": "दैनिक हाज़िरी",
+  "attendanceManual": "हाथ से पंच",
+  "attendanceSheets": "पाली शीट",
+  "attendanceApprovals": "मंज़ूरियाँ",
+  "attendanceUnmatched": "बेमेल पंच",
+  "attendanceCorrections": "सुधार",
+  "employees": "कर्मचारी",
+  "shifts": "पालियाँ और कैलेंडर"
 }

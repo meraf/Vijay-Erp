@@ -83,11 +83,18 @@
     "day": "दिन",
     "shift": "शिफ्ट",
     "kg": "kg",
-    "t": "t"
+    "t": "t",
+    "employee": "कर्मचारी अनुसार",
+    "supervisor": "सुपरवाइज़र अनुसार",
+    "period": "महीने अनुसार",
+    "active": "सक्रिय",
+    "inactive": "निष्क्रिय",
+    "terminated": "सेवा समाप्त"
   },
   "groups": {
     "inventory": "स्टॉक",
     "batches": "बैच",
-    "weighbridge": "वेब्रिज"
+    "weighbridge": "वेब्रिज",
+    "attendance": "हाज़िरी"
   }
 }

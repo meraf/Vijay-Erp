@@ -83,11 +83,18 @@
     "day": "ቀን",
     "shift": "ፈረቃ",
     "kg": "kg",
-    "t": "t"
+    "t": "t",
+    "employee": "በሠራተኛ",
+    "supervisor": "በተቆጣጣሪ",
+    "period": "በወር",
+    "active": "ንቁ",
+    "inactive": "የቦዘነ",
+    "terminated": "ሥራ ያቆመ"
   },
   "groups": {
     "inventory": "ክምችት",
     "batches": "ባች",
-    "weighbridge": "የተሽከርካሪ ሚዛን"
+    "weighbridge": "የተሽከርካሪ ሚዛን",
+    "attendance": "መገኘት"
   }
 }

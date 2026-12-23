@@ -25,7 +25,7 @@ export const lookupQuery = z.object({ search, departmentId: uuid.optional(), lim
 export const activeQuery = z.object({ active: flag });
 export const holidaysQuery = z.object({ year: z.coerce.number().int().min(2000).max(2100).optional() });
 export const punchesQuery = z.object({
-  ...paging, search, employeeId: uuid.optional(), unmatched: flag, from: instant.optional(), to: instant.optional(),
+  ...paging, search, employeeId: uuid.optional(), unmatched: flag, decidable: flag, departmentId: uuid.optional(), from: instant.optional(), to: instant.optional(),
   approval: z.enum(['pending', 'approved', 'rejected', 'auto_approved']).optional(),
   source: z.enum(['device', 'manual', 'shift_sheet', 'correction']).optional(),
 });

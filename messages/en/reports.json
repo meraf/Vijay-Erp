@@ -83,11 +83,18 @@
     "day": "Day",
     "shift": "Shift",
     "kg": "kg",
-    "t": "t"
+    "t": "t",
+    "employee": "By employee",
+    "supervisor": "By supervisor",
+    "period": "By month",
+    "active": "Active",
+    "inactive": "Inactive",
+    "terminated": "Left the company"
   },
   "groups": {
     "inventory": "Inventory",
     "batches": "Batches",
-    "weighbridge": "Weighbridge"
+    "weighbridge": "Weighbridge",
+    "attendance": "Attendance"
   }
 }
