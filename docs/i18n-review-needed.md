@@ -100,3 +100,6 @@
 ## Step 51 (attendance)
 - om: "Hojii dabalataa" (overtime), "Boqonnaa hayyamaa" (leave), "Gabatee jijjiirraa" (shift sheet) need a native check.
 - am: "የምሕረት ጊዜ" (grace time) and "ማጠጋጊያ" (rounding) need a factory-floor check.
+
+## Step 54 (device gateway)
+- om "karra meeshaa" and am "ጌትዌይ" for device gateway; hi "पेयर" for pairing: need a native check.

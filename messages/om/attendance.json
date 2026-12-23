@@ -1,5 +1,8 @@
 {
   "errors": {
+    "not_paired": "Kompiitarri kun karra meeshaa (gateway) wajjin wal hin qindoofne.",
+    "invalid_device": "Lakkoofsa tartiibaa tarminaalaa fi tokenii meeshaa sirrii galchi.",
+    "device_not_found": "Tarminaalli kun karra meeshaa irratti hin galmoofne.",
     "forbidden": "Kana gochuuf hayyama hin qabdu.",
     "user_required": "Kana galmeessuuf akka fayyadamaatti seeni.",
     "invalid_input": "Odeeffannoon galche tokko tokko sirrii miti ({field}).",

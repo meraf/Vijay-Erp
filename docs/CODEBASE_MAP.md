@@ -529,3 +529,8 @@ Reprint rule (`lib/print.ts`): any recorded `print.document` audit row makes the
 - `POST /api/attendance/days/recompute`: at most 62 days per call.
 - `manager` also gets `attendance.enter`, `attendance.sheets`, `attendance.import`.
 - Not yet: screens, nav (next part).
+
+## Step 54: ADMS fingerprint gateway (Chapter 13 part 2)
+- `services/device-gateway/src/modules/attendance-adms/`: `parser` (ATTLOG, handshake), `queue` (fsynced JSONL), `devices` (encrypted tokens), `forwarder` (HMAC, retry), `server` (/iclock listener on `ADMS_PORT`), `index` (plug-in + `/api/adms` management). `scripts/adms-sim.mjs`.
+- Ingest contract: gateway README. `POST /api/attendance/ingest` does NOT exist in the ERP yet; punches wait in the queue.
+- Error codes `attendance.errors.{not_paired,invalid_device,device_not_found}` added for the device screens (not built).

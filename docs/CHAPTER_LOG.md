@@ -340,3 +340,9 @@ Done: API routes, permission-matrix and input tests, `attendance.errors.invalid_
 Seen passing: `tsc --noEmit`; `src/modules/attendance` vitest 58/58 including the database tests on PostgreSQL 16; `i18n:check`.
 Not run: `next build`, lint, the full test suite.
 Open: the same user may enter and approve a manual punch (no separation-of-duties rule). `package-lock.json` is out of step with `package.json` (`npm ci` fails on `@swc/helpers`).
+
+## Step 54: ADMS gateway module
+Done: gateway plug-in, durable queue, simulator, 11 tests, 3 error keys in 4 languages.
+Seen passing: gateway `tsc --noEmit` and the 11 tests; root `tsc --noEmit`; `i18n:check`; simulator -> gateway -> stand-in ERP run.
+Not run: a real terminal, the real ERP ingest (not built), Windows, Docker.
+Open: ingest route and device screens (next part). `services/device-gateway/package-lock.json` lacks `bonjour-service` (`npm ci` fails there); this predates the step.

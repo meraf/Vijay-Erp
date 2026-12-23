@@ -1,5 +1,8 @@
 {
   "errors": {
+    "not_paired": "This computer is not paired with the device gateway.",
+    "invalid_device": "Enter a valid terminal serial number and device token.",
+    "device_not_found": "This terminal is not registered on the gateway.",
     "forbidden": "You do not have permission to do this.",
     "user_required": "Sign in as a user to record this.",
     "invalid_input": "Some of the entered information is not valid ({field}).",
