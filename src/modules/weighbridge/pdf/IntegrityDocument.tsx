@@ -10,6 +10,7 @@ export function IntegrityDocument({ model }: { model: IntegrityModel }) {
 function Body({ label, checkedBy, summary }: IntegrityModel) {
   const t = useT();
   const r = (key: string) => t(`wb_report.integrity.${key}`);
+  const line = (key: string, value: string) => `${r(key)}: ${value}`;
   // Problems first, so they are on page one.
   const results = [...summary.results].sort((a, b) => Number(a.status === 'ok') - Number(b.status === 'ok'));
   return (
@@ -31,8 +32,8 @@ function Body({ label, checkedBy, summary }: IntegrityModel) {
           />
         ) : <ScriptText>{r('none')}</ScriptText>}
       </PdfSection>
-      <ScriptText>{`${r('digest')}: ${summary.digest}`}</ScriptText>
-      <ScriptText>{`${r('checkedBy')}: ${checkedBy}`}</ScriptText>
+      <ScriptText>{line('digest', summary.digest)}</ScriptText>
+      <ScriptText>{line('checkedBy', checkedBy)}</ScriptText>
       <PdfSignatureBlock signers={[{ role: r('checkedBy') }, { role: t('weighbridge.report.supervisor') }]} />
     </PdfPage>
   );

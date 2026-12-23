@@ -12,6 +12,9 @@ function Body({ model: m, photos, url }: { model: ReportModel; photos: Photos; u
   const t = useT();
   const r = (key: string, params?: Record<string, string | number>) => t(`weighbridge.report.${key}`, params);
   const item = (label: string, value: string) => ({ label: r(label), value });
+  const line = (key: string, value: string) => `${r(key)}: ${value}`;
+  const photoProblem = (i: ReportModel['passes'][number]['images'][number]) =>
+    `${t(`weighbridge.slot.${i.slot}`)}: ${i.key ? r('unreadable') : r('missing', { reason: i.reason })}`;
   return (
     <PdfPage>
       <PdfTitle title={r(m.kind === 'full' ? 'title' : 'slipTitle')} subtitle={m.number}>
@@ -32,8 +35,8 @@ function Body({ model: m, photos, url }: { model: ReportModel; photos: Photos; u
       {m.weights ? (
         <PdfSection title={r('net')}>
           <PdfKeyValueGrid columns={3} items={[item('gross', `${m.weights.gross} kg`), item('tare', `${m.weights.tare} kg`)]} />
-          <ScriptText style={{ fontSize: 20, fontWeight: 700 }}>{`${r('net')}: ${m.weights.net} kg`}</ScriptText>
-          <ScriptText>{`${r('stock')}: ${m.stock || r('noStock')}`}</ScriptText>
+          <ScriptText style={{ fontSize: 20, fontWeight: 700 }}>{line('net', `${m.weights.net} kg`)}</ScriptText>
+          <ScriptText>{line('stock', m.stock || r('noStock'))}</ScriptText>
         </PdfSection>
       ) : null}
       {m.passes.map((p) => {
@@ -42,7 +45,7 @@ function Body({ model: m, photos, url }: { model: ReportModel; photos: Photos; u
           <PdfSection key={p.kind} title={`${r('photos')} - ${t(`weighbridge.kind.${p.kind}`)}`}>
             <PdfImageGrid height={120} images={found.map((i) => ({ image: { data: photos[`${p.kind}:${i.slot}`]!, format: 'jpg' as const }, caption: `${t(`weighbridge.slot.${i.slot}`)} | ${i.time} | ${i.hash}` }))} />
             {p.images.filter((i) => !found.includes(i)).map((i) => (
-              <ScriptText key={i.slot}>{`${t(`weighbridge.slot.${i.slot}`)}: ${i.key ? r('unreadable') : r('missing', { reason: i.reason })}`}</ScriptText>
+              <ScriptText key={i.slot}>{photoProblem(i)}</ScriptText>
             ))}
           </PdfSection>
         );
