@@ -51,7 +51,8 @@
     "health": "View system health",
     "backup": "Run and restore backups",
     "maintenance": "Run system maintenance",
-    "diagnostics": "Open system diagnostics"
+    "diagnostics": "Open system diagnostics",
+    "view": "View system health"
   },
   "masterdata": {
     "view": "View master data",

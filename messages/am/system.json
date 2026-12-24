@@ -1,0 +1,45 @@
+{
+  "title": "የሲስተም ሁኔታ",
+  "refresh": "እንደገና ፈትሽ",
+  "pdfTest": "የPDF ሙከራ",
+  "version": "ስሪት {version}",
+  "overall": {
+    "ok": "የተፈተሹት ሁሉ እየሰሩ ነው",
+    "warn": "ትኩረት የሚፈልግ ነገር አለ",
+    "bad": "አሁን እርምጃ ያስፈልጋል"
+  },
+  "level": {
+    "ok": "ደህና",
+    "warn": "ትኩረት",
+    "bad": "ችግር",
+    "off": "እዚህ አይፈተሽም"
+  },
+  "check": {
+    "database": "የውሂብ ጎታ",
+    "migrations": "የውሂብ ጎታ ማዘመኛዎች",
+    "storage": "የፋይል ማከማቻ",
+    "clock": "የሰርቨር ሰዓት",
+    "signing": "የምስክር ወረቀት መፈረሚያ ቁልፍ",
+    "backup": "ምትኬዎች",
+    "disk": "የዲስክ ቦታ",
+    "maintenance": "የጥገና ሁነታ"
+  },
+  "detail": {
+    "latency": "በ{value} ms መልስ ሰጥቷል",
+    "migrationsUnknown": "{value} ተተግብረዋል፤ የፋይል ዝርዝሩ እዚህ የለም",
+    "pending": "የሚጠብቁ ማዘመኛዎች፦ {value}",
+    "applied": "የተተገበሩ፦ {value}",
+    "readWrite": "የሙከራ ፋይል ተቀምጦ ተነብቧል",
+    "failed": "ፍተሻው አልተሳካም። የሰርቨር መዝገቡን ይመልከቱ።",
+    "drift": "ከውሂብ ጎታ ሰዓት ልዩነት፦ {value} ሰከንድ",
+    "present": "ቁልፉ ተዘጋጅቷል",
+    "missing": "ቁልፉ አልተዘጋጀም። የምስክር ወረቀቶችን መፈረም አይቻልም።",
+    "hosted": "በአስተናጋጅ አቅራቢው ይከናወናል",
+    "backupNone": "ምትኬ አልተገኘም",
+    "backupAge": "የመጨረሻ ምትኬ፦ ከ{value} ሰዓት በፊት",
+    "backupFailed": "የመጨረሻው ሙከራ አልተሳካም። የመጨረሻ የተሳካ ምትኬ፦ ከ{value} ሰዓት በፊት",
+    "diskUsed": "የተያዘ ቦታ፦ {value}%",
+    "on": "በርቷል፦ ለውጦች ታግደዋል",
+    "offState": "ጠፍቷል"
+  }
+}

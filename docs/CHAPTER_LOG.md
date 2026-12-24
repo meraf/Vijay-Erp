@@ -385,3 +385,7 @@ Done: backup integrity check, retention check, off-site S3 copy, schedules, Back
 Seen passing (PostgreSQL 16, Node 22): `tsc --noEmit`, `i18n:check`, new tests; backup, off-site upload and restore dry run; Backups API start/verify/download/damage detection and maintenance block under `next dev`; migration to a second database (passed) and a forced failure (maintenance switched off again). Off-site and hosted blobs were simulated by a local S3 stand-in.
 Not run: `npm run build`, Docker, systemd, Windows script, real S3, Vercel Blob, Supabase or Neon, browser view of the page. No system-health screen (not in this step's item list).
 Full vitest: 8 failures (auditor role grants, offline messages), the same 8 as in the untouched zip.
+
+## Step 65 (part 4 of 4: system health, partial)
+Added `modules/system`, page `/system` (`system.view`), migration check in `/api/health?deep=1` (503 when pending).
+Not built: app_logs table and recent errors, log retention setting, rate limits, graceful shutdown, diagnostics bundle, OCR/gateway/camera/sync checks, OCR lab link, deploy_checks namespace.

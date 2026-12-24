@@ -1,0 +1,45 @@
+{
+  "title": "System health",
+  "refresh": "Check again",
+  "pdfTest": "PDF test",
+  "version": "Version {version}",
+  "overall": {
+    "ok": "Everything checked is working",
+    "warn": "Something needs attention",
+    "bad": "Action needed now"
+  },
+  "level": {
+    "ok": "Good",
+    "warn": "Attention",
+    "bad": "Problem",
+    "off": "Not checked here"
+  },
+  "check": {
+    "database": "Database",
+    "migrations": "Database updates",
+    "storage": "File storage",
+    "clock": "Server clock",
+    "signing": "Certificate signing key",
+    "backup": "Backups",
+    "disk": "Disk space",
+    "maintenance": "Maintenance mode"
+  },
+  "detail": {
+    "latency": "Replied in {value} ms",
+    "migrationsUnknown": "{value} applied; the file list is not available here",
+    "pending": "Updates waiting: {value}",
+    "applied": "Applied: {value}",
+    "readWrite": "A test file was saved and read back",
+    "failed": "The check failed. See the server log.",
+    "drift": "Difference from database clock: {value} s",
+    "present": "Key is set",
+    "missing": "Key is not set. Certificates cannot be signed.",
+    "hosted": "Handled by the hosting provider",
+    "backupNone": "No backup found",
+    "backupAge": "Last backup: {value} h ago",
+    "backupFailed": "The last run failed. Last good backup: {value} h ago",
+    "diskUsed": "Used: {value}%",
+    "on": "On: changes are blocked",
+    "offState": "Off"
+  }
+}

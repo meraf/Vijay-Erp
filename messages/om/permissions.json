@@ -51,7 +51,8 @@
     "health": "Haala sirnaa ilaaluu",
     "backup": "Kuusaa deeggarsaa qopheessuu fi deebisuu",
     "maintenance": "Eegumsa sirnaa raawwachuu",
-    "diagnostics": "Sakatta'iinsa sirnaa banuu"
+    "diagnostics": "Sakatta'iinsa sirnaa banuu",
+    "view": "Haala sirnaa ilaaluu"
   },
   "masterdata": {
     "view": "Daataa ijoo ilaaluu",

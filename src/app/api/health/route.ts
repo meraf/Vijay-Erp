@@ -1,5 +1,6 @@
 import { sql } from 'drizzle-orm';
 import { db } from '@/db/client';
+import { migrationState } from '@/modules/system/server';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -12,6 +13,9 @@ export async function GET(request: Request) {
   if (deep) {
     try {
       await db.execute(sql`select 1`);
+      if ((await migrationState()).code === 'pending') {
+        return Response.json({ ok: false, error: { code: 'migrations_pending', params: {} } }, { status: 503, headers });
+      }
     } catch {
       return Response.json({ ok: false, error: { code: 'database_unreachable', params: {} } }, { status: 503, headers });
     }

@@ -574,3 +574,7 @@ Added Dockerfile, docker-compose.yml, deploy/{nginx,systemd,windows}, .env.serve
 - `/system/backups` (`system.backup`); `GET|POST /api/system/backups`, `POST .../[name]/verify`, `GET .../[name]/download`, `POST /api/system/maintenance` (`system.maintenance`). Settings `backup.*`.
 - Maintenance mode: `app_settings` key `system.maintenance`; `apiRoute` answers 503 `maintenance_mode` to writes except `/api/auth/*` and the switch.
 - `scripts/migrate-from-vercel.mjs` (`npm run migrate:from-vercel`), rules in `scripts/lib/migrate-vercel-core.mjs`. No migration.
+
+## Step 65 (part 4 of 4: system health, partial)
+Added `modules/system`, page `/system` (`system.view`), migration check in `/api/health?deep=1` (503 when pending).
+Not built: app_logs table and recent errors, log retention setting, rate limits, graceful shutdown, diagnostics bundle, OCR/gateway/camera/sync checks, OCR lab link, deploy_checks namespace.

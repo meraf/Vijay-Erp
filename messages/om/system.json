@@ -1,0 +1,45 @@
+{
+  "title": "Haala sirnaa",
+  "refresh": "Irra deebi’ii sakatta’i",
+  "pdfTest": "Yaalii PDF",
+  "version": "Gosa {version}",
+  "overall": {
+    "ok": "Wanti sakatta’ame hundi hojjechaa jira",
+    "warn": "Wanti xiyyeeffannoo barbaadu jira",
+    "bad": "Amma tarkaanfiin barbaachisaadha"
+  },
+  "level": {
+    "ok": "Gaarii",
+    "warn": "Xiyyeeffannoo",
+    "bad": "Rakkoo",
+    "off": "Asitti hin sakatta’amu"
+  },
+  "check": {
+    "database": "Kuusaa deetaa",
+    "migrations": "Haaromsa kuusaa deetaa",
+    "storage": "Kuusaa faayilii",
+    "clock": "Sa’aatii sarvarii",
+    "signing": "Furtuu mallattoo waraqaa ragaa",
+    "backup": "Kuusaa dabalataa",
+    "disk": "Bakka diskii",
+    "maintenance": "Haala suphaa"
+  },
+  "detail": {
+    "latency": "Deebiin {value} ms keessatti dhufe",
+    "migrationsUnknown": "{value} hojiirra oolaniiru; tarreen faayilii asitti hin jiru",
+    "pending": "Haaromsa eegaa jiru: {value}",
+    "applied": "Hojiirra kan oole: {value}",
+    "readWrite": "Faayiliin yaalii olkaa’amee dubbifameera",
+    "failed": "Sakatta’iinsi hin milkoofne. Galmee sarvarii ilaali.",
+    "drift": "Garaagarummaa sa’aatii kuusaa deetaa irraa: sekondii {value}",
+    "present": "Furtuun qophaa’eera",
+    "missing": "Furtuun hin qophoofne. Waraqaan ragaa mallatteeffamuu hin danda’u.",
+    "hosted": "Dhiyeessaa keessummeessituutu to’ata",
+    "backupNone": "Kuusaan dabalataa hin argamne",
+    "backupAge": "Kuusaa dabalataa dhumaa: sa’aatii {value} dura",
+    "backupFailed": "Yaaliin dhumaa hin milkoofne. Kuusaa gaarii dhumaa: sa’aatii {value} dura",
+    "diskUsed": "Bakka qabame: {value}%",
+    "on": "Banaa: jijjiiramni dhorkameera",
+    "offState": "Cufaa"
+  }
+}
