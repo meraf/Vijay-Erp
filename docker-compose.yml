@@ -1,0 +1,93 @@
+# cp .env.server.example .env, fill it, create the certificate (docs/DEPLOY_SERVER_LINUX.md), then: docker compose up -d --build
+x-tools: &tools
+  build: { context: ., target: tools, args: { NEXT_PUBLIC_DEVICE_GATEWAY_URL: "${NEXT_PUBLIC_DEVICE_GATEWAY_URL:?}" } }
+  image: rebar-erp-tools
+x-db-url: &dburl postgres://rebar:${POSTGRES_PASSWORD:?}@db:5432/rebar
+
+services:
+  db:
+    image: postgres:17
+    restart: unless-stopped
+    environment: { POSTGRES_USER: rebar, POSTGRES_DB: rebar, POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:?}" }
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck: { test: ["CMD", "pg_isready", "-U", "rebar"], interval: 10s, retries: 10 }
+
+  migrate:
+    <<: *tools
+    command: ["node", "scripts/migrate.mjs"]
+    environment: { DATABASE_URL: *dburl }
+    depends_on: { db: { condition: service_healthy } }
+
+  app:
+    build: { context: ., args: { NEXT_PUBLIC_DEVICE_GATEWAY_URL: "${NEXT_PUBLIC_DEVICE_GATEWAY_URL:?}" } }
+    image: rebar-erp
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      DATABASE_URL: *dburl
+      STORAGE_DRIVER: local
+      STORAGE_LOCAL_DIR: /data/storage
+      OCR_DRIVER: worker
+      OCR_WORKER_URL: http://ocr-worker:8090
+      OCR_WORKER_ACCESS: server
+    volumes: [storage:/data/storage]
+    depends_on: { migrate: { condition: service_completed_successfully } }
+
+  ocr-worker:
+    build: ./services/ocr-worker
+    image: rebar-ocr
+    restart: unless-stopped
+    read_only: true
+    tmpfs: [/tmp]
+    environment:
+      OCR_WORKER_TOKEN: ${OCR_WORKER_TOKEN:?}
+      PLATE_RECOGNIZER_TOKEN: ${PLATE_RECOGNIZER_TOKEN:-}
+      PLATE_RECOGNIZER_REGIONS: ${PLATE_RECOGNIZER_REGIONS:-}
+
+  # LAN discovery (ONVIF UDP 3702, mDNS 5353) needs the host network, which works on Linux hosts only.
+  device-gateway:
+    build: ./services/device-gateway
+    restart: unless-stopped
+    network_mode: host
+    environment:
+      GATEWAY_HOST: 0.0.0.0
+      GATEWAY_ORIGINS: ${PUBLIC_BASE_URL:?}
+      GATEWAY_TLS_CERT: /certs/lan.crt
+      GATEWAY_TLS_KEY: /certs/lan.key
+    volumes: [gateway:/data, "./deploy/certs:/certs:ro"]
+
+  nginx:
+    image: nginx:1.28-alpine
+    restart: unless-stopped
+    ports: ["80:80", "443:443"]
+    volumes:
+      - ./deploy/nginx/${NGINX_CONF:-lan.conf}:/etc/nginx/conf.d/default.conf:ro
+      - ./deploy/certs:/etc/nginx/certs:ro
+      - letsencrypt:/etc/letsencrypt
+      - acme:/var/www/acme
+    depends_on: [app]
+
+  certbot:
+    image: certbot/certbot:latest
+    profiles: [online]
+    volumes: [letsencrypt:/etc/letsencrypt, acme:/var/www/acme]
+
+  backup:
+    image: rebar-erp-tools # built by the migrate service
+    pull_policy: never
+    restart: unless-stopped
+    entrypoint: ["sh", "-c", "while true; do node scripts/backup.mjs || echo BACKUP FAILED; sleep 86400; done"]
+    environment:
+      DATABASE_URL: *dburl
+      BACKUP_PASSPHRASE: ${BACKUP_PASSPHRASE:?}
+      BACKUP_DIR: /backups
+      BACKUP_KEEP_DAILY: ${BACKUP_KEEP_DAILY:-7}
+      BACKUP_KEEP_WEEKLY: ${BACKUP_KEEP_WEEKLY:-4}
+      BACKUP_KEEP_MONTHLY: ${BACKUP_KEEP_MONTHLY:-12}
+      STORAGE_DRIVER: local
+      STORAGE_LOCAL_DIR: /data/storage
+      TMPDIR: /work
+    volumes: [storage:/data/storage, "${BACKUP_HOST_DIR:-backups}:/backups", work:/work]
+    depends_on: { migrate: { condition: service_completed_successfully } }
+
+volumes: { pgdata: {}, storage: {}, backups: {}, work: {}, gateway: {}, letsencrypt: {}, acme: {} }

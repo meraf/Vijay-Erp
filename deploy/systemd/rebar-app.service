@@ -1,0 +1,14 @@
+[Unit]
+Description=Rebar ERP app
+After=network-online.target postgresql.service
+Wants=network-online.target
+[Service]
+User=rebar
+WorkingDirectory=/opt/rebar-erp/.next/standalone
+EnvironmentFile=/etc/rebar-erp/erp.env
+ExecStart=/usr/bin/node server.js
+Restart=always
+RestartSec=5
+NoNewPrivileges=true
+[Install]
+WantedBy=multi-user.target

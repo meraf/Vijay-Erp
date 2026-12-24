@@ -376,3 +376,6 @@ Truthful `/api/sync/status`, new `/api/sync/records` and `/api/sync/admin`, `/sy
 
 ## Step 62 (part 1 of 4)
 Vercel kit: build-time migration switch, config warnings, noindex header, deploy guide. `tsc --noEmit`, 4 new tests and `npm run build` passed (local, Node 22; not deployed to Vercel, no PostgreSQL). No new UI strings. Next: part 2.
+
+## Step 63 (Fix 24, part 2 of 4: server target)
+Deployment kit added. Passed: standalone build (Node 22, npm install), server start with /api/health and /sw.js, `tsc --noEmit`, 1 new test, `docker compose config`, `nginx -t` (LAN config). NOT run: docker image build or compose up, PostgreSQL, Windows scripts, Lets Encrypt. `npm ci` fails on npm 10 (lock file misses @swc/helpers), so the image uses `npm install`. No new UI strings. Next: part 3.

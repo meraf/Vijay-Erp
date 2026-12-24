@@ -1,0 +1,14 @@
+[Unit]
+Description=Rebar ERP device gateway
+After=network-online.target postgresql.service
+Wants=network-online.target
+[Service]
+User=rebar
+WorkingDirectory=/opt/rebar-erp/services/device-gateway
+EnvironmentFile=/etc/rebar-erp/gateway.env
+ExecStart=/usr/bin/npm start
+Restart=always
+RestartSec=5
+NoNewPrivileges=true
+[Install]
+WantedBy=multi-user.target

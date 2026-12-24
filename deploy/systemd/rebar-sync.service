@@ -1,0 +1,14 @@
+[Unit]
+Description=Rebar ERP sync worker
+After=network-online.target postgresql.service
+Wants=network-online.target
+[Service]
+User=rebar
+WorkingDirectory=/opt/rebar-erp
+EnvironmentFile=/etc/rebar-erp/erp.env
+ExecStart=/usr/bin/npm run sync:worker
+Restart=always
+RestartSec=5
+NoNewPrivileges=true
+[Install]
+WantedBy=multi-user.target

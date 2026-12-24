@@ -1,0 +1,14 @@
+[Unit]
+Description=Rebar ERP OCR worker
+After=network-online.target postgresql.service
+Wants=network-online.target
+[Service]
+User=rebar
+WorkingDirectory=/opt/rebar-erp/services/ocr-worker
+EnvironmentFile=/etc/rebar-erp/ocr.env
+ExecStart=/opt/rebar-erp/services/ocr-worker/.venv/bin/uvicorn app.main:create_app --factory --host 127.0.0.1 --port 8090 --no-access-log
+Restart=always
+RestartSec=5
+NoNewPrivileges=true
+[Install]
+WantedBy=multi-user.target

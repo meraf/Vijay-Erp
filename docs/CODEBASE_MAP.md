@@ -565,3 +565,6 @@ Truthful `/api/sync/status`, new `/api/sync/records` and `/api/sync/admin`, `/sy
 
 ## Step 62 (part 1 of 4): Vercel target
 `RUN_MIGRATIONS_ON_BUILD` in `scripts/vercel-prepare.mjs` (logic in `scripts/lib/vercel-build-core.mjs`), noindex header, `docs/DEPLOY_VERCEL.md`. `AUTO_MIGRATE` is declared but not implemented.
+
+## Step 63 (server deployment kit)
+Added Dockerfile, docker-compose.yml, deploy/{nginx,systemd,windows}, .env.server.example, scripts/prepare-standalone.mjs, Linux and Windows guides.

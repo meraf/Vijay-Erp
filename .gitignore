@@ -12,3 +12,7 @@ public/swe-worker-*.js
 
 # Built by scripts/copy-ocr.mjs
 public/ocr/
+
+# TLS private keys for the plant server
+deploy/certs/
+!.env.server.example
