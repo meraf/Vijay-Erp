@@ -42,5 +42,6 @@
   "employees": "Employees",
   "shifts": "Shifts and calendar",
   "attendanceDevices": "Fingerprint terminals",
-  "syncHeadOffice": "Head-office sync"
+  "syncHeadOffice": "Head-office sync",
+  "backups": "Backups"
 }

@@ -12,7 +12,8 @@
     "inventory": "ክምችት",
     "weighbridge": "የተሽከርካሪ ሚዛን",
     "batches": "ባች",
-    "attendance": "ተገኝነት"
+    "attendance": "ተገኝነት",
+    "backup": "ምትኬ"
   },
   "guard": {
     "title": "ሳያስቀምጡ ይውጡ?",
@@ -266,6 +267,22 @@
         "am": "አማርኛ",
         "om": "ኦሮምኛ"
       }
+    },
+    "backup_keepDaily": {
+      "label": "የሚቀመጡ ዕለታዊ ምትኬዎች",
+      "description": "ከቅርብ ቀናት የእያንዳንዱ ቀን አዲሱ ምትኬ። እዚህ እስኪቀመጥ ድረስ የሰርቨሩ ቅንብር ይሠራል።"
+    },
+    "backup_keepWeekly": {
+      "label": "የሚቀመጡ ሳምንታዊ ምትኬዎች",
+      "description": "ከቅርብ ሳምንታት የእያንዳንዱ ሳምንት አዲሱ ምትኬ።"
+    },
+    "backup_keepMonthly": {
+      "label": "የሚቀመጡ ወርሃዊ ምትኬዎች",
+      "description": "ከቅርብ ወራት የእያንዳንዱ ወር አዲሱ ምትኬ።"
+    },
+    "backup_offsiteEnabled": {
+      "label": "ምትኬዎችን ወደ ውጭ ቅዳ",
+      "description": "በሰርቨሩ ላይ የውጭ ማከማቻ ተዘጋጅቶ ኢንተርኔት ሲኖር ይሠራል።"
     }
   }
 }

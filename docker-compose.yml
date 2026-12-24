@@ -30,7 +30,8 @@ services:
       OCR_DRIVER: worker
       OCR_WORKER_URL: http://ocr-worker:8090
       OCR_WORKER_ACCESS: server
-    volumes: [storage:/data/storage]
+      BACKUP_DIR: /backups
+    volumes: [storage:/data/storage, "${BACKUP_HOST_DIR:-backups}:/backups"]
     depends_on: { migrate: { condition: service_completed_successfully } }
 
   ocr-worker:
@@ -87,6 +88,13 @@ services:
       STORAGE_DRIVER: local
       STORAGE_LOCAL_DIR: /data/storage
       TMPDIR: /work
+      BACKUP_S3_BUCKET: ${BACKUP_S3_BUCKET:-}
+      BACKUP_S3_PREFIX: ${BACKUP_S3_PREFIX:-}
+      BACKUP_S3_ENDPOINT: ${BACKUP_S3_ENDPOINT:-}
+      BACKUP_S3_REGION: ${BACKUP_S3_REGION:-}
+      BACKUP_S3_ACCESS_KEY_ID: ${BACKUP_S3_ACCESS_KEY_ID:-}
+      BACKUP_S3_SECRET_ACCESS_KEY: ${BACKUP_S3_SECRET_ACCESS_KEY:-}
+      BACKUP_S3_FORCE_PATH_STYLE: ${BACKUP_S3_FORCE_PATH_STYLE:-}
     volumes: [storage:/data/storage, "${BACKUP_HOST_DIR:-backups}:/backups", work:/work]
     depends_on: { migrate: { condition: service_completed_successfully } }
 

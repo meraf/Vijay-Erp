@@ -53,5 +53,6 @@
   "document_tampered": "Garagalchi olkaa’ame jijjiirameera, banamuus hin danda’u.",
   "integrity_scope_invalid": "Lakkoofsa gabaasaa yookaan daangaa guyyaa sirrii galchaa.",
   "integrity_range_too_long": "Yeroo tokkotti yoo baay’ate guyyaa {days} filadhaa.",
-  "transaction_not_found": "Imalli kun hin jiru."
+  "transaction_not_found": "Imalli kun hin jiru.",
+  "maintenance_mode": "Sirnichi suphaa irra jira. Amma jijjiirama olkaa'uun hin danda'amu. Maaloo booda yaali."
 }

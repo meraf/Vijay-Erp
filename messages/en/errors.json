@@ -53,5 +53,6 @@
   "document_tampered": "The stored copy has been changed and cannot be opened.",
   "integrity_scope_invalid": "Enter a report number or a valid date range.",
   "integrity_range_too_long": "Choose at most {days} days at a time.",
-  "transaction_not_found": "This visit does not exist."
+  "transaction_not_found": "This visit does not exist.",
+  "maintenance_mode": "The system is under maintenance. Changes cannot be saved right now. Please try again later."
 }

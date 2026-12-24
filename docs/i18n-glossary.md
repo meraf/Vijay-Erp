@@ -305,3 +305,7 @@
 | workstation | वर्कस्टेशन | የሥራ ጣቢያ | buufata hojii |
 | shift sheet | पाली पत्रक | የፈረቃ ሉህ | gabatee jijjiirraa |
 | correction (of a punch) | सुधार | እርማት | sirreeffama |
+| backup | बैकअप | ምትኬ | kuusaa deebisaa |
+| maintenance mode | रखरखाव मोड | የጥገና ሁነታ | haala suphaa |
+| off-site copy | बाहरी प्रति | የውጭ ቅጂ | garagalcha bakka biraa |
+| restore | बहाल करना | መልሶ ማግኘት | deebisanii fe'uu |

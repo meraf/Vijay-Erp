@@ -16,7 +16,9 @@ USER node
 FROM node:26-trixie-slim AS runner
 WORKDIR /app
 ENV NODE_ENV=production BUILD_TARGET=server HOSTNAME=0.0.0.0 PORT=3000 STORAGE_DRIVER=local STORAGE_LOCAL_DIR=/data/storage
-RUN mkdir -p /data/storage && chown node:node /data/storage
+# pg_dump, pg_restore and tar for the Backups page.
+RUN apt-get update && apt-get install -y --no-install-recommends postgresql-client && rm -rf /var/lib/apt/lists/* \
+ && mkdir -p /data/storage /backups && chown node:node /data/storage /backups
 COPY --from=build --chown=node:node /app/.next/standalone ./
 USER node
 EXPOSE 3000

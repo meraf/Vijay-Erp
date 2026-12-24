@@ -1,0 +1,65 @@
+{
+  "title": "Backups",
+  "description": "Encrypted copies of the database and all stored photos and documents.",
+  "loadFailed": "The backup list could not be loaded.",
+  "retry": "Try again",
+  "runNow": "Back up now",
+  "running": "Working…",
+  "search": "Search by date or file name",
+  "keep": "Kept: {daily} daily, {weekly} weekly, {monthly} monthly.",
+  "offsiteOn": "An off-site copy is made after each backup.",
+  "offsiteOff": "Off-site copy is off.",
+  "overdue": "No good backup from the last 36 hours. Check the nightly schedule.",
+  "lastFailed": "The last backup on {date} failed.",
+  "verify": "Check",
+  "download": "Download",
+  "drill": "To practise a restore, run on the server: npm run restore -- FILE.rbk --dry-run",
+  "col": {
+    "created": "Made on",
+    "size": "Size",
+    "state": "State",
+    "offsite": "Off-site copy"
+  },
+  "state": {
+    "all": "All",
+    "verified": "Checked",
+    "damaged": "Damaged",
+    "unchecked": "Not checked"
+  },
+  "offsite": {
+    "uploaded": "Copied",
+    "failed": "Waiting to retry",
+    "none": "Not copied"
+  },
+  "empty": {
+    "title": "No backups to show",
+    "body": "Make the first backup, or change the search."
+  },
+  "hosted": {
+    "title": "The database provider keeps the backups",
+    "body": "On Vercel, backups and point-in-time recovery belong to your database provider. Check the retention period of your plan in its dashboard.",
+    "export": "To keep your own copy, run these commands on a computer with the project and PostgreSQL tools:",
+    "guide": "To move everything to the plant server, follow docs/MIGRATE_VERCEL_TO_SERVER.md."
+  },
+  "maintenance": {
+    "title": "Maintenance mode",
+    "on": "Maintenance mode is on. Data can be viewed but not changed.",
+    "off": "Maintenance mode is off. Everyone can work normally.",
+    "enable": "Turn on maintenance mode",
+    "disable": "Turn off maintenance mode",
+    "confirmTitle": "Stop all changes?",
+    "confirmBody": "Nobody will be able to save new data until you turn maintenance mode off. Entries made offline stay on their devices and are sent later."
+  },
+  "errors": {
+    "busy": "A backup or check is already running. Wait until it finishes.",
+    "not_configured": "Backups are not set up. Missing on the server: {name}",
+    "server_only": "Backups from this page work only on the plant server.",
+    "not_found": "This backup file no longer exists.",
+    "verify_failed": "The backup did not pass the integrity check. Make a new one.",
+    "dump_failed": "The database could not be exported. Check the database and the PostgreSQL tools.",
+    "storage_missing": "The folder of stored files could not be read.",
+    "write_failed": "The backup file could not be written. Check the free disk space.",
+    "retention_failed": "Old backups could not be cleared as expected. Check the backup folder.",
+    "unknown": "The request could not be completed. Try again."
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "title": "Kuusaa deebisaa",
+  "description": "Garagalcha iccitiin eegame kan kuusaa odeeffannoo fi suuraa akkasumas sanadoota hundaa.",
+  "loadFailed": "Tarreen kuusaa deebisaa fe'amuu hin dandeenye.",
+  "retry": "Irra deebi'ii yaali",
+  "runNow": "Amma kuusaa fudhadhu",
+  "running": "Hojjetamaa jira…",
+  "search": "Guyyaa yookiin maqaa faayiliitiin barbaadi",
+  "keep": "Kan turan: guyyaa {daily}, torban {weekly}, ji'a {monthly}.",
+  "offsiteOn": "Kuusaa hunda booda garagalchi bakka biraatti kaa'ama.",
+  "offsiteOff": "Garagalchi bakka biraa dhaamfameera.",
+  "overdue": "Sa'aatii 36 darban keessa kuusaan sirrii hin fudhatamne. Sagantaa halkanii mirkaneessi.",
+  "lastFailed": "Kuusaan dhumaa guyyaa {date} hin milkoofne.",
+  "verify": "Qori",
+  "download": "Buusi",
+  "drill": "Deebisanii fe'uu shaakaluuf sarvarii irratti hojjedhu: npm run restore -- FILE.rbk --dry-run",
+  "col": {
+    "created": "Yeroo itti fudhatame",
+    "size": "Guddina",
+    "state": "Haala",
+    "offsite": "Garagalcha bakka biraa"
+  },
+  "state": {
+    "all": "Hunda",
+    "verified": "Qoratameera",
+    "damaged": "Miidhameera",
+    "unchecked": "Hin qoratamne"
+  },
+  "offsite": {
+    "uploaded": "Garagalfameera",
+    "failed": "Irra deebiin yaaluu eegaa jira",
+    "none": "Hin garagalfamne"
+  },
+  "empty": {
+    "title": "Kuusaan mul'atu hin jiru",
+    "body": "Kuusaa jalqabaa fudhadhu yookiin barbaacha jijjiiri."
+  },
+  "hosted": {
+    "title": "Kuusaa dhiyeessaan kuusaa odeeffannoo qabata",
+    "body": "Vercel irratti kuusaan fi yeroo murtaa'etti deebisuun itti gaafatamummaa dhiyeessaa kuusaa odeeffannoo keetiiti. Yeroo turtii karoora keetii daashboordii isaa irratti ilaali.",
+    "export": "Garagalcha kee qabachuuf, kompiitara pirojektii fi meeshaalee PostgreSQL qabu irratti ajajoota kana hojjedhu:",
+    "guide": "Waan hunda gara sarvarii warshaatti dabarsuuf docs/MIGRATE_VERCEL_TO_SERVER.md hordofi."
+  },
+  "maintenance": {
+    "title": "Haala suphaa",
+    "on": "Haalli suphaa banameera. Odeeffannoo ilaaluun ni danda'ama, jijjiiruun hin danda'amu.",
+    "off": "Haalli suphaa cufameera. Namni hundi akka barametti hojjechuu danda'a.",
+    "enable": "Haala suphaa bani",
+    "disable": "Haala suphaa cufi",
+    "confirmTitle": "Jijjiirama hunda dhaabnuu?",
+    "confirmBody": "Haalli suphaa hanga cufamutti namni odeeffannoo haaraa olkaa'uu hin danda'u. Galmeen interneetii malee galmaa'e meeshaa isaanii irra turee booda ergama."
+  },
+  "errors": {
+    "busy": "Kuusaan yookiin qorannoon hojjetamaa jira. Hanga xumuramutti eegi.",
+    "not_configured": "Kuusaan hin qindaa'ine. Sarvarii irratti kan hanqatu: {name}",
+    "server_only": "Fuula kanarraa kuusaa fudhachuun sarvarii warshaa irratti qofa hojjeta.",
+    "not_found": "Faayiliin kuusaa kun amma hin jiru.",
+    "verify_failed": "Kuusaan qorannoo sirrummaa hin darbine. Isa haaraa fudhadhu.",
+    "dump_failed": "Kuusaa odeeffannoo baasuun hin danda'amne. Kuusaa fi meeshaalee PostgreSQL mirkaneessi.",
+    "storage_missing": "Galeen faayiloota kaa'aman dubbifamuu hin dandeenye.",
+    "write_failed": "Faayiliin kuusaa barreeffamuu hin dandeenye. Bakka duwwaa diskii mirkaneessi.",
+    "retention_failed": "Kuusaan moofaan akka eegametti haqamuu hin dandeenye. Galee kuusaa mirkaneessi.",
+    "unknown": "Gaaffiin xumuramuu hin dandeenye. Irra deebi'ii yaali."
+  }
+}

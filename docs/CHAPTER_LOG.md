@@ -379,3 +379,9 @@ Vercel kit: build-time migration switch, config warnings, noindex header, deploy
 
 ## Step 63 (Fix 24, part 2 of 4: server target)
 Deployment kit added. Passed: standalone build (Node 22, npm install), server start with /api/health and /sw.js, `tsc --noEmit`, 1 new test, `docker compose config`, `nginx -t` (LAN config). NOT run: docker image build or compose up, PostgreSQL, Windows scripts, Lets Encrypt. `npm ci` fails on npm 10 (lock file misses @swc/helpers), so the image uses `npm install`. No new UI strings. Next: part 3.
+
+## Step 64 (Fix 24, part 3 of 4: backups and migration)
+Done: backup integrity check, retention check, off-site S3 copy, schedules, Backups page (4 languages), maintenance mode, Vercel to server migration script and guides.
+Seen passing (PostgreSQL 16, Node 22): `tsc --noEmit`, `i18n:check`, new tests; backup, off-site upload and restore dry run; Backups API start/verify/download/damage detection and maintenance block under `next dev`; migration to a second database (passed) and a forced failure (maintenance switched off again). Off-site and hosted blobs were simulated by a local S3 stand-in.
+Not run: `npm run build`, Docker, systemd, Windows script, real S3, Vercel Blob, Supabase or Neon, browser view of the page. No system-health screen (not in this step's item list).
+Full vitest: 8 failures (auditor role grants, offline messages), the same 8 as in the untouched zip.

@@ -37,6 +37,7 @@
     "predb:demo": "npm run registries",
     "db:demo": "tsx --tsconfig tsconfig.scripts.json scripts/demo.mjs",
     "smoke": "node scripts/smoke.mjs",
+    "migrate:from-vercel": "node scripts/migrate-from-vercel.mjs",
     "db:reset": "node scripts/reset.mjs"
   },
   "dependencies": {

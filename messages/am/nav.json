@@ -42,5 +42,6 @@
   "employees": "ሠራተኞች",
   "shifts": "ፈረቃዎች እና የቀን መቁጠሪያ",
   "attendanceDevices": "የጣት አሻራ ተርሚናሎች",
-  "syncHeadOffice": "የዋና መሥሪያ ቤት ማመሳሰል"
+  "syncHeadOffice": "የዋና መሥሪያ ቤት ማመሳሰል",
+  "backups": "ምትኬዎች"
 }

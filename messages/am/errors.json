@@ -53,5 +53,6 @@
   "document_tampered": "የተቀመጠው ቅጂ ስለተቀየረ ሊከፈት አይችልም።",
   "integrity_scope_invalid": "የሪፖርት ቁጥር ወይም ትክክለኛ የቀን ክልል ያስገቡ።",
   "integrity_range_too_long": "በአንድ ጊዜ ቢበዛ {days} ቀናት ይምረጡ።",
-  "transaction_not_found": "ይህ ጉዞ የለም።"
+  "transaction_not_found": "ይህ ጉዞ የለም።",
+  "maintenance_mode": "ሲስተሙ በጥገና ላይ ነው። አሁን ለውጦችን ማስቀመጥ አይቻልም። እባክዎ ቆይተው ይሞክሩ።"
 }

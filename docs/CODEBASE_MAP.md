@@ -568,3 +568,9 @@ Truthful `/api/sync/status`, new `/api/sync/records` and `/api/sync/admin`, `/sy
 
 ## Step 63 (server deployment kit)
 Added Dockerfile, docker-compose.yml, deploy/{nginx,systemd,windows}, .env.server.example, scripts/prepare-standalone.mjs, Linux and Windows guides.
+
+## Step 64: backups, maintenance mode, Vercel to server
+- `scripts/lib/backup-ops.mjs` (+`.d.mts`): create/verify/retention/off-site/lock, used by `scripts/backup.mjs` and `src/modules/backup/server`.
+- `/system/backups` (`system.backup`); `GET|POST /api/system/backups`, `POST .../[name]/verify`, `GET .../[name]/download`, `POST /api/system/maintenance` (`system.maintenance`). Settings `backup.*`.
+- Maintenance mode: `app_settings` key `system.maintenance`; `apiRoute` answers 503 `maintenance_mode` to writes except `/api/auth/*` and the switch.
+- `scripts/migrate-from-vercel.mjs` (`npm run migrate:from-vercel`), rules in `scripts/lib/migrate-vercel-core.mjs`. No migration.

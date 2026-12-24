@@ -1,0 +1,8 @@
+[Unit]
+Description=Nightly Rebar ERP backup
+[Timer]
+OnCalendar=*-*-* 02:00:00
+# A server that was off at 02:00 backs up when it starts.
+Persistent=true
+[Install]
+WantedBy=timers.target

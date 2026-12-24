@@ -12,7 +12,8 @@
     "inventory": "Kuusaa",
     "weighbridge": "Madaallii konkolaataa",
     "batches": "Baachii",
-    "attendance": "Argama"
+    "attendance": "Argama",
+    "backup": "Kuusaa deebisaa"
   },
   "guard": {
     "title": "Osoo hin olkaa'in ba'uu?",
@@ -266,6 +267,22 @@
         "am": "Afaan Amaariffaa",
         "om": "Afaan Oromoo"
       }
+    },
+    "backup_keepDaily": {
+      "label": "Kuusaa guyyaa guyyaa turu",
+      "description": "Kuusaa haaraa guyyoota dhiyoo tokkoon tokkoon isaanii. Hanga asitti olkaa'amutti qindaa'inni sarvarii hojjeta."
+    },
+    "backup_keepWeekly": {
+      "label": "Kuusaa torbanii turu",
+      "description": "Kuusaa haaraa torban dhiyoo tokkoon tokkoon isaanii."
+    },
+    "backup_keepMonthly": {
+      "label": "Kuusaa ji'aa turu",
+      "description": "Kuusaa haaraa ji'oota dhiyoo tokkoon tokkoon isaanii."
+    },
+    "backup_offsiteEnabled": {
+      "label": "Kuusaa bakka biraatti garagalchi",
+      "description": "Sarvarichi kuusaa alaa qindeeffatee interneetii yoo qabaate hojjeta."
     }
   }
 }

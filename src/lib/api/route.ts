@@ -8,6 +8,7 @@ import { userFromRequest } from '@/modules/auth/server/request-user';
 import { AppError, describeError, mapError, type ErrorBody } from './errors';
 import { beginMutation, isMutationId, isStorable, MUTATION_HEADER, releaseMutation, requestHash, storeResponse } from './idempotency';
 import { logRequest } from './log';
+import { exemptFromMaintenance, maintenanceOn } from './maintenance';
 import { clientIp, rateLimit } from './rate-limit';
 
 export interface Actor {
@@ -165,6 +166,9 @@ export function apiRoute<B extends Schema | undefined = undefined, Q extends Sch
         const declared = Number(request.headers.get('content-length') ?? 0);
         if (declared > (options.maxBodyBytes ?? DEFAULT_MAX_BODY)) throw new AppError('payload_too_large', { maxBytes: options.maxBodyBytes ?? DEFAULT_MAX_BODY }, 413);
       }
+
+      // Read-only window while the data moves to another server. Offline queues keep their entries and retry a 503.
+      if (unsafe && !exemptFromMaintenance(path) && (await maintenanceOn(db))) throw new AppError('maintenance_mode', {}, 503);
 
       const header = request.headers.get(MUTATION_HEADER);
       if (header !== null && !isMutationId(header)) throw new AppError('invalid_mutation_id', {}, 400);

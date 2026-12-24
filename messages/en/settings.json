@@ -12,7 +12,8 @@
     "inventory": "Inventory",
     "weighbridge": "Weighbridge",
     "batches": "Batches",
-    "attendance": "Attendance"
+    "attendance": "Attendance",
+    "backup": "Backups"
   },
   "guard": {
     "title": "Leave without saving?",
@@ -266,6 +267,22 @@
         "am": "Amharic",
         "om": "Oromiffa"
       }
+    },
+    "backup_keepDaily": {
+      "label": "Daily backups kept",
+      "description": "Newest backup of each of the last days. Until saved here, the server configuration applies."
+    },
+    "backup_keepWeekly": {
+      "label": "Weekly backups kept",
+      "description": "Newest backup of each of the last weeks."
+    },
+    "backup_keepMonthly": {
+      "label": "Monthly backups kept",
+      "description": "Newest backup of each of the last months."
+    },
+    "backup_offsiteEnabled": {
+      "label": "Copy backups off-site",
+      "description": "Works when the server has an off-site storage configured and is online."
     }
   }
 }

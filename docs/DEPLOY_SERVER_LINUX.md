@@ -56,6 +56,6 @@ The gateway still uses `lan.crt`, so keep that certificate trusted on the weighb
 5. OCR (needs Python 3.11): in `services/ocr-worker` create `.venv`, `pip install -r requirements.txt`, then `python -m app.fetch_models /var/lib/rebar-erp/models`. `ocr.env`: `OCR_WORKER_TOKEN`, `OCR_MODELS_DIR`. Install the `tesseract-ocr` packages listed in its Dockerfile.
 6. `cp deploy/systemd/*.service /etc/systemd/system/ && systemctl enable --now rebar-app rebar-gateway rebar-ocr`
 7. Use `deploy/nginx/lan.conf` with `app:3000` changed to `127.0.0.1:3000` and the certificate paths changed.
-8. Daily backup cron as `rebar`: `cd /opt/rebar-erp && npm run backup`.
+8. Nightly backup: `sudo cp deploy/systemd/rebar-backup.* /etc/systemd/system/ && sudo systemctl daemon-reload && sudo systemctl enable --now rebar-backup.timer` (details in `BACKUPS.md`).
 
 `rebar-sync.service` is optional: the app already runs the sync worker.

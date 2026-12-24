@@ -42,5 +42,6 @@
   "employees": "कर्मचारी",
   "shifts": "पालियाँ और कैलेंडर",
   "attendanceDevices": "फ़िंगरप्रिंट टर्मिनल",
-  "syncHeadOffice": "हेड ऑफ़िस सिंक"
+  "syncHeadOffice": "हेड ऑफ़िस सिंक",
+  "backups": "बैकअप"
 }

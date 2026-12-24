@@ -15,4 +15,4 @@ Docker Desktop cannot do camera LAN discovery, so install natively as below.
 5. OCR: in `services\ocr-worker` create `.venv`, `pip install -r requirements.txt`, `python -m app.fetch_models C:\rebar-erp\models`. Set `$env:OCR_WORKER_TOKEN` (same as `.env`) before the next step.
 6. As Administrator: `deploy\windows\install-services.ps1`, then `deploy\windows\firewall.ps1`.
 7. HTTPS: run nginx for Windows with `deploy\nginx\lan.conf`, changing `app:3000` to `127.0.0.1:3000` and the certificate paths. Create the certificate as in the Linux guide.
-8. Task Scheduler, daily: `npm run backup` with start folder `C:\rebar-erp`.
+8. Nightly backup, as Administrator: `deploy\windows\schedule-backup.ps1` (details in `BACKUPS.md`). Add the PostgreSQL `bin` folder to the system PATH first.

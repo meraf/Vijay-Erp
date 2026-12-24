@@ -1,0 +1,11 @@
+[Unit]
+Description=Rebar ERP backup
+After=network-online.target postgresql.service
+Wants=network-online.target
+[Service]
+Type=oneshot
+User=rebar
+WorkingDirectory=/opt/rebar-erp
+EnvironmentFile=/etc/rebar-erp/erp.env
+ExecStart=/usr/bin/node scripts/backup.mjs
+NoNewPrivileges=true
