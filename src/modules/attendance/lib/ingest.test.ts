@@ -1,9 +1,10 @@
 import { createHmac } from 'node:crypto';
 import { describe, expect, it } from 'vitest';
-import { sign } from '../../../../services/device-gateway/src/modules/attendance-adms/forwarder';
 import { deviceHealth, deviceInput } from './devices';
 import { ingestBody, newDeviceToken, punchDirection, timestampFresh, tokenHash, verifySignature } from './ingest';
 
+/** The gateway's signature (services/device-gateway/README.md). Not imported: that would pull the gateway into the app's type check. */
+const sign = (key: string, timestamp: string, serial: string, body: string) => createHmac('sha256', key).update(`${timestamp}\n${serial}\n${body}`).digest('hex');
 const token = newDeviceToken();
 const rawBody = JSON.stringify({ serial: 'SIM1', batchId: 'b1', punches: [{ pin: '7', at: '2026-03-10 08:00:00', status: 0, verify: 1, workCode: null }] });
 const signed = { serial: 'SIM1', token, timestamp: '1000', rawBody, signature: sign(token, '1000', 'SIM1', rawBody) };

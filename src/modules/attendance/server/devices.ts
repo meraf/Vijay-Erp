@@ -5,7 +5,7 @@ import { getSetting } from '@/modules/settings/server';
 import { CSV_SERIAL, deviceInput, deviceUpdateInput } from '../lib/devices';
 import { ingestBody, newDeviceToken, punchDirection, timestampFresh, tokenHash, verifySignature, type SignedRequest } from '../lib/ingest';
 import { zonedEpoch } from '../lib/windows';
-import { AttendanceError, audit, need, nowOf, parse, plantZone, setting, type Ctx } from './common';
+import { AttendanceError, audit, need, parse, plantZone, setting, type Ctx } from './common';
 import { recomputeTouched } from './days';
 
 export interface DeviceRow { id: string; serial: string; name: string; active: boolean; lastSeenAt: string | null; lastPunchAt: string | null; punches: number }
