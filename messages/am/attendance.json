@@ -42,7 +42,11 @@
     "import_pin": "PIN የለም ወይም ትክክል አይደለም።",
     "import_time": "ቀኑ ወይም ሰዓቱ አልተነበበም።",
     "import_direction": "የመግቢያ/መውጫ እሴቱ አልተነበበም።",
-    "invalid_upload": "CSV ወይም .xlsx ፋይል ያያይዙ።"
+    "invalid_upload": "CSV ወይም .xlsx ፋይል ያያይዙ።",
+    "device_unauthorized": "የተርሚናሉ ቶከን ወይም ፊርማ ተቀባይነት አላገኘም።",
+    "device_clock_skew": "የጌትዌይ ኮምፒውተር ሰዓት ትክክል አይደለም። ቀንና ሰዓቱን ያስተካክሉ።",
+    "serial_in_use": "ተርሚናል {serial} አስቀድሞ ተመዝግቧል።",
+    "device_missing": "ይህ ተርሚናል ከአሁን በኋላ የለም።"
   },
   "status": {
     "present": "ተገኝቷል",
@@ -138,6 +142,18 @@
     "auto_approve_device": {
       "label": "የመሣሪያ ምዝገባዎችን በራስ-ሰር አጽድቅ",
       "description": "ለአዳዲስ የመሣሪያ እና የገቡ ምዝገባዎች ይሠራል። በእጅ የተመዘገበ ሁልጊዜ ማጽደቅ ይፈልጋል።"
+    },
+    "gateway_host": {
+      "label": "ለተርሚናሎች የጌትዌይ አድራሻ",
+      "description": "የጌትዌይ ኮምፒውተር የLAN IP አድራሻ ወይም ስም።"
+    },
+    "adms_port": {
+      "label": "የተርሚናል ፖርት",
+      "description": "በጌትዌይ ካለው ADMS_PORT ጋር መመሳሰል አለበት።"
+    },
+    "device_status_keys": {
+      "label": "የተርሚናሉን የመግቢያ/መውጫ ቁልፎች ተጠቀም",
+      "description": "ሠራተኞች ሁልጊዜ የመግቢያ ወይም የመውጫ ቁልፍ የሚጫኑ ከሆነ ብቻ ያብሩ።"
     }
   },
   "ui": {

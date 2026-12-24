@@ -10,6 +10,7 @@ export const nav: NavItem[] = [
   item('attendance-approvals', 'attendanceApprovals', '/attendance/approvals', 'CheckCheck', 13, 'attendance.approve'),
   item('attendance-unmatched', 'attendanceUnmatched', '/attendance/unmatched', 'UserX', 14, 'attendance.view'),
   item('attendance-corrections', 'attendanceCorrections', '/attendance/corrections', 'PencilLine', 15, 'attendance.view'),
+  item('attendance-devices', 'attendanceDevices', '/attendance/devices', 'Fingerprint', 15, 'attendance.devices'),
   item('employees', 'employees', '/people/employees', 'IdCard', 16, 'hr.employees.view'),
   item('shifts', 'shifts', '/people/shifts', 'CalendarClock', 17, 'attendance.settings'),
 ];

@@ -534,3 +534,9 @@ Reprint rule (`lib/print.ts`): any recorded `print.document` audit row makes the
 - `services/device-gateway/src/modules/attendance-adms/`: `parser` (ATTLOG, handshake), `queue` (fsynced JSONL), `devices` (encrypted tokens), `forwarder` (HMAC, retry), `server` (/iclock listener on `ADMS_PORT`), `index` (plug-in + `/api/adms` management). `scripts/adms-sim.mjs`.
 - Ingest contract: gateway README. `POST /api/attendance/ingest` does NOT exist in the ERP yet; punches wait in the queue.
 - Error codes `attendance.errors.{not_paired,invalid_device,device_not_found}` added for the device screens (not built).
+
+## Step 55: terminal ingest and device screen (Chapter 13 part 2)
+- `POST /api/attendance/ingest` (no cookie; device token + HMAC, 5 min clock window), `GET|POST /api/attendance/devices`, `PATCH /api/attendance/devices/[id]`, `POST /api/attendance/devices/[id]/token` (`attendance.devices`).
+- `attendance/server/{devices,device-routes}.ts`, `lib/{ingest,devices}.ts`, page `/attendance/devices`, namespace `devices`.
+- Settings `attendance.{gateway_host,adms_port,device_status_keys}`; status keys off means punch direction `auto`. No migration.
+- Register and rotate are not idempotency-stored, so a plain token is never saved; only its hash is.

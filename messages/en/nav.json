@@ -40,5 +40,6 @@
   "attendanceUnmatched": "Unmatched punches",
   "attendanceCorrections": "Corrections",
   "employees": "Employees",
-  "shifts": "Shifts and calendar"
+  "shifts": "Shifts and calendar",
+  "attendanceDevices": "Fingerprint terminals"
 }

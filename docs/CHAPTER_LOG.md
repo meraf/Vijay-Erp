@@ -346,3 +346,8 @@ Done: gateway plug-in, durable queue, simulator, 11 tests, 3 error keys in 4 lan
 Seen passing: gateway `tsc --noEmit` and the 11 tests; root `tsc --noEmit`; `i18n:check`; simulator -> gateway -> stand-in ERP run.
 Not run: a real terminal, the real ERP ingest (not built), Windows, Docker.
 Open: ingest route and device screens (next part). `services/device-gateway/package-lock.json` lacks `bonjour-service` (`npm ci` fails there); this predates the step.
+
+## Step 55: fingerprint ingest (ERP side)
+Written: routes, service, device screen, translations (en/hi/am/om).
+Seen passing: `lib/ingest.test.ts` 7/7 (node:test shim, zod 3 in place of the project's zod 4); translation key and placeholder parity for `devices`, `attendance`, `nav`; simulator -> real gateway parser/queue/forwarder -> stand-in ERP using the real signature check (ERP down, lost answer, retry: each punch stored once).
+NOT run (no project dependencies or database): project `tsc`, vitest, `i18n:check` ICU parse, `devices.db.test.ts`, the real ingest route on PostgreSQL, the screen in a browser, a real terminal.

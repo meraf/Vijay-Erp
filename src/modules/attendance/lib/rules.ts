@@ -10,5 +10,8 @@ export const ATTENDANCE_DEFAULTS = {
   'attendance.weekly_off_days': '0', // comma-separated day numbers, 0 = Sunday
   'attendance.deduct_break': true,
   'attendance.auto_approve_device': false,
+  'attendance.gateway_host': '', // LAN address of the gateway PC, as typed into a terminal
+  'attendance.adms_port': 8081,
+  'attendance.device_status_keys': false,
 };
 export type AttendanceSettingKey = keyof typeof ATTENDANCE_DEFAULTS;
