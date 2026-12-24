@@ -21,6 +21,10 @@ import { loadOverview } from '@/modules/dashboard/server/overview';
 import { GettingStarted } from '@/modules/dashboard/components/GettingStarted';
 import { composeWidgets } from '@/modules/dashboard/lib/compose';
 import { gettingStarted, WIDGET_SPAN } from '@/modules/dashboard/lib/getting-started';
+import { roleLayout } from '@/modules/dashboard/lib/layouts';
+import type { Layout } from '@/modules/dashboard/lib/compose';
+import { CustomizeDashboard } from '@/modules/dashboard/components/CustomizeDashboard';
+import { one, sql, type Executor } from '@/modules/inventory/server/sql';
 import { cn } from '@/lib/cn';
 
 export const dynamic = 'force-dynamic';
@@ -39,7 +43,12 @@ export default async function DashboardPage({ params }: { params: Promise<{ loca
 
   const sorted = [...dashboardEntries].sort((a, b) => a.order - b.order || a.id.localeCompare(b.id));
   const granted = new Set(sorted.filter((w) => can(user, w.permission)).map((w) => w.permission));
-  const widgets = composeWidgets(sorted, granted, { order: sorted.map((w) => w.id), hidden: [] });
+  const saved = await one<Layout>(db as unknown as Executor, sql`SELECT widget_order AS "order", hidden FROM dashboard_layouts WHERE user_id = ${user.id}`)
+    .catch((error) => { console.error('dashboard layout failed', error); return undefined; });
+  const fallback = roleLayout(user.roles);
+  const widgets = composeWidgets(sorted, granted, fallback, saved);
+  const choices = composeWidgets(sorted, granted, fallback, saved ? { order: saved.order, hidden: [] } : null)
+    .map((w) => ({ id: w.id, title: all(w.titleKey as never) as string, visible: !saved?.hidden.includes(w.id) }));
   const canOverview = can(user, 'inventory.view') || can(user, 'batches.view');
   const wantsSetup = can(user, 'settings.view') && (user.roles.includes('admin') || user.roles.includes('manager'));
   // Widgets, the overview numbers and the setup status are independent: run them side by side.
@@ -69,6 +78,7 @@ export default async function DashboardPage({ params }: { params: Promise<{ loca
       <PageHeader title={t('title')} description={t('welcome', { name: user.fullName })} />
       {setup && showsSetupBanner(user.roles, setup) ? <SetupBanner status={setup} /> : null}
       {overview ? <OverviewSection data={overview} canBatches={can(user, 'batches.view')} canQuality={can(user, 'quality.approve')} /> : null}
+      {choices.length > 0 ? <CustomizeDashboard items={choices} /> : null}
       {loaded.length === 0 && !overview ? (
         <GettingStarted steps={steps} roleLabel={roleLabel} />
       ) : (

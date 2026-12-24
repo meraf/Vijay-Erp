@@ -578,3 +578,6 @@ Added Dockerfile, docker-compose.yml, deploy/{nginx,systemd,windows}, .env.serve
 ## Step 65 (part 4 of 4: system health, partial)
 Added `modules/system`, page `/system` (`system.view`), migration check in `/api/health?deep=1` (503 when pending).
 Not built: app_logs table and recent errors, log retention setting, rate limits, graceful shutdown, diagnostics bundle, OCR/gateway/camera/sync checks, OCR lab link, deploy_checks namespace.
+
+## Step 66 (partial): dashboard layouts
+Migration 1701, role default order, per-user show/hide/reorder (`/api/dashboard/layout`), certificate and attendance widgets.

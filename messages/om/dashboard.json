@@ -39,5 +39,18 @@
     "bought": "Bitame",
     "sold": "Gurgurame",
     "empty": "Har'a hanga ammaatti konkolaataan hin jiru."
+  },
+  "customize": {
+    "title": "Daashboordii sirreessi",
+    "up": "Ol siqsi",
+    "down": "Gad siqsi",
+    "save": "Olkaayi",
+    "reset": "Gara durtiitti deebisi",
+    "failed": "Olkaayuun hin danda’amne. Irra deebi’ii yaali."
+  },
+  "widgets": {
+    "certificates": "Waraqaa ragaa kenname (guyyaa 30)",
+    "present": "Har’a kan argaman",
+    "unverified": "Guyyoota argamaa hin mirkanoofne"
   }
 }
