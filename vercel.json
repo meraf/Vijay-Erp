@@ -4,7 +4,29 @@
   "installCommand": "npm install",
   "buildCommand": "node scripts/vercel-prepare.mjs && npm run build",
   "outputDirectory": null,
-  "regions": ["iad1"],
-  "functions": { "src/app/api/**/*.ts": { "maxDuration": 60 } },
-  "crons": [{ "path": "/api/auth/cleanup", "schedule": "0 3 * * *" }]
+  "regions": [
+    "iad1"
+  ],
+  "functions": {
+    "src/app/api/**/*.ts": {
+      "maxDuration": 60
+    }
+  },
+  "crons": [
+    {
+      "path": "/api/auth/cleanup",
+      "schedule": "0 3 * * *"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    }
+  ]
 }

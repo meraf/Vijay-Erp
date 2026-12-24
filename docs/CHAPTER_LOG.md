@@ -373,3 +373,6 @@ Worker, peer endpoints, translations and two-database tests were already present
 
 ## Step 61 (partial)
 Truthful `/api/sync/status`, new `/api/sync/records` and `/api/sync/admin`, `/sync` screen, nav, `sync_admin` (4 languages). `tsc`, 12 tests and i18n:check passed. Not run against PostgreSQL or two instances. Still open: blob sync, sync now, conflict resolution, settings, dashboard tile, public certificate check.
+
+## Step 62 (part 1 of 4)
+Vercel kit: build-time migration switch, config warnings, noindex header, deploy guide. `tsc --noEmit`, 4 new tests and `npm run build` passed (local, Node 22; not deployed to Vercel, no PostgreSQL). No new UI strings. Next: part 2.
