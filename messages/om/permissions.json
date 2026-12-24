@@ -110,7 +110,9 @@
     "advances": "Kaffaltii dursaa to'achuu",
     "run": "Kaffaltii mindaa raawwachuu",
     "payslips": "Waraqaa mindaa kennuu",
-    "export": "Kaffaltii mindaa alatti erguu"
+    "export": "Kaffaltii mindaa alatti erguu",
+    "approve": "Mindaa mirkaneessi",
+    "bank_details": "Odeeffannoo baankii ilaali fi gulaali"
   },
   "sync": {
     "view": "Wal simsiisuu waajjira muummee ilaaluu",

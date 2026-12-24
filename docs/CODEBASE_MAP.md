@@ -540,3 +540,6 @@ Reprint rule (`lib/print.ts`): any recorded `print.document` audit row makes the
 - `attendance/server/{devices,device-routes}.ts`, `lib/{ingest,devices}.ts`, page `/attendance/devices`, namespace `devices`.
 - Settings `attendance.{gateway_host,adms_port,device_status_keys}`; status keys off means punch direction `auto`. No migration.
 - Register and rotate are not idempotency-stored, so a plain token is never saved; only its hash is.
+
+## Step 56 (partial): payroll foundations
+Added payroll permissions, formula component, bank-details encryption, migration 1401, error messages (4 languages). Server services and API are not written yet. tsc, vitest and the PostgreSQL migration have NOT been run.

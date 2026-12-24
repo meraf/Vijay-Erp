@@ -352,3 +352,6 @@ Written: routes, service, device screen, translations (en/hi/am/om).
 Seen passing: `lib/ingest.test.ts` 7/7 (node:test shim, zod 3 in place of the project's zod 4); translation key and placeholder parity for `devices`, `attendance`, `nav`; simulator -> real gateway parser/queue/forwarder -> stand-in ERP using the real signature check (ERP down, lost answer, retry: each punch stored once).
 NOT run (no project dependencies or database): project `tsc`, vitest, `i18n:check` ICU parse, `devices.db.test.ts`, the real ingest route on PostgreSQL, the screen in a browser, a real terminal.
 - Fix after the first Vercel build: `ingest.test.ts` imported a gateway file, so the app type check failed (TS5097). The import is removed and an unused import in `server/devices.ts` dropped.
+
+## Step 56 (partial)
+Payroll foundations only; see CODEBASE_MAP. Not verified by tsc, tests or PostgreSQL.

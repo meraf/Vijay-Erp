@@ -1,0 +1,10 @@
+{
+  "errors": {
+    "invalid_period": "Yeroon mindaa yookaan sa’aatiin hojii sirrii miti.",
+    "unknown_reference": "Kutaan mindaa tokko “{ref}” isa dursee hin shallagamne irratti hundaa’a.",
+    "negative_net": "Hir’isni galii caala.",
+    "formula_invalid": "Foormulaan kutaa “{key}” sirrii miti.",
+    "secret_missing": "Furtuun iccitii sarvarii waan hin qindaa’iniif odeeffannoon baankii eegamuu hin danda’u.",
+    "bank_unreadable": "Odeeffannoon baankii kuufame dubbifamuu hin danda’u."
+  }
+}

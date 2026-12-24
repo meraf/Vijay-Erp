@@ -1,11 +1,13 @@
 import Decimal from 'decimal.js';
 import { dec } from '@/lib/decimal';
+import { evaluateFormula } from '@/modules/quality/lib/expression';
 
 export type ComponentKind = 'earning' | 'deduction' | 'employer_contribution' | 'advance_recovery';
 export type MinuteKey = 'regular' | 'overtime' | 'night' | 'weekend' | 'holiday';
 export interface PayComponent {
   key: string; kind: ComponentKind; sort: number;
-  calc: 'basic' | 'hours' | 'per_day' | 'fixed' | 'percent_of' | 'slab';
+  calc: 'basic' | 'hours' | 'per_day' | 'fixed' | 'percent_of' | 'slab' | 'formula';
+  formula?: string;
   ref?: string; // hours: MinuteKey; percent_of/slab: component key or 'gross'
   rate?: string; // multiplier (hours), daily amount (per_day), percentage (percent_of)
   amount?: string; min?: string; max?: string;
@@ -44,6 +46,16 @@ export function computePay(i: PayInput) {
   for (const c of ordered) {
     let from = dec('0'), factor = dec(c.rate ?? '0'), value: Decimal;
     switch (c.calc) {
+      case 'formula': {
+        const vars: Record<string, string> = {};
+        for (const [k, v] of done) vars[k] = v.toString();
+        for (const [k, v] of Object.entries(i.minutes)) vars[`${k}_minutes`] = String(v);
+        Object.assign(vars, { base: base.toString(), hourly: hourly.toString(), gross: gross.toString(), payable_days: i.payableDays, period_days: i.periodDays });
+        try { value = evaluateFormula(c.formula ?? '', vars); } catch { throw new PayrollError('formula_invalid', { key: c.key }); }
+        if (value.lt(0)) throw new PayrollError('formula_invalid', { key: c.key });
+        from = gross; factor = dec('1');
+        break;
+      }
       case 'basic':
         from = base;
         factor = i.payType === 'monthly' ? dec(i.payableDays).div(i.periodDays)

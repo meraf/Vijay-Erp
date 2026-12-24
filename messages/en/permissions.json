@@ -110,7 +110,9 @@
     "advances": "Manage advances",
     "run": "Run payroll",
     "payslips": "Issue payslips",
-    "export": "Export payroll"
+    "export": "Export payroll",
+    "approve": "Approve payroll",
+    "bank_details": "View and edit bank details"
   },
   "sync": {
     "view": "View head-office sync",

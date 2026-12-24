@@ -1,0 +1,10 @@
+{
+  "errors": {
+    "invalid_period": "The pay period or working hours are not valid.",
+    "unknown_reference": "A pay component refers to “{ref}”, which is not calculated before it.",
+    "negative_net": "Deductions are higher than earnings.",
+    "formula_invalid": "The formula of component “{key}” is not valid.",
+    "secret_missing": "Bank details cannot be protected because the server secret is not set.",
+    "bank_unreadable": "The saved bank details cannot be read."
+  }
+}
