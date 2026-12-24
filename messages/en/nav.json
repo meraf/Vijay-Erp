@@ -41,5 +41,6 @@
   "attendanceCorrections": "Corrections",
   "employees": "Employees",
   "shifts": "Shifts and calendar",
-  "attendanceDevices": "Fingerprint terminals"
+  "attendanceDevices": "Fingerprint terminals",
+  "syncHeadOffice": "Head-office sync"
 }

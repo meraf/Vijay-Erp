@@ -559,3 +559,6 @@ Added `1501_sync_attach_late.sql` (report_presets), `POST /api/sync/push`, `GET 
 Open: file bytes (`sync_blob_queue`) are not transferred. Plant and head-office databases must start from the same seeded copy, or unique codes with different ids will block a batch. After turning on payroll sync, delete sync_state peer='backfill'.
 
 Step 60 tests: `src/modules/sync/worker.test.ts` needs SYNC_TEST_SITE_URL and SYNC_TEST_HQ_URL (empty throwaway databases), otherwise the database cases are skipped.
+
+## Step 61 (partial)
+Truthful `/api/sync/status`, new `/api/sync/records` and `/api/sync/admin`, `/sync` screen, nav, `sync_admin` (4 languages). `tsc`, 12 tests and i18n:check passed. Not run against PostgreSQL or two instances. Still open: blob sync, sync now, conflict resolution, settings, dashboard tile, public certificate check.

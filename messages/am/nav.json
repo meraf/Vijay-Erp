@@ -41,5 +41,6 @@
   "attendanceCorrections": "እርማቶች",
   "employees": "ሠራተኞች",
   "shifts": "ፈረቃዎች እና የቀን መቁጠሪያ",
-  "attendanceDevices": "የጣት አሻራ ተርሚናሎች"
+  "attendanceDevices": "የጣት አሻራ ተርሚናሎች",
+  "syncHeadOffice": "የዋና መሥሪያ ቤት ማመሳሰል"
 }

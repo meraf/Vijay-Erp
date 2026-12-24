@@ -1,0 +1,18 @@
+{
+  "title": "Wal-simsiisa waajjira muummee",
+  "loading": "Fe’aa jira…",
+  "failed": "Gaaffiin hin milkoofne. Irra deebi’ii yaali.",
+  "last": "Hanga kanaatti wal-simateera",
+  "never": "Ammatti wal hin simanne",
+  "pending": "Galmeewwan eegaa jiran",
+  "lag": "Turtii",
+  "minutes": "{n, plural, one {daqiiqaa #} other {daqiiqaa #}}",
+  "schema": "Gosa kuusaa deetaa",
+  "error": "Dogoggora dhumaa:",
+  "pause": "Wal-simsiisuu dhaabi",
+  "resume": "Wal-simsiisuu itti fufi",
+  "byTable": "Gabateedhaan eegaa jiran",
+  "empty": "Galmeen eegaa jiru hin jiru.",
+  "conflicts": "Walitti bu’iinsa",
+  "noConflicts": "Walitti bu’iinsi hin jiru."
+}

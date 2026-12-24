@@ -370,3 +370,6 @@ Sync worker, instrumentation hook, standalone entry, generated-column fix, tests
 
 ## Step 60 re-check (2026-12-24)
 Worker, peer endpoints, translations and two-database tests were already present. Added a duplicate-delivery / altered-rows test. `tsc` and vitest NOT run (no package registry or PostgreSQL available).
+
+## Step 61 (partial)
+Truthful `/api/sync/status`, new `/api/sync/records` and `/api/sync/admin`, `/sync` screen, nav, `sync_admin` (4 languages). `tsc`, 12 tests and i18n:check passed. Not run against PostgreSQL or two instances. Still open: blob sync, sync now, conflict resolution, settings, dashboard tile, public certificate check.
