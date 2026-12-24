@@ -112,7 +112,10 @@
     "payslips": "Issue payslips",
     "export": "Export payroll",
     "approve": "Approve payroll",
-    "bank_details": "View and edit bank details"
+    "bank_details": "View and edit bank details",
+    "rules": "Manage pay rules",
+    "lock": "Lock payroll",
+    "adjust": "Make payroll adjustments"
   },
   "sync": {
     "view": "View head-office sync",

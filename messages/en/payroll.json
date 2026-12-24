@@ -5,6 +5,8 @@
     "negative_net": "Deductions are higher than earnings.",
     "formula_invalid": "The formula of component “{key}” is not valid.",
     "secret_missing": "Bank details cannot be protected because the server secret is not set.",
-    "bank_unreadable": "The saved bank details cannot be read."
+    "bank_unreadable": "The saved bank details cannot be read.",
+    "employee_not_found": "Employee not found or inactive.",
+    "installment_too_high": "The amount per period is more than the advance."
   }
 }

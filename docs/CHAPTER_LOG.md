@@ -355,3 +355,6 @@ NOT run (no project dependencies or database): project `tsc`, vitest, `i18n:chec
 
 ## Step 56 (partial)
 Payroll foundations only; see CODEBASE_MAP. Not verified by tsc, tests or PostgreSQL.
+
+## Step 57 (partial)
+Advances server and API only; see CODEBASE_MAP. Not verified: no dependencies or PostgreSQL available.

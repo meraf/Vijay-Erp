@@ -543,3 +543,7 @@ Reprint rule (`lib/print.ts`): any recorded `print.document` audit row makes the
 
 ## Step 56 (partial): payroll foundations
 Added payroll permissions, formula component, bank-details encryption, migration 1401, error messages (4 languages). Server services and API are not written yet. tsc, vitest and the PostgreSQL migration have NOT been run.
+
+## Step 57 (partial): payroll advances
+- `GET|POST /api/payroll/advances` (`payroll.advances`), `payroll/server/advances.ts`, `payroll/lib/advance.ts`. Permissions `payroll.{rules,lock,adjust}` added.
+- Not built: profiles, rules, runs (calculate/review/approve/lock), adjustments, payslips, export. tsc, vitest and PostgreSQL migrations 1400/1401 NOT run.

@@ -5,6 +5,8 @@
     "negative_net": "Hir’isni galii caala.",
     "formula_invalid": "Foormulaan kutaa “{key}” sirrii miti.",
     "secret_missing": "Furtuun iccitii sarvarii waan hin qindaa’iniif odeeffannoon baankii eegamuu hin danda’u.",
-    "bank_unreadable": "Odeeffannoon baankii kuufame dubbifamuu hin danda’u."
+    "bank_unreadable": "Odeeffannoon baankii kuufame dubbifamuu hin danda’u.",
+    "employee_not_found": "Hojjetaan hin argamne yookiin hojii irra hin jiru.",
+    "installment_too_high": "Hangi yeroo tokkoo kaffaltii dursaa caala."
   }
 }

@@ -5,6 +5,8 @@
     "negative_net": "ተቀናሾቹ ከገቢው ይበልጣሉ።",
     "formula_invalid": "የ“{key}” ክፍል ቀመር ትክክል አይደለም።",
     "secret_missing": "የአገልጋዩ ሚስጥራዊ ቁልፍ ስላልተዘጋጀ የባንክ መረጃን መጠበቅ አይቻልም።",
-    "bank_unreadable": "የተቀመጠው የባንክ መረጃ ሊነበብ አይችልም።"
+    "bank_unreadable": "የተቀመጠው የባንክ መረጃ ሊነበብ አይችልም።",
+    "employee_not_found": "ሠራተኛው አልተገኘም ወይም ንቁ አይደለም።",
+    "installment_too_high": "የአንድ ጊዜ ተቀናሽ ከቅድመ ክፍያው ይበልጣል።"
   }
 }

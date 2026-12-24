@@ -112,7 +112,10 @@
     "payslips": "Waraqaa mindaa kennuu",
     "export": "Kaffaltii mindaa alatti erguu",
     "approve": "Mindaa mirkaneessi",
-    "bank_details": "Odeeffannoo baankii ilaali fi gulaali"
+    "bank_details": "Odeeffannoo baankii ilaali fi gulaali",
+    "rules": "Seera mindaa to'achuu",
+    "lock": "Kaffaltii mindaa cufuu",
+    "adjust": "Sirreeffama mindaa gochuu"
   },
   "sync": {
     "view": "Wal simsiisuu waajjira muummee ilaaluu",
