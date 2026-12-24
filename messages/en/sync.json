@@ -50,5 +50,16 @@
     "body": "Content to send (JSON)",
     "invalid": "The text is not valid JSON. Check the brackets and quotes.",
     "save": "Save and send"
+  },
+  "errors": {
+    "not_configured": "Sync is not set up on this server.",
+    "too_large": "The batch is too large.",
+    "invalid_batch": "The sync batch is not valid.",
+    "bad_signature": "The sync signature was rejected.",
+    "expired": "The sync request has expired. Check the server clocks.",
+    "schema_mismatch": "Software versions differ (head office: {local}, plant: {remote}). Update both to the same version.",
+    "table_refused": "The table {table} cannot be synced.",
+    "payroll_refused": "Head office does not accept payroll data.",
+    "apply_failed": "The batch could not be applied."
   }
 }

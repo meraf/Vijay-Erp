@@ -361,3 +361,6 @@ Advances server and API only; see CODEBASE_MAP. Not verified: no dependencies or
 
 ## Step 58 (partial)
 Payroll periods/runs server and API, error texts in 4 languages. `tsc --noEmit` passed. Not run on PostgreSQL.
+
+## Step 59 (part 1)
+Sync tests 4/4 on PostgreSQL, tsc clean, i18n:check ok. Push, duplicate push, conflict and pull smoke-tested once. `npm ci` fails: lockfile misses @swc/helpers@0.5.24.

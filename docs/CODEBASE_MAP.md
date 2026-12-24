@@ -550,3 +550,6 @@ Added payroll permissions, formula component, bank-details encryption, migration
 
 ## Step 58 (partial): payroll periods and runs
 `server/runs.ts`; `GET|POST /api/payroll/{periods,runs}`, `POST /api/payroll/runs/{approve,lock}`. Leave, holiday and weekly-off days count as payable. Weekend/holiday minutes are refused. No screens, rules/profiles API, adjustments, payslips or exports yet.
+
+## Step 59 (Ch 15, part 1) - sync data path
+Added `1501_sync_attach_late.sql` (report_presets), `POST /api/sync/push`, `GET /api/sync/pull?since=` (headers in the pull route), `sync/server/endpoint.ts`; head office now records site conflicts. Endpoints need APP_ROLE=cloud + SYNC_SITE_TOKEN. Not yet built: worker, admin screen, /api/sync/status.

@@ -34,6 +34,14 @@ async function applyRow(tx: Tx, c: Change, from: 'site' | 'hq') {
     if (local) await tx.execute(sql`insert into sync_conflicts (table_name, row_id, local, remote, resolution)
       values (${c.table}, ${c.rowId}, ${JSON.stringify(local.row)}::text::jsonb, ${JSON.stringify(c.row)}::text::jsonb, 'head_office')`);
   }
+  if (siteToHq) {
+    // Head office wins: keep its copy and record what the site wanted.
+    const json = JSON.stringify(c.row);
+    const differs = c.op === 'delete' ? sql`true` : sql`not (to_jsonb(t) @> (${json}::text::jsonb - 'updated_at'))`;
+    await tx.execute(sql`insert into sync_conflicts (table_name, row_id, local, remote, resolution)
+      select ${c.table}, ${c.rowId}, to_jsonb(t), ${json}::text::jsonb, 'head_office' from ${table} t
+      where (${pk}) in (select ${pk} from ${incoming}) and ${differs}`);
+  }
   if (c.op === 'delete') {
     if (!siteToHq) await tx.execute(sql`delete from ${table} where (${pk}) in (select ${pk} from ${incoming})`);
     return;

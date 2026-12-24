@@ -50,5 +50,16 @@
     "body": "Qabiyyee ergamu (JSON)",
     "invalid": "Barreeffamni JSON sirrii miti. Qabsiistuu fi mallattoo wabii ilaali.",
     "save": "Olkaa'iitii ergi"
+  },
+  "errors": {
+    "not_configured": "Sarvarii kana irratti walsimsiisuun hin qindaa’ine.",
+    "too_large": "Baachiin baay’ee guddaa dha.",
+    "invalid_batch": "Baachiin walsimsiisaa sirrii miti.",
+    "bad_signature": "Mallattoon walsimsiisaa fudhatama hin arganne.",
+    "expired": "Yeroon gaaffii walsimsiisaa darbeera. Sa’aatii sarvarootaa mirkaneessaa.",
+    "schema_mismatch": "Vershiniin sooftiweerii garaagara (waajjira muummee: {local}, warshaa: {remote}). Lamaan isaanii vershinii tokkotti haaromsaa.",
+    "table_refused": "Gabateen {table} walsimsiisamuu hin danda’u.",
+    "payroll_refused": "Waajjirri muummee daataa mindaa hin fudhatu.",
+    "apply_failed": "Baachiin hojiirra ooluu hin dandeenye."
   }
 }
