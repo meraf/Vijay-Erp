@@ -2,6 +2,7 @@
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
+import { ArrowDown, ArrowUp } from 'lucide-react';
 import { apiFetch } from '@/lib/api/client';
 
 export interface CustomItem { id: string; title: string; visible: boolean }
@@ -35,8 +36,8 @@ export function CustomizeDashboard({ items }: { items: CustomItem[] }) {
               <input type="checkbox" className="size-5" checked={w.visible} onChange={() => setList(list.map((x) => (x.id === w.id ? { ...x, visible: !x.visible } : x)))} />
               {w.title}
             </label>
-            <button type="button" className={btn} aria-label={`${t('up')}: ${w.title}`} disabled={i === 0} onClick={() => move(i, -1)}>↑</button>
-            <button type="button" className={btn} aria-label={`${t('down')}: ${w.title}`} disabled={i === list.length - 1} onClick={() => move(i, 1)}>↓</button>
+            <button type="button" className={btn} aria-label={`${t('up')}: ${w.title}`} disabled={i === 0} onClick={() => move(i, -1)}><ArrowUp aria-hidden className="size-4" /></button>
+            <button type="button" className={btn} aria-label={`${t('down')}: ${w.title}`} disabled={i === list.length - 1} onClick={() => move(i, 1)}><ArrowDown aria-hidden className="size-4" /></button>
           </li>
         ))}
       </ul>

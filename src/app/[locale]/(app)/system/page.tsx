@@ -39,7 +39,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
       <p className="text-sm opacity-80">{t('version', { version: process.env.VERCEL_GIT_COMMIT_SHA?.slice(0, 7) ?? process.env.npm_package_version ?? '-' })}</p>
       <div className="flex flex-wrap gap-2">
         <a className={button} href="">{t('refresh')}</a>
-        <a className={button} href="/api/system/pdf-selftest">{t('pdfTest')}</a>
+        <a className={button} href="/api/system/pdf-selftest" target="_blank" rel="noopener noreferrer">{t('pdfTest')}</a>
       </div>
     </div>
   );
