@@ -23,6 +23,7 @@
     "icons": "node scripts/make-icons.mjs",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
+    "sync:worker": "tsx --tsconfig tsconfig.scripts.json scripts/sync-worker.mjs",
     "db:migrate": "node scripts/migrate.mjs",
     "db:status": "node scripts/migrate.mjs --status",
     "predb:seed": "npm run registries",

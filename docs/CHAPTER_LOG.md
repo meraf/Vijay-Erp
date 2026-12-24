@@ -364,3 +364,9 @@ Payroll periods/runs server and API, error texts in 4 languages. `tsc --noEmit` 
 
 ## Step 59 (part 1)
 Sync tests 4/4 on PostgreSQL, tsc clean, i18n:check ok. Push, duplicate push, conflict and pull smoke-tested once. `npm ci` fails: lockfile misses @swc/helpers@0.5.24.
+
+## Step 60 (part 2)
+Sync worker, instrumentation hook, standalone entry, generated-column fix, tests. Only a syntax check was run: tsc type check, vitest, i18n:check and PostgreSQL NOT run (no dependencies or database).
+
+## Step 60 re-check (2026-12-24)
+Worker, peer endpoints, translations and two-database tests were already present. Added a duplicate-delivery / altered-rows test. `tsc` and vitest NOT run (no package registry or PostgreSQL available).

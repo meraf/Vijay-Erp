@@ -553,3 +553,9 @@ Added payroll permissions, formula component, bank-details encryption, migration
 
 ## Step 59 (Ch 15, part 1) - sync data path
 Added `1501_sync_attach_late.sql` (report_presets), `POST /api/sync/push`, `GET /api/sync/pull?since=` (headers in the pull route), `sync/server/endpoint.ts`; head office now records site conflicts. Endpoints need APP_ROLE=cloud + SYNC_SITE_TOKEN. Not yet built: worker, admin screen, /api/sync/status.
+
+## Step 60 - sync worker (Ch 15, part 2)
+`sync/worker.ts` (`startSyncWorker`, `runCycle`, `pushOnce`, `pullOnce`, `backfill`, `setPaused`), `npm run sync:worker`, `src/instrumentation.ts` (server builds, APP_ROLE=site). `apply.ts` now skips generated columns.
+Open: file bytes (`sync_blob_queue`) are not transferred. Plant and head-office databases must start from the same seeded copy, or unique codes with different ids will block a batch. After turning on payroll sync, delete sync_state peer='backfill'.
+
+Step 60 tests: `src/modules/sync/worker.test.ts` needs SYNC_TEST_SITE_URL and SYNC_TEST_HQ_URL (empty throwaway databases), otherwise the database cases are skipped.

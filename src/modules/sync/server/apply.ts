@@ -4,8 +4,8 @@ import { classify } from '../config';
 import type { Batch, Change } from '../protocol';
 
 /** Applies a verified batch in one transaction. `from` is the side that sent it. */
-export function applyBatch(batch: Batch, from: 'site' | 'hq') {
-  return withTx(async (tx) => {
+export function applyBatch(batch: Batch, from: 'site' | 'hq', run: typeof withTx = withTx) {
+  return run(async (tx) => {
     await tx.execute(sql`select set_config('sync.applying', 'on', true)`);
     const fresh = await tx.execute(sql`insert into sync_inbox_applied (batch_id, origin_site_id, checksum)
       values (${batch.batchId}, ${batch.siteId}, ${batch.checksum}) on conflict do nothing returning batch_id`);
@@ -46,7 +46,11 @@ async function applyRow(tx: Tx, c: Change, from: 'site' | 'hq') {
     if (!siteToHq) await tx.execute(sql`delete from ${table} where (${pk}) in (select ${pk} from ${incoming})`);
     return;
   }
-  const columns = Object.keys(c.row);
+  // Generated columns are captured with the row but cannot be inserted.
+  const generated = await tx.execute(sql`select attname as name from pg_attribute
+    where attrelid = to_regclass(${c.table}) and attgenerated <> ''`);
+  const skip = new Set(generated.map((g) => String(g.name)));
+  const columns = Object.keys(c.row).filter((n) => !skip.has(n));
   const rest = columns.filter((n) => !pkNames.includes(n));
   // Append-only tables reject any UPDATE statement, even one that matches no row.
   const locked = await tx.execute(sql`select 1 from pg_trigger t join pg_proc p on p.oid = t.tgfoid

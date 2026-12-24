@@ -52,6 +52,7 @@
     "save": "Olkaa'iitii ergi"
   },
   "errors": {
+    "unreachable": "Waajjira muummee bira gahuun hin danda’amne. Walsimsiisni irra deebi’ee yaala.",
     "not_configured": "Sarvarii kana irratti walsimsiisuun hin qindaa’ine.",
     "too_large": "Baachiin baay’ee guddaa dha.",
     "invalid_batch": "Baachiin walsimsiisaa sirrii miti.",

@@ -52,6 +52,7 @@
     "save": "Save and send"
   },
   "errors": {
+    "unreachable": "Head office cannot be reached. Sync will try again.",
     "not_configured": "Sync is not set up on this server.",
     "too_large": "The batch is too large.",
     "invalid_batch": "The sync batch is not valid.",
