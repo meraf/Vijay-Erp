@@ -7,6 +7,14 @@
     "secret_missing": "Furtuun iccitii sarvarii waan hin qindaa’iniif odeeffannoon baankii eegamuu hin danda’u.",
     "bank_unreadable": "Odeeffannoon baankii kuufame dubbifamuu hin danda’u.",
     "employee_not_found": "Hojjetaan hin argamne yookiin hojii irra hin jiru.",
-    "installment_too_high": "Hangi yeroo tokkoo kaffaltii dursaa caala."
+    "installment_too_high": "Hangi yeroo tokkoo kaffaltii dursaa caala.",
+    "period_overlap": "Yeroon kun yeroo jiru waliin wal irra bu'a.",
+    "period_not_found": "Yeroon kaffaltii hin argamne.",
+    "no_rules": "Yeroo kanaaf seerri kaffaltii hojiirra jiru hin jiru.",
+    "no_profiles": "Yeroo kanaaf hojjetaan piroofaayilii kaffaltii qabu hin jiru.",
+    "run_state": "Hojiin mindaa gocha kanaaf haala sirrii irra hin jiru.",
+    "run_not_found": "Hojiin mindaa hin argamne.",
+    "unverified_days": "Guyyoonni argamaa hin mirkanoofne hafan: {count}. Mirkaneessaa yookiin sababa kennaatii alatti dhiisaa.",
+    "minutes_unsupported": "Sa'aatiiwwan dhuma torbee fi ayyaanaa ammatti herreguun hin danda'amu."
   }
 }

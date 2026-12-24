@@ -547,3 +547,6 @@ Added payroll permissions, formula component, bank-details encryption, migration
 ## Step 57 (partial): payroll advances
 - `GET|POST /api/payroll/advances` (`payroll.advances`), `payroll/server/advances.ts`, `payroll/lib/advance.ts`. Permissions `payroll.{rules,lock,adjust}` added.
 - Not built: profiles, rules, runs (calculate/review/approve/lock), adjustments, payslips, export. tsc, vitest and PostgreSQL migrations 1400/1401 NOT run.
+
+## Step 58 (partial): payroll periods and runs
+`server/runs.ts`; `GET|POST /api/payroll/{periods,runs}`, `POST /api/payroll/runs/{approve,lock}`. Leave, holiday and weekly-off days count as payable. Weekend/holiday minutes are refused. No screens, rules/profiles API, adjustments, payslips or exports yet.

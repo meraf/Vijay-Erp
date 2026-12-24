@@ -358,3 +358,6 @@ Payroll foundations only; see CODEBASE_MAP. Not verified by tsc, tests or Postgr
 
 ## Step 57 (partial)
 Advances server and API only; see CODEBASE_MAP. Not verified: no dependencies or PostgreSQL available.
+
+## Step 58 (partial)
+Payroll periods/runs server and API, error texts in 4 languages. `tsc --noEmit` passed. Not run on PostgreSQL.
