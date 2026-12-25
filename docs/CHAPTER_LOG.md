@@ -415,3 +415,6 @@ Fresh migrate, double seed and demo load pass. Fixed the employee photo query, T
 
 ## Step 73 (Fix 26, part 4 of 5: runtime verification, partial)
 Added the CI runtime gate and journey script. Static wiring, translation and route-guard checks found no defect. Not run: dependencies, tsc, vitest, build, server, PostgreSQL, the workflow itself. No app code changed.
+
+## Step 74 (final audit): PARTIAL
+Float stock sum fixed. typecheck, lint, test and build not run (no dependencies). See AUDIT_STATE.md.

@@ -602,3 +602,6 @@ Added `scripts/audit-roles.mjs` (static role matrix) and `modules/sync/component
 
 ## Step 73: runtime gate
 `.github/workflows/runtime-audit.yml` (manual or pull request): migrate, seed, checks, all tests, demo data, build, start, smoke, `scripts/journeys.mjs` (rules in `scripts/lib/journey-rules.mjs`), backup/restore drill.
+
+## Step 74
+No new files or routes. Edited: src/modules/batches/components/IssueScreen.tsx.

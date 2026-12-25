@@ -1,3 +1,24 @@
+# Audit state (step 74, 2026-12-25)
+Verdict: NOT READY (not verified). Dependencies could not be installed here (npm registry unreachable).
+
+## Checks
+- NOT RUN: typecheck, lint, test, build, i18n:check, Docker build, database, migration --check.
+- PASS (substitute scripts): translation keys and ICU argument names match in en/hi/am/om; relative and @/ import paths in src and scripts resolve (generated folders skipped; export names not checked); `node --check` on scripts/*.mjs.
+- Read: vercel.json, Dockerfile, docker-compose.yml, .dockerignore, NGINX configs, sync push/pull/status routes, cron cleanup guard.
+
+## Fixed
+- IssueScreen summed stock quantities with floats; now uses decimal.js. Not yet compiled.
+
+## Open
+- GET /api/sync/status needs no sign-in; on a site server with sync on it shows pending count and last sync time.
+- Dockerfile uses `npm install`; `npm ci` would make server builds repeatable.
+- From step 71: notification preferences, shortcut overlay, first-login tour, help additions; PARTIAL entries in CHAPTER_LOG not re-verified; no browser walk-through.
+- Not reviewed: authz route by route, rate limits, N+1, indexes, bundle size, accessibility, KNOWN_LIMITATIONS content.
+
+RESUME POINT: `npm install && npm run typecheck && npm run lint && npm test && npm run build`; fix failures; then walk the weighbridge flow in a browser.
+
+---
+
 # Step 73 (runtime verification, 2026-12-25)
 The build sandbox had no network, no node_modules and no PostgreSQL: `next build`, `next start` and journeys (a)-(l) were NOT run.
 Done: static checks (AUDIT_MATRIX.md, no app defect found); added the runtime gate `.github/workflows/runtime-audit.yml` and `scripts/journeys.mjs`.

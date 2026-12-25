@@ -49,3 +49,12 @@
 | Journey rules (`scripts/lib/journey-rules.test.mjs`) | 4/4 pass (same way) |
 | `scripts/journeys.mjs` | ran against a stand-in server only, to check the script itself |
 | tsc, vitest, i18n:check, lint, build, `next start`, journeys (a)-(l), workflow | NOT RUN |
+
+## Step 74: phases 5 and 6
+| Requirement | Status |
+|---|---|
+| Vercel and Docker configuration | Read only, not built |
+| Migration / backup / restore dry run | Not run (no database) |
+| Translation parity, 4 languages | Pass (substitute script) |
+| No float quantity arithmetic | One defect fixed; search was by pattern, not exhaustive |
+| Authz, rate limits, performance, accessibility | Not verified |

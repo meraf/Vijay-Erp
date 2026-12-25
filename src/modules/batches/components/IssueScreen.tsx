@@ -5,6 +5,7 @@ import { Plus, Trash2, Wand2 } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useMemo, useRef, useState, type FormEvent } from 'react';
 import { Button, Card, CardContent, Checkbox, EmptyState, FormField, IconButton, NumberField, PageHeader, Skeleton, StatusPill } from '@/components/ui';
+import { add, dec, toDb } from '@/lib/decimal';
 import { ApiError } from '@/lib/api/client';
 import { Link } from '@/i18n/navigation';
 import { QuantityUnitField, type Outcome } from '@/modules/inventory/components/MovementShared';
@@ -98,7 +99,7 @@ function IssueLine({ index, line, errors, items, lots, lotsLoading, allowManual,
   const t = useTranslations('bat.issue');
   const item = items.find((i) => i.id === line.itemId) ?? null;
   const ordered = useMemo(() => fifoOrder(lots as LotView[]) as LotOption[], [lots]);
-  const available = useMemo(() => ordered.reduce((s, l) => s + Number(l.qtyRemaining), 0), [ordered]);
+  const available = useMemo(() => ordered.reduce((s, l) => add(s, l.qtyRemaining), dec(0)), [ordered]);
   const plan = useMemo(() => fifoPlan(lots, line.quantity), [lots, line.quantity]);
   const hasQty = line.quantity.trim() !== '' && !errors.quantity;
   const lotNo = (id: string) => lots.find((l) => l.id === id)?.lotNo ?? id;
@@ -120,7 +121,7 @@ function IssueLine({ index, line, errors, items, lots, lotsLoading, allowManual,
           <div className="flex flex-col gap-2 rounded-lg bg-muted/50 p-3 text-sm" aria-live="polite">
             {lotsLoading ? <Skeleton className="h-5 w-48" /> : (
               <>
-                <p className="font-semibold tabular-nums">{t('available', { qty: available.toFixed(3), unit: item.baseUnit, lots: ordered.length })}</p>
+                <p className="font-semibold tabular-nums">{t('available', { qty: toDb(available), unit: item.baseUnit, lots: ordered.length })}</p>
                 {hasQty && !line.manual ? (
                   plan.picks.length ? (
                     <>
