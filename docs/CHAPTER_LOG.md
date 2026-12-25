@@ -400,3 +400,6 @@ Not run (no dependencies or database available): full `tsc --noEmit`, vitest, i1
 ## Step 68 (partial)
 Done: command palette. Checked: strict type check of `lib/commands.ts`, its logic with a tsx script, syntax of palette and route. Not run: full `tsc --noEmit`, vitest, i18n:check, browser (no dependencies).
 Open: notification preferences, help sheets, shortcut overlay, first-login tour; `dashboard`, `hub`, `help`, `tour` additions.
+
+## Step 69 (partial): help page
+Added `/help` (topics filtered by permission, 4 languages) and `src/modules/help`. Checked: tsc --noEmit clean; help tests 5/5. i18n:check reports 6 problems, all language names in search.languages. Not run: build, lint, full tests, browser. Open: notification preferences, shortcut overlay, first-login tour, polish pass, USER_GUIDE.md.

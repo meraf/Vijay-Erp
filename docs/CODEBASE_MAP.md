@@ -587,3 +587,6 @@ Migration 1701, role default order, per-user show/hide/reorder (`/api/dashboard/
 
 ## Step 68 (partial): command palette
 `modules/search` (header icon, Ctrl/Cmd+K), `GET /api/search`, `search` namespace in 4 languages; `ThemeToggle` listens for `theme-change`.
+
+## Help
+`src/modules/help` (topics, nav) and `src/app/[locale]/(app)/help/page.tsx`.

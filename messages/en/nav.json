@@ -44,5 +44,6 @@
   "attendanceDevices": "Fingerprint terminals",
   "syncHeadOffice": "Head-office sync",
   "backups": "Backups",
-  "system": "System health"
+  "system": "System health",
+  "help": "Help"
 }

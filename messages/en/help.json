@@ -1,0 +1,37 @@
+{
+  "title": "Help",
+  "topics": {
+    "start": {
+      "title": "Getting started",
+      "body": "Use the menu to open your work. You only see what your role allows. Press Ctrl+K to search."
+    },
+    "weighbridge": {
+      "title": "Weighbridge",
+      "body": "Record the truck, capture both weights, check the number plate, close the ticket, then print one or two copies."
+    },
+    "stock": {
+      "title": "Stock",
+      "body": "Check balances, receive and dispatch material, and count stock. Open an item to see its movements."
+    },
+    "batches": {
+      "title": "Batches",
+      "body": "Create a batch, issue material to it, record output, print labels and trace where it came from."
+    },
+    "quality": {
+      "title": "Quality",
+      "body": "Enter test results for a batch. An approver checks them and issues the signed certificate."
+    },
+    "attendance": {
+      "title": "Attendance",
+      "body": "Check the day’s entries, correct mistakes, and approve the sheets."
+    },
+    "payroll": {
+      "title": "Payroll",
+      "body": "Check attendance first, then run payroll, review it and print payslips."
+    },
+    "reports": {
+      "title": "Reports",
+      "body": "Choose a report, set the dates, then view or export it."
+    }
+  }
+}

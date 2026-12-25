@@ -1,0 +1,37 @@
+{
+  "title": "Gargaarsa",
+  "topics": {
+    "start": {
+      "title": "Jalqabuuf",
+      "body": "Hojii kee banuuf baafata fayyadami. Kan argitu waan gaheen kee hayyamu qofa. Barbaaduuf Ctrl+K tuqi."
+    },
+    "weighbridge": {
+      "title": "Madaalii konkolaataa",
+      "body": "Konkolaataa galmeessi, ulfaatina lamaan fudhu, lakkoofsa gabatee mirkaneessi, tikeetii cufi, achiis koppii tokko yookiin lama maxxansi."
+    },
+    "stock": {
+      "title": "Kuusaa",
+      "body": "Hamma hafe ilaali, meeshaa fudhu akkasumas ergi, kuusaa lakkaa’i. Sochii isaa arguuf meeshaa sana bani."
+    },
+    "batches": {
+      "title": "Baachiiwwan",
+      "body": "Baachii uumi, meeshaa dheedhii kenniif, oomisha galmeessi, mallattoo maxxansi, madda isaas hordofi."
+    },
+    "quality": {
+      "title": "Qulqullina",
+      "body": "Bu’aa qorannoo baachii galchi. Mirkaneessaan ilaalee waraqaa ragaa mallatteeffame kenna."
+    },
+    "attendance": {
+      "title": "Argama hojii",
+      "body": "Galmee guyyaa mirkaneessi, dogoggora sirreessi, waraqaa argamaa raggaasisi."
+    },
+    "payroll": {
+      "title": "Mindaa",
+      "body": "Jalqaba argama mirkaneessi, achiis mindaa herregi, sakatta’i, waraqaa kaffaltii maxxansi."
+    },
+    "reports": {
+      "title": "Gabaasota",
+      "body": "Gabaasa filadhu, guyyaa murteessi, achiis ilaali yookiin alatti ergi."
+    }
+  }
+}
