@@ -99,7 +99,7 @@ function IssueLine({ index, line, errors, items, lots, lotsLoading, allowManual,
   const t = useTranslations('bat.issue');
   const item = items.find((i) => i.id === line.itemId) ?? null;
   const ordered = useMemo(() => fifoOrder(lots as LotView[]) as LotOption[], [lots]);
-  const available = useMemo(() => ordered.reduce((s, l) => add(s, l.qtyRemaining), dec(0)), [ordered]);
+  const available = useMemo(() => ordered.reduce((s, l) => add(s, l.qtyRemaining), dec('0')), [ordered]);
   const plan = useMemo(() => fifoPlan(lots, line.quantity), [lots, line.quantity]);
   const hasQty = line.quantity.trim() !== '' && !errors.quantity;
   const lotNo = (id: string) => lots.find((l) => l.id === id)?.lotNo ?? id;
