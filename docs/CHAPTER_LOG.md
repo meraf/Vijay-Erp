@@ -418,3 +418,6 @@ Added the CI runtime gate and journey script. Static wiring, translation and rou
 
 ## Step 74 (final audit): PARTIAL
 Float stock sum fixed. typecheck, lint, test and build not run (no dependencies). See AUDIT_STATE.md.
+
+## B1 (part)
+Added purpose selector and scale-display ROI editor (SlotSettings.tsx). Settings files still to do. Not type-checked.

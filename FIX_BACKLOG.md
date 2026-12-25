@@ -1,0 +1,16 @@
+# Fix backlog
+- [ ] B1 Camera setup for OCR. Done: purpose selector and ROI editor on /cameras. LEFT: cameras/settings.ts, ocr/settings.ts and code that reads them.
+- [ ] B2 Gate cameras, OCR and verification
+- [ ] B3 Gate visit flow
+- [ ] B4 Payroll rules and profiles
+- [ ] B5 Payroll run screens
+- [ ] B6 Payroll outputs
+- [ ] B7 Small fixes
+- [ ] B8 Vehicles and drivers
+- [ ] B9 Weighbridge archive and reports
+- [ ] B10 Network cameras
+- [ ] B11 Head-office sync
+- [ ] B12 System page
+- [ ] B13 Dashboards
+- [ ] B14 Preferences and help
+- [ ] B15 Final verification

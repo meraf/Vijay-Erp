@@ -63,6 +63,11 @@
     "clear": "Clear slot",
     "assign": "Assign camera: {name}",
     "shot": "Test photo",
-    "unsupported": "This browser cannot use cameras. Open the app over HTTPS in an up-to-date browser."
+    "unsupported": "This browser cannot use cameras. Open the app over HTTPS in an up-to-date browser.",
+    "purpose": "Camera purpose",
+    "drawRoi": "Drag a box around the weight digits. Use Test capture first for an exact frame.",
+    "clearRoi": "Remove box",
+    "save": "Save camera settings",
+    "saved": "Camera settings saved"
   }
 }

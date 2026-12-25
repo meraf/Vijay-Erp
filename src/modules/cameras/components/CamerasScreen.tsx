@@ -7,6 +7,7 @@ import { useCan } from '@/modules/auth/client';
 import { useApiErrorText } from '@/modules/auth/components/use-api-error';
 import { selectStation, useCameras } from '../client/store';
 import { CAMERA_SLOTS, type CameraSlotKey } from '../lib/slots';
+import { SlotSettings } from './SlotSettings';
 import { Video } from './Video';
 import { WorkstationGate } from './WorkstationGate';
 
@@ -61,6 +62,7 @@ function Slots({ stationId, canConfigure }: { stationId: string; canConfigure: b
             <Video stream={cameras.slots[s].stream} label={t(`slots.${s}`)} />
             {/* eslint-disable-next-line @next/next/no-img-element -- local blob: URL, next/image cannot optimise it */}
             {shots[s] && <img src={shots[s]} alt={t('setup.shot')} className="w-full rounded-md" />}
+            {canConfigure && cameras.slots[s].state !== 'unassigned' && <SlotSettings stationId={stationId} slot={s} stream={cameras.slots[s].stream} shot={shots[s]} onSaved={() => cameras.reload()} />}
             {canConfigure && cameras.slots[s].state !== 'unassigned' && <Button variant="secondary" onClick={() => clear(s)}>{t('setup.clear')}</Button>}
           </section>
         ))}

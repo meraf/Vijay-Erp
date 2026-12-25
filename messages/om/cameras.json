@@ -63,6 +63,11 @@
     "clear": "Iddoo qulqulleessi",
     "assign": "Kaameraa ramadi: {name}",
     "shot": "Suuraa yaalii",
-    "unsupported": "Biraawzarri kun kaameraa fayyadamuu hin danda’u. Appicha biraawzara haaraatiin HTTPS dhaan banaa."
+    "unsupported": "Biraawzarri kun kaameraa fayyadamuu hin danda’u. Appicha biraawzara haaraatiin HTTPS dhaan banaa.",
+    "purpose": "Faayidaa kaameraa",
+    "drawRoi": "Lakkoofsota ulfaatinaa marsee saanduqa kaasi. Suuraa sirrii argachuuf dura suuraa yaalii kaasi.",
+    "clearRoi": "Saanduqa haqi",
+    "save": "Qindaaʼina kaameraa olkaaʼi",
+    "saved": "Qindaaʼinni kaameraa olkaaʼameera"
   }
 }
