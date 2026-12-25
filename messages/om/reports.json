@@ -37,7 +37,15 @@
   "index": {
     "title": "Gabaasawwan",
     "description": "Gabaasawwan banuuf eeyyama qabdu.",
-    "empty": "Gabaasni isiniif jiru hin jiru."
+    "empty": "Gabaasni isiniif jiru hin jiru.",
+    "search": "Gabaasota barbaadi",
+    "favourites": "Jaallatamoo",
+    "addFavourite": "{name} gara jaallatamootti dabali",
+    "removeFavourite": "{name} jaallatamoo keessaa haqi",
+    "noMatch": "Gabaasni barbaacha keetiin walsimu hin jiru. Jecha biraa yaali.",
+    "recent": "Faayiloota dhiyoo baafaman",
+    "recentEmpty": "Faayiloonni gabaasa irraa baaftu asitti tarreeffamu.",
+    "downloadAgain": "{name} bifa {format}tiin irra deebiin buusi"
   },
   "filters": {
     "type": "Gosa",
@@ -95,6 +103,7 @@
     "inventory": "Kuusaa",
     "batches": "Baachii",
     "weighbridge": "Madaalii konkolaataa",
-    "attendance": "Argama"
+    "attendance": "Argama",
+    "quality": "Qulqullina"
   }
 }

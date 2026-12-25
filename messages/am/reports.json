@@ -37,7 +37,15 @@
   "index": {
     "title": "ሪፖርቶች",
     "description": "ለመክፈት ፈቃድ ያለዎት ሪፖርቶች።",
-    "empty": "ለእርስዎ የሚገኝ ሪፖርት የለም።"
+    "empty": "ለእርስዎ የሚገኝ ሪፖርት የለም።",
+    "search": "ሪፖርቶችን ይፈልጉ",
+    "favourites": "ተወዳጆች",
+    "addFavourite": "{name}ን ወደ ተወዳጆች ያክሉ",
+    "removeFavourite": "{name}ን ከተወዳጆች ያስወግዱ",
+    "noMatch": "ከፍለጋዎ ጋር የሚዛመድ ሪፖርት የለም። ሌላ ቃል ይሞክሩ።",
+    "recent": "የቅርብ ጊዜ ወጪ ፋይሎች",
+    "recentEmpty": "ከሪፖርት የሚያወጧቸው ፋይሎች እዚህ ይዘረዘራሉ።",
+    "downloadAgain": "{name}ን በ{format} ቅርጸት እንደገና ያውርዱ"
   },
   "filters": {
     "type": "ዓይነት",
@@ -95,6 +103,7 @@
     "inventory": "ክምችት",
     "batches": "ባች",
     "weighbridge": "የተሽከርካሪ ሚዛን",
-    "attendance": "መገኘት"
+    "attendance": "መገኘት",
+    "quality": "ጥራት"
   }
 }

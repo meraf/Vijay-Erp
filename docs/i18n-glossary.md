@@ -309,3 +309,4 @@
 | maintenance mode | रखरखाव मोड | የጥገና ሁነታ | haala suphaa |
 | off-site copy | बाहरी प्रति | የውጭ ቅጂ | garagalcha bakka biraa |
 | restore | बहाल करना | መልሶ ማግኘት | deebisanii fe'uu |
+| favourite (report) | पसंदीदा | ተወዳጅ | jaallatamaa |

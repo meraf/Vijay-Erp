@@ -37,7 +37,15 @@
   "index": {
     "title": "Reports",
     "description": "The reports you are allowed to open.",
-    "empty": "No report is available for you."
+    "empty": "No report is available for you.",
+    "search": "Search reports",
+    "favourites": "Favourites",
+    "addFavourite": "Add {name} to favourites",
+    "removeFavourite": "Remove {name} from favourites",
+    "noMatch": "No report matches your search. Try another word.",
+    "recent": "Recent exports",
+    "recentEmpty": "Files you export from a report are listed here.",
+    "downloadAgain": "Download {name} again as {format}"
   },
   "filters": {
     "type": "Type",
@@ -95,6 +103,7 @@
     "inventory": "Inventory",
     "batches": "Batches",
     "weighbridge": "Weighbridge",
-    "attendance": "Attendance"
+    "attendance": "Attendance",
+    "quality": "Quality"
   }
 }

@@ -581,3 +581,6 @@ Not built: app_logs table and recent errors, log retention setting, rate limits,
 
 ## Step 66 (partial): dashboard layouts
 Migration 1701, role default order, per-user show/hide/reorder (`/api/dashboard/layout`), certificate and attendance widgets.
+
+## Step 67 part 2: reports hub
+`/reports`: search, per-user favourites (migration 1702 `report_favourites`), grouped permission-filtered reports, last 8 exports with "download again". `GET|PUT /api/reports/hub`; logic in `src/modules/reports/lib/hub.ts`.
