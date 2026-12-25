@@ -48,7 +48,7 @@ describe.skipIf(!url)('first-run setup and role seeding on PostgreSQL', () => {
     const operator = await permsOf('weighbridge_operator');
     for (const key of ['weighbridge.operate', 'ocr.confirm', 'cameras.view', 'inventory.view', 'print.use']) expect(operator.has(key)).toBe(true);
     expect(operator.has('weighbridge.cancel')).toBe(false);
-    expect([...(await permsOf('auditor'))].every((k) => /\.(view|verify|export|trace|integrity)$/.test(k))).toBe(true);
+    expect([...(await permsOf('auditor'))].every((k) => /\.(view|verify|export|trace|integrity|reports)$/.test(k))).toBe(true);
     expect((await permsOf('admin')).size).toBe(0);
   });
 

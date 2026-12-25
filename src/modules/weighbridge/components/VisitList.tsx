@@ -81,6 +81,9 @@ export function VisitList({ mode }: { mode: 'onSite' | 'all' }) {
                 <p className="text-xl font-bold"><Link href={`/weighbridge/transactions/${row.id}`} className="inline-flex min-h-11 items-center underline-offset-4 hover:underline">{row.plate ?? row.plateFront ?? row.plateRear ?? row.reportNo}</Link></p>
                 <p>{localizedName({ names: row.partyNames }, locale as never)}</p>
                 <p className="text-sm">{row.reportNo} · {t(`type.${row.type}`)} · {t(`status.${row.status}`)}</p>
+                {(row.status === 'open' || row.status === 'arrival_done') && (
+                  <Link href={row.status === 'open' ? `/weighbridge/gate/${row.id}` : `/weighbridge/gate/${row.id}?pass=departure`} className="inline-flex min-h-11 items-center font-semibold underline">{t(row.status === 'open' ? 'actions.capture' : 'actions.captureDeparture')}</Link>
+                )}
                 {row.status === 'departure_done' && (
                   <Link href={`/weighbridge/transactions/${row.id}/review`} className="inline-flex min-h-11 items-center font-semibold underline">{t('steps.review')}</Link>
                 )}

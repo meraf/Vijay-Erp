@@ -40,7 +40,7 @@ In development the UI kit gallery is at `/en/dev/ui` (also `/hi`, `/am`, `/om`).
 ## Checks
 ```bash
 npx tsc --noEmit     # types
-npm test             # vitest (set PG_TEST_URL to run the database tests)
+npm test             # vitest; database tests run when PG_TEST_URL points to a migrated test database
 npm run lint         # ESLint, including "no literal text in JSX"
 npm run i18n:check   # four languages: same keys, valid ICU, same placeholders, real translations
 npm run build

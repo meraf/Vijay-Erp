@@ -403,3 +403,9 @@ Open: notification preferences, help sheets, shortcut overlay, first-login tour;
 
 ## Step 69 (partial): help page
 Added `/help` (topics filtered by permission, 4 languages) and `src/modules/help`. Checked: tsc --noEmit clean; help tests 5/5. i18n:check reports 6 problems, all language names in search.languages. Not run: build, lint, full tests, browser. Open: notification preferences, shortcut overlay, first-login tour, polish pass, USER_GUIDE.md.
+
+## Step 70: final audit, build integrity
+Build, type, lint, translation and test checks pass (AUDIT_MATRIX.md). Added the gate console start screen (`/weighbridge/gate`), `/weighbridge` redirect, gate links on visit lists and reports. Open items: AUDIT_STATE.md. Browser click-through and hardware not tested.
+
+## Step 71: final audit, database integrity
+Fresh migrate, double seed and demo load pass. Fixed the employee photo query, TRUNCATE gaps (1704) and two schema mismatches. With all database URLs set: 1139 tests pass, tsc and i18n:check clean. Not run: build, browser, hardware.

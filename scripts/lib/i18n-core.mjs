@@ -10,8 +10,8 @@ export const ALLOWED_TOKENS = new Set(
   ['kg', 'g', 't', 'mt', 'm', 'mm', 'cm', 'km', 'l', 'ml', 'h', 'min', 'hr', 'pcs', 'tmt', 'bis', 'iso', 'astm', 'qr', 'pdf', 'csv', 'xlsx', 'xls', 'png', 'jpg', 'jpeg', 'ocr', 'id', 'uuid', 'url', 'api', 'ip', 'gps', 'utc', 'gst', 'vat', 'tin', 'erp', 'pwa', 'usb', 'rtsp', 'lan', 'wifi', 'sku', 'fe', 'mpa', 'n', 'mn', 'rs', 'etb', 'inr', 'usd', 'vijay', 'rebar', 'zpl', 'tdlib', 'sha', 'json', 'html', 'ok', 'no', 'a', 'b', 'c', 'x', 'am', 'pm'].map((s) => s),
 );
 /** Keys whose value legitimately equals English (language names are written in their own language everywhere). */
-const SAME_AS_EN_KEYS = [/^lang\.names\./, /^shell\.productName$/, /^print\.paper\.Letter$/, /^reports\.viewer\.excel$/];
-const NO_SCRIPT_KEYS = [/^lang\.names\./, /^print\.paper\.Letter$/, /^reports\.viewer\.excel$/];
+const SAME_AS_EN_KEYS = [/^lang\.names\./, /^search\.languages\./, /^shell\.productName$/, /^print\.paper\.Letter$/, /^reports\.viewer\.excel$/];
+const NO_SCRIPT_KEYS = [/^lang\.names\./, /^search\.languages\./, /^print\.paper\.Letter$/, /^reports\.viewer\.excel$/];
 
 export function flatten(tree, prefix = '') {
   const out = [];

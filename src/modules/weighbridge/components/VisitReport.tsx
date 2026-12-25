@@ -52,6 +52,7 @@ export function VisitReport({ id, rights, printed }: { id: string; rights: Visit
             <StatusPill tone={v.status === 'closed' ? 'success' : v.status === 'cancelled' ? 'danger' : 'warning'}>{t(`status.${v.status}`)}</StatusPill>
             {v.status === 'closed' ? print('full', tr('printReport'), printed.full) : null}
             {v.passes.some((p) => p.kind === 'arrival') ? print('arrival_slip', tr('printSlip'), printed.slip) : null}
+            {v.status === 'open' || v.status === 'arrival_done' ? <Link className={LINK} href={v.status === 'open' ? `/weighbridge/gate/${v.id}` : `/weighbridge/gate/${v.id}?pass=departure`}>{t(v.status === 'open' ? 'actions.capture' : 'actions.captureDeparture')}</Link> : null}
             {v.status === 'departure_done' && rights.close ? <Link className={LINK} href={`/weighbridge/transactions/${v.id}/review`}>{t('steps.review')}</Link> : null}
             {rights.integrity ? <Link className={LINK} href={`/weighbridge/integrity?id=${v.id}`}>{tr('checkPictures')}</Link> : null}
             {rights.history ? <Link className={LINK} href="/weighbridge/history">{tr('history')}</Link> : null}

@@ -11,7 +11,7 @@ const modules = [auth, attendance, inventory, batches, weighbridge];
 const registered = modules.flatMap((m) => m.permissions.map((p) => p.key));
 const grantsOf = (role: string) => new Set(modules.flatMap((m) => m.roleGrants[role] ?? []));
 const read = (locale: string, ns: string) => JSON.parse(readFileSync(new URL(`../../../messages/${locale}/${ns}.json`, import.meta.url), 'utf8')) as Record<string, unknown>;
-const READ_ONLY = /\.(view|verify|export|trace|integrity)$/;
+const READ_ONLY = /\.(view|verify|export|trace|integrity|reports)$/;
 
 /** What the product table says each role holds. */
 const REQUIRED: Record<string, string[]> = {

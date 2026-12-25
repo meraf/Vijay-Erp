@@ -121,7 +121,7 @@ describe.each(['pwa', 'offline', 'sync'])('%s messages (step 17)', (namespace) =
       expect(text.trim(), key).not.toBe('');
       expect(text, key).not.toBe(english.get(key));
       if (script[locale]) expect(text, key).toMatch(script[locale]!);
-      expect(String(new IntlMessageFormat(text, locale === 'om' ? 'en' : locale).format({ count: 2, time: 'T', used: 'U', total: 'V', percent: 5 })), key).not.toMatch(/[{}]/);
+      expect(String(new IntlMessageFormat(text, locale === 'om' ? 'en' : locale).format({ ...Object.fromEntries([...text.matchAll(/\{(\w+)/g)].map((m) => [m[1]!, 'x'])), ...{ count: 2, time: 'T', used: 'U', total: 'V', percent: 5 } })), key).not.toMatch(/[{}]/);
     }
   });
   it('has the keys the screens use', () => {

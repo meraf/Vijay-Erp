@@ -22,7 +22,10 @@ export const cameraAssignments = pgTable('camera_assignments', {
   roi: jsonb('roi'),
   status: text('status').notNull().default('connected'),
   lastSeenAt: at('last_seen_at'),
-}, (t) => [unique().on(t.stationId, t.slot), unique().on(t.stationId, t.deviceFingerprint)]);
+}, (t) => [
+  unique('camera_assignments_station_id_slot_key').on(t.stationId, t.slot),
+  unique('camera_assignments_station_id_device_fingerprint_key').on(t.stationId, t.deviceFingerprint),
+]);
 
 export const cameraEvents = pgTable('camera_events', {
   id: uuid('id').primaryKey(),

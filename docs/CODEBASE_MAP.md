@@ -556,7 +556,7 @@ Added `1501_sync_attach_late.sql` (report_presets), `POST /api/sync/push`, `GET 
 
 ## Step 60 - sync worker (Ch 15, part 2)
 `sync/worker.ts` (`startSyncWorker`, `runCycle`, `pushOnce`, `pullOnce`, `backfill`, `setPaused`), `npm run sync:worker`, `src/instrumentation.ts` (server builds, APP_ROLE=site). `apply.ts` now skips generated columns.
-Open: file bytes (`sync_blob_queue`) are not transferred. Plant and head-office databases must start from the same seeded copy, or unique codes with different ids will block a batch. After turning on payroll sync, delete sync_state peer='backfill'.
+Open: file bytes (`sync_blob_queue`) are not transferred. Seed rows have the same keys on every installation since `1703_sync_stable_seed_ids.sql` (an installation that already recorded stock movements must still be copied to the other side). After turning on payroll sync, delete sync_state peer='backfill'.
 
 Step 60 tests: `src/modules/sync/worker.test.ts` needs SYNC_TEST_SITE_URL and SYNC_TEST_HQ_URL (empty throwaway databases), otherwise the database cases are skipped.
 
@@ -590,3 +590,9 @@ Migration 1701, role default order, per-user show/hide/reorder (`/api/dashboard/
 
 ## Help
 `src/modules/help` (topics, nav) and `src/app/[locale]/(app)/help/page.tsx`.
+
+## Step 70
+`StartVisit` (`src/modules/weighbridge/components/StartVisit.tsx`) posts to `/api/weighbridge/transactions`, then opens `/weighbridge/gate/[id]`.
+
+## Step 71
+`src/db/schema.db.test.ts` checks the Drizzle schema, the table and column names in raw SQL, and the TRUNCATE guards against a migrated database. Migration `1704_integrity_truncate_guards.sql`.

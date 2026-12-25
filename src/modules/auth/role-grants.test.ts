@@ -5,7 +5,7 @@ import * as weighbridge from '@/modules/weighbridge/permissions';
 import { ROLE_KEYS } from './lib/roles';
 
 const modules = { inventory, batches, weighbridge };
-const READ_ONLY = /\.(view|trace|integrity|verify)$/;
+const READ_ONLY = /\.(view|trace|integrity|verify|reports)$/;
 
 describe.each(Object.entries(modules))('%s roleGrants', (_name, mod) => {
   const keys = new Set(mod.permissions.map((p) => p.key));

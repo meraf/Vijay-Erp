@@ -23,5 +23,5 @@ export async function countEmployees(tx: Executor, ids: string[]): Promise<numbe
 
 export async function fileKey(tx: Executor, id: string | null): Promise<string | null> {
   if (!id) return null;
-  return (await one<{ key: string }>(tx, sql`SELECT storage_key AS key FROM files WHERE id = ${id}::uuid`))?.key ?? null;
+  return (await one<{ key: string }>(tx, sql`SELECT key FROM files WHERE id = ${id}::uuid`))?.key ?? null;
 }

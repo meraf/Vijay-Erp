@@ -107,7 +107,9 @@ describe.skipIf(!url)('quality server on PostgreSQL', () => {
     expect(cert.content.totals).toEqual({ bundles: 2, pieces: 90, weightKg: '900.000' });
     const ok = await run((tx) => verifyCertificateToken(tx, cert.verifyToken));
     expect(ok).toMatchObject({ found: true, status: 'valid', authenticity: 'authentic', number: cert.number, heatNumber: 'H-OK' });
-    expect(JSON.stringify(ok)).not.toMatch(/hash|signature|reason|key/i);
+    // The public page shows the signing key fingerprint; no hashes, signatures, secrets or reason text for a valid certificate.
+    expect(ok).toMatchObject({ revokedReason: null });
+    expect(JSON.stringify(ok)).not.toMatch(/hash|signature|private|secret/i);
     expect(await run((tx) => verifyCertificateToken(tx, 'x'.repeat(22)))).toEqual({ found: false });
 
     // version immutability: the database refuses to change frozen content
