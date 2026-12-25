@@ -1,0 +1,30 @@
+{
+  "title": "Search",
+  "open": "Open search",
+  "placeholder": "Search pages, records and actions",
+  "searching": "Searching…",
+  "noResults": "No matches found.",
+  "unavailable": "Records cannot be searched right now. Check the connection.",
+  "partial": "Some results could not be loaded.",
+  "groups": {
+    "actions": "Actions",
+    "pages": "Pages",
+    "language": "Language",
+    "theme": "Theme"
+  },
+  "actions": {
+    "newVisit": "New weighbridge visit",
+    "receive": "Receive goods"
+  },
+  "theme": {
+    "light": "Light theme",
+    "dark": "Dark theme",
+    "system": "Use device theme"
+  },
+  "languages": {
+    "en": "English",
+    "hi": "हिन्दी",
+    "am": "አማርኛ",
+    "om": "Afaan Oromoo"
+  }
+}

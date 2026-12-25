@@ -584,3 +584,6 @@ Migration 1701, role default order, per-user show/hide/reorder (`/api/dashboard/
 
 ## Step 67 part 2: reports hub
 `/reports`: search, per-user favourites (migration 1702 `report_favourites`), grouped permission-filtered reports, last 8 exports with "download again". `GET|PUT /api/reports/hub`; logic in `src/modules/reports/lib/hub.ts`.
+
+## Step 68 (partial): command palette
+`modules/search` (header icon, Ctrl/Cmd+K), `GET /api/search`, `search` namespace in 4 languages; `ThemeToggle` listens for `theme-change`.

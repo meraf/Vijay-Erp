@@ -1,0 +1,30 @@
+{
+  "title": "ፍለጋ",
+  "open": "ፍለጋ ክፈት",
+  "placeholder": "ገጾችን፣ መዝገቦችን እና ተግባራትን ይፈልጉ",
+  "searching": "በመፈለግ ላይ…",
+  "noResults": "ምንም ተመሳሳይ አልተገኘም።",
+  "unavailable": "መዝገቦችን አሁን መፈለግ አይቻልም። ግንኙነቱን ያረጋግጡ።",
+  "partial": "አንዳንድ ውጤቶች መጫን አልተቻለም።",
+  "groups": {
+    "actions": "ተግባራት",
+    "pages": "ገጾች",
+    "language": "ቋንቋ",
+    "theme": "ገጽታ"
+  },
+  "actions": {
+    "newVisit": "አዲስ የሚዛን ጣቢያ ጉብኝት",
+    "receive": "ዕቃ ተቀበል"
+  },
+  "theme": {
+    "light": "ብሩህ ገጽታ",
+    "dark": "ጨለማ ገጽታ",
+    "system": "የመሣሪያውን ገጽታ ተጠቀም"
+  },
+  "languages": {
+    "en": "English",
+    "hi": "हिन्दी",
+    "am": "አማርኛ",
+    "om": "Afaan Oromoo"
+  }
+}

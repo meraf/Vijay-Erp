@@ -396,3 +396,7 @@ Done: dashboard personalisation and 3 widgets. Open: remaining KPIs, charts, fil
 ## Step 67 (part 2 of 4: reports hub)
 Built: reports hub (search, favourites, recent exports), 4 languages. Checked: the 4 cases in `hub.test.ts` (run with tsx and a vitest stand-in), strict type check of `lib/hub.ts`, syntax of the new route and component, message key parity.
 Not run (no dependencies or database available): full `tsc --noEmit`, vitest, i18n:check, SQL, browser.
+
+## Step 68 (partial)
+Done: command palette. Checked: strict type check of `lib/commands.ts`, its logic with a tsx script, syntax of palette and route. Not run: full `tsc --noEmit`, vitest, i18n:check, browser (no dependencies).
+Open: notification preferences, help sheets, shortcut overlay, first-login tour; `dashboard`, `hub`, `help`, `tour` additions.

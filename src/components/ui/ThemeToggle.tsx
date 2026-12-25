@@ -26,6 +26,9 @@ export function ThemeToggle({ variant = 'ghost', ...props }: Omit<IconButtonProp
   useEffect(() => {
     setChoice(readCookie());
     setReady(true);
+    const sync = () => setChoice(readCookie());
+    window.addEventListener('theme-change', sync);
+    return () => window.removeEventListener('theme-change', sync);
   }, []);
 
   useEffect(() => {

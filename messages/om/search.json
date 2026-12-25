@@ -1,0 +1,30 @@
+{
+  "title": "Barbaacha",
+  "open": "Barbaacha bani",
+  "placeholder": "Fuulota, galmeewwanii fi gochaalee barbaadi",
+  "searching": "Barbaadaa jira…",
+  "noResults": "Wanti walsimu hin argamne.",
+  "unavailable": "Amma galmee barbaaduun hin danda'amu. Walqunnamtii mirkaneessi.",
+  "partial": "Bu'aaleen tokko tokko fe'amuu hin dandeenye.",
+  "groups": {
+    "actions": "Gochaalee",
+    "pages": "Fuulota",
+    "language": "Afaan",
+    "theme": "Bifa"
+  },
+  "actions": {
+    "newVisit": "Daawwannaa madaalii haaraa",
+    "receive": "Meeshaa fudhadhu"
+  },
+  "theme": {
+    "light": "Bifa ifaa",
+    "dark": "Bifa dukkanaa'aa",
+    "system": "Bifa meeshaa fayyadami"
+  },
+  "languages": {
+    "en": "English",
+    "hi": "हिन्दी",
+    "am": "አማርኛ",
+    "om": "Afaan Oromoo"
+  }
+}
