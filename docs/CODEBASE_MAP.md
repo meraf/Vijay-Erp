@@ -596,3 +596,9 @@ Migration 1701, role default order, per-user show/hide/reorder (`/api/dashboard/
 
 ## Step 71
 `src/db/schema.db.test.ts` checks the Drizzle schema, the table and column names in raw SQL, and the TRUNCATE guards against a migrated database. Migration `1704_integrity_truncate_guards.sql`.
+
+## Step 72
+Added `scripts/audit-roles.mjs` (static role matrix) and `modules/sync/components/SyncScreen.tsx`.
+
+## Step 73: runtime gate
+`.github/workflows/runtime-audit.yml` (manual or pull request): migrate, seed, checks, all tests, demo data, build, start, smoke, `scripts/journeys.mjs` (rules in `scripts/lib/journey-rules.mjs`), backup/restore drill.

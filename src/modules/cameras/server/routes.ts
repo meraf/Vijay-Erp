@@ -74,7 +74,7 @@ export const assignmentClear = apiRoute({ permission: configure, params: slotPar
 });
 
 /** Heartbeats are frequent status refreshes, so they are not audited. */
-export const heartbeat = apiRoute({ permission: view, body: beatSchema, withTx: true }, async ({ tx, body, now }) => {
+export const heartbeat = apiRoute({ anyOf: ['weighbridge.operate', 'cameras.configure'], body: beatSchema, withTx: true }, async ({ tx, body, now }) => {
   for (const s of body.slots) {
     const seen = s.status === 'connected' ? sql`${now.toISOString()}::timestamptz` : sql`last_seen_at`;
     await tx.execute(sql`UPDATE camera_assignments SET status = ${s.status}, last_seen_at = ${seen} WHERE station_id = ${body.stationId} AND slot = ${s.slot}`);
@@ -83,7 +83,7 @@ export const heartbeat = apiRoute({ permission: view, body: beatSchema, withTx: 
 });
 export const eventsList = apiRoute({ permission: view, query: z.object({ stationId: z.string().uuid(), limit: z.coerce.number().int().min(1).max(200).default(50) }) }, async ({ query }) =>
   rows(db, sql`SELECT id, slot, event, device_fingerprint AS fingerprint, created_at AS "createdAt" FROM camera_events WHERE station_id = ${query.stationId} ORDER BY created_at DESC LIMIT ${query.limit}`));
-export const eventCreate = apiRoute({ permission: view, body: eventSchema, withTx: true, successStatus: 201 }, async ({ tx, body, now }) => {
+export const eventCreate = apiRoute({ anyOf: ['weighbridge.operate', 'cameras.configure'], body: eventSchema, withTx: true, successStatus: 201 }, async ({ tx, body, now }) => {
   await station(tx, body.stationId);
   await logEvent(tx, body.stationId, body.slot ?? null, body.event, body.fingerprint, now);
   return { logged: true };

@@ -1,3 +1,14 @@
+# Step 73 (runtime verification, 2026-12-25)
+The build sandbox had no network, no node_modules and no PostgreSQL: `next build`, `next start` and journeys (a)-(l) were NOT run.
+Done: static checks (AUDIT_MATRIX.md, no app defect found); added the runtime gate `.github/workflows/runtime-audit.yml` and `scripts/journeys.mjs`.
+Still open: run the workflow and fix what it reports. Journeys (b)-(g) and (i) are covered only at service level by the database tests; (f) camera simulator/OCR, (g) ADMS simulator, (h) browser network cut are not scripted. Phase 3 traceability is still open.
+RESUME POINT: push these files, run "Runtime audit" in GitHub Actions, start the next chat with its log.
+
+# Step 72 (static session)
+Done: static role matrix (scripts/audit-roles.mjs -> AUDIT_ROLES.md), /sync guard, camera write permissions, role test.
+Not run: tsc, vitest, i18n:check, browser. Phase 3 traceability not done.
+RESUME POINT: run `npm ci && npm run typecheck && npx vitest run src/modules/auth/role-audit.test.ts`, then Phase 3 starting with weighbridge (proposal 3.2) in AUDIT_MATRIX.md.
+
 # Audit state (step 71, 2026-12-25)
 Phase 2 (database integrity): done, see AUDIT_MATRIX.md.
 

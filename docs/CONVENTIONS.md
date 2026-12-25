@@ -55,3 +55,56 @@ Rules:
 7. Layout for 360 px phones first, touch targets of at least 44 px, check dark mode, and check a long Amharic or Hindi string in each label. Look at the screen in `/hi` and `/am`, not only `/en`.
 8. Component tests next to the component (`// @vitest-environment jsdom`, `renderWithIntl` from `src/test/render.tsx`; add the namespace your component uses to that helper's messages).
 
+
+## ROLE MATRIX
+Derived from the code on 2026-12-25 (menu entries); the owner should confirm it. Full page and permission tables: `AUDIT_ROLES.md`.
+
+|  | admin | manager | supervisor | store_keeper | weighbridge_operator | production | quality_technician | qc_manager | hr | auditor |
+|---|---|---|---|---|---|---|---|---|---|---|
+| /admin/roles | yes | yes | - | - | - | - | - | - | - | yes |
+| /admin/users | yes | yes | - | - | - | - | - | - | - | yes |
+| /attendance | yes | yes | yes | - | - | - | - | - | yes | yes |
+| /attendance/approvals | yes | yes | yes | - | - | - | - | - | yes | - |
+| /attendance/corrections | yes | yes | yes | - | - | - | - | - | yes | yes |
+| /attendance/devices | yes | - | - | - | - | - | - | - | yes | - |
+| /attendance/manual | yes | yes | yes | - | - | - | - | - | yes | - |
+| /attendance/sheets | yes | yes | yes | - | - | - | - | - | yes | - |
+| /attendance/unmatched | yes | yes | yes | - | - | - | - | - | yes | yes |
+| /audit | yes | yes | - | - | - | - | - | - | - | yes |
+| /batches | yes | yes | yes | yes | - | yes | yes | yes | - | yes |
+| /batches/trace | yes | yes | yes | - | - | yes | yes | yes | - | yes |
+| /cameras | yes | yes | yes | - | yes | - | - | - | - | yes |
+| /dashboard | yes | yes | yes | - | - | - | - | - | - | yes |
+| /help | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes |
+| /inventory/adjust | yes | yes | yes | - | - | - | - | - | - | - |
+| /inventory/alerts | yes | yes | yes | yes | yes | yes | - | - | - | yes |
+| /inventory/counts | yes | yes | yes | yes | yes | yes | - | - | - | yes |
+| /inventory/dispatch | yes | yes | yes | yes | - | - | - | - | - | - |
+| /inventory/receive | yes | yes | yes | yes | - | - | - | - | - | - |
+| /inventory/stock | yes | yes | yes | yes | yes | yes | - | - | - | yes |
+| /masterdata/items | yes | yes | yes | yes | yes | yes | - | - | - | yes |
+| /masterdata/parties | yes | yes | yes | yes | yes | yes | - | - | - | yes |
+| /masterdata/units | yes | yes | yes | yes | yes | yes | - | - | - | yes |
+| /people/employees | yes | yes | - | - | - | - | - | - | yes | yes |
+| /people/shifts | yes | - | - | - | - | - | - | - | yes | - |
+| /quality/approvals | yes | yes | - | - | - | - | - | yes | - | - |
+| /quality/certificates | yes | yes | - | - | - | - | yes | yes | - | yes |
+| /quality/held | yes | yes | - | - | - | - | yes | yes | - | yes |
+| /quality/inspections | yes | yes | - | - | - | - | yes | yes | - | yes |
+| /quality/templates | yes | yes | - | - | - | - | - | yes | - | - |
+| /reports | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes |
+| /settings | yes | yes | - | - | - | - | - | - | - | yes |
+| /settings/company | yes | yes | - | - | - | - | - | - | - | yes |
+| /settings/numbering | yes | yes | - | - | - | - | - | - | - | yes |
+| /setup-assistant | yes | yes | - | - | - | - | - | - | - | yes |
+| /sync | yes | yes | - | - | - | - | - | - | - | yes |
+| /system | yes | yes | - | - | - | - | - | - | - | - |
+| /system/backups | yes | - | - | - | - | - | - | - | - | - |
+| /system/ocr-lab | yes | yes | - | - | - | - | - | - | - | - |
+| /system/pdf-selftest | yes | yes | - | - | - | - | - | - | - | - |
+| /weighbridge/gate | yes | yes | yes | - | yes | - | - | - | - | - |
+| /weighbridge/history | yes | yes | yes | - | - | - | - | - | - | yes |
+| /weighbridge/integrity | yes | yes | - | - | - | - | - | - | - | yes |
+| /weighbridge/on-site | yes | yes | yes | - | yes | - | - | - | - | yes |
+| /weighbridge/transactions | yes | yes | yes | - | yes | - | - | - | - | yes |
+

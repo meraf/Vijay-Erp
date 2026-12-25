@@ -1,0 +1,70 @@
+# Step 73 runtime gate: real PostgreSQL, production build, `next start`, scripted journeys, backup and restore.
+# Start it from GitHub: Actions > Runtime audit > Run workflow. It also runs on every pull request.
+name: Runtime audit
+on:
+  workflow_dispatch:
+  pull_request:
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: ci
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 20
+    env:
+      DATABASE_URL: postgres://postgres:ci@localhost:5432/app
+      APP_SECRET: ci-only-secret-0123456789-abcdefghijklmnop
+      PUBLIC_BASE_URL: http://localhost:3000
+      STORAGE_DRIVER: local
+      STORAGE_LOCAL_DIR: .data/storage
+      PGPASSWORD: ci
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 26
+      - run: npm ci
+      - name: Create databases
+        run: |
+          for db in app test site hq restore; do createdb -h localhost -U postgres $db; done
+          for db in app test site hq; do DATABASE_URL=postgres://postgres:ci@localhost:5432/$db npm run db:migrate; done
+      - run: npm run db:seed
+      - run: npm run typecheck
+      - run: npm run i18n:check
+      - run: npm run lint
+      - name: Tests, including database and two-database sync (journeys b-g, i)
+        run: npx vitest run --no-file-parallelism
+        env:
+          PG_TEST_URL: postgres://postgres:ci@localhost:5432/test
+          TEST_DATABASE_URL: postgres://postgres:ci@localhost:5432/test
+          SYNC_TEST_SITE_URL: postgres://postgres:ci@localhost:5432/site
+          SYNC_TEST_HQ_URL: postgres://postgres:ci@localhost:5432/hq
+      - run: npm run db:demo
+      - run: npm run build
+      - name: Start the server, smoke test and journeys
+        run: |
+          npm run start > server.log 2>&1 &
+          for i in $(seq 1 60); do curl -sf http://localhost:3000/api/health && break; sleep 2; done
+          status=0
+          npm run smoke || status=1
+          JOURNEY_ALLOW_WRITES=1 node scripts/journeys.mjs || status=1
+          exit $status
+      - name: Backup and restore drill (journey l)
+        run: |
+          node scripts/backup.mjs
+          file=$(ls -t .data/backups/*.rbk | head -1)
+          RESTORE_DATABASE_URL=postgres://postgres:ci@localhost:5432/restore RESTORE_STORAGE_DIR=.data/restored node scripts/restore.mjs "$file"
+          for t in stock_movements users; do
+            a=$(psql -h localhost -U postgres -d app -tAc "select count(*) from $t")
+            b=$(psql -h localhost -U postgres -d restore -tAc "select count(*) from $t")
+            echo "$t: source $a, restored $b"; test "$a" = "$b"
+          done
+        env:
+          BACKUP_PASSPHRASE: ci-only-backup-passphrase
+      - if: failure()
+        run: tail -100 server.log || true

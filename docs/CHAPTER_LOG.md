@@ -409,3 +409,9 @@ Build, type, lint, translation and test checks pass (AUDIT_MATRIX.md). Added the
 
 ## Step 71: final audit, database integrity
 Fresh migrate, double seed and demo load pass. Fixed the employee photo query, TRUNCATE gaps (1704) and two schema mismatches. With all database URLs set: 1139 tests pass, tsc and i18n:check clean. Not run: build, browser, hardware.
+
+## Step 72 (partial)
+/sync page guarded; camera event/heartbeat writes need weighbridge.operate or cameras.configure. Not run: tsc, tests. Requirement traceability still open.
+
+## Step 73 (Fix 26, part 4 of 5: runtime verification, partial)
+Added the CI runtime gate and journey script. Static wiring, translation and route-guard checks found no defect. Not run: dependencies, tsc, vitest, build, server, PostgreSQL, the workflow itself. No app code changed.

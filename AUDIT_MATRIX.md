@@ -28,3 +28,24 @@
 | Sync capture triggers attached to every synced table, roll back with the write | pass |
 | `npm test` with PG_TEST_URL, TEST_DATABASE_URL, SYNC_TEST_* (`--no-file-parallelism`) | 131 files, 1139 tests pass |
 | tsc --noEmit, i18n:check, eslint on changed files | pass |
+
+## Phase 3 / 3b (step 72, static reading only: no node_modules, so nothing was run)
+| Requirement | Status |
+|---|---|
+| Role menus match page guards | Checked statically: no mismatch (AUDIT_ROLES.md) |
+| /sync page had no permission guard; pause shown without sync.manage | Fixed |
+| Auditor (and any cameras.view role) could write camera events and heartbeat | Fixed |
+| Proposal 1, 3.1-3.6, 4.x, 6/7 | Not verified in this step |
+| Owner items 1-6 (placeholders, languages, cameras, truck flow, usability, deployment) | Not verified in this step |
+| Live role probe; 360/768/1440 px, dark mode, 4 languages | Not done |
+
+## Phase 4: runtime (step 73, 2026-12-25)
+| Check | Result |
+|---|---|
+| Every literal `/api/` call and page link in the UI has a target; literal HTTP methods match | pass (static script; dynamic paths reviewed by hand) |
+| Translation keys equal in en/hi/am/om; literal `t('...')` keys exist | pass (static script) |
+| Module routes declare a permission (login only by design: auth, me, files, notifications, reports, search, sync records; public: verify, device ingest) | pass for `apiRoute` calls (static reading) |
+| Step 72 role test | 2/2 pass (run with tsx and a vitest stand-in) |
+| Journey rules (`scripts/lib/journey-rules.test.mjs`) | 4/4 pass (same way) |
+| `scripts/journeys.mjs` | ran against a stand-in server only, to check the script itself |
+| tsc, vitest, i18n:check, lint, build, `next start`, journeys (a)-(l), workflow | NOT RUN |
