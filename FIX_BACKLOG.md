@@ -1,8 +1,8 @@
 # Fix backlog
-- [ ] B1 Camera setup for OCR. Done: purpose selector and ROI editor on /cameras. LEFT: cameras/settings.ts, ocr/settings.ts and code that reads them.
-- [ ] B2 Gate cameras, OCR and verification
-- [ ] B3 Gate visit flow
-- [ ] B4 Payroll rules and profiles
+- [x] B1 Camera setup for OCR. B2 must apply thresholds/weightRange/platesAgreeThreshold from /api/ocr/config; B10 must use cameras.gateway_url.
+- [x] B2 Gate cameras, OCR and verification
+- [x] B3 Gate visit flow
+- [x] B4 Payroll rules and profiles
 - [ ] B5 Payroll run screens
 - [ ] B6 Payroll outputs
 - [ ] B7 Small fixes

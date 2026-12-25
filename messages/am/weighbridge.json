@@ -313,7 +313,8 @@
     "document_not_found": "የተቀመጠው ቅጂ አልተገኘም።",
     "document_tampered": "የተቀመጠው ቅጂ ስለተቀየረ ሊከፈት አይችልም።",
     "integrity_scope_invalid": "የሪፖርት ቁጥር ወይም ትክክለኛ የቀን ክልል ያስገቡ።",
-    "integrity_range_too_long": "በአንድ ጊዜ ቢበዛ {days} ቀናት ይምረጡ።"
+    "integrity_range_too_long": "በአንድ ጊዜ ቢበዛ {days} ቀናት ይምረጡ።",
+    "reading_unconfirmed": "ከማስቀመጥዎ በፊት ይህን ንባብ አረጋግጠው ያጽድቁ።"
   },
   "console": {
     "arrival": "የመግቢያ ምዘና",
@@ -326,7 +327,13 @@
     "saved": "ምዘናው ተቀምጧል",
     "queued": "በዚህ መሣሪያ ላይ ተቀምጧል። ኔትወርክ ሲመለስ ይላካል።",
     "failed": "አልተሳካም። እንደገና ይሞክሩ።",
-    "keys": "F2፦ ፎቶ አንሳ · Ctrl+Enter፦ አስቀምጥ"
+    "keys": "F2፦ ፎቶ አንሳ · Ctrl+Enter፦ አስቀምጥ",
+    "verifyFirst": "ከማስቀመጥዎ በፊት ይህን ንባብ አረጋግጠው ያጽድቁ።",
+    "reading": "ፎቶዎቹ እየተነበቡ ነው…",
+    "plate": "የሰሌዳ ቁጥር",
+    "pickReason": "ምክንያት ይምረጡ",
+    "readPlate": "ሰሌዳውን ከካሜራ አንብብ",
+    "plateMismatch": "ይህ ሰሌዳ ከመግቢያው ሰሌዳ ({plate}) ይለያል። ያረጋግጡ።"
   },
   "report": {
     "title": "የሚዛን ድልድይ እንቅስቃሴ ሪፖርት",

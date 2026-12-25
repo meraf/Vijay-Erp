@@ -420,4 +420,19 @@ Added the CI runtime gate and journey script. Static wiring, translation and rou
 Float stock sum fixed. typecheck, lint, test and build not run (no dependencies). See AUDIT_STATE.md.
 
 ## B1 (part)
-Added purpose selector and scale-display ROI editor (SlotSettings.tsx). Settings files still to do. Not type-checked.
+Added purpose selector and scale-display ROI editor (SlotSettings.tsx). Settings files added. Not type-checked.
+
+## B2
+Gate capture: live tiles, OCR with ROI, verify cards, manual and camera-failure fallbacks, server confirmation rule. Not type-checked or tried on cameras. Offline OCR originals are not kept (see B3).
+
+## B3
+Stepper, departure matching, mismatch warning, gate tests. Fixed offline replay: evidence uploads first; close shares the visit order key. Not type-checked or run.
+
+## B4
+Pay rule versions, preview, pay profiles with encrypted bank details, advances screen. Not type-checked or run against a database.
+
+## B4
+Pay rule versions, preview, pay profiles with encrypted bank details, advances screen. Not type-checked or run against a database.
+
+## B4
+Pay rule versions, preview, pay profiles with encrypted bank details, advances screen. Not type-checked or run against a database.

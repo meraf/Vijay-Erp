@@ -1,3 +1,4 @@
+import { getSetting } from '@/modules/settings/server';
 import { newId } from '@/lib/ids';
 import { sqlPorts, type LedgerPorts } from '@/modules/inventory/server/ports';
 import { one, sql, type Executor } from '@/modules/inventory/server/sql';
@@ -117,6 +118,16 @@ export async function recordPass(tx: Executor, raw: unknown, ctx: Ctx, ports: Le
       if (evidence.slot && evidence.slot !== image.slot) throw new WeighbridgeError('image_slot_mismatch', { slot: image.slot, evidenceSlot: evidence.slot });
     }
     for (const reading of [image.plateReadingId, image.weightReadingId, image.textReadingId]) if (reading) await mustExist(tx, 'ocr_readings', reading, 'reading_not_found');
+  }
+  if (v.verified) {
+    const checks = [[v.scaleReadingId, 'ocr.weight_confidence'], ...v.images.map((i) => [i.plateReadingId, 'ocr.plate_confidence'])] as const;
+    for (const [readingId, key] of checks) {
+      if (!readingId) continue;
+      const min = await getSetting<number>(tx, key!);
+      const open = await one(tx, sql`SELECT 1 AS x FROM ocr_readings r WHERE r.id = ${readingId}::uuid AND r.confidence < ${min}
+        AND NOT EXISTS (SELECT 1 FROM ocr_confirmations c WHERE c.reading_id = r.id)`);
+      if (open) throw new WeighbridgeError('reading_unconfirmed', {}, 409);
+    }
   }
   const purposes = await loadPurposes(tx, t.stationId);
   const states: SlotState[] = v.images.map((i) => ({ slot: i.slot as Slot, hasImage: !!i.evidenceId, missingReason: i.missingReason ?? null }));

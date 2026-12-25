@@ -13,7 +13,9 @@
     "weighbridge": "የተሽከርካሪ ሚዛን",
     "batches": "ባች",
     "attendance": "ተገኝነት",
-    "backup": "ምትኬ"
+    "backup": "ምትኬ",
+    "cameras": "ካሜራዎች",
+    "ocr": "ጽሑፍ ንባብ (OCR)"
   },
   "guard": {
     "title": "ሳያስቀምጡ ይውጡ?",
@@ -283,6 +285,75 @@
     "backup_offsiteEnabled": {
       "label": "ምትኬዎችን ወደ ውጭ ቅዳ",
       "description": "በሰርቨሩ ላይ የውጭ ማከማቻ ተዘጋጅቶ ኢንተርኔት ሲኖር ይሠራል።"
+    },
+    "cameras_preview_width": {
+      "label": "የቅድመ እይታ ስፋት (ፒክስል)"
+    },
+    "cameras_preview_fps": {
+      "label": "የቅድመ እይታ ፍሬም በሰከንድ"
+    },
+    "cameras_capture_quality": {
+      "label": "የፎቶ ጥራት (50-100)"
+    },
+    "cameras_purpose_front": {
+      "label": "የፊት ካሜራ አገልግሎት",
+      "options": {
+        "plate": "የታርጋ ቁጥር",
+        "scale_display": "የሚዛን ማሳያ",
+        "overall": "አጠቃላይ እይታ",
+        "none": "ጥቅም ላይ አይውልም"
+      }
+    },
+    "cameras_purpose_rear": {
+      "label": "የኋላ ካሜራ አገልግሎት",
+      "options": {
+        "plate": "የታርጋ ቁጥር",
+        "scale_display": "የሚዛን ማሳያ",
+        "overall": "አጠቃላይ እይታ",
+        "none": "ጥቅም ላይ አይውልም"
+      }
+    },
+    "cameras_purpose_middle": {
+      "label": "የመካከለኛ ካሜራ አገልግሎት",
+      "options": {
+        "plate": "የታርጋ ቁጥር",
+        "scale_display": "የሚዛን ማሳያ",
+        "overall": "አጠቃላይ እይታ",
+        "none": "ጥቅም ላይ አይውልም"
+      }
+    },
+    "cameras_purpose_fourth": {
+      "label": "የአራተኛ ካሜራ አገልግሎት",
+      "options": {
+        "plate": "የታርጋ ቁጥር",
+        "scale_display": "የሚዛን ማሳያ",
+        "overall": "አጠቃላይ እይታ",
+        "none": "ጥቅም ላይ አይውልም"
+      }
+    },
+    "cameras_gateway_url": {
+      "label": "የካሜራ መግቢያ አድራሻ"
+    },
+    "ocr_plate_confidence": {
+      "label": "ዝቅተኛ የሰሌዳ እርግጠኝነት (0-1)"
+    },
+    "ocr_weight_confidence": {
+      "label": "ዝቅተኛ የክብደት እርግጠኝነት (0-1)"
+    },
+    "ocr_weight_min": {
+      "label": "ዝቅተኛ ተቀባይነት ያለው ክብደት (kg)"
+    },
+    "ocr_weight_max": {
+      "label": "ከፍተኛ ተቀባይነት ያለው ክብደት (kg)"
+    },
+    "ocr_plate_patterns": {
+      "label": "የሰሌዳ ቅርጸቶች"
+    },
+    "ocr_plates_agree_threshold": {
+      "label": "የተፈቀደ የሰሌዳ ልዩነት (0-1)"
+    },
+    "ocr_require_override_reason": {
+      "label": "ንባብ ለመቀየር ምክንያት ያስፈልጋል"
     }
   }
 }

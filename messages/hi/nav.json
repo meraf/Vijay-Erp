@@ -45,5 +45,8 @@
   "syncHeadOffice": "हेड ऑफ़िस सिंक",
   "backups": "बैकअप",
   "system": "सिस्टम की स्थिति",
-  "help": "सहायता"
+  "help": "सहायता",
+  "payRules": "वेतन नियम",
+  "payProfiles": "वेतन प्रोफ़ाइल",
+  "payAdvances": "अग्रिम"
 }

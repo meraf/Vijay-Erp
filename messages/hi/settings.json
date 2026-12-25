@@ -13,7 +13,9 @@
     "weighbridge": "वेब्रिज",
     "batches": "बैच",
     "attendance": "उपस्थिति",
-    "backup": "बैकअप"
+    "backup": "बैकअप",
+    "cameras": "कैमरे",
+    "ocr": "पाठ पहचान (OCR)"
   },
   "guard": {
     "title": "बिना सहेजे छोड़ें?",
@@ -283,6 +285,75 @@
     "backup_offsiteEnabled": {
       "label": "बैकअप की बाहरी प्रति रखें",
       "description": "तब काम करता है जब सर्वर पर बाहरी स्टोरेज सेट हो और इंटरनेट चालू हो।"
+    },
+    "cameras_preview_width": {
+      "label": "प्रीव्यू चौड़ाई (पिक्सेल)"
+    },
+    "cameras_preview_fps": {
+      "label": "प्रीव्यू फ़्रेम प्रति सेकंड"
+    },
+    "cameras_capture_quality": {
+      "label": "फ़ोटो गुणवत्ता (50-100)"
+    },
+    "cameras_purpose_front": {
+      "label": "आगे के कैमरे का उपयोग",
+      "options": {
+        "plate": "नंबर प्लेट",
+        "scale_display": "तौल डिस्प्ले",
+        "overall": "पूरा दृश्य",
+        "none": "उपयोग में नहीं"
+      }
+    },
+    "cameras_purpose_rear": {
+      "label": "पीछे के कैमरे का उपयोग",
+      "options": {
+        "plate": "नंबर प्लेट",
+        "scale_display": "तौल डिस्प्ले",
+        "overall": "पूरा दृश्य",
+        "none": "उपयोग में नहीं"
+      }
+    },
+    "cameras_purpose_middle": {
+      "label": "बीच के कैमरे का उपयोग",
+      "options": {
+        "plate": "नंबर प्लेट",
+        "scale_display": "तौल डिस्प्ले",
+        "overall": "पूरा दृश्य",
+        "none": "उपयोग में नहीं"
+      }
+    },
+    "cameras_purpose_fourth": {
+      "label": "चौथे कैमरे का उपयोग",
+      "options": {
+        "plate": "नंबर प्लेट",
+        "scale_display": "तौल डिस्प्ले",
+        "overall": "पूरा दृश्य",
+        "none": "उपयोग में नहीं"
+      }
+    },
+    "cameras_gateway_url": {
+      "label": "कैमरा गेटवे का पता"
+    },
+    "ocr_plate_confidence": {
+      "label": "प्लेट का न्यूनतम भरोसा (0-1)"
+    },
+    "ocr_weight_confidence": {
+      "label": "वज़न का न्यूनतम भरोसा (0-1)"
+    },
+    "ocr_weight_min": {
+      "label": "न्यूनतम संभव वज़न (kg)"
+    },
+    "ocr_weight_max": {
+      "label": "अधिकतम संभव वज़न (kg)"
+    },
+    "ocr_plate_patterns": {
+      "label": "प्लेट के प्रारूप"
+    },
+    "ocr_plates_agree_threshold": {
+      "label": "प्लेटों में अनुमत अंतर (0-1)"
+    },
+    "ocr_require_override_reason": {
+      "label": "रीडिंग बदलने पर कारण ज़रूरी"
     }
   }
 }

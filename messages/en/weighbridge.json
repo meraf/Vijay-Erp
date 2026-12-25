@@ -313,7 +313,8 @@
     "document_not_found": "The stored copy was not found.",
     "document_tampered": "The stored copy has been changed and cannot be opened.",
     "integrity_scope_invalid": "Enter a report number or a valid date range.",
-    "integrity_range_too_long": "Choose at most {days} days at a time."
+    "integrity_range_too_long": "Choose at most {days} days at a time.",
+    "reading_unconfirmed": "Check this reading and confirm it before saving."
   },
   "console": {
     "arrival": "Arrival weighing",
@@ -326,7 +327,13 @@
     "saved": "Weighing saved",
     "queued": "Saved on this device. It will be sent when the network returns.",
     "failed": "That did not work. Try again.",
-    "keys": "F2: capture · Ctrl+Enter: save"
+    "keys": "F2: capture · Ctrl+Enter: save",
+    "verifyFirst": "Check this reading and confirm it before saving.",
+    "reading": "Reading the photos…",
+    "plate": "Number plate",
+    "pickReason": "Pick a reason",
+    "readPlate": "Read plate from camera",
+    "plateMismatch": "This plate differs from the arrival plate ({plate}). Check it."
   },
   "report": {
     "title": "Weighbridge movement report",

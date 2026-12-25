@@ -45,5 +45,8 @@
   "syncHeadOffice": "Wal-simsiisa waajjira muummee",
   "backups": "Kuusaa deebisaa",
   "system": "Haala sirnaa",
-  "help": "Gargaarsa"
+  "help": "Gargaarsa",
+  "payRules": "Seera kaffaltii",
+  "payProfiles": "Piroofaayilii kaffaltii",
+  "payAdvances": "Kaffaltii duraa"
 }

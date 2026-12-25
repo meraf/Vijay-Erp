@@ -13,7 +13,9 @@
     "weighbridge": "Madaallii konkolaataa",
     "batches": "Baachii",
     "attendance": "Argama",
-    "backup": "Kuusaa deebisaa"
+    "backup": "Kuusaa deebisaa",
+    "cameras": "Kaameraawwan",
+    "ocr": "Barreeffama dubbisuu (OCR)"
   },
   "guard": {
     "title": "Osoo hin olkaa'in ba'uu?",
@@ -283,6 +285,75 @@
     "backup_offsiteEnabled": {
       "label": "Kuusaa bakka biraatti garagalchi",
       "description": "Sarvarichi kuusaa alaa qindeeffatee interneetii yoo qabaate hojjeta."
+    },
+    "cameras_preview_width": {
+      "label": "Balʼina durargii (piikselii)"
+    },
+    "cameras_preview_fps": {
+      "label": "Fireemii durargii sekondiitti"
+    },
+    "cameras_capture_quality": {
+      "label": "Qulqullina suuraa (50-100)"
+    },
+    "cameras_purpose_front": {
+      "label": "Faayidaa kaameraa fuulduraa",
+      "options": {
+        "plate": "Lakkoofsa gabatee",
+        "scale_display": "Agarsiistuu madaalii",
+        "overall": "Mul’ata waliigalaa",
+        "none": "Hin fayyadu"
+      }
+    },
+    "cameras_purpose_rear": {
+      "label": "Faayidaa kaameraa duubaa",
+      "options": {
+        "plate": "Lakkoofsa gabatee",
+        "scale_display": "Agarsiistuu madaalii",
+        "overall": "Mul’ata waliigalaa",
+        "none": "Hin fayyadu"
+      }
+    },
+    "cameras_purpose_middle": {
+      "label": "Faayidaa kaameraa giddugaleessaa",
+      "options": {
+        "plate": "Lakkoofsa gabatee",
+        "scale_display": "Agarsiistuu madaalii",
+        "overall": "Mul’ata waliigalaa",
+        "none": "Hin fayyadu"
+      }
+    },
+    "cameras_purpose_fourth": {
+      "label": "Faayidaa kaameraa afraffaa",
+      "options": {
+        "plate": "Lakkoofsa gabatee",
+        "scale_display": "Agarsiistuu madaalii",
+        "overall": "Mul’ata waliigalaa",
+        "none": "Hin fayyadu"
+      }
+    },
+    "cameras_gateway_url": {
+      "label": "Teessoo karra kaameraa"
+    },
+    "ocr_plate_confidence": {
+      "label": "Amanamummaa gabatee xiqqaa (0-1)"
+    },
+    "ocr_weight_confidence": {
+      "label": "Amanamummaa ulfaatinaa xiqqaa (0-1)"
+    },
+    "ocr_weight_min": {
+      "label": "Ulfaatina fudhatamaa gadi aanaa (kg)"
+    },
+    "ocr_weight_max": {
+      "label": "Ulfaatina fudhatamaa ol aanaa (kg)"
+    },
+    "ocr_plate_patterns": {
+      "label": "Bifa gabatee"
+    },
+    "ocr_plates_agree_threshold": {
+      "label": "Garaagarummaa gabatee hayyamame (0-1)"
+    },
+    "ocr_require_override_reason": {
+      "label": "Dubbisa jijjiiruuf sababni barbaachisaa"
     }
   }
 }

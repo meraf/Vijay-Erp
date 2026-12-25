@@ -7,6 +7,7 @@ export interface SlotShot {
   missingReason?: string;
   plate?: { readingId: string; value: string };
   textReadingId?: string;
+  weightReadingId?: string;
 }
 export interface PassDraft {
   transactionId: string;
@@ -51,7 +52,8 @@ export function buildPass(draft: PassDraft): PassResult {
           slot,
           evidenceId: s.evidenceId ?? null,
           missingReason: s.evidenceId ? null : s.missingReason,
-          plateReadingId: s.plate?.readingId ?? null,
+          plateReadingId: s.plate?.readingId || null,
+          weightReadingId: s.weightReadingId ?? null,
           textReadingId: s.textReadingId ?? null,
         };
       }),

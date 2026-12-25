@@ -1,3 +1,4 @@
+import { applyCameraConfig } from './capture';
 import { ApiError, apiFetch } from '@/lib/api/client';
 import type { Assigned } from './manager';
 
@@ -15,6 +16,7 @@ export const createStation = (name: string) => apiFetch<Station>('/api/stations'
 /** The last known assignments keep the cameras working while the server is unreachable. */
 export async function loadAssigned(stationId: string): Promise<Assigned[]> {
   try {
+    await apiFetch<Parameters<typeof applyCameraConfig>[0]>('/api/cameras/config').then(applyCameraConfig).catch(() => undefined);
     const list = await apiFetch<Assigned[]>(`/api/stations/${stationId}/cameras`);
     write(cache(stationId), JSON.stringify(list));
     return list;

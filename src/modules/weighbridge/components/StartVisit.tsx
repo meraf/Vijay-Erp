@@ -6,6 +6,8 @@ import { useRouter } from '@/i18n/navigation';
 import { newId } from '@/lib/ids';
 import { ItemPicker, PartyPicker, useItems, useParties } from '@/modules/inventory/components/pickers';
 import { useOfflineMutation } from '@/modules/offline/client/hooks';
+import { DepartureMatch } from './DepartureMatch';
+import { VisitHeader } from './VisitHeader';
 import { BUYABLE_ITEM_TYPES, SELLABLE_ITEM_TYPES, TRANSACTION_TYPES, type TransactionType } from '../lib/constants';
 import type { OpenValues } from '../lib/schema';
 
@@ -53,6 +55,8 @@ export function StartVisit() {
   );
 
   return (
+    <div className="space-y-6">
+    <VisitHeader step="start" />
     <form className="mx-auto flex max-w-xl flex-col gap-4" onSubmit={(e) => { e.preventDefault(); submit(); }} noValidate>
       <h1 className="text-xl font-bold">{t('nav.console')}</h1>
       <p className="text-muted-foreground">{t('hints.start')}</p>
@@ -81,5 +85,7 @@ export function StartVisit() {
         {t('actions.continue')}
       </button>
     </form>
+    <DepartureMatch />
+    </div>
   );
 }

@@ -97,6 +97,12 @@ export function createOutbox(deps: OutboxDeps) {
     for (;;) {
       if (await getKv('paused')) return;
       const user = await currentUser();
+      // A weighing names its evidence photos, so those travel before any record.
+      const photo = await nextBlob(db, user, '/api/evidence');
+      if (photo) {
+        if (!(await sendBlob(db, photo.seq))) return;
+        continue;
+      }
       const record = nextRecord(await db.getAll('outbox'), user, now());
       if (record) {
         if (!(await sendRecord(db, record.seq))) return;
@@ -108,10 +114,10 @@ export function createOutbox(deps: OutboxDeps) {
     }
   }
 
-  async function nextBlob(db: OfflineDb, user: string | null) {
+  async function nextBlob(db: OfflineDb, user: string | null, route?: string) {
     const awaited = new Set((await db.getAll('outbox')).flatMap((record) => record.blobIds));
     for await (const { value } of db.transaction('blobs').store) {
-      if (value.status === 'pending' && (value.ownerId === null || value.ownerId === user) && value.nextAttemptAt <= now() && !awaited.has(value.id)) return value;
+      if (value.status === 'pending' && (value.ownerId === null || value.ownerId === user) && value.nextAttemptAt <= now() && !awaited.has(value.id) && (!route || value.route === route)) return value;
     }
     return undefined;
   }

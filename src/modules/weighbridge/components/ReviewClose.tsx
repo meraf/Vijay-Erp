@@ -4,6 +4,7 @@ import { useQuery } from '@tanstack/react-query';
 import { useTranslations } from 'next-intl';
 import { SaveStateBadge, useOfflineMutation } from '@/modules/offline/client';
 import { formulaOf } from '../lib/net-weight';
+import { VisitHeader } from './VisitHeader';
 import { reviewState } from '../lib/review';
 import type { TransactionDetail } from '../server/detail';
 import type { CloseResult } from '../server/close';
@@ -37,7 +38,7 @@ export function ReviewClose({ id, canClose, canOverride }: { id: string; canClos
   const errorText = (code: string, params: Record<string, unknown> = {}) => (t.has(`errors.${code}`) ? t(`errors.${code}`, params as never) : code);
   const request = (action: 'close' | 'override', body: unknown) => ({
     route: `/api/weighbridge/transactions/${id}/${action}`, method: 'POST' as const, body,
-    orderKey: `weighbridge:${id}`, label: `${t(action === 'close' ? 'actions.close' : 'actions.override')} ${tx?.reportNo ?? ''}`,
+    orderKey: id, label: `${t(action === 'close' ? 'actions.close' : 'actions.override')} ${tx?.reportNo ?? ''}`,
     entity: { type: 'weighbridge', id },
   });
   const override = useOfflineMutation<string>({ request: (text) => request('override', { reason: text }), onSaved: () => { setReason(''); void visit.refetch(); } });
@@ -66,6 +67,7 @@ export function ReviewClose({ id, canClose, canOverride }: { id: string; canClos
 
   return (
     <section className="mx-auto max-w-3xl space-y-5 break-words pb-8">
+      <VisitHeader id={id} />
       <header className="flex flex-wrap items-center justify-between gap-2">
         <h1 className="text-2xl font-bold">{t('review.title')} {tx.reportNo}</h1>
         {saved && <SaveStateBadge recordId={saved.id} savedAt={saved.at} />}

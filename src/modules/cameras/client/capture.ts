@@ -13,6 +13,12 @@ export interface CaptureDeps { encode(blob: Blob): Promise<Blob>; measure(blob: 
 /** Live preview is kept small so four cameras fit on one USB bus and a weak PC. */
 export const PREVIEW: MediaTrackConstraints = { width: { ideal: 640 }, height: { ideal: 360 }, frameRate: { ideal: 10 } };
 
+let quality = 0.92;
+export function applyCameraConfig(c: { previewWidth: number; previewFps: number; captureQuality: number }) {
+  Object.assign(PREVIEW, { width: { ideal: c.previewWidth }, height: { ideal: Math.round((c.previewWidth * 9) / 16) }, frameRate: { ideal: c.previewFps } });
+  quality = c.captureQuality / 100;
+}
+
 async function measure(blob: Blob) {
   const bitmap = await createImageBitmap(blob);
   const size = { width: bitmap.width, height: bitmap.height };
@@ -44,7 +50,7 @@ export async function prepareStream(stream: MediaStream): Promise<Shutter> {
     const context = canvas.getContext('2d');
     if (!context) return reject(new Error('no_canvas'));
     context.drawImage(video, 0, 0);
-    canvas.toBlob((blob) => (blob ? resolve({ blob, width: canvas.width, height: canvas.height }) : reject(new Error('no_frame'))), 'image/jpeg', 0.92);
+    canvas.toBlob((blob) => (blob ? resolve({ blob, width: canvas.width, height: canvas.height }) : reject(new Error('no_frame'))), 'image/jpeg', quality);
   });
   const Photo = (globalThis as { ImageCapture?: new (t: MediaStreamTrack) => { takePhoto(): Promise<Blob> } }).ImageCapture;
   return {

@@ -16,7 +16,7 @@ export async function uploadEvidence(c: EvidenceCapture, label: string) {
   return id;
 }
 
-export interface OcrClientConfig extends OcrConfig { workerConfigured: boolean }
+export interface OcrClientConfig extends OcrConfig { workerConfigured: boolean; thresholds?: { plate: number; weight: number }; weightRange?: { min: string; max: string }; platesAgreeThreshold?: number; requireOverrideReason?: boolean }
 
 const BROWSER: OcrConfig = { driver: 'browser', workerAccess: 'server' };
 let cached: Promise<OcrClientConfig> | null = null;
@@ -28,8 +28,8 @@ export function loadOcrConfig() {
 }
 
 /** Reads with the configured driver; offline, when the choice cannot be loaded, the browser reads. */
-export async function readCapture(image: Blob, kind: OcrKind, config?: OcrConfig) {
-  return readImage({ image, kind }, config ?? (await loadOcrConfig().catch(() => BROWSER)));
+export async function readCapture(image: Blob, kind: OcrKind, config?: OcrConfig, roi?: { x: number; y: number; w: number; h: number } | null) {
+  return readImage({ image, kind, roi }, config ?? (await loadOcrConfig().catch(() => BROWSER)));
 }
 
 export { OcrVerifyCard } from './OcrVerifyCard';

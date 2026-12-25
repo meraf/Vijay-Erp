@@ -4,6 +4,7 @@ import { storageKey, type Storage } from '@/adapters/storage';
 import { newId } from '@/lib/ids';
 import { writeAudit } from '@/modules/audit/server';
 import { jsonb, one, sql, type Executor } from '@/modules/inventory/server/sql';
+import { getSetting } from '@/modules/settings/server';
 import { jpegSize } from '../lib/jpeg';
 
 export class OcrError extends Error {
@@ -73,7 +74,7 @@ export async function confirmReading(tx: Executor, input: z.output<typeof confir
   if (!reading) throw new OcrError('reading_not_found', {}, 404);
   const value = input.status === 'rejected' ? null : input.confirmedValue || null;
   if (input.status !== 'rejected' && (!value || (value === reading.original) !== (input.status === 'confirmed_as_read'))) throw new OcrError('confirm_mismatch');
-  if (input.status === 'overridden' && (input.reason?.length ?? 0) < 3) throw new OcrError('reason_required');
+  if (input.status === 'overridden' && (input.reason?.length ?? 0) < 3 && (await getSetting<boolean>(tx, 'ocr.require_override_reason'))) throw new OcrError('reason_required');
   const id = newId();
   await tx.execute(sql`
     INSERT INTO ocr_confirmations (id, reading_id, confirmed_value, status, original_value, reason, user_id, at)

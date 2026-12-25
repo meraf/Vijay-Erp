@@ -313,7 +313,8 @@
     "document_not_found": "Garagalchi olkaa’ame hin argamne.",
     "document_tampered": "Garagalchi olkaa’ame jijjiirameera, banamuus hin danda’u.",
     "integrity_scope_invalid": "Lakkoofsa gabaasaa yookaan daangaa guyyaa sirrii galchaa.",
-    "integrity_range_too_long": "Yeroo tokkotti yoo baay’ate guyyaa {days} filadhaa."
+    "integrity_range_too_long": "Yeroo tokkotti yoo baay’ate guyyaa {days} filadhaa.",
+    "reading_unconfirmed": "Osoo hin olkaaʼin dura dubbisa kana mirkaneessi."
   },
   "console": {
     "arrival": "Madaallii galumsaa",
@@ -326,7 +327,13 @@
     "saved": "Madaalliin olkaa’ameera",
     "queued": "Meeshaa kana irratti olkaa’ameera. Yeroo neetworkiin deebi’u ni ergama.",
     "failed": "Hin milkoofne. Irra deebi’ii yaali.",
-    "keys": "F2: suuraa kaasi · Ctrl+Enter: olkaa’i"
+    "keys": "F2: suuraa kaasi · Ctrl+Enter: olkaa’i",
+    "verifyFirst": "Osoo hin olkaaʼin dura dubbisa kana mirkaneessi.",
+    "reading": "Suuraawwan dubbifamaa jiru…",
+    "plate": "Lakkoofsa gabatee",
+    "pickReason": "Sababa filadhu",
+    "readPlate": "Gabatee kaameraa irraa dubbisi",
+    "plateMismatch": "Gabateen kun gabatee seensaa ({plate}) irraa adda. Mirkaneessi."
   },
   "report": {
     "title": "Gabaasa sochii madaalii konkolaataa",

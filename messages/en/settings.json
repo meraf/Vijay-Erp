@@ -13,7 +13,9 @@
     "weighbridge": "Weighbridge",
     "batches": "Batches",
     "attendance": "Attendance",
-    "backup": "Backups"
+    "backup": "Backups",
+    "cameras": "Cameras",
+    "ocr": "Text reading (OCR)"
   },
   "guard": {
     "title": "Leave without saving?",
@@ -283,6 +285,75 @@
     "backup_offsiteEnabled": {
       "label": "Copy backups off-site",
       "description": "Works when the server has an off-site storage configured and is online."
+    },
+    "cameras_preview_width": {
+      "label": "Preview width (pixels)"
+    },
+    "cameras_preview_fps": {
+      "label": "Preview frames per second"
+    },
+    "cameras_capture_quality": {
+      "label": "Photo quality (50-100)"
+    },
+    "cameras_purpose_front": {
+      "label": "Front camera purpose",
+      "options": {
+        "plate": "Number plate",
+        "scale_display": "Scale display",
+        "overall": "Overall view",
+        "none": "Not used"
+      }
+    },
+    "cameras_purpose_rear": {
+      "label": "Rear camera purpose",
+      "options": {
+        "plate": "Number plate",
+        "scale_display": "Scale display",
+        "overall": "Overall view",
+        "none": "Not used"
+      }
+    },
+    "cameras_purpose_middle": {
+      "label": "Middle camera purpose",
+      "options": {
+        "plate": "Number plate",
+        "scale_display": "Scale display",
+        "overall": "Overall view",
+        "none": "Not used"
+      }
+    },
+    "cameras_purpose_fourth": {
+      "label": "Fourth camera purpose",
+      "options": {
+        "plate": "Number plate",
+        "scale_display": "Scale display",
+        "overall": "Overall view",
+        "none": "Not used"
+      }
+    },
+    "cameras_gateway_url": {
+      "label": "Camera gateway address"
+    },
+    "ocr_plate_confidence": {
+      "label": "Minimum plate confidence (0-1)"
+    },
+    "ocr_weight_confidence": {
+      "label": "Minimum weight confidence (0-1)"
+    },
+    "ocr_weight_min": {
+      "label": "Lowest plausible weight (kg)"
+    },
+    "ocr_weight_max": {
+      "label": "Highest plausible weight (kg)"
+    },
+    "ocr_plate_patterns": {
+      "label": "Plate formats"
+    },
+    "ocr_plates_agree_threshold": {
+      "label": "Allowed plate difference (0-1)"
+    },
+    "ocr_require_override_reason": {
+      "label": "Require a reason to change a reading"
     }
   }
 }

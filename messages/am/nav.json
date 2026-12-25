@@ -45,5 +45,8 @@
   "syncHeadOffice": "የዋና መሥሪያ ቤት ማመሳሰል",
   "backups": "ምትኬዎች",
   "system": "የሲስተም ሁኔታ",
-  "help": "እገዛ"
+  "help": "እገዛ",
+  "payRules": "የክፍያ ደንቦች",
+  "payProfiles": "የክፍያ መገለጫዎች",
+  "payAdvances": "ቅድሚያ ክፍያዎች"
 }

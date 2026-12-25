@@ -45,5 +45,8 @@
   "syncHeadOffice": "Head-office sync",
   "backups": "Backups",
   "system": "System health",
-  "help": "Help"
+  "help": "Help",
+  "payRules": "Pay rules",
+  "payProfiles": "Pay profiles",
+  "payAdvances": "Advances"
 }

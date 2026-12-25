@@ -5,6 +5,7 @@ import { db, type Tx } from '@/db/client';
 import { newId } from '@/lib/ids';
 import { writeAudit } from '@/modules/audit/server';
 import { jsonb, one, rows, sql } from '@/modules/inventory/server/sql';
+import { getSetting } from '@/modules/settings/server';
 import { DEFAULT_PURPOSE } from '../lib/slots';
 import { assignmentSchema, beatSchema, eventSchema, slotSchema, stationSchema } from '../lib/schemas';
 
@@ -55,7 +56,7 @@ export const assignmentSet = apiRoute({ permission: configure, body: assignmentS
   const taken = await one(tx, sql`SELECT 1 AS x FROM camera_assignments WHERE station_id = ${id} AND device_fingerprint = ${body.fingerprint} AND slot <> ${slot}`);
   if (taken) throw new AppError('camera_already_assigned', {}, 409);
   const before = await one(tx, sql`SELECT * FROM camera_assignments WHERE station_id = ${id} AND slot = ${slot}`);
-  const purpose = body.purpose ?? DEFAULT_PURPOSE[slot];
+  const purpose = body.purpose ?? (await getSetting<(typeof DEFAULT_PURPOSE)[typeof slot]>(tx, `cameras.purpose_${slot}`)) ?? DEFAULT_PURPOSE[slot];
   const roi = body.roi ? jsonb(body.roi) : sql`NULL`;
   await tx.execute(sql`INSERT INTO camera_assignments (id, station_id, slot, source_type, device_fingerprint, display_name, config, purpose, roi, status)
     VALUES (${newId()}, ${id}, ${slot}, ${body.sourceType}, ${body.fingerprint}, ${body.displayName}, ${jsonb(body.url ? { url: body.url } : {})}, ${purpose}, ${roi}, 'connecting')
@@ -88,3 +89,10 @@ export const eventCreate = apiRoute({ anyOf: ['weighbridge.operate', 'cameras.co
   await logEvent(tx, body.stationId, body.slot ?? null, body.event, body.fingerprint, now);
   return { logged: true };
 });
+
+export const cameraConfig = apiRoute({ permission: view }, async () => ({
+  previewWidth: await getSetting<number>(db, 'cameras.preview_width'),
+  previewFps: await getSetting<number>(db, 'cameras.preview_fps'),
+  captureQuality: await getSetting<number>(db, 'cameras.capture_quality'),
+  gatewayUrl: await getSetting<string>(db, 'cameras.gateway_url'),
+}));
