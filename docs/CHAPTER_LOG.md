@@ -474,3 +474,8 @@ Pay rule versions, preview, pay profiles with encrypted bank details, advances s
 - Reports `weighbridge.summary`, `.rates` (reading corrected, manual weight, camera failure), `.statement` (party required) and `.exceptions`.
 - Report engine: a report can limit its formats and require filters; filters can offer records by name (`meta({ lookup })`).
 - Checked: typecheck, lint, 1204 tests including the database ones (timezone UTC), i18n check, build, smoke, and the new exports and screens against `next start` with demo data.
+
+## B10 Network cameras
+- /cameras: gateway status, pairing token, add camera by address with preview, assign or remove.
+- Network cameras now show a picture on /cameras and the gate tiles; the connection check uses a still.
+- Not verified: typecheck, tests, build, simulator run.

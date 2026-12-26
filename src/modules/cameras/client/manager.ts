@@ -62,7 +62,7 @@ export function createCameraManager(stationId: string, assigned: Assigned[], onC
           const t = setTimeout(() => reject(new Error('timeout')), 8000);
           img.onload = () => { clearTimeout(t); resolve(); };
           img.onerror = () => { clearTimeout(t); reject(new Error('unreachable')); };
-          img.src = `${url}${url.includes('?') ? '&' : '?'}t=${Date.now()}`;
+          img.src = `${stillUrl(url)}${url.includes('?') ? '&' : '?'}t=${Date.now()}`;
         });
         slots[a.slot] = { ...slots[a.slot], url };
       } else {

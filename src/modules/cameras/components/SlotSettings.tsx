@@ -74,6 +74,9 @@ export function SlotSettings({ stationId, slot, stream, shot, onSaved }: { stati
             {shot
               // eslint-disable-next-line @next/next/no-img-element -- local blob: URL
               ? <img src={shot} alt={t('setup.shot')} draggable={false} className="block w-full" />
+              : row.sourceType !== 'usb' && row.url
+              // eslint-disable-next-line @next/next/no-img-element -- network camera
+              ? <img src={row.url} alt={t(`slots.${slot}`)} draggable={false} className="block w-full" />
               : <video ref={video} autoPlay muted playsInline aria-label={t(`slots.${slot}`)} className="block min-h-40 w-full bg-black" />}
             {row.roi && <div aria-hidden className="pointer-events-none absolute border-2 border-yellow-400" style={{ left: pct(row.roi.x), top: pct(row.roi.y), width: pct(row.roi.w), height: pct(row.roi.h) }} />}
           </div>

@@ -144,7 +144,7 @@ function Panel({ transactionId, kind, canEnterManual, stationId }: Props & { sta
         {CAMERA_SLOTS.map((slot) => (
           <div key={slot} className="space-y-2 rounded-md border p-2">
             <p className="flex justify-between gap-2 font-medium">{t(`slot.${slot}`)}<span role="status" className="text-sm font-normal">{tc(`states.${cameras.slots[slot].state}`)}</span></p>
-            <Video stream={cameras.slots[slot].stream} label={t(`slot.${slot}`)} />
+            <Video stream={cameras.slots[slot].stream} url={cameras.slots[slot].url} label={t(`slot.${slot}`)} />
             {previews[slot] ? (
               // eslint-disable-next-line @next/next/no-img-element
               <img src={previews[slot]} alt={t(`slot.${slot}`)} className="w-full rounded-md" />

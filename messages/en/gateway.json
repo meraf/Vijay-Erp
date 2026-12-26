@@ -1,0 +1,37 @@
+{
+  "title": "Camera gateway",
+  "checking": "Checking the gateway…",
+  "noToken": "Not paired on this computer. Enter the pairing token.",
+  "online": "Gateway running. Cameras: {count}",
+  "address": "Gateway address: {url}",
+  "token": "Pairing token",
+  "tokenHelp": "The gateway prints the token the first time it starts.",
+  "pair": "Pair",
+  "pairAgain": "Change token",
+  "retry": "Check again",
+  "add": "Add camera by address",
+  "test": "Test and add",
+  "testing": "Testing…",
+  "added": "{name} was added. Check the preview, then choose its position.",
+  "assigned": "{name} is now the {slot} camera.",
+  "removed": "{name} was removed.",
+  "preview": "Preview of {name}",
+  "useAs": "Use as",
+  "refresh": "Refresh preview",
+  "remove": "Remove",
+  "confirmRemove": "Tap again to remove",
+  "field": {
+    "url": "Camera address",
+    "name": "Name (optional)",
+    "username": "Login name (optional)",
+    "password": "Password (optional)"
+  },
+  "problems": {
+    "gateway_offline": "Cannot reach the gateway. Check that it is running and the address is right.",
+    "not_paired": "The pairing token is wrong.",
+    "origin_denied": "The gateway does not allow this website. Add it to GATEWAY_ORIGINS.",
+    "invalid_url": "The camera address is not valid.",
+    "needs_login": "The camera needs a login name and password.",
+    "unreachable": "The camera did not send a picture."
+  }
+}

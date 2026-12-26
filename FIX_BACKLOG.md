@@ -8,7 +8,7 @@
 - [x] B7 Small fixes. Delete `rebar-erp.txt` by hand (a zip cannot delete). Verified with PostgreSQL 16 and Node 22: typecheck, lint, 1188 tests, i18n check, build and smoke all pass, which also covers B1-B6 code. B8: point the vehicle search hit (`weighbridge/server/summary.ts`) at the new vehicle page.
 - [x] B8 Vehicles and drivers. Not run (no network, so no dependencies or database): typecheck, lint, tests including the new database test, i18n:check, build, smoke, browser. Still open: the gate Start screen takes the driver as typed text and does not use the driver list, the Active flag or a vehicle's usual party.
 - [x] B9 Weighbridge archive and reports. Verified with PostgreSQL 16 and Node 22 (B8 code included): typecheck, lint, 1204 tests, i18n check, build, smoke. Bulk download takes 25 visits at a time and is not archived as a stored copy when combined.
-- [ ] B10 Network cameras
+- [x] B10 Network cameras. Key parity checked by script; i18n:check, typecheck, tests, build and the GATEWAY_SIMULATE_CAMERAS=4 test NOT run (no dependencies).
 - [ ] B11 Head-office sync
 - [ ] B12 System page
 - [ ] B13 Dashboards

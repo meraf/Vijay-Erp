@@ -7,13 +7,14 @@ import { useCan } from '@/modules/auth/client';
 import { useApiErrorText } from '@/modules/auth/components/use-api-error';
 import { selectStation, useCameras } from '../client/store';
 import { CAMERA_SLOTS, type CameraSlotKey } from '../lib/slots';
+import { GatewayPanel } from './GatewayPanel';
 import { SlotSettings } from './SlotSettings';
 import { Video } from './Video';
 import { WorkstationGate } from './WorkstationGate';
 
 export function CamerasScreen() {
   const canConfigure = useCan('cameras.configure');
-  return <WorkstationGate canConfigure={canConfigure}>{(id) => <Slots stationId={id} canConfigure={canConfigure} />}</WorkstationGate>;
+  return <WorkstationGate canConfigure={canConfigure}>{(id) => <div className="space-y-4"><Slots stationId={id} canConfigure={canConfigure} />{canConfigure && <GatewayPanel stationId={id} />}</div>}</WorkstationGate>;
 }
 
 function Slots({ stationId, canConfigure }: { stationId: string; canConfigure: boolean }) {
@@ -59,7 +60,7 @@ function Slots({ stationId, canConfigure }: { stationId: string; canConfigure: b
               <h2 className="font-medium">{t(`slots.${s}`)}</h2>
               <span role="status" className="text-sm">{t(`states.${cameras.slots[s].state}`)}</span>
             </div>
-            <Video stream={cameras.slots[s].stream} label={t(`slots.${s}`)} />
+            <Video stream={cameras.slots[s].stream} url={cameras.slots[s].url} label={t(`slots.${s}`)} />
             {/* eslint-disable-next-line @next/next/no-img-element -- local blob: URL, next/image cannot optimise it */}
             {shots[s] && <img src={shots[s]} alt={t('setup.shot')} className="w-full rounded-md" />}
             {canConfigure && cameras.slots[s].state !== 'unassigned' && <SlotSettings stationId={stationId} slot={s} stream={cameras.slots[s].stream} shot={shots[s]} onSaved={() => cameras.reload()} />}

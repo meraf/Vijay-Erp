@@ -1,0 +1,37 @@
+{
+  "title": "Gaateweeyii kaameraa",
+  "checking": "Gaateweeyiin mirkanaa'aa jira…",
+  "noToken": "Kompiitarri kun hin walqabsiifamne. Tookenii walqabsiisaa galchi.",
+  "online": "Gaateweeyiin hojjechaa jira. Kaameraa: {count}",
+  "address": "Teessoo gaateweeyii: {url}",
+  "token": "Tookenii walqabsiisaa",
+  "tokenHelp": "Gaateweeyiin yeroo jalqaba ka'u tookenii agarsiisa.",
+  "pair": "Walqabsiisi",
+  "pairAgain": "Tookenii jijjiiri",
+  "retry": "Irra deebi'ii ilaali",
+  "add": "Teessoodhaan kaameraa dabali",
+  "test": "Yaalii dabali",
+  "testing": "Yaalamaa jira…",
+  "added": "{name} dabalameera. Durargii ilaaliitii bakka isaa filadhu.",
+  "assigned": "{name} amma kaameraa {slot} dha.",
+  "removed": "{name} haqameera.",
+  "preview": "Durargii {name}",
+  "useAs": "Akkanatti fayyadami",
+  "refresh": "Durargii haaromsi",
+  "remove": "Haqi",
+  "confirmRemove": "Haquuf irra deebi'ii tuqi",
+  "field": {
+    "url": "Teessoo kaameraa",
+    "name": "Maqaa (filannoo)",
+    "username": "Maqaa seensaa (filannoo)",
+    "password": "Jecha darbii (filannoo)"
+  },
+  "problems": {
+    "gateway_offline": "Gaateweeyii qunnamuun hin danda'amne. Hojjechaa jiraachuu fi teessoo isaa mirkaneessi.",
+    "not_paired": "Tookeniin walqabsiisaa dogoggora.",
+    "origin_denied": "Gaateweeyiin marsariitii kana hin hayyamu. GATEWAY_ORIGINS keessatti dabali.",
+    "invalid_url": "Teessoon kaameraa sirrii miti.",
+    "needs_login": "Kaameraan maqaa seensaa fi jecha darbii barbaada.",
+    "unreachable": "Kaameraan suuraa hin ergine."
+  }
+}
