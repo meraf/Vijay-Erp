@@ -17,7 +17,8 @@
     "cameras": "ካሜራዎች",
     "ocr": "ጽሑፍ ንባብ (OCR)",
     "payroll": "ደመወዝ",
-    "quality": "ጥራት"
+    "quality": "ጥራት",
+    "system": "ሥርዓት"
   },
   "guard": {
     "title": "ሳያስቀምጡ ይውጡ?",
@@ -406,6 +407,10 @@
     "payroll_bank_templates": {
       "label": "የባንክ ፋይል አቀማመጦች",
       "description": "ደመወዝ ለመክፈል ወደ ባንክ የሚጫነው ፋይል ዓምዶች።"
+    },
+    "system_logRetentionDays": {
+      "label": "የስህተት መዝገብ ማቆያ (ቀናት)",
+      "description": "የቆዩ መዝገቦች ይሰረዛሉ።"
     }
   }
 }

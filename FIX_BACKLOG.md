@@ -10,7 +10,7 @@
 - [x] B9 Weighbridge archive and reports. Verified with PostgreSQL 16 and Node 22 (B8 code included): typecheck, lint, 1204 tests, i18n check, build, smoke. Bulk download takes 25 visits at a time and is not archived as a stored copy when combined.
 - [x] B10 Network cameras. Key parity checked by script; i18n:check, typecheck, tests, build and the GATEWAY_SIMULATE_CAMERAS=4 test NOT run (no dependencies).
 - [ ] B11 Head-office sync. DONE: plant-to-head-office file copy (migration 1706, /api/sync/blob, pushBlobs), not verified. LEFT: head-office-to-plant files (logos), chunking for files over 3.5 MB (now retried, never sent), blob tests, Sync now, conflict list, sync/settings.ts, dashboard tile, cloud certificate verification.
-- [ ] B12 System page
+- [x] B12 System page. Not run: typecheck, tests, i18n:check, build, browser. Migration 1707. B15: role test for /api/system/diagnostics; only unexpected API 500s are logged (not page or worker errors).
 - [ ] B13 Dashboards
 - [ ] B14 Preferences and help
 - [ ] B15 Final verification

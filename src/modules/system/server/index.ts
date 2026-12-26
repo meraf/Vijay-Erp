@@ -6,6 +6,7 @@ import { db } from '@/db/client';
 import { overview } from '@/modules/backup/server';
 import { rows, sql, type Executor } from '@/modules/inventory/server/sql';
 import { signerState } from '@/modules/quality/server/keys';
+import { getSetting } from '@/modules/settings/server';
 import { above, backupLevel, type Check } from '../lib/health';
 
 const tx = () => db as unknown as Executor;
@@ -27,10 +28,38 @@ export async function migrationState(): Promise<Omit<Check, 'id'>> {
   return pending ? { level: 'bad', code: 'pending', value: pending } : { level: 'ok', code: 'applied', value: applied.size };
 }
 
+/** Any answer below 500 means the service is up. */
+const reachable = (url: string) => fetch(url, { signal: AbortSignal.timeout(3000), cache: 'no-store' }).then((r) => r.status < 500, () => false);
+const online = async (url: string): Promise<Omit<Check, 'id'>> =>
+  (await reachable(url)) ? { level: 'ok', code: 'reachable' } : { level: 'bad', code: 'unreachable' };
+
 export async function systemChecks(now = new Date()): Promise<Check[]> {
   const env = serverEnv();
   const server = env.BUILD_TARGET === 'server';
   return Promise.all([
+    guard('ocr', async () => {
+      if (env.OCR_DRIVER === 'browser') return { level: 'ok', code: 'ocrBrowser' };
+      return env.OCR_WORKER_URL ? online(env.OCR_WORKER_URL) : { level: 'bad', code: 'noAddress' };
+    }),
+    guard('gateway', async () => {
+      if (!server) return { level: 'off', code: 'onSite' };
+      const url = await getSetting<string>(db, 'cameras.gateway_url');
+      return url ? online(`${url.replace(/\/$/, '')}/health`) : { level: 'off', code: 'noAddress' };
+    }),
+    guard('cameras', async () => {
+      const [row] = await rows<{ n: number }>(tx(), sql`SELECT count(*)::int AS n FROM camera_assignments`);
+      return row!.n ? { level: 'ok', code: 'camerasSet', value: row!.n } : { level: 'warn', code: 'noCameras' };
+    }),
+    guard('sync', async () => {
+      if (!env.SYNC_ENABLED || env.APP_ROLE !== 'site') return { level: 'off', code: 'syncOff' };
+      const [s] = await rows<{ failed: boolean | null; paused: boolean | null; hours: number | null }>(tx(), sql`
+        SELECT bool_or(last_error IS NOT NULL) AS failed, bool_or(paused) AS paused,
+          floor(extract(epoch FROM now() - max(last_success_at)) / 3600)::int AS hours FROM sync_state`);
+      if (s?.failed) return { level: 'bad', code: 'syncError' };
+      if (s?.paused) return { level: 'warn', code: 'syncPaused' };
+      if (s?.hours == null) return { level: 'warn', code: 'syncNever' };
+      return { level: above(s.hours, 1, 24), code: 'syncAge', value: s.hours };
+    }),
     guard('database', async () => {
       const start = Date.now();
       await rows(tx(), sql`SELECT 1`);

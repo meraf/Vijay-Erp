@@ -22,7 +22,11 @@
     "signing": "Certificate signing key",
     "backup": "Backups",
     "disk": "Disk space",
-    "maintenance": "Maintenance mode"
+    "maintenance": "Maintenance mode",
+    "ocr": "Text reading (OCR)",
+    "gateway": "Device gateway",
+    "cameras": "Cameras",
+    "sync": "Head-office sync"
   },
   "detail": {
     "latency": "Replied in {value} ms",
@@ -45,6 +49,23 @@
     "onFirstUse": "No key yet. One is created with the first certificate.",
     "invalid": "CERT_SIGNING_PRIVATE_KEY is not a valid key.",
     "envMissing": "The active key is kept in CERT_SIGNING_PRIVATE_KEY, which is not set.",
-    "unreadable": "The stored key cannot be opened. APP_SECRET may have changed."
-  }
+    "unreadable": "The stored key cannot be opened. APP_SECRET may have changed.",
+    "ocrBrowser": "Runs in the browser",
+    "noAddress": "No address is set",
+    "reachable": "Service answers",
+    "unreachable": "Service does not answer",
+    "onSite": "Checked only on the plant server",
+    "camerasSet": "Camera slots assigned: {value}",
+    "noCameras": "No camera is assigned",
+    "syncOff": "Sync is off",
+    "syncError": "The last sync failed",
+    "syncPaused": "Sync is paused",
+    "syncNever": "Never synced",
+    "syncAge": "Last sync: {value} h ago"
+  },
+  "pdfPage": "PDF self-test page",
+  "ocrLab": "OCR lab",
+  "diagnostics": "Download diagnostics",
+  "errors": "Recent errors",
+  "noErrors": "No recent errors"
 }

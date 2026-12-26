@@ -8,6 +8,7 @@ import { userFromRequest } from '@/modules/auth/server/request-user';
 import { AppError, describeError, mapError, type ErrorBody } from './errors';
 import { beginMutation, isMutationId, isStorable, MUTATION_HEADER, releaseMutation, requestHash, storeResponse } from './idempotency';
 import { logRequest } from './log';
+import { recordError } from '@/modules/system/server/log';
 import { exemptFromMaintenance, maintenanceOn } from './maintenance';
 import { clientIp, rateLimit } from './rate-limit';
 
@@ -226,6 +227,7 @@ export function apiRoute<B extends Schema | undefined = undefined, Q extends Sch
       const retryAfter = (error as { retryAfter?: number }).retryAfter;
       if (mapped.unexpected) {
         logRequest({ requestId, method, route: path, status: 500, ms: Date.now() - started, userId: user?.id ?? null, code: 'server_error', error: describeError(error) });
+        await recordError(`${method} ${path}`, error, requestId);
         return Response.json(body, { status: 500, headers: { ...HEADERS, 'X-Request-Id': requestId } });
       }
       return respond(mapped.status, body, retryAfter ? { 'Retry-After': String(retryAfter) } : {});

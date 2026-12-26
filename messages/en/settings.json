@@ -17,7 +17,8 @@
     "cameras": "Cameras",
     "ocr": "Text reading (OCR)",
     "payroll": "Payroll",
-    "quality": "Quality"
+    "quality": "Quality",
+    "system": "System"
   },
   "guard": {
     "title": "Leave without saving?",
@@ -406,6 +407,10 @@
     "payroll_bank_templates": {
       "label": "Bank file layouts",
       "description": "The columns of the file uploaded to the bank to pay salaries."
+    },
+    "system_logRetentionDays": {
+      "label": "Keep error log (days)",
+      "description": "Older entries are deleted."
     }
   }
 }

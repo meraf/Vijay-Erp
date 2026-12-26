@@ -2,10 +2,12 @@ import { hasLocale } from 'next-intl';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import { ForbiddenPanel } from '@/components/layout/ForbiddenPanel';
+import { Link } from '@/i18n/navigation';
 import { routing } from '@/i18n/routing';
 import { pageAccess } from '@/modules/auth/server/guard';
 import { worst, type Level } from '@/modules/system/lib/health';
 import { systemChecks } from '@/modules/system/server';
+import { recentErrors } from '@/modules/system/server/log';
 
 export const dynamic = 'force-dynamic';
 
@@ -20,6 +22,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
   if (!access.ok) return <ForbiddenPanel user={access.user} />;
   const t = await getTranslations('system');
   const checks = await systemChecks();
+  const errors = await recentErrors().catch(() => []);
   const overall = worst(checks);
   return (
     <div className="mx-auto max-w-3xl space-y-4">
@@ -36,10 +39,24 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
           </li>
         ))}
       </ul>
+      <h2 className="text-lg font-semibold">{t('errors')}</h2>
+      {errors.length === 0 ? <p>{t('noErrors')}</p> : (
+        <ul className="divide-y rounded-md border text-sm">
+          {errors.map((e) => (
+            <li key={e.id} className="break-words p-3">
+              <p className="opacity-80">{e.at.slice(0, 19)} · {e.source}</p>
+              <p>{e.message}</p>
+            </li>
+          ))}
+        </ul>
+      )}
       <p className="text-sm opacity-80">{t('version', { version: process.env.VERCEL_GIT_COMMIT_SHA?.slice(0, 7) ?? process.env.npm_package_version ?? '-' })}</p>
       <div className="flex flex-wrap gap-2">
         <a className={button} href="">{t('refresh')}</a>
         <a className={button} href="/api/system/pdf-selftest" target="_blank" rel="noopener noreferrer">{t('pdfTest')}</a>
+        <Link className={button} href="/system/pdf-selftest">{t('pdfPage')}</Link>
+        <Link className={button} href="/system/ocr-lab">{t('ocrLab')}</Link>
+        <a className={button} href="/api/system/diagnostics" download>{t('diagnostics')}</a>
       </div>
     </div>
   );

@@ -22,7 +22,11 @@
     "signing": "Furtuu mallattoo waraqaa ragaa",
     "backup": "Kuusaa dabalataa",
     "disk": "Bakka diskii",
-    "maintenance": "Haala suphaa"
+    "maintenance": "Haala suphaa",
+    "ocr": "Barreeffama dubbisuu (OCR)",
+    "gateway": "Karra meeshaa (gateway)",
+    "cameras": "Kaameraawwan",
+    "sync": "Walsimsiisa waajjira muummee"
   },
   "detail": {
     "latency": "Deebiin {value} ms keessatti dhufe",
@@ -45,6 +49,23 @@
     "onFirstUse": "Ammaaf furtuun hin jiru. Waraqaa ragaa jalqabaa wajjin uumama.",
     "invalid": "CERT_SIGNING_PRIVATE_KEY furtuu sirrii miti.",
     "envMissing": "Furtuun hojii irra jiru CERT_SIGNING_PRIVATE_KEY keessa kaa’ama, garuu inni hin qophoofne.",
-    "unreadable": "Furtuun olkaa’ame banamuu hin danda’u. APP_SECRET jijjiirameera ta’a."
-  }
+    "unreadable": "Furtuun olkaa’ame banamuu hin danda’u. APP_SECRET jijjiirameera ta’a.",
+    "ocrBrowser": "Biraawzara keessatti hojjeta",
+    "noAddress": "Teessoon hin saagamne",
+    "reachable": "Tajaajilli ni deebisa",
+    "unreachable": "Tajaajilli hin deebisu",
+    "onSite": "Sarvarii warshaa irratti qofa ilaalama",
+    "camerasSet": "Iddoo kaameraa ramadame: {value}",
+    "noCameras": "Kaameraan ramadame hin jiru",
+    "syncOff": "Walsimsiisni cufaadha",
+    "syncError": "Walsimsiisni dhumaa hin milkoofne",
+    "syncPaused": "Walsimsiisni dhaabbateera",
+    "syncNever": "Gonkumaa walhin simne",
+    "syncAge": "Walsimsiisa dhumaa: sa’aatii {value} dura"
+  },
+  "pdfPage": "Fuula qorannoo PDF",
+  "ocrLab": "Laabii OCR",
+  "diagnostics": "Faayila qorannoo buusi",
+  "errors": "Dogoggoroota dhiyoo",
+  "noErrors": "Dogoggorri dhiyoo hin jiru"
 }

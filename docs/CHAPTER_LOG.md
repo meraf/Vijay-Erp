@@ -482,3 +482,7 @@ Pay rule versions, preview, pay profiles with encrypted bank details, advances s
 
 ## B11 part 1
 Plant files now copy to head office after their records, with hash check and retry. Not verified.
+
+
+## B12 System page
+OCR, gateway, camera and sync checks; app_logs with retention; diagnostics download; sync worker stops on SIGTERM. Not verified.

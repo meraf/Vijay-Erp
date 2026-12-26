@@ -1,5 +1,5 @@
 export type Level = 'ok' | 'warn' | 'bad' | 'off';
-export interface Check { id: 'database' | 'migrations' | 'storage' | 'clock' | 'signing' | 'backup' | 'disk' | 'maintenance'; level: Level; code: string; value?: number }
+export interface Check { id: 'database' | 'migrations' | 'storage' | 'clock' | 'signing' | 'backup' | 'disk' | 'maintenance' | 'ocr' | 'gateway' | 'cameras' | 'sync'; level: Level; code: string; value?: number }
 
 /** `warn` and `bad` are inclusive lower limits. */
 export const above = (value: number, warn: number, bad: number): Level => (value >= bad ? 'bad' : value >= warn ? 'warn' : 'ok');

@@ -22,7 +22,11 @@
     "signing": "የምስክር ወረቀት መፈረሚያ ቁልፍ",
     "backup": "ምትኬዎች",
     "disk": "የዲስክ ቦታ",
-    "maintenance": "የጥገና ሁነታ"
+    "maintenance": "የጥገና ሁነታ",
+    "ocr": "ጽሑፍ ንባብ (OCR)",
+    "gateway": "የመሣሪያ መግቢያ (ጌትዌይ)",
+    "cameras": "ካሜራዎች",
+    "sync": "ከዋና መሥሪያ ቤት ጋር ማመሳሰል"
   },
   "detail": {
     "latency": "በ{value} ms መልስ ሰጥቷል",
@@ -45,6 +49,23 @@
     "onFirstUse": "እስካሁን ቁልፍ የለም። ከመጀመሪያው የምስክር ወረቀት ጋር ይፈጠራል።",
     "invalid": "CERT_SIGNING_PRIVATE_KEY ትክክለኛ ቁልፍ አይደለም።",
     "envMissing": "ሥራ ላይ ያለው ቁልፍ በCERT_SIGNING_PRIVATE_KEY ውስጥ ይቀመጣል፤ እሱ ግን አልተዘጋጀም።",
-    "unreadable": "የተቀመጠውን ቁልፍ መክፈት አልተቻለም። APP_SECRET ተቀይሮ ሊሆን ይችላል።"
-  }
+    "unreadable": "የተቀመጠውን ቁልፍ መክፈት አልተቻለም። APP_SECRET ተቀይሮ ሊሆን ይችላል።",
+    "ocrBrowser": "በአሳሹ ውስጥ ይሠራል",
+    "noAddress": "አድራሻ አልተዘጋጀም",
+    "reachable": "አገልግሎቱ ይመልሳል",
+    "unreachable": "አገልግሎቱ አይመልስም",
+    "onSite": "በፋብሪካው አገልጋይ ላይ ብቻ ይፈተሻል",
+    "camerasSet": "የተመደቡ የካሜራ ቦታዎች፦ {value}",
+    "noCameras": "ምንም ካሜራ አልተመደበም",
+    "syncOff": "ማመሳሰል ጠፍቷል",
+    "syncError": "የመጨረሻው ማመሳሰል አልተሳካም",
+    "syncPaused": "ማመሳሰል ባለበት ቆሟል",
+    "syncNever": "እስካሁን አልተመሳሰለም",
+    "syncAge": "የመጨረሻው ማመሳሰል፦ ከ{value} ሰዓት በፊት"
+  },
+  "pdfPage": "የPDF ራስ-ሙከራ ገጽ",
+  "ocrLab": "የOCR ቤተ-ሙከራ",
+  "diagnostics": "የምርመራ ፋይል አውርድ",
+  "errors": "የቅርብ ጊዜ ስህተቶች",
+  "noErrors": "የቅርብ ጊዜ ስህተት የለም"
 }

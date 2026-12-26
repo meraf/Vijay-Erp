@@ -17,7 +17,8 @@
     "cameras": "Kaameraawwan",
     "ocr": "Barreeffama dubbisuu (OCR)",
     "payroll": "Mindaa",
-    "quality": "Qulqullina"
+    "quality": "Qulqullina",
+    "system": "Sirna"
   },
   "guard": {
     "title": "Osoo hin olkaa'in ba'uu?",
@@ -406,6 +407,10 @@
     "payroll_bank_templates": {
       "label": "Teessumoota faayilii baankii",
       "description": "Tarjaawwan faayilii mindaa kaffaluuf baankiitti feʼamu."
+    },
+    "system_logRetentionDays": {
+      "label": "Galmee dogoggoraa tursuu (guyyaa)",
+      "description": "Galmeewwan moofaan ni haqamu."
     }
   }
 }
