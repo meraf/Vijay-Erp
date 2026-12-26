@@ -1,5 +1,8 @@
+import { createHash } from 'node:crypto';
 import { sql, type SQL } from 'drizzle-orm';
 import postgres from 'postgres';
+import { getStorage } from '@/adapters/storage';
+import type { Storage } from '@/adapters/storage/types';
 import { serverEnv } from '@/config/env';
 import { withTx } from '@/db/client';
 import { NEVER_SYNCED, PAYROLL, classify } from './config';
@@ -15,6 +18,7 @@ export interface SyncContext {
   siteId: string;
   token: string;
   allowPayroll: boolean;
+  storage?: Storage;
 }
 
 const LEADER_LOCK = 727276;
@@ -118,6 +122,42 @@ export async function pullOnce(ctx: SyncContext): Promise<number> {
   return batch.rows.length;
 }
 
+/** Copies files whose records head office already has. Each file is tracked, so a restart carries on. */
+export async function pushBlobs(ctx: SyncContext): Promise<number> {
+  const { storage } = ctx;
+  if (!storage) return 0;
+  const due = await ctx.run((tx) => tx.execute(sql`select f.id::text as id, f.key, f.sha256 from sync_blob_queue q
+    join files f on f.id = q.file_id where q.done_at is null and q.next_attempt_at <= now()
+    and not exists (select 1 from sync_outbox o where o.acked_at is null and o.table_name = 'files' and o.row_id = f.id::text)
+    order by q.attempts, f.created_at limit 20`));
+  let sent = 0;
+  for (const file of due) {
+    const id = String(file.id);
+    try {
+      const body = new Uint8Array(await storage.get(String(file.key)));
+      const hash = createHash('sha256').update(body).digest('hex');
+      if (hash !== file.sha256) throw new SyncError('hash_mismatch');
+      if (body.byteLength > MAX_BODY) throw new SyncError('too_large');
+      const at = String(Date.now());
+      await call(ctx, `/api/sync/blob?id=${id}`, {
+        method: 'PUT', body,
+        headers: {
+          'content-type': 'application/octet-stream', 'x-sync-site': ctx.siteId, 'x-sync-time': at,
+          'x-sync-signature': signPull(ctx.token, ctx.siteId, at, `blob:${id}`, hash),
+        },
+      });
+      await ctx.run((tx) => tx.execute(sql`update sync_blob_queue set done_at = now(), last_error = null where file_id = ${id}::uuid`));
+      sent++;
+    } catch (error) {
+      const reason = error instanceof SyncError ? error.code : 'read_failed';
+      await ctx.run((tx) => tx.execute(sql`update sync_blob_queue set attempts = attempts + 1, last_error = ${reason},
+        next_attempt_at = now() + make_interval(secs => least(3600, 30 * power(2, least(attempts, 7)))) where file_id = ${id}::uuid`));
+      if (reason === 'unreachable') break;
+    }
+  }
+  return sent;
+}
+
 /**
  * Queues every existing row once, parents first. Pending changes of the same tables are replaced, because the
  * snapshot already holds their result. To run it again, delete the sync_state row with peer = 'backfill'.
@@ -182,6 +222,7 @@ export async function runCycle(ctx: SyncContext): Promise<'paused' | 'synced'> {
   for (let i = 0; i < MAX_PAGES && (await pullOnce(ctx)) > 0; i++);
   await backfill(ctx);
   for (let i = 0; i < MAX_PAGES && (await pushOnce(ctx)) > 0; i++);
+  await pushBlobs(ctx);
   const schema = await schemaOf(ctx);
   await ctx.run((tx) => tx.execute(sql`insert into sync_state (peer, last_success_at, schema_version) values ('hq', now(), ${schema})
     on conflict (peer) do update set last_success_at = now(), last_error = null, schema_version = excluded.schema_version`));
@@ -204,7 +245,7 @@ export function startSyncWorker(): (() => Promise<void>) | null {
     console.error('sync worker not started: set SYNC_PEER_URL, SYNC_SITE_ID, SYNC_SITE_TOKEN and DATABASE_URL');
     return null;
   }
-  const ctx: SyncContext = { run: withTx, fetch, peerUrl, siteId, token, allowPayroll: env.SYNC_ALLOW_PAYROLL };
+  const ctx: SyncContext = { run: withTx, fetch, peerUrl, siteId, token, allowPayroll: env.SYNC_ALLOW_PAYROLL, storage: getStorage() };
   // A session lock needs its own connection that is never recycled.
   const lock = postgres(url, { max: 1, idle_timeout: 0, max_lifetime: null, prepare: false });
   const isLeader = async () => {

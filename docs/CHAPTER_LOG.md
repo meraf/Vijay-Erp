@@ -479,3 +479,6 @@ Pay rule versions, preview, pay profiles with encrypted bank details, advances s
 - /cameras: gateway status, pairing token, add camera by address with preview, assign or remove.
 - Network cameras now show a picture on /cameras and the gate tiles; the connection check uses a still.
 - Not verified: typecheck, tests, build, simulator run.
+
+## B11 part 1
+Plant files now copy to head office after their records, with hash check and retry. Not verified.
