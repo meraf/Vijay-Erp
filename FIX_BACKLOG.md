@@ -3,7 +3,7 @@
 - [x] B2 Gate cameras, OCR and verification
 - [x] B3 Gate visit flow
 - [x] B4 Payroll rules and profiles
-- [ ] B5 Payroll run screens
+- [x] B5 Payroll run screens. B6 builds on payroll_run_lines.breakdown (adjustment steps are `adj:<id>` with `adjusts` and `reason`) and server/view.ts. B11 must check that the 1400 lock triggers accept replicated rows (1705 skips them when sync.applying is on).
 - [ ] B6 Payroll outputs
 - [ ] B7 Small fixes
 - [ ] B8 Vehicles and drivers

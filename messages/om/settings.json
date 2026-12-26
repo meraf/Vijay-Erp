@@ -15,7 +15,9 @@
     "attendance": "Argama",
     "backup": "Kuusaa deebisaa",
     "cameras": "Kaameraawwan",
-    "ocr": "Barreeffama dubbisuu (OCR)"
+    "ocr": "Barreeffama dubbisuu (OCR)",
+    "payroll": "Mindaa",
+    "quality": "Qulqullina"
   },
   "guard": {
     "title": "Osoo hin olkaa'in ba'uu?",
@@ -354,6 +356,56 @@
     },
     "ocr_require_override_reason": {
       "label": "Dubbisa jijjiiruuf sababni barbaachisaa"
+    },
+    "payroll_period_type": {
+      "label": "Yeroo kaffaltii baratame",
+      "description": "Yeroo haaraan uumamu guyyaa dhumaa ni guuta.",
+      "options": {
+        "monthly": "Jiʼaan",
+        "fortnightly": "Torban lamaa lamaan",
+        "weekly": "Torbaniin",
+        "custom": "Yeroo hunda kan filatamu"
+      }
+    },
+    "payroll_hours_per_day": {
+      "label": "Saʼaatii hojii guyyaatti",
+      "description": "Reetii guyyaa ykn jiʼaa gara reetii saʼaatiitti jijjiira."
+    },
+    "payroll_rounding_mode": {
+      "label": "Gara lakkoofsa guutuutti dhiheessuu",
+      "description": "Hangi kaffaltii tokkoon tokkoon akkamitti akka dhihaatu.",
+      "options": {
+        "half_up": "Gara itti dhihoo",
+        "up": "Yeroo hunda gara olii",
+        "down": "Yeroo hunda gara gadii"
+      }
+    },
+    "payroll_rounding_places": {
+      "label": "Bakka desimaalii",
+      "description": "Bakka desimaalii hanga kaffaltii keessatti eegamu.",
+      "options": {
+        "0": "0",
+        "1": "1",
+        "2": "2",
+        "3": "3"
+      }
+    },
+    "payroll_currency_display": {
+      "label": "Agarsiisa maallaqaa",
+      "description": "Hanga mindaa cinaatti maal akka mulʼatu.",
+      "options": {
+        "symbol": "Mallattoo maallaqaa",
+        "code": "Koodii maallaqaa",
+        "none": "Hanga qofa"
+      }
+    },
+    "payroll_second_approver": {
+      "label": "Raggaasisaa lammaffaa barbaada",
+      "description": "Hojii mindaa tokkoon tokkoon nama lama adda addaatu raggaasisa."
+    },
+    "payroll_bank_templates": {
+      "label": "Teessumoota faayilii baankii",
+      "description": "Tarjaawwan faayilii mindaa kaffaluuf baankiitti feʼamu."
     }
   }
 }

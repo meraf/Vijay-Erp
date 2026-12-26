@@ -6,6 +6,7 @@ export const GROUP_ORDER = ['localization', 'print', 'security', 'inventory', 'w
 /** Module permission that must also be held to change a group, on top of `settings.manage`. */
 export const GROUP_WRITE_PERMISSION: Readonly<Record<string, string>> = {
   inventory: 'inventory.settings',
+  payroll: 'payroll.rules',
   weighbridge: 'weighbridge.settings',
 };
 

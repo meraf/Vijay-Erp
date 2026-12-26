@@ -436,3 +436,11 @@ Pay rule versions, preview, pay profiles with encrypted bank details, advances s
 
 ## B4
 Pay rule versions, preview, pay profiles with encrypted bank details, advances screen. Not type-checked or run against a database.
+
+## Fix B5: payroll run screens
+- Pages `/payroll/{periods,history,adjustments}` and `/payroll/run/[periodId]` (attendance check, calculate, review with change since the previous run, approve, lock). Nav entries added.
+- Routes: `/api/payroll/runs/{detail,check}`, `/api/payroll/adjustments` (+`/options`), `/api/payroll/config`, `DELETE /api/payroll/periods`. `POST /api/payroll/runs` now takes only `periodId` and `exclusions`; rounding and hours come from settings.
+- Settings (`payroll/settings.ts`, written with `payroll.rules`): period type, hours per day, rounding, decimals, currency display, second approver. Migration 1705.
+- Rules added: approval recalculates and refuses changed figures; no approval before the period ends; one approved-unlocked run at a time; only an approver may leave a day out; a monthly salary needs a 28-31 day period; inactive staff without an end date are not paid and are listed; one advance-recovery component takes the instalment.
+- Attendance Approvals accepts `?from&to`; the day board accepts `?date&q`. Added the missing `settings.groups.quality` label.
+- Policy to confirm with the client: daily-paid staff are currently paid for weekly offs and holidays.

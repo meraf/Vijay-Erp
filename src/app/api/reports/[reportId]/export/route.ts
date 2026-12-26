@@ -1,5 +1,6 @@
 import { Readable } from 'node:stream';
 import { z } from 'zod';
+import { AppError } from '@/lib/api/errors';
 import { apiRoute } from '@/lib/api/route';
 import { getReportPrintOptions } from '@/modules/company/server/print-options';
 import { writeAudit } from '@/modules/audit/server';
@@ -30,13 +31,15 @@ export const GET = apiRoute(
   { params: z.object({ reportId: z.string().max(100) }), query, withTx: true, rateLimit: { limit: 30, windowSeconds: 300, per: 'user', name: 'reports.export' } },
   async (c) => {
     const report = requireReport(c.params.reportId, c.actor.can);
+    if (report.exportPermission && !c.actor.can(report.exportPermission)) throw new AppError('forbidden', { permission: report.exportPermission }, 403);
     const fields = reportFields(report);
     const search = new URL(c.request.url).searchParams;
     const raw = filtersFromParams(fields, (k) => search.get(k));
     const filters = parseFilters(report, raw);
     const ctx = await reportContext(c.user, c.query.locale);
     const filterSummary = describeFilters(fields, raw, ctx.locale);
-    await writeAudit(c.tx, {
+    // Writing the audit row takes a lock every other write waits for, so it comes after anything slow.
+    const record = () => writeAudit(c.tx, {
       action: 'report.export', entityType: 'report', entityId: report.id,
       summary: { format: c.query.format, filters: raw, locale: ctx.locale },
       actor: { userId: c.user.id, label: c.user.fullName }, at: c.now, ip: c.ip === 'unknown' ? null : c.ip,
@@ -46,8 +49,10 @@ export const GET = apiRoute(
     if (c.query.format === 'pdf') {
       const options = await getReportPrintOptions(ctx.locale);
       const pdf = await renderReportPdf(report, { filters: raw, filterSummary, ctx, options: { ...options, copies: c.query.copies ?? options.copies, paper: c.query.paper ?? options.paper } });
+      await record();
       return pdfResponse(pdf, { fileName: base, disposition: c.query.disposition === 'inline' ? 'inline' : 'attachment' });
     }
+    await record();
     const input = { title: pdfT(ctx.locale, report.titleKey), columns: report.columns, rows: report.query(filters, ctx), locale: ctx.locale, timeZone: ctx.timeZone, filters: filterSummary, generatedAt: c.now };
     const stream = c.query.format === 'xlsx' ? exportXlsx(input) : exportCsv(input);
     return new Response(Readable.toWeb(stream) as ReadableStream<Uint8Array>, {

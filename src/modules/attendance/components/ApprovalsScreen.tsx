@@ -2,6 +2,7 @@
 
 import { keepPreviousData, useQuery } from '@tanstack/react-query';
 import { useTranslations } from 'next-intl';
+import { useSearchParams } from 'next/navigation';
 import { useState } from 'react';
 import { Button, DataTable, DateField, Dialog, DialogBody, DialogContent, DialogFooter, DialogHeader, DialogTitle, EmptyState, FilterBar, FormField, PageHeader, Textarea, type DataColumn } from '@/components/ui';
 import { Link } from '@/i18n/navigation';
@@ -11,6 +12,8 @@ import { DepartmentSelect, OptionalSelect, useAttError, useDepartments, useName,
 
 type Target = { kind: 'punches'; ids: string[] } | { kind: 'sheet'; id: string };
 type Decision = Target & { decision: 'approve' | 'reject'; note?: string };
+
+const dayParam = (v: string | null) => (v && /^\d{4}-\d{2}-\d{2}$/.test(v) ? v : null);
 
 export function ApprovalsScreen() {
   const t = useTranslations('attendance.approvals');
@@ -23,8 +26,10 @@ export function ApprovalsScreen() {
   const errorText = useAttError();
   const shifts = useShifts();
   const departments = useDepartments();
-  const [from, setFrom] = useState<string | null>(null);
-  const [to, setTo] = useState<string | null>(null);
+  // A link from the payroll run opens the list on the day that needs attention.
+  const params = useSearchParams();
+  const [from, setFrom] = useState<string | null>(dayParam(params.get('from')));
+  const [to, setTo] = useState<string | null>(dayParam(params.get('to')));
   const [departmentId, setDepartment] = useState('');
   const [source, setSource] = useState('');
   const [page, setPage] = useState(1);

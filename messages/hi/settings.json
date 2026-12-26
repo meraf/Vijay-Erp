@@ -15,7 +15,9 @@
     "attendance": "उपस्थिति",
     "backup": "बैकअप",
     "cameras": "कैमरे",
-    "ocr": "पाठ पहचान (OCR)"
+    "ocr": "पाठ पहचान (OCR)",
+    "payroll": "वेतन",
+    "quality": "गुणवत्ता"
   },
   "guard": {
     "title": "बिना सहेजे छोड़ें?",
@@ -354,6 +356,56 @@
     },
     "ocr_require_override_reason": {
       "label": "रीडिंग बदलने पर कारण ज़रूरी"
+    },
+    "payroll_period_type": {
+      "label": "सामान्य वेतन अवधि",
+      "description": "नई अवधि बनाते समय अंतिम दिन भर देता है।",
+      "options": {
+        "monthly": "मासिक",
+        "fortnightly": "हर दो सप्ताह",
+        "weekly": "साप्ताहिक",
+        "custom": "हर बार चुनें"
+      }
+    },
+    "payroll_hours_per_day": {
+      "label": "प्रतिदिन कार्य घंटे",
+      "description": "दैनिक या मासिक दर को प्रति घंटा दर में बदलता है।"
+    },
+    "payroll_rounding_mode": {
+      "label": "पूर्णांकन",
+      "description": "हर वेतन राशि को कैसे पूर्णांकित करें।",
+      "options": {
+        "half_up": "निकटतम",
+        "up": "हमेशा ऊपर",
+        "down": "हमेशा नीचे"
+      }
+    },
+    "payroll_rounding_places": {
+      "label": "दशमलव स्थान",
+      "description": "वेतन राशि में रखे जाने वाले दशमलव स्थान।",
+      "options": {
+        "0": "0",
+        "1": "1",
+        "2": "2",
+        "3": "3"
+      }
+    },
+    "payroll_currency_display": {
+      "label": "मुद्रा प्रदर्शन",
+      "description": "वेतन राशि के साथ क्या दिखे।",
+      "options": {
+        "symbol": "मुद्रा चिह्न",
+        "code": "मुद्रा कोड",
+        "none": "केवल राशि"
+      }
+    },
+    "payroll_second_approver": {
+      "label": "दूसरी स्वीकृति आवश्यक",
+      "description": "हर वेतन रन को दो अलग व्यक्तियों की स्वीकृति चाहिए।"
+    },
+    "payroll_bank_templates": {
+      "label": "बैंक फ़ाइल प्रारूप",
+      "description": "वेतन भुगतान के लिए बैंक में अपलोड होने वाली फ़ाइल के स्तंभ।"
     }
   }
 }

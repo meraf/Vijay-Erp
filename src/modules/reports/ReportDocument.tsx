@@ -34,7 +34,7 @@ export function ReportDocument({ titleKey, columns, rows, filters, totals, shown
         <PdfTitle title={t(titleKey)} />
         {filters.length ? <PdfKeyValueGrid columns={3} items={filters} /> : null}
         <PdfTable
-          columns={columns.map((c) => ({ key: c.key, header: t(c.titleKey), align: c.align ?? (isNumeric(c.type) ? 'right' : 'left'), weight: c.width }))}
+          columns={columns.map((c) => ({ key: c.key, header: c.title ?? t(c.titleKey), align: c.align ?? (isNumeric(c.type) ? 'right' : 'left'), weight: c.width }))}
           rows={rows.map(format)}
           totals={totalRow}
         />

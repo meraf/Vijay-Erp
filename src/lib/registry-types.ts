@@ -6,6 +6,10 @@ export interface ReportColumn {
   key: string;
   /** Full message key, e.g. 'inventory.stockReport.item'. */
   titleKey: string;
+  /** Already translated title, for columns that only exist at run time (for example one per pay component). */
+  title?: string;
+  /** Decimal places shown to people, when the type's default is not right. */
+  decimals?: number;
   type: ColumnType;
   align?: 'left' | 'center' | 'right';
   /** Sum this column into the totals row. Numeric types only. */
@@ -19,6 +23,8 @@ export interface ReportDef<F = unknown> {
   id: string;
   titleKey: string;
   permission: string;
+  /** Needed to download or print, when seeing the report is allowed more widely than taking it away. */
+  exportPermission?: string;
   /** Module key the report is listed under. */
   group: string;
   filters: z.ZodType<F>;

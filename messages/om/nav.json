@@ -48,5 +48,8 @@
   "help": "Gargaarsa",
   "payRules": "Seera kaffaltii",
   "payProfiles": "Piroofaayilii kaffaltii",
-  "payAdvances": "Kaffaltii duraa"
+  "payAdvances": "Kaffaltii duraa",
+  "payPeriods": "Yeroowwan kaffaltii",
+  "payHistory": "Seenaa mindaa",
+  "payAdjustments": "Sirreeffama kaffaltii"
 }

@@ -15,7 +15,9 @@
     "attendance": "Attendance",
     "backup": "Backups",
     "cameras": "Cameras",
-    "ocr": "Text reading (OCR)"
+    "ocr": "Text reading (OCR)",
+    "payroll": "Payroll",
+    "quality": "Quality"
   },
   "guard": {
     "title": "Leave without saving?",
@@ -354,6 +356,56 @@
     },
     "ocr_require_override_reason": {
       "label": "Require a reason to change a reading"
+    },
+    "payroll_period_type": {
+      "label": "Usual pay period",
+      "description": "Fills in the last day when a new period is created.",
+      "options": {
+        "monthly": "Monthly",
+        "fortnightly": "Every two weeks",
+        "weekly": "Weekly",
+        "custom": "Chosen each time"
+      }
+    },
+    "payroll_hours_per_day": {
+      "label": "Working hours per day",
+      "description": "Turns a daily or monthly rate into an hourly rate."
+    },
+    "payroll_rounding_mode": {
+      "label": "Rounding",
+      "description": "How each pay amount is rounded.",
+      "options": {
+        "half_up": "To the nearest",
+        "up": "Always up",
+        "down": "Always down"
+      }
+    },
+    "payroll_rounding_places": {
+      "label": "Decimal places",
+      "description": "Decimal places kept in pay amounts.",
+      "options": {
+        "0": "0",
+        "1": "1",
+        "2": "2",
+        "3": "3"
+      }
+    },
+    "payroll_currency_display": {
+      "label": "Currency display",
+      "description": "What is shown next to payroll amounts.",
+      "options": {
+        "symbol": "Currency symbol",
+        "code": "Currency code",
+        "none": "Amount only"
+      }
+    },
+    "payroll_second_approver": {
+      "label": "Require a second approver",
+      "description": "Two different people must approve each payroll run."
+    },
+    "payroll_bank_templates": {
+      "label": "Bank file layouts",
+      "description": "The columns of the file uploaded to the bank to pay salaries."
     }
   }
 }

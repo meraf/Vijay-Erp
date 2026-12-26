@@ -48,5 +48,8 @@
   "help": "Help",
   "payRules": "Pay rules",
   "payProfiles": "Pay profiles",
-  "payAdvances": "Advances"
+  "payAdvances": "Advances",
+  "payPeriods": "Pay periods",
+  "payHistory": "Payroll history",
+  "payAdjustments": "Pay adjustments"
 }

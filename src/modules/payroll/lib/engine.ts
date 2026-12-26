@@ -18,8 +18,11 @@ export interface PayInput {
   hoursPerDay: string; payableDays: string; periodDays: string;
   minutes: Record<MinuteKey, number>; components: PayComponent[];
   advanceBalance?: string; rounding: { mode: 'half_up' | 'up' | 'down'; places: number };
+  adjustments?: PayAdjustment[];
 }
-export interface PayStep { key: string; kind: ComponentKind; amount: string; base: string; factor: string }
+/** A dated correction. Positive adds to the component, negative takes away. `key` 'other' is a plain earning. */
+export interface PayAdjustment { id: string; key: string; amount: string; reason: string }
+export interface PayStep { key: string; kind: ComponentKind; amount: string; base: string; factor: string; adjusts?: string; reason?: string }
 export class PayrollError extends Error {
   constructor(public code: string, public params: Record<string, string> = {}) { super(code); }
 }
@@ -43,7 +46,32 @@ export function computePay(i: PayInput) {
     if (!v) throw new PayrollError('unknown_reference', { ref });
     return v;
   };
+  const add = (kind: ComponentKind, value: Decimal) => {
+    if (kind === 'earning') gross = gross.plus(value);
+    else if (kind === 'employer_contribution') employer = employer.plus(value);
+    else {
+      deductions = deductions.plus(value);
+      if (kind === 'advance_recovery') recovered = recovered.plus(value);
+    }
+  };
+  // A correction joins its component at once, so percentages and formulas see the corrected amount.
+  const apply = (a: PayAdjustment, kind: ComponentKind) => {
+    const value = round(dec(a.amount));
+    done.set(a.key, (done.get(a.key) ?? dec('0')).plus(value));
+    steps.push({ key: `adj:${a.id}`, kind, amount: value.toFixed(i.rounding.places), base: value.toString(), factor: '1', adjusts: a.key, reason: a.reason });
+    add(kind, value);
+  };
+  const known = new Set(ordered.map((c) => c.key));
+  // Corrections with no component of their own count as earnings, before any deduction is worked out.
+  const loose = (i.adjustments ?? []).filter((a) => !known.has(a.key));
+  let looseDone = false;
+  const applyLoose = () => {
+    if (looseDone) return;
+    looseDone = true;
+    for (const a of loose) apply(a, 'earning');
+  };
   for (const c of ordered) {
+    if (c.kind !== 'earning') applyLoose();
     let from = dec('0'), factor = dec(c.rate ?? '0'), value: Decimal;
     switch (c.calc) {
       case 'formula': {
@@ -94,15 +122,12 @@ export function computePay(i: PayInput) {
     value = round(value);
     done.set(c.key, value);
     steps.push({ key: c.key, kind: c.kind, amount: value.toFixed(i.rounding.places), base: from.toString(), factor: factor.toString() });
-    if (c.kind === 'earning') gross = gross.plus(value);
-    else if (c.kind === 'employer_contribution') employer = employer.plus(value);
-    else {
-      deductions = deductions.plus(value);
-      if (c.kind === 'advance_recovery') recovered = recovered.plus(value);
-    }
+    add(c.kind, value);
+    for (const a of i.adjustments ?? []) if (a.key === c.key && c.kind !== 'advance_recovery') apply(a, c.kind);
   }
+  applyLoose();
   const net = gross.minus(deductions);
-  if (net.lt(0)) throw new PayrollError('negative_net');
+  if (net.lt(0) || gross.lt(0)) throw new PayrollError('negative_net');
   const f = (d: Decimal) => d.toFixed(i.rounding.places);
   return { gross: f(gross), deductions: f(deductions), net: f(net), employer: f(employer), recovered: f(recovered), steps };
 }

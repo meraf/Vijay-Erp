@@ -35,7 +35,7 @@ async function write(input: ExportInput, output: PassThrough) {
   const workbook = new ExcelJS.stream.xlsx.WorkbookWriter({ stream: output, useStyles: true, useSharedStrings: false });
   const name = sheetName(title);
   const sheet = workbook.addWorksheet(name, { views: [{ state: 'frozen', ySplit: 1 }] });
-  const titles = columns.map((c) => pdfT(locale, c.titleKey));
+  const titles = columns.map((c) => c.title ?? pdfT(locale, c.titleKey));
   sheet.columns = columns.map((column, i) => ({
     key: column.key,
     width: column.width ?? Math.min(48, Math.max(column.type === 'datetime' ? 18 : 12, titles[i]!.length + 4, column.type === 'text' ? 24 : 0)),

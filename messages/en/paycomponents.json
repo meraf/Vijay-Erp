@@ -1,0 +1,10 @@
+{
+  "basic": "Basic pay",
+  "overtime": "Overtime",
+  "night_allowance": "Night allowance",
+  "weekend_holiday_pay": "Weekend and holiday pay",
+  "allowance": "Allowance",
+  "deduction": "Deduction",
+  "advance_recovery": "Advance recovery",
+  "net_pay": "Net pay"
+}

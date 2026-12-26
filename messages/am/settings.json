@@ -15,7 +15,9 @@
     "attendance": "ተገኝነት",
     "backup": "ምትኬ",
     "cameras": "ካሜራዎች",
-    "ocr": "ጽሑፍ ንባብ (OCR)"
+    "ocr": "ጽሑፍ ንባብ (OCR)",
+    "payroll": "ደመወዝ",
+    "quality": "ጥራት"
   },
   "guard": {
     "title": "ሳያስቀምጡ ይውጡ?",
@@ -354,6 +356,56 @@
     },
     "ocr_require_override_reason": {
       "label": "ንባብ ለመቀየር ምክንያት ያስፈልጋል"
+    },
+    "payroll_period_type": {
+      "label": "የተለመደ የክፍያ ጊዜ",
+      "description": "አዲስ ጊዜ ሲፈጠር የመጨረሻውን ቀን ይሞላል።",
+      "options": {
+        "monthly": "ወርሃዊ",
+        "fortnightly": "በየሁለት ሳምንቱ",
+        "weekly": "ሳምንታዊ",
+        "custom": "በየጊዜው የሚመረጥ"
+      }
+    },
+    "payroll_hours_per_day": {
+      "label": "በቀን የሥራ ሰዓት",
+      "description": "የቀን ወይም የወር ተመንን ወደ ሰዓት ተመን ይቀይራል።"
+    },
+    "payroll_rounding_mode": {
+      "label": "ማጠጋጋት",
+      "description": "እያንዳንዱ የክፍያ መጠን እንዴት እንደሚጠጋጋ።",
+      "options": {
+        "half_up": "ወደ ቅርብ",
+        "up": "ሁልጊዜ ወደ ላይ",
+        "down": "ሁልጊዜ ወደ ታች"
+      }
+    },
+    "payroll_rounding_places": {
+      "label": "የአስርዮሽ ቦታዎች",
+      "description": "በክፍያ መጠኖች ውስጥ የሚቀመጡ የአስርዮሽ ቦታዎች።",
+      "options": {
+        "0": "0",
+        "1": "1",
+        "2": "2",
+        "3": "3"
+      }
+    },
+    "payroll_currency_display": {
+      "label": "የገንዘብ አሳይ",
+      "description": "ከደመወዝ መጠኖች ጎን የሚታየው።",
+      "options": {
+        "symbol": "የገንዘብ ምልክት",
+        "code": "የገንዘብ ኮድ",
+        "none": "መጠን ብቻ"
+      }
+    },
+    "payroll_second_approver": {
+      "label": "ሁለተኛ አጽዳቂ ያስፈልጋል",
+      "description": "እያንዳንዱን የደመወዝ ሂደት ሁለት የተለያዩ ሰዎች ማጽደቅ አለባቸው።"
+    },
+    "payroll_bank_templates": {
+      "label": "የባንክ ፋይል አቀማመጦች",
+      "description": "ደመወዝ ለመክፈል ወደ ባንክ የሚጫነው ፋይል ዓምዶች።"
     }
   }
 }

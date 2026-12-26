@@ -31,7 +31,7 @@ export function displayValue(value: unknown, column: ReportColumn, { locale, tim
     case 'quantity':
     case 'money':
     case 'integer':
-      return formatNumber(String(value), { locale, decimals: DECIMALS[column.type] });
+      return formatNumber(String(value), { locale, decimals: column.decimals ?? DECIMALS[column.type] });
     case 'date':
       return formatDate(calendarDate(value, timeZone), { locale, timeZone: 'UTC' });
     case 'datetime':

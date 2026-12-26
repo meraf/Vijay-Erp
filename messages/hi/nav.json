@@ -48,5 +48,8 @@
   "help": "सहायता",
   "payRules": "वेतन नियम",
   "payProfiles": "वेतन प्रोफ़ाइल",
-  "payAdvances": "अग्रिम"
+  "payAdvances": "अग्रिम",
+  "payPeriods": "वेतन अवधियाँ",
+  "payHistory": "वेतन इतिहास",
+  "payAdjustments": "वेतन समायोजन"
 }

@@ -4,6 +4,7 @@ import { newId } from '@/lib/ids';
 import { writeAudit } from '@/modules/audit/server';
 import { jsonb, one, rows, sql, type Executor } from '@/modules/inventory/server/sql';
 import { computePay, PayrollError, type PayComponent } from '../lib/engine';
+import { bankAccount } from '../lib/bank';
 import { encryptBank } from './bank-crypto';
 
 type Ctx = { actor: { userId: string | null; label: string; can?: (p: string) => boolean }; now?: Date };
@@ -29,7 +30,7 @@ export const previewInput = z.object({
 export const profilesInput = z.object({
   employeeIds: z.array(z.uuid()).min(1).max(500), effectiveFrom: z.iso.date(), payType: z.enum(['hourly', 'daily', 'monthly']), baseRate: num,
   ruleSetId: z.uuid(), overrides: z.record(z.string(), z.object({ amount: num.optional(), rate: num.optional() })).default({}),
-  bankDetails: opt(z.string().trim().max(500)),
+  bankDetails: opt(bankAccount),
 });
 
 /** Runs the engine on the draft, so unknown references and bad formulas are refused before saving. */
@@ -86,7 +87,7 @@ export async function saveProfiles(tx: Executor, input: z.output<typeof profiles
     if (!(await one(tx, sql`SELECT 1 AS x FROM employees WHERE id = ${employeeId}::uuid AND status = 'active'`))) throw new PayrollError('employee_not_found');
     // Blank bank details or overrides keep the previous ones.
     const previous = await one<{ bank: string | null; overrides: typeof overrides }>(tx, sql`SELECT component_overrides AS overrides, bank_details_encrypted AS bank FROM employee_pay_profiles WHERE employee_id = ${employeeId}::uuid ORDER BY effective_from DESC LIMIT 1`);
-    const bank = bankDetails ? encryptBank(bankDetails, employeeId, serverEnv().APP_SECRET) : (previous?.bank ?? null);
+    const bank = bankDetails ? encryptBank(JSON.stringify(bankDetails), employeeId, serverEnv().APP_SECRET) : (previous?.bank ?? null);
     await tx.execute(sql`INSERT INTO employee_pay_profiles (id, employee_id, effective_from, pay_type, base_rate, component_overrides, rule_set_id, bank_details_encrypted)
       VALUES (${newId()}::uuid, ${employeeId}::uuid, ${input.effectiveFrom}::date, ${input.payType}, ${input.baseRate}::numeric, ${jsonb(Object.keys(overrides).length ? overrides : (previous?.overrides ?? {}))}, ${input.ruleSetId}::uuid, ${bank})
       ON CONFLICT (employee_id, effective_from) DO UPDATE SET pay_type = EXCLUDED.pay_type, base_rate = EXCLUDED.base_rate,

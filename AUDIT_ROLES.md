@@ -28,6 +28,12 @@ Source: module permissions.ts, nav.ts and page guards. Not a live probe; dynamic
 | /masterdata/items | yes | yes | yes | yes | yes | yes | - | - | - | yes |
 | /masterdata/parties | yes | yes | yes | yes | yes | yes | - | - | - | yes |
 | /masterdata/units | yes | yes | yes | yes | yes | yes | - | - | - | yes |
+| /payroll/adjustments | yes | yes | - | - | - | - | - | - | yes | yes |
+| /payroll/advances | yes | yes | - | - | - | - | - | - | yes | - |
+| /payroll/history | yes | yes | - | - | - | - | - | - | yes | yes |
+| /payroll/periods | yes | yes | - | - | - | - | - | - | yes | yes |
+| /payroll/profiles | yes | yes | - | - | - | - | - | - | yes | - |
+| /payroll/rules | yes | yes | - | - | - | - | - | - | yes | yes |
 | /people/employees | yes | yes | - | - | - | - | - | - | yes | yes |
 | /people/shifts | yes | - | - | - | - | - | - | - | yes | - |
 | /quality/approvals | yes | yes | - | - | - | - | - | yes | - | - |
@@ -91,6 +97,13 @@ Source: module permissions.ts, nav.ts and page guards. Not a live probe; dynamic
 | /masterdata/parties | yes | yes | yes | yes | yes | yes | - | - | - | yes |
 | /masterdata/units | yes | yes | yes | yes | yes | yes | - | - | - | yes |
 | /notifications | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes |
+| /payroll/adjustments | yes | yes | - | - | - | - | - | - | yes | yes |
+| /payroll/advances | yes | yes | - | - | - | - | - | - | yes | - |
+| /payroll/history | yes | yes | - | - | - | - | - | - | yes | yes |
+| /payroll/periods | yes | yes | - | - | - | - | - | - | yes | yes |
+| /payroll/profiles | yes | yes | - | - | - | - | - | - | yes | - |
+| /payroll/rules | yes | yes | - | - | - | - | - | - | yes | yes |
+| /payroll/run/[periodId] | yes | yes | - | - | - | - | - | - | yes | yes |
 | /people/employees | yes | yes | - | - | - | - | - | - | yes | yes |
 | /people/shifts | yes | - | - | - | - | - | - | - | yes | - |
 | /quality | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes |

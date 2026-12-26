@@ -48,5 +48,8 @@
   "help": "እገዛ",
   "payRules": "የክፍያ ደንቦች",
   "payProfiles": "የክፍያ መገለጫዎች",
-  "payAdvances": "ቅድሚያ ክፍያዎች"
+  "payAdvances": "ቅድሚያ ክፍያዎች",
+  "payPeriods": "የክፍያ ጊዜያት",
+  "payHistory": "የደመወዝ ታሪክ",
+  "payAdjustments": "የክፍያ ማስተካከያዎች"
 }

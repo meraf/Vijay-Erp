@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import * as attendance from '@/modules/attendance/permissions';
 import * as batches from '@/modules/batches/permissions';
 import * as inventory from '@/modules/inventory/permissions';
+import * as payroll from '@/modules/payroll/permissions';
 import * as weighbridge from '@/modules/weighbridge/permissions';
 import { landingFor, ROLE_KEYS, SYSTEM_ROLES } from './lib/roles';
 import * as auth from './permissions';
@@ -80,4 +81,33 @@ describe('translations of roles and permissions', () => {
       expect(ROLE_KEYS.filter((r) => !roles[`${r}.name`] || !roles[`${r}.description`])).toEqual([]);
     });
   }
+});
+
+describe('payroll run pages and routes', () => {
+  const read2 = (path: string) => readFileSync(new URL(`../../../${path}`, import.meta.url), 'utf8');
+  const holds = (role: string, key: string) => new Set(payroll.roleGrants[role] ?? []).has(key);
+  it('guards every run page on the server', () => {
+    for (const page of ['periods', 'history', 'adjustments', 'run/[periodId]']) {
+      expect(read2(`src/app/[locale]/(app)/payroll/${page}/page.tsx`), page).toContain("permission: 'payroll.view'");
+    }
+  });
+  it('asks the right permission on every run route', () => {
+    const routes: [string, string[]][] = [
+      ['periods', ['view', 'run', 'run']], ['runs', ['view', 'run']], ['runs/detail', ['view']], ['runs/check', ['run']], ['runs/approve', ['approve']],
+      ['runs/lock', ['lock']], ['adjustments', ['view', 'adjust', 'adjust']], ['adjustments/options', ['adjust']], ['config', ['view']],
+    ];
+    for (const [route, needs] of routes) {
+      const found = [...read2(`src/app/api/payroll/${route}/route.ts`).matchAll(/permission: 'payroll\.([a-z]+)'/g)].map((m) => m[1]);
+      expect(found, route).toEqual(needs);
+    }
+  });
+  it('keeps approval, locking and adjustments away from the person who prepares the run', () => {
+    expect(holds('hr', 'payroll.run')).toBe(true);
+    for (const key of ['payroll.approve', 'payroll.lock', 'payroll.adjust']) {
+      expect(holds('hr', key), key).toBe(false);
+      expect(holds('manager', key), key).toBe(true);
+    }
+    expect(payroll.roleGrants.auditor).toEqual(['payroll.view']);
+    for (const role of ['supervisor', 'store_keeper', 'weighbridge_operator', 'production', 'quality_technician', 'qc_manager']) expect(payroll.roleGrants[role], role).toEqual([]);
+  });
 });

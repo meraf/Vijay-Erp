@@ -2,6 +2,7 @@
 
 import { keepPreviousData, useQuery, useQueryClient, useMutation } from '@tanstack/react-query';
 import { useTranslations } from 'next-intl';
+import { useSearchParams } from 'next/navigation';
 import { useState } from 'react';
 import { Button, DataTable, DateField, FilterBar, PageHeader, SearchInput, StatusPill, toast, type DataColumn, type StatusTone } from '@/components/ui';
 import { Link } from '@/i18n/navigation';
@@ -24,9 +25,12 @@ export function DayBoard() {
   const client = useQueryClient();
   const canEnter = useCan('attendance.enter');
   const canRecalc = useCan('attendance.approve');
-  const [date, setDate] = useState(times.today);
+  // A link from the payroll run opens one employee on one day.
+  const params = useSearchParams();
+  const linked = params.get('date');
+  const [date, setDate] = useState(linked && /^\d{4}-\d{2}-\d{2}$/.test(linked) ? linked : times.today);
   const [departmentId, setDepartment] = useState('');
-  const [search, setSearch] = useState('');
+  const [search, setSearch] = useState(params.get('q') ?? '');
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(25);
   const q = { from: date, to: date, departmentId, search, page, pageSize };
