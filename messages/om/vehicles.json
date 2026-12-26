@@ -21,6 +21,11 @@
     "car": "Konkolaataa xixiqqaa",
     "other": "Kan biraa"
   },
+  "description": "Gabatee dhufan yookiin dhufuu isaaniin dura galmaa'an.",
+  "noMatch": "Konkolaataan walsimu hin jiru. Barbaacha yookiin calaltuu jijjiiri.",
+  "loadError": "Konkolaattota fe'uun hin danda'amne.",
+  "notSet": "Hin filatamne",
+  "plateHint": "Gabateen kan sirreeffamu yoo konkolaatichi imala hin qabne qofa.",
   "drivers": {
     "title": "Konkolaachistonni",
     "name": "Maqaa",
@@ -31,6 +36,24 @@
     "empty": "Ammaaf konkolaachisaan hin jiru.",
     "save": "Konkolaachisaa olkaa'i",
     "saved": "Konkolaachisaan olkaa'ameera",
-    "search": "Maqaa ykn bilbila barbaadi"
+    "search": "Maqaa ykn bilbila barbaadi",
+    "edit": "Konkolaachisaa gulaali",
+    "description": "Namoota balbala keessa konkolaataa oofan.",
+    "noMatch": "Konkolaachisaan walsimu hin jiru. Barbaacha yookiin calaltuu jijjiiri.",
+    "loadError": "Konkolaachistoota fe'uun hin danda'amne.",
+    "status": "Haala",
+    "activeHint": "Konkolaachisaa kana booda hin dhufneef cufi. Imalli darbe ni eegama."
+  },
+  "history": {
+    "action": "Seenaa",
+    "title": "Seenaa {name}",
+    "tabs": "Gosa seenaa",
+    "visits": "Imalawwan",
+    "changes": "Jijjiiramoota",
+    "count": "{count, plural, one {Imala #} other {Imalawwan #}}",
+    "noVisits": "Ammaaf imalli hin jiru.",
+    "noChanges": "Jijjiiramni galmaa'e hin jiru.",
+    "changesLimited": "Jijjiiramoota dhiyoo qofatu agarsiifame. Kan hafan galmee odiitii keessa jiru.",
+    "driverHint": "Imala maqaa fi bilbila kana sirriitti galmaa'an. Imalli jijjiirama dura galmaa'e hin tarreeffamu."
   }
 }

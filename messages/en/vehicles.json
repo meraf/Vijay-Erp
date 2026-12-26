@@ -21,6 +21,11 @@
     "car": "Car",
     "other": "Other"
   },
+  "description": "Plates that have visited or are registered ahead of a visit.",
+  "noMatch": "No vehicle matches. Change the search or filter.",
+  "loadError": "The vehicles could not be loaded.",
+  "notSet": "Not set",
+  "plateHint": "The plate can be corrected only while the vehicle has no visits.",
   "drivers": {
     "title": "Drivers",
     "name": "Name",
@@ -31,6 +36,24 @@
     "empty": "No drivers yet.",
     "save": "Save driver",
     "saved": "Driver saved",
-    "search": "Search name or phone"
+    "search": "Search name or phone",
+    "edit": "Edit driver",
+    "description": "People who drive vehicles through the gate.",
+    "noMatch": "No driver matches. Change the search or filter.",
+    "loadError": "The drivers could not be loaded.",
+    "status": "Status",
+    "activeHint": "Turn off for a driver who no longer comes. Past visits are kept."
+  },
+  "history": {
+    "action": "History",
+    "title": "History of {name}",
+    "tabs": "Kind of history",
+    "visits": "Visits",
+    "changes": "Changes",
+    "count": "{count, plural, one {# visit} other {# visits}}",
+    "noVisits": "No visits yet.",
+    "noChanges": "No changes have been recorded.",
+    "changesLimited": "Only the latest changes are shown. The audit trail has the rest.",
+    "driverHint": "Visits recorded under this exact name and phone. Visits saved before either was changed are not listed."
   }
 }

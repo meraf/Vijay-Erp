@@ -51,11 +51,13 @@ Source: module permissions.ts, nav.ts and page guards. Not a live probe; dynamic
 | /system/backups | yes | - | - | - | - | - | - | - | - | - |
 | /system/ocr-lab | yes | yes | - | - | - | - | - | - | - | - |
 | /system/pdf-selftest | yes | yes | - | - | - | - | - | - | - | - |
+| /weighbridge/drivers | yes | yes | yes | - | yes | - | - | - | - | yes |
 | /weighbridge/gate | yes | yes | yes | - | yes | - | - | - | - | - |
 | /weighbridge/history | yes | yes | yes | - | - | - | - | - | - | yes |
 | /weighbridge/integrity | yes | yes | - | - | - | - | - | - | - | yes |
 | /weighbridge/on-site | yes | yes | yes | - | yes | - | - | - | - | yes |
 | /weighbridge/transactions | yes | yes | yes | - | yes | - | - | - | - | yes |
+| /weighbridge/vehicles | yes | yes | yes | - | yes | - | - | - | - | yes |
 
 ## Page URLs
 |  | admin | manager | supervisor | store_keeper | weighbridge_operator | production | quality_technician | qc_manager | hr | auditor |
@@ -127,12 +129,14 @@ Source: module permissions.ts, nav.ts and page guards. Not a live probe; dynamic
 | /system/ocr-lab | yes | yes | - | - | - | - | - | - | - | - |
 | /system/pdf-selftest | yes | yes | - | - | - | - | - | - | - | - |
 | /weighbridge | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes |
+| /weighbridge/drivers | yes | yes | yes | - | yes | - | - | - | - | yes |
 | /weighbridge/gate | yes | yes | yes | - | yes | - | - | - | - | - |
 | /weighbridge/gate/[id] | yes | yes | yes | - | yes | - | - | - | - | - |
 | /weighbridge/history | yes | yes | yes | - | - | - | - | - | - | yes |
 | /weighbridge/integrity | yes | yes | - | - | - | - | - | - | - | yes |
 | /weighbridge/on-site | yes | yes | yes | - | yes | - | - | - | - | yes |
 | /weighbridge/transactions | yes | yes | yes | - | yes | - | - | - | - | yes |
+| /weighbridge/vehicles | yes | yes | yes | - | yes | - | - | - | - | yes |
 | /weighbridge/transactions/[id] | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes |
 | /weighbridge/transactions/[id]/review | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes |
 

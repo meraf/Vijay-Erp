@@ -6,7 +6,7 @@
 - [x] B5 Payroll run screens. B6 builds on payroll_run_lines.breakdown (adjustment steps are `adj:<id>` with `adjusts` and `reason`) and server/view.ts. B11 must check that the 1400 lock triggers accept replicated rows (1705 skips them when sync.applying is on).
 - [x] B6 Payroll outputs. Not run (no dependencies): B15 must run tests and typecheck, run `pdf:selftest`, and look at Hindi and Amharic payslips.
 - [x] B7 Small fixes. Delete `rebar-erp.txt` by hand (a zip cannot delete). Verified with PostgreSQL 16 and Node 22: typecheck, lint, 1188 tests, i18n check, build and smoke all pass, which also covers B1-B6 code. B8: point the vehicle search hit (`weighbridge/server/summary.ts`) at the new vehicle page.
-- [ ] B8 Vehicles and drivers
+- [x] B8 Vehicles and drivers. Not run (no network, so no dependencies or database): typecheck, lint, tests including the new database test, i18n:check, build, smoke, browser. Still open: the gate Start screen takes the driver as typed text and does not use the driver list, the Active flag or a vehicle's usual party.
 - [ ] B9 Weighbridge archive and reports
 - [ ] B10 Network cameras
 - [ ] B11 Head-office sync

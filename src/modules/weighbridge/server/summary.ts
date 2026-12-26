@@ -46,6 +46,6 @@ export async function searchWeighbridge(query: string, opts: { locale: string; l
     SELECT id, plate_display AS "plateDisplay", plate_normalized AS plate FROM vehicles WHERE plate_normalized ILIKE ${byPlate} ORDER BY last_seen_at DESC NULLS LAST LIMIT ${limit}`);
   return [
     ...visits.map((r): WeighbridgeSearchHit => ({ kind: 'transaction', id: r.id, number: r.reportNo, label: [r.plate, localizedName(r, opts.locale) || r.code].filter(Boolean).join(' · '), href: `/weighbridge/transactions/${r.id}` })),
-    ...vehicles.map((r): WeighbridgeSearchHit => ({ kind: 'vehicle', id: r.id, number: r.plateDisplay, label: r.plateDisplay, href: `/weighbridge/transactions?q=${encodeURIComponent(r.plate)}` })),
+    ...vehicles.map((r): WeighbridgeSearchHit => ({ kind: 'vehicle', id: r.id, number: r.plateDisplay, label: r.plateDisplay, href: `/weighbridge/vehicles?q=${encodeURIComponent(r.plate)}` })),
   ];
 }

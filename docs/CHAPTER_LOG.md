@@ -460,3 +460,10 @@ Pay rule versions, preview, pay profiles with encrypted bank details, advances s
 - Weighbridge global search (`weighbridge/search.ts`); a vehicle hit opens Transactions filtered by plate.
 - `excel` allowed as an untranslated word (the i18n check failed on `payroll.outputs.excel`). Removed the empty `rebar-erp.txt`.
 - Checked: typecheck, lint, 1188 tests including the database ones, i18n check, build, smoke against `next start`, certificate footer in Hindi and Amharic.
+
+## Fix B8: vehicles and drivers
+- Pages `/weighbridge/vehicles` and `/weighbridge/drivers` (`weighbridge.view`; add and edit need `weighbridge.operate`) with search, filter, sort, paging, add/edit and a history sheet: visits, plus registry changes for `audit.view`. Nav entries added; a vehicle search hit now opens the vehicle page.
+- APIs extended: `POST /api/weighbridge/vehicles` takes `id` (edit) and `createOnly` (refuse a registered plate instead of overwriting it); `GET` takes `sort`, `direction`. `GET /api/weighbridge/drivers` now returns `{rows,total,page,pageSize}` and takes `status`, `sort`. Transactions take `vehicleId`, `driverId`.
+- Rules: a plate can be corrected only while no visit uses the vehicle; renaming a driver onto another is refused. Registry audit rows now carry before/after (the ID note text is left out).
+- Driver history matches name and phone, because visits store the driver as text.
+- Checked: message parity and brace balance in four languages (without ICU parsing), registry generation. NOT VERIFIED: typecheck, lint, tests, i18n:check, build, browser.

@@ -16,6 +16,12 @@ export type Slot = CameraSlotKey;
 export type Purpose = CameraPurpose;
 export const VEHICLE_TYPES = ['truck', 'trailer', 'tipper', 'tractor', 'van', 'car', 'other'] as const;
 export type VehicleType = (typeof VEHICLE_TYPES)[number];
+export const VEHICLE_SORTS = ['last_seen', 'plate', 'visits'] as const;
+export type VehicleSort = (typeof VEHICLE_SORTS)[number];
+export const DRIVER_SORTS = ['last_seen', 'name'] as const;
+export type DriverSort = (typeof DRIVER_SORTS)[number];
+export const DRIVER_STATUSES = ['active', 'inactive', 'all'] as const;
+export type DriverStatus = (typeof DRIVER_STATUSES)[number];
 
 /** What each direction may carry. Buying brings in raw material or scrap; selling sends out scrap, raw material or finished product. */
 export const BUYABLE_ITEM_TYPES = ['raw_material', 'scrap'] as const;

@@ -3,7 +3,7 @@ import { db } from '@/db/client';
 import { apiRoute } from '@/lib/api/route';
 import { LOCALIZATION_KEYS } from '@/modules/settings/lib/schemas';
 import { getSetting } from '@/modules/settings/server';
-import { STATUSES, TRANSACTION_TYPES, WeighbridgeError } from '../lib/constants';
+import { DRIVER_SORTS, DRIVER_STATUSES, STATUSES, TRANSACTION_TYPES, VEHICLE_SORTS, WeighbridgeError } from '../lib/constants';
 import { cancelSchema, closeSchema, detailsSchema, driverSchema, openSchema, overrideSchema, passSchema, vehicleSchema, verifySchema } from '../lib/schema';
 import { weighbridgeSettingsSchema } from '../lib/settings';
 import { closeTransaction } from './close';
@@ -12,7 +12,7 @@ import { overrideFlags, recordPass, verifyPass } from './passes';
 import { loadWeighbridgeSettings, saveWeighbridgeSettings } from './settings';
 import { getTodaySummary } from './summary';
 import { cancelTransaction, listOnSite, listTransactions, matchOnSite, openTransaction, updateDetails } from './transactions';
-import { listDrivers, listVehicles, saveDriver, saveVehicle } from './vehicles';
+import { countDrivers, listDrivers, listVehicles, saveDriver, saveVehicle } from './vehicles';
 
 /** Handlers behind /api/weighbridge/**. The services validate again and raise `WeighbridgeError`, which `apiRoute` maps to the envelope. */
 const VIEW = { permission: 'weighbridge.view' } as const;
@@ -28,7 +28,7 @@ const zone = async () => (await getSetting<string>(db as never, LOCALIZATION_KEY
 const listQuery = z.object({
   ...paging,
   status: z.enum(STATUSES).optional(), type: z.enum(TRANSACTION_TYPES).optional(),
-  partyId: z.uuid().optional(), itemId: z.uuid().optional(), from: day, to: day,
+  partyId: z.uuid().optional(), itemId: z.uuid().optional(), vehicleId: z.uuid().optional(), driverId: z.uuid().optional(), from: day, to: day,
   sort: z.enum(['opened_at', 'closed_at', 'report_no', 'net_kg', 'status']).default('opened_at'),
   direction: z.enum(['asc', 'desc']).default('desc'),
 });
@@ -53,12 +53,18 @@ export const closeRoute = apiRoute({ ...write('weighbridge.close'), params, body
 export const onSiteRoute = apiRoute(VIEW, (c) => listOnSite({ tx: c.tx }));
 export const matchRoute = apiRoute({ ...VIEW, query: z.object({ plate: z.string().trim().max(32).optional() }) }, (c) => matchOnSite(c.query.plate, { tx: c.tx }));
 export const summaryRoute = apiRoute(VIEW, async (c) => getTodaySummary({ tx: c.tx, now: c.now, timeZone: await zone() }));
-export const vehiclesRoute = apiRoute({ ...VIEW, query: z.object({ ...paging, partyId: z.uuid().optional() }) }, async (c) => ({
-  ...(await listVehicles({ q: c.query.q, partyId: c.query.partyId }, { ...slice(c.query), tx: c.tx })), page: c.query.page, pageSize: c.query.pageSize,
+const direction = z.enum(['asc', 'desc']).default('desc');
+export const vehiclesRoute = apiRoute({ ...VIEW, query: z.object({ ...paging, partyId: z.uuid().optional(), sort: z.enum(VEHICLE_SORTS).default('last_seen'), direction }) }, async (c) => ({
+  ...(await listVehicles({ q: c.query.q, partyId: c.query.partyId }, { ...slice(c.query), sort: c.query.sort, direction: c.query.direction, tx: c.tx })), page: c.query.page, pageSize: c.query.pageSize,
 }));
 export const vehicleSaveRoute = apiRoute({ ...write('weighbridge.operate'), body: vehicleSchema }, (c) => saveVehicle(c.tx, c.body, ctx(c)));
-export const driversRoute = apiRoute({ ...VIEW, query: z.object({ q: paging.q, includeInactive: z.enum(['true', 'false']).optional(), limit: z.coerce.number().int().min(1).max(200).default(50) }) }, (c) =>
-  listDrivers({ q: c.query.q, limit: c.query.limit, includeInactive: c.query.includeInactive === 'true', tx: c.tx }));
+export const driversRoute = apiRoute({ ...VIEW, query: z.object({ ...paging, status: z.enum(DRIVER_STATUSES).default('active'), sort: z.enum(DRIVER_SORTS).default('last_seen'), direction }) }, async (c) => {
+  const { q, status, sort, page, pageSize } = c.query;
+  return {
+    rows: await listDrivers({ q, status, sort, direction: c.query.direction, ...slice(c.query), tx: c.tx }),
+    total: await countDrivers({ q, status }, { tx: c.tx }), page, pageSize,
+  };
+});
 export const driverSaveRoute = apiRoute({ ...write('weighbridge.operate'), body: driverSchema }, (c) => saveDriver(c.tx, c.body, ctx(c)));
 export const settingsGetRoute = apiRoute(VIEW, (c) => loadWeighbridgeSettings(c.tx));
 export const settingsSaveRoute = apiRoute({ ...write('weighbridge.settings'), body: weighbridgeSettingsSchema }, (c) => saveWeighbridgeSettings(c.tx, c.body, ctx(c)));

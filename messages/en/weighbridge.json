@@ -5,7 +5,8 @@
     "console": "Gate console",
     "onSite": "On site",
     "transactions": "Transactions",
-    "vehicles": "Vehicles"
+    "vehicles": "Vehicles",
+    "drivers": "Drivers"
   },
   "type": {
     "buy": "Buying",
@@ -314,7 +315,10 @@
     "document_tampered": "The stored copy has been changed and cannot be opened.",
     "integrity_scope_invalid": "Enter a report number or a valid date range.",
     "integrity_range_too_long": "Choose at most {days} days at a time.",
-    "reading_unconfirmed": "Check this reading and confirm it before saving."
+    "reading_unconfirmed": "Check this reading and confirm it before saving.",
+    "vehicle_not_found": "This vehicle does not exist.",
+    "vehicle_exists": "Vehicle {plate} is already registered. Find it in the list and edit it.",
+    "plate_locked": "This vehicle already has visits, so its plate cannot be changed."
   },
   "console": {
     "arrival": "Arrival weighing",

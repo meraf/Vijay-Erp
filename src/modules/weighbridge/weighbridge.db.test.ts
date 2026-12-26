@@ -13,7 +13,7 @@ import { setBatchStatus } from '@/modules/batches/server/status';
 import { WeighbridgeError, type Slot } from './lib/constants';
 import {
   cancelTransaction, closeTransaction, getReportData, getTodaySummary, getTransaction, listOnSite, listTransactions, listVehicles, loadWeighbridgeSettings, matchOnSite,
-  openTransaction, overrideFlags, recordPass, saveDriver, saveVehicle, saveWeighbridgeSettings, searchWeighbridge, updateDetails, verifyPass, listDrivers,
+  openTransaction, overrideFlags, recordPass, countDrivers, saveDriver, saveVehicle, saveWeighbridgeSettings, searchWeighbridge, updateDetails, verifyPass, listDrivers,
 } from './server';
 
 /** Runs only with PG_TEST_URL set. Each run uses its own schema and drops it at the end. */
@@ -382,6 +382,28 @@ describe.skipIf(!url)('weighbridge on PostgreSQL', () => {
     expect(t.transaction.driverName).toBe('Suresh');
     const edited = await run((tx) => updateDetails(tx, { transactionId: t.transaction.id, referenceNo: 'DN-2', notes: 'Wet material' }, { actor }));
     expect(edited).toMatchObject({ referenceNo: 'DN-2', notes: 'Wet material', driverName: null });
+  });
+
+  it('keeps the registry safe to edit and lists each row\'s visits', async () => {
+    const add = (plate: string) => run((tx) => saveVehicle(tx, { plate, createOnly: true }, { actor }));
+    expect(await code(add('mh 12 ab 1234'))).toBe('vehicle_exists');
+    const spare = await add('GJ01XX0001');
+    // An unused registration can be corrected; a vehicle with visits cannot.
+    expect((await run((tx) => saveVehicle(tx, { id: spare.id, plate: 'GJ01XX0002' }, { actor }))).plateNormalized).toBe('GJ01XX0002');
+    expect(await code(run((tx) => saveVehicle(tx, { id: spare.id, plate: 'MH12AB1234' }, { actor })))).toBe('vehicle_exists');
+    const used = (await listVehicles({ q: 'mh12' }, { tx: orm as never, sort: 'plate', direction: 'asc' })).rows[0]!;
+    expect(used.partyNames).not.toBeNull();
+    expect(await code(run((tx) => saveVehicle(tx, { id: used.id, plate: 'MH12AB9999' }, { actor })))).toBe('plate_locked');
+    expect((await listTransactions({ vehicleId: used.id }, { tx: orm as never })).total).toBeGreaterThan(0);
+    expect((await listTransactions({ vehicleId: spare.id }, { tx: orm as never })).total).toBe(0);
+
+    const suresh = (await listDrivers({ q: 'suresh', tx: orm as never }))[0]!;
+    expect(await code(run((tx) => saveDriver(tx, { id: suresh.id, name: 'Ramesh', phone: '9000000001' }, { actor })))).toBe('driver_exists');
+    const ramesh = (await listDrivers({ q: 'ramesh', tx: orm as never }))[0]!;
+    expect((await listTransactions({ driverId: ramesh.id }, { tx: orm as never })).total).toBeGreaterThan(0);
+    await run((tx) => saveDriver(tx, { id: suresh.id, name: 'Suresh', phone: '9000000002', isActive: false }, { actor }));
+    expect(await countDrivers({ status: 'inactive' }, { tx: orm as never })).toBe(1);
+    expect((await listDrivers({ status: 'inactive', tx: orm as never })).map((d) => d.id)).toEqual([suresh.id]);
   });
 
   it('stores and validates the settings', async () => {

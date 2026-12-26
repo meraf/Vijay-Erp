@@ -9,7 +9,7 @@ export type { TransactionDetail, ReportData, PassDetail, PassImage, EventRow, Al
 export { afterCloseHooks, stockBookkeeping } from './hooks';
 export type { AfterCloseContext, AfterCloseHook, PostedLine } from './hooks';
 export { loadWeighbridgeSettings, saveWeighbridgeSettings } from './settings';
-export { listVehicles, getVehicle, saveVehicle, listDrivers, saveDriver, ensureVehicle } from './vehicles';
+export { listVehicles, getVehicle, saveVehicle, listDrivers, countDrivers, saveDriver, ensureVehicle } from './vehicles';
 export type { VehicleRow, DriverRow } from './vehicles';
 export { getTodaySummary, searchWeighbridge } from './summary';
 export { verifyEvidenceIntegrity, type IntegrityScope } from './integrity';

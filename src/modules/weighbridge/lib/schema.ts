@@ -94,6 +94,10 @@ export const detailsSchema = z.object({
 });
 
 export const vehicleSchema = z.object({
+  /** Set when editing a registry row: the plate can then be corrected while no visit uses the vehicle. */
+  id: id.optional(),
+  /** Set by "Add vehicle": refuse a plate that is already registered instead of overwriting it. */
+  createOnly: z.boolean().default(false),
   plate: text(32).min(2),
   vehicleType: z.enum(VEHICLE_TYPES).nullish(),
   defaultPartyId: id.nullish(),

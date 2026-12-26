@@ -5,7 +5,8 @@
     "console": "የመግቢያ በር መቆጣጠሪያ",
     "onSite": "በግቢ ውስጥ",
     "transactions": "ግብይቶች",
-    "vehicles": "ተሽከርካሪዎች"
+    "vehicles": "ተሽከርካሪዎች",
+    "drivers": "አሽከርካሪዎች"
   },
   "type": {
     "buy": "ግዢ",
@@ -314,7 +315,10 @@
     "document_tampered": "የተቀመጠው ቅጂ ስለተቀየረ ሊከፈት አይችልም።",
     "integrity_scope_invalid": "የሪፖርት ቁጥር ወይም ትክክለኛ የቀን ክልል ያስገቡ።",
     "integrity_range_too_long": "በአንድ ጊዜ ቢበዛ {days} ቀናት ይምረጡ።",
-    "reading_unconfirmed": "ከማስቀመጥዎ በፊት ይህን ንባብ አረጋግጠው ያጽድቁ።"
+    "reading_unconfirmed": "ከማስቀመጥዎ በፊት ይህን ንባብ አረጋግጠው ያጽድቁ።",
+    "vehicle_not_found": "ይህ ተሽከርካሪ የለም።",
+    "vehicle_exists": "ተሽከርካሪ {plate} አስቀድሞ ተመዝግቧል። በዝርዝሩ ውስጥ ፈልገው ያርሙት።",
+    "plate_locked": "ይህ ተሽከርካሪ ጉዞዎች ስላሉት ታርጋውን መቀየር አይቻልም።"
   },
   "console": {
     "arrival": "የመግቢያ ምዘና",

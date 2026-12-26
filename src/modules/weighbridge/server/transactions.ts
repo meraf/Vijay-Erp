@@ -130,6 +130,8 @@ export async function matchOnSite(plate: string | null | undefined, opts: { thre
 
 export interface TransactionFilters {
   q?: string; status?: TransactionStatus; type?: TransactionType; partyId?: string; itemId?: string;
+  /** Visit history of one registry row. A visit keeps the driver as text, so a driver is matched on name and phone. */
+  vehicleId?: string; driverId?: string;
   /** Plant calendar days, YYYY-MM-DD, inclusive. */
   from?: string; to?: string;
 }
@@ -154,6 +156,9 @@ export async function listTransactions(
       AND (${filters.type ?? null}::text IS NULL OR t.type = ${filters.type ?? null})
       AND (${filters.partyId ?? null}::uuid IS NULL OR t.party_id = ${filters.partyId ?? null}::uuid)
       AND (${filters.itemId ?? null}::uuid IS NULL OR t.item_id = ${filters.itemId ?? null}::uuid)
+      AND (${filters.vehicleId ?? null}::uuid IS NULL OR t.vehicle_id = ${filters.vehicleId ?? null}::uuid)
+      AND (${filters.driverId ?? null}::uuid IS NULL OR EXISTS (SELECT 1 FROM drivers d WHERE d.id = ${filters.driverId ?? null}::uuid
+        AND lower(d.name) = lower(t.driver_name) AND COALESCE(d.phone, '') = COALESCE(t.driver_phone, '')))
       AND (${filters.from ?? null}::date IS NULL OR (t.opened_at AT TIME ZONE ${tz})::date >= ${filters.from ?? null}::date)
       AND (${filters.to ?? null}::date IS NULL OR (t.opened_at AT TIME ZONE ${tz})::date <= ${filters.to ?? null}::date)`;
   const order = sql.raw(`${SORTS[opts.sort ?? 'opened_at']} ${opts.direction === 'asc' ? 'ASC' : 'DESC'} NULLS LAST, t.report_no DESC`);

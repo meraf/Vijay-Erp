@@ -5,7 +5,8 @@
     "console": "To'annoo balbalaa",
     "onSite": "Bakka hojii keessa",
     "transactions": "Daldalawwan",
-    "vehicles": "Konkolaattonni"
+    "vehicles": "Konkolaattonni",
+    "drivers": "Konkolaachistoota"
   },
   "type": {
     "buy": "Bituu",
@@ -314,7 +315,10 @@
     "document_tampered": "Garagalchi olkaa’ame jijjiirameera, banamuus hin danda’u.",
     "integrity_scope_invalid": "Lakkoofsa gabaasaa yookaan daangaa guyyaa sirrii galchaa.",
     "integrity_range_too_long": "Yeroo tokkotti yoo baay’ate guyyaa {days} filadhaa.",
-    "reading_unconfirmed": "Osoo hin olkaaʼin dura dubbisa kana mirkaneessi."
+    "reading_unconfirmed": "Osoo hin olkaaʼin dura dubbisa kana mirkaneessi.",
+    "vehicle_not_found": "Konkolaataan kun hin jiru.",
+    "vehicle_exists": "Konkolaataan {plate} duraan galmaa'eera. Tarree keessaa barbaadii gulaali.",
+    "plate_locked": "Konkolaataan kun waan imala qabuuf gabateen isaa jijjiiramuu hin danda'u."
   },
   "console": {
     "arrival": "Madaallii galumsaa",

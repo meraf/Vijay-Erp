@@ -102,9 +102,11 @@ Derived from the code on 2026-12-25 (menu entries); the owner should confirm it.
 | /system/backups | yes | - | - | - | - | - | - | - | - | - |
 | /system/ocr-lab | yes | yes | - | - | - | - | - | - | - | - |
 | /system/pdf-selftest | yes | yes | - | - | - | - | - | - | - | - |
+| /weighbridge/drivers | yes | yes | yes | - | yes | - | - | - | - | yes |
 | /weighbridge/gate | yes | yes | yes | - | yes | - | - | - | - | - |
 | /weighbridge/history | yes | yes | yes | - | - | - | - | - | - | yes |
 | /weighbridge/integrity | yes | yes | - | - | - | - | - | - | - | yes |
 | /weighbridge/on-site | yes | yes | yes | - | yes | - | - | - | - | yes |
 | /weighbridge/transactions | yes | yes | yes | - | yes | - | - | - | - | yes |
+| /weighbridge/vehicles | yes | yes | yes | - | yes | - | - | - | - | yes |
 
