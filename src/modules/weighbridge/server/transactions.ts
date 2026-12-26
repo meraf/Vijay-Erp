@@ -2,6 +2,7 @@ import { db } from '@/db/client';
 import { serverEnv } from '@/config/env';
 import { newId } from '@/lib/ids';
 import { sqlPorts, type LedgerPorts } from '@/modules/inventory/server/ports';
+import type { SQL } from 'drizzle-orm';
 import { one, rows, sql, type Executor } from '@/modules/inventory/server/sql';
 import { clean, like } from '@/modules/batches/server/util';
 import { BUYABLE_ITEM_TYPES, PARTY_TYPES, PERMISSION, SELLABLE_ITEM_TYPES, WeighbridgeError, type TransactionStatus, type TransactionType } from '../lib/constants';
@@ -132,6 +133,10 @@ export interface TransactionFilters {
   q?: string; status?: TransactionStatus; type?: TransactionType; partyId?: string; itemId?: string;
   /** Visit history of one registry row. A visit keeps the driver as text, so a driver is matched on name and phone. */
   vehicleId?: string; driverId?: string;
+  /** Anyone who opened, weighed or closed the visit. */
+  operatorId?: string;
+  /** Whether an operator changed something that was read: the weight, or a plate or text reading. */
+  corrections?: boolean;
   /** Plant calendar days, YYYY-MM-DD, inclusive. */
   from?: string; to?: string;
 }
@@ -142,15 +147,22 @@ export interface TransactionSummary {
 const SORTS = { opened_at: 't.opened_at', closed_at: 't.closed_at', report_no: 't.report_no', net_kg: 't.net_kg', status: 't.status' } as const;
 export type TransactionSort = keyof typeof SORTS;
 
-export async function listTransactions(
-  filters: TransactionFilters = {},
-  opts: { limit?: number; offset?: number; sort?: TransactionSort; direction?: 'asc' | 'desc'; timeZone?: string; tx?: Executor } = {},
-): Promise<{ rows: TransactionSummary[]; total: number }> {
-  const executor = opts.tx ?? (db as unknown as Executor);
-  const tz = opts.timeZone ?? serverEnv().DEFAULT_TIMEZONE;
+/** True for a weighing (alias `cp`) whose weight or reading was corrected by a person. */
+export const CORRECTED_PASS = sql.raw(`(cp.weight_source = 'ocr_corrected' OR EXISTS (SELECT 1 FROM ocr_confirmations oc WHERE oc.status = 'overridden' AND oc.reading_id IN (
+  SELECT cp.scale_reading_id UNION ALL SELECT unnest(ARRAY[ci.plate_reading_id, ci.weight_reading_id, ci.text_reading_id]) FROM weighbridge_pass_images ci WHERE ci.pass_id = cp.id)))`);
+
+/**
+ * The conditions every list, export and report shares, so the same filters always pick the same visits.
+ * Expects `weighbridge_transactions t` joined to `parties p`. `day` is the column the from/to days apply to.
+ */
+export function transactionWhere(filters: TransactionFilters, timeZone: string, day: 'opened_at' | 'closed_at' = 'opened_at'): SQL {
   const q = clean(filters.q) ? like(clean(filters.q)!) : null;
-  const where = sql`
-    WHERE (${q}::text IS NULL OR t.report_no ILIKE ${q} OR COALESCE(t.plate_front_confirmed, '') ILIKE ${q} OR COALESCE(t.plate_rear_confirmed, '') ILIKE ${q}
+  const operator = filters.operatorId ?? null;
+  const at = sql.raw(`(t.${day} AT TIME ZONE `);
+  const corrected = sql`(EXISTS (SELECT 1 FROM weighbridge_passes cp WHERE cp.transaction_id = t.id AND ${CORRECTED_PASS})
+    OR EXISTS (SELECT 1 FROM weighbridge_events ce WHERE ce.transaction_id = t.id AND ce.kind = 'weight_corrected'))`;
+  return sql`
+    (${q}::text IS NULL OR t.report_no ILIKE ${q} OR COALESCE(t.plate_front_confirmed, '') ILIKE ${q} OR COALESCE(t.plate_rear_confirmed, '') ILIKE ${q}
         OR COALESCE(t.driver_name, '') ILIKE ${q} OR COALESCE(t.reference_no, '') ILIKE ${q} OR p.names::text ILIKE ${q} OR p.code::text ILIKE ${q})
       AND (${filters.status ?? null}::text IS NULL OR t.status = ${filters.status ?? null})
       AND (${filters.type ?? null}::text IS NULL OR t.type = ${filters.type ?? null})
@@ -159,8 +171,20 @@ export async function listTransactions(
       AND (${filters.vehicleId ?? null}::uuid IS NULL OR t.vehicle_id = ${filters.vehicleId ?? null}::uuid)
       AND (${filters.driverId ?? null}::uuid IS NULL OR EXISTS (SELECT 1 FROM drivers d WHERE d.id = ${filters.driverId ?? null}::uuid
         AND lower(d.name) = lower(t.driver_name) AND COALESCE(d.phone, '') = COALESCE(t.driver_phone, '')))
-      AND (${filters.from ?? null}::date IS NULL OR (t.opened_at AT TIME ZONE ${tz})::date >= ${filters.from ?? null}::date)
-      AND (${filters.to ?? null}::date IS NULL OR (t.opened_at AT TIME ZONE ${tz})::date <= ${filters.to ?? null}::date)`;
+      AND (${operator}::uuid IS NULL OR t.opened_by = ${operator}::uuid OR t.closed_by = ${operator}::uuid
+        OR EXISTS (SELECT 1 FROM weighbridge_passes wp WHERE wp.transaction_id = t.id AND wp.operator_id = ${operator}::uuid))
+      ${filters.corrections === undefined ? sql`` : filters.corrections ? sql`AND ${corrected}` : sql`AND NOT ${corrected}`}
+      AND (${filters.from ?? null}::date IS NULL OR ${at}${timeZone})::date >= ${filters.from ?? null}::date)
+      AND (${filters.to ?? null}::date IS NULL OR ${at}${timeZone})::date <= ${filters.to ?? null}::date)`;
+}
+
+export async function listTransactions(
+  filters: TransactionFilters = {},
+  opts: { limit?: number; offset?: number; sort?: TransactionSort; direction?: 'asc' | 'desc'; timeZone?: string; tx?: Executor } = {},
+): Promise<{ rows: TransactionSummary[]; total: number }> {
+  const executor = opts.tx ?? (db as unknown as Executor);
+  const tz = opts.timeZone ?? serverEnv().DEFAULT_TIMEZONE;
+  const where = sql`WHERE ${transactionWhere(filters, tz)}`;
   const order = sql.raw(`${SORTS[opts.sort ?? 'opened_at']} ${opts.direction === 'asc' ? 'ASC' : 'DESC'} NULLS LAST, t.report_no DESC`);
   const limit = Math.min(Math.max(opts.limit ?? 50, 1), 200);
   const list = await rows<TransactionSummary>(executor, sql`

@@ -318,7 +318,8 @@
     "reading_unconfirmed": "Osoo hin olkaaʼin dura dubbisa kana mirkaneessi.",
     "vehicle_not_found": "Konkolaataan kun hin jiru.",
     "vehicle_exists": "Konkolaataan {plate} duraan galmaa'eera. Tarree keessaa barbaadii gulaali.",
-    "plate_locked": "Konkolaataan kun waan imala qabuuf gabateen isaa jijjiiramuu hin danda'u."
+    "plate_locked": "Konkolaataan kun waan imala qabuuf gabateen isaa jijjiiramuu hin danda'u.",
+    "bulk_reprint_not_allowed": "{count, plural, one {Gabaasni filatame # duraan kennameera. Irra deebiin maxxansuuf to’ataa gaafadhu.} other {Gabaasonni filataman # duraan kennamaniiru. Irra deebiin maxxansuuf to’ataa gaafadhu.}}"
   },
   "console": {
     "arrival": "Madaallii galumsaa",

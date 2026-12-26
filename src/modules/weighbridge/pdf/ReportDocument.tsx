@@ -1,4 +1,6 @@
 import { PdfDocument, PdfImageGrid, PdfKeyValueGrid, PdfPage, PdfQr, PdfSection, PdfSignatureBlock, PdfTable, PdfTitle, ScriptText, useT } from '@/modules/print/pdf';
+import type { ReactNode } from 'react';
+import { RenderProvider, useRender } from '@/modules/print/pdf/context';
 import type { ReportModel } from './model';
 
 /** Keyed by pass kind and slot; absent when there is no readable photo. */
@@ -6,6 +8,22 @@ export type Photos = Record<string, Uint8Array>;
 
 export function ReportDocument({ model: m, photos, url }: { model: ReportModel; photos: Photos; url: string }) {
   return <PdfDocument title={m.number}><Body model={m} photos={photos} url={url} /></PdfDocument>;
+}
+
+/** The footer and watermark belong to one visit, so each visit overrides them for its own pages. */
+function ForVisit({ number, watermark, children }: { number: string; watermark?: 'reprint'; children: ReactNode }) {
+  const state = useRender();
+  return <RenderProvider value={{ ...state, documentNumber: number, watermark: watermark ?? null }}>{children}</RenderProvider>;
+}
+
+export function CombinedReportDocument({ entries }: { entries: { model: ReportModel; photos: Photos; url: string; watermark?: 'reprint' }[] }) {
+  return (
+    <PdfDocument title={entries.map((e) => e.model.number).join(', ')}>
+      {entries.map((e) => (
+        <ForVisit key={e.model.number} number={e.model.number} watermark={e.watermark}><Body model={e.model} photos={e.photos} url={e.url} /></ForVisit>
+      ))}
+    </PdfDocument>
+  );
 }
 
 function Body({ model: m, photos, url }: { model: ReportModel; photos: Photos; url: string }) {

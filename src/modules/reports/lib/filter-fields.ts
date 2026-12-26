@@ -3,9 +3,11 @@ import { z } from 'zod';
 export type FilterField =
   | { key: string; kind: 'enum'; options: string[] }
   | { key: string; kind: 'boolean' | 'date' | 'uuid' | 'number' }
+  /** A record chosen by name; `lookup` says which list. */
+  | { key: string; kind: 'lookup'; lookup: string }
   | { key: string; kind: 'text'; max?: number };
 
-type Json = { type?: string; enum?: unknown[]; format?: string; pattern?: string; maxLength?: number; anyOf?: Json[]; oneOf?: Json[] };
+type Json = { type?: string; enum?: unknown[]; format?: string; pattern?: string; maxLength?: number; lookup?: string; anyOf?: Json[]; oneOf?: Json[] };
 
 const DAY = '\\d{4}-\\d{2}-\\d{2}';
 
@@ -24,6 +26,8 @@ export function filterFields(schema: z.ZodType): FilterField[] {
   }
   return Object.entries(json.properties ?? {}).map(([key, raw]): FilterField => {
     const p = resolve(raw);
+    const lookup = p.lookup ?? raw.lookup;
+    if (lookup) return { key, kind: 'lookup', lookup };
     if (Array.isArray(p.enum) && p.enum.length) return { key, kind: 'enum', options: p.enum.map(String) };
     if (p.type === 'boolean') return { key, kind: 'boolean' };
     if (p.type === 'integer' || p.type === 'number') return { key, kind: 'number' };

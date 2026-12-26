@@ -10,8 +10,8 @@ import { pdfResponse } from '@/modules/print/server/response';
 import { pdfT } from '@/modules/print/pdf/translate';
 import { exportCsv, exportXlsx, renderReportPdf } from '@/modules/reports';
 import { filtersFromParams } from '@/modules/reports/lib/query';
-import { describeFilters, reportContext } from '@/modules/reports/server/context';
-import { parseFilters, reportFields, requireReport } from '@/modules/reports/server/run';
+import { describeFilters, lookupNames, reportContext } from '@/modules/reports/server/context';
+import { missingFilters, parseFilters, reportFields, reportFormats, requireReport } from '@/modules/reports/server/run';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -36,8 +36,11 @@ export const GET = apiRoute(
     const search = new URL(c.request.url).searchParams;
     const raw = filtersFromParams(fields, (k) => search.get(k));
     const filters = parseFilters(report, raw);
+    if (!reportFormats(report).includes(c.query.format)) throw new AppError('validation_failed', { fields: ['format'] }, 400);
+    const missing = missingFilters(report, filters as Record<string, unknown>);
+    if (missing.length) throw new AppError('validation_failed', { fields: missing }, 400);
     const ctx = await reportContext(c.user, c.query.locale);
-    const filterSummary = describeFilters(fields, raw, ctx.locale);
+    const filterSummary = describeFilters(fields, raw, ctx.locale, await lookupNames(fields, raw, ctx.locale));
     // Writing the audit row takes a lock every other write waits for, so it comes after anything slow.
     const record = () => writeAudit(c.tx, {
       action: 'report.export', entityType: 'report', entityId: report.id,

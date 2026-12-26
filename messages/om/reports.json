@@ -32,7 +32,8 @@
     "pdfLimit": "PDF sararoota {limit} qofa qabata; gabaasni kun {count} qaba. PDF sararoota jalqabaa {limit} agarsiisa. Tarreeffama guutuuf Excel yookaan CSV fayyadami.",
     "viewLimit": "Iskiriiniin sararoota jalqabaa {limit} agarsiisa. Gabaasa guutuu argachuuf gara Excel yookaan CSV erguu.",
     "totals": "Walitti qabama",
-    "totalsAll": "Walitti qabamni sararoota {count} hunda of keessaa qaba."
+    "totalsAll": "Walitti qabamni sararoota {count} hunda of keessaa qaba.",
+    "choose": "Gabaasa kana banuuf {filters} filadhu."
   },
   "index": {
     "title": "Gabaasawwan",
@@ -65,7 +66,13 @@
     "status": "Haala",
     "onlyInStock": "Kuusaa keessa jiru qofa",
     "batchId": "Eenyummaa baachii",
-    "includeReversed": "Kan haqaman dabali"
+    "includeReversed": "Kan haqaman dabali",
+    "party": "Qaama",
+    "material": "Meeshaa",
+    "operator": "Hojjetaa madaalii",
+    "corrections": "Sirreeffama qaba",
+    "period": "Yeroodhaan qoodi",
+    "exception": "Haala addaa"
   },
   "values": {
     "raw_material": "Meeshaa ka'umsaa",
@@ -97,7 +104,24 @@
     "period": "Ji'aan",
     "active": "Hojii irra",
     "inactive": "Hojiin ala",
-    "terminated": "Hojii gadhiise"
+    "terminated": "Hojii gadhiise",
+    "buy": "Bittaa",
+    "sell": "Gurgurtaa",
+    "open": "Eegalameera",
+    "arrival_done": "Mooraa keessa jira",
+    "departure_done": "Cufuuf qophaa’eera",
+    "closed": "Cufameera",
+    "cancelled": "Haqameera",
+    "month": "Ji’a",
+    "plates_disagree": "Gabateen fuulduraa fi duubaa wal hin simu",
+    "plate_changed": "Gabateen madaalii lamaan gidduutti jijjiirameera",
+    "weight_implausible": "Ulfaatina amanamuu hin dandeenye",
+    "net_zero": "Ulfaatinni qulqulluu zeeroo dha",
+    "gross_below_tare": "Tartiibni ulfaatinaa faallaa dha",
+    "manual_weight": "Ulfaatinni harkaan barreeffame",
+    "weight_corrected": "Ulfaatinni sirreeffameera",
+    "camera_failure": "Suuraan kaameraa hin jiru",
+    "reading_corrected": "Dubbisni gabatee yookaan barreeffamaa sirreeffameera"
   },
   "groups": {
     "inventory": "Kuusaa",

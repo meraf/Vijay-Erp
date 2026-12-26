@@ -26,6 +26,10 @@ export function parseFilters<F>(report: ReportDef<F>, raw: unknown): F {
 
 export const reportFields = (report: ReportDef<any>) => filterFields(report.filters);
 
+export const reportFormats = (report: ReportDef<any>) => report.formats ?? (['xlsx', 'csv', 'pdf'] as const);
+/** Required filters that have no value yet. */
+export const missingFilters = (report: ReportDef<any>, filters: Record<string, unknown>) => (report.required ?? []).filter((key) => filters[key] === undefined);
+
 export interface ReportView {
   columns: { key: string; titleKey: string; type: string; total: boolean }[];
   /** Display text of the requested page, one array per row in column order. */
@@ -38,6 +42,9 @@ export interface ReportView {
   limit: number;
   pdfLimit: number;
   pdfTooLong: boolean;
+  formats: readonly ('xlsx' | 'csv' | 'pdf')[];
+  /** Filter keys to choose before there is anything to show. */
+  missing: string[];
 }
 
 /** Runs a report for the screen: validates the filters, reads at most VIEW_ROW_LIMIT rows, sorts, pages and totals them. */
@@ -67,6 +74,8 @@ export async function runReportView(report: ReportDef<any>, rawFilters: unknown,
     truncated: count > VIEW_ROW_LIMIT,
     limit: VIEW_ROW_LIMIT,
     pdfLimit: MAX_PDF_ROWS,
-    pdfTooLong: count > MAX_PDF_ROWS,
+    pdfTooLong: reportFormats(report).includes('pdf') && count > MAX_PDF_ROWS,
+    formats: reportFormats(report),
+    missing: missingFilters(report, filters as Record<string, unknown>),
   };
 }

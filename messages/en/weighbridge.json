@@ -318,7 +318,8 @@
     "reading_unconfirmed": "Check this reading and confirm it before saving.",
     "vehicle_not_found": "This vehicle does not exist.",
     "vehicle_exists": "Vehicle {plate} is already registered. Find it in the list and edit it.",
-    "plate_locked": "This vehicle already has visits, so its plate cannot be changed."
+    "plate_locked": "This vehicle already has visits, so its plate cannot be changed.",
+    "bulk_reprint_not_allowed": "{count, plural, one {# chosen report was already issued. Ask a supervisor to reprint it.} other {# chosen reports were already issued. Ask a supervisor to reprint them.}}"
   },
   "console": {
     "arrival": "Arrival weighing",

@@ -32,7 +32,8 @@
     "pdfLimit": "PDF ቢበዛ {limit} ረድፎችን ይይዛል፤ ይህ ሪፖርት {count} አለው። PDF የመጀመሪያዎቹን {limit} ረድፎች ያሳያል። ሙሉ ዝርዝሩን ለማግኘት Excel ወይም CSV ይጠቀሙ።",
     "viewLimit": "ማያው የመጀመሪያዎቹን {limit} ረድፎች ያሳያል። ሙሉውን ሪፖርት ለማግኘት ወደ Excel ወይም CSV ይላኩ።",
     "totals": "ድምር",
-    "totalsAll": "ድምሩ ሁሉንም {count} ረድፎች ያካትታል።"
+    "totalsAll": "ድምሩ ሁሉንም {count} ረድፎች ያካትታል።",
+    "choose": "ይህን ሪፖርት ለመክፈት {filters} ይምረጡ።"
   },
   "index": {
     "title": "ሪፖርቶች",
@@ -65,7 +66,13 @@
     "status": "ሁኔታ",
     "onlyInStock": "በክምችት ያለ ብቻ",
     "batchId": "የባች መለያ",
-    "includeReversed": "የተሻሩትን አካትት"
+    "includeReversed": "የተሻሩትን አካትት",
+    "party": "ደንበኛ/አቅራቢ",
+    "material": "ቁሳቁስ",
+    "operator": "ኦፕሬተር",
+    "corrections": "ማስተካከያ ያላቸው",
+    "period": "በጊዜ መድብ",
+    "exception": "ልዩ ሁኔታ"
   },
   "values": {
     "raw_material": "ጥሬ ዕቃ",
@@ -97,7 +104,24 @@
     "period": "በወር",
     "active": "ንቁ",
     "inactive": "የቦዘነ",
-    "terminated": "ሥራ ያቆመ"
+    "terminated": "ሥራ ያቆመ",
+    "buy": "ግዢ",
+    "sell": "ሽያጭ",
+    "open": "ተጀምሯል",
+    "arrival_done": "በግቢ ውስጥ",
+    "departure_done": "ለመዝጋት ዝግጁ",
+    "closed": "ተዘግቷል",
+    "cancelled": "ተሰርዟል",
+    "month": "ወር",
+    "plates_disagree": "የፊትና የኋላ ሰሌዳ አይዛመዱም",
+    "plate_changed": "በሁለቱ ሚዛኖች መካከል ሰሌዳ ተቀይሯል",
+    "weight_implausible": "የማይመስል ክብደት",
+    "net_zero": "የተጣራ ክብደት ዜሮ ነው",
+    "gross_below_tare": "የክብደቶቹ ቅደም ተከተል ተገልብጧል",
+    "manual_weight": "ክብደቱ በእጅ ተጽፏል",
+    "weight_corrected": "ክብደቱ ተስተካክሏል",
+    "camera_failure": "የካሜራ ፎቶ የለም",
+    "reading_corrected": "የሰሌዳ ወይም የጽሑፍ ንባብ ተስተካክሏል"
   },
   "groups": {
     "inventory": "ክምችት",

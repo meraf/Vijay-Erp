@@ -32,7 +32,8 @@
     "pdfLimit": "PDF में अधिकतम {limit} पंक्तियाँ आती हैं; इस रिपोर्ट में {count} हैं। PDF में पहली {limit} पंक्तियाँ दिखेंगी। पूरी सूची के लिए Excel या CSV का उपयोग करें।",
     "viewLimit": "स्क्रीन पर पहली {limit} पंक्तियाँ दिखाई गई हैं। पूरी रिपोर्ट के लिए Excel या CSV में निर्यात करें।",
     "totals": "कुल योग",
-    "totalsAll": "कुल योग सभी {count} पंक्तियों का है।"
+    "totalsAll": "कुल योग सभी {count} पंक्तियों का है।",
+    "choose": "यह रिपोर्ट खोलने के लिए {filters} चुनें।"
   },
   "index": {
     "title": "रिपोर्ट",
@@ -65,7 +66,13 @@
     "status": "स्थिति",
     "onlyInStock": "केवल स्टॉक में",
     "batchId": "बैच आईडी",
-    "includeReversed": "उलटे गए शामिल करें"
+    "includeReversed": "उलटे गए शामिल करें",
+    "party": "पार्टी",
+    "material": "सामग्री",
+    "operator": "ऑपरेटर",
+    "corrections": "सुधार वाले",
+    "period": "अवधि के अनुसार",
+    "exception": "अपवाद"
   },
   "values": {
     "raw_material": "कच्चा माल",
@@ -97,7 +104,24 @@
     "period": "महीने अनुसार",
     "active": "सक्रिय",
     "inactive": "निष्क्रिय",
-    "terminated": "सेवा समाप्त"
+    "terminated": "सेवा समाप्त",
+    "buy": "खरीद",
+    "sell": "बिक्री",
+    "open": "शुरू हुआ",
+    "arrival_done": "परिसर में",
+    "departure_done": "बंद करने के लिए तैयार",
+    "closed": "बंद",
+    "cancelled": "रद्द",
+    "month": "महीना",
+    "plates_disagree": "आगे और पीछे की प्लेट मेल नहीं खातीं",
+    "plate_changed": "दोनों तौल के बीच प्लेट बदली",
+    "weight_implausible": "असंभव सा वज़न",
+    "net_zero": "शुद्ध वज़न शून्य",
+    "gross_below_tare": "वज़न का क्रम उलटा",
+    "manual_weight": "वज़न हाथ से भरा गया",
+    "weight_corrected": "वज़न सुधारा गया",
+    "camera_failure": "कैमरे की तस्वीर नहीं है",
+    "reading_corrected": "प्लेट या पाठ की रीडिंग सुधारी गई"
   },
   "groups": {
     "inventory": "स्टॉक",

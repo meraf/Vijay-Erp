@@ -5,7 +5,7 @@ import type { IntegrityQuery } from '../lib/print';
 import { WeighbridgeError } from '../lib/constants';
 import type { Actor } from './common';
 import { verifyEvidenceIntegrity } from './integrity';
-import { listTransactions, type TransactionSort } from './transactions';
+import { listTransactions, type TransactionFilters, type TransactionSort } from './transactions';
 
 const shared = () => db as unknown as Executor;
 
@@ -18,8 +18,25 @@ export async function countPrints(tx: Executor, entityType: string, entityId: st
 
 export interface ArchivedDocument { id: string; entityId: string; locale: string; version: number; createdAt: string }
 
+export type HistoryFilters = Pick<TransactionFilters, 'q' | 'type' | 'from' | 'to' | 'partyId' | 'itemId' | 'operatorId' | 'corrections'>;
+
+export interface NamedOption { id: string; code: string | null; names: Record<string, string> | null; name: string | null }
+
+/** Choices for the material, party and operator filters: only those that appear on a visit. */
+export async function historyOptions(opts: { tx?: Executor } = {}): Promise<{ parties: NamedOption[]; items: NamedOption[]; operators: NamedOption[] }> {
+  const tx = opts.tx ?? shared();
+  const parties = await rows<NamedOption>(tx, sql`SELECT p.id, p.code::text AS code, p.names, NULL::text AS name FROM parties p
+    WHERE EXISTS (SELECT 1 FROM weighbridge_transactions t WHERE t.party_id = p.id) ORDER BY p.code`);
+  const items = await rows<NamedOption>(tx, sql`SELECT i.id, i.code::text AS code, i.names, NULL::text AS name FROM items i
+    WHERE EXISTS (SELECT 1 FROM weighbridge_transactions t WHERE t.item_id = i.id) ORDER BY i.code`);
+  const operators = await rows<NamedOption>(tx, sql`SELECT u.id, NULL::text AS code, NULL::jsonb AS names, u.full_name AS name FROM users u
+    WHERE u.id IN (SELECT opened_by FROM weighbridge_transactions UNION SELECT closed_by FROM weighbridge_transactions UNION SELECT operator_id FROM weighbridge_passes)
+    ORDER BY u.full_name`);
+  return { parties, items, operators };
+}
+
 export async function listHistory(
-  filters: { q?: string; type?: 'buy' | 'sell'; from?: string; to?: string },
+  filters: HistoryFilters,
   opts: { limit: number; offset: number; sort: TransactionSort; direction: 'asc' | 'desc'; timeZone?: string; tx?: Executor },
 ) {
   const tx = opts.tx ?? shared();

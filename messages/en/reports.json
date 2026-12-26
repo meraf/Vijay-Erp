@@ -32,7 +32,8 @@
     "pdfLimit": "A PDF holds at most {limit} rows; this report has {count}. The PDF shows the first {limit} rows. Use Excel or CSV for the full list.",
     "viewLimit": "The screen shows the first {limit} rows. Export to Excel or CSV for the complete report.",
     "totals": "Totals",
-    "totalsAll": "Totals cover all {count} rows."
+    "totalsAll": "Totals cover all {count} rows.",
+    "choose": "Choose {filters} to open this report."
   },
   "index": {
     "title": "Reports",
@@ -65,7 +66,13 @@
     "status": "Status",
     "onlyInStock": "In stock only",
     "batchId": "Batch ID",
-    "includeReversed": "Include reversed"
+    "includeReversed": "Include reversed",
+    "party": "Party",
+    "material": "Material",
+    "operator": "Operator",
+    "corrections": "Has corrections",
+    "period": "Group by period",
+    "exception": "Exception"
   },
   "values": {
     "raw_material": "Raw material",
@@ -97,7 +104,24 @@
     "period": "By month",
     "active": "Active",
     "inactive": "Inactive",
-    "terminated": "Left the company"
+    "terminated": "Left the company",
+    "buy": "Buying",
+    "sell": "Selling",
+    "open": "Started",
+    "arrival_done": "On site",
+    "departure_done": "Ready to close",
+    "closed": "Closed",
+    "cancelled": "Cancelled",
+    "month": "Month",
+    "plates_disagree": "Front and rear plates disagree",
+    "plate_changed": "Plate changed between weighings",
+    "weight_implausible": "Implausible weight",
+    "net_zero": "Net weight is zero",
+    "gross_below_tare": "Weights in the wrong order",
+    "manual_weight": "Weight typed by hand",
+    "weight_corrected": "Weight corrected",
+    "camera_failure": "Camera picture missing",
+    "reading_corrected": "Plate or text reading corrected"
   },
   "groups": {
     "inventory": "Inventory",

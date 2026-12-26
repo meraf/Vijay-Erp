@@ -467,3 +467,10 @@ Pay rule versions, preview, pay profiles with encrypted bank details, advances s
 - Rules: a plate can be corrected only while no visit uses the vehicle; renaming a driver onto another is refused. Registry audit rows now carry before/after (the ID note text is left out).
 - Driver history matches name and phone, because visits store the driver as text.
 - Checked: message parity and brace balance in four languages (without ICU parsing), registry generation. NOT VERIFIED: typecheck, lint, tests, i18n:check, build, browser.
+
+## Fix B9: weighbridge archive and reports
+- Archive filters by party, material, operator and "has corrections"; Excel/CSV export of every stored field (report `weighbridge.records`).
+- Bulk download of up to 25 closed visits as one PDF or a ZIP (`POST /api/weighbridge/history/bulk`, needs `weighbridge.reports`). Each visit counts as issued, so without `weighbridge.reprint` none may have been issued before. ZIP files are archived like single prints; the combined PDF is not.
+- Reports `weighbridge.summary`, `.rates` (reading corrected, manual weight, camera failure), `.statement` (party required) and `.exceptions`.
+- Report engine: a report can limit its formats and require filters; filters can offer records by name (`meta({ lookup })`).
+- Checked: typecheck, lint, 1204 tests including the database ones (timezone UTC), i18n check, build, smoke, and the new exports and screens against `next start` with demo data.

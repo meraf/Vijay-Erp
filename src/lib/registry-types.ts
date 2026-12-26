@@ -25,6 +25,10 @@ export interface ReportDef<F = unknown> {
   permission: string;
   /** Needed to download or print, when seeing the report is allowed more widely than taking it away. */
   exportPermission?: string;
+  /** Files the report can be taken away as; all three when omitted. A very wide report leaves out `pdf`. */
+  formats?: readonly ('xlsx' | 'csv' | 'pdf')[];
+  /** Filters that must be chosen before the report means anything. */
+  required?: readonly string[];
   /** Module key the report is listed under. */
   group: string;
   filters: z.ZodType<F>;

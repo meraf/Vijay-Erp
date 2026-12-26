@@ -1,5 +1,6 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { drizzle } from 'drizzle-orm/postgres-js';
+import JSZip from 'jszip';
 import postgres from 'postgres';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import type { Tx } from '@/db/client';
@@ -15,6 +16,9 @@ import {
   cancelTransaction, closeTransaction, getReportData, getTodaySummary, getTransaction, listOnSite, listTransactions, listVehicles, loadWeighbridgeSettings, matchOnSite,
   openTransaction, overrideFlags, recordPass, countDrivers, saveDriver, saveVehicle, saveWeighbridgeSettings, searchWeighbridge, updateDetails, verifyPass, listDrivers,
 } from './server';
+import { bulkReports } from './server/bulk';
+import { historyOptions, listHistory } from './server/history';
+import { exceptionRows, rateRows, recordRows, statementRows, summaryRows } from './server/report-queries';
 
 /** Runs only with PG_TEST_URL set. Each run uses its own schema and drops it at the end. */
 const url = process.env.PG_TEST_URL;
@@ -416,5 +420,76 @@ describe.skipIf(!url)('weighbridge on PostgreSQL', () => {
     expect((await loadWeighbridgeSettings(orm as never))).toEqual(saved);
     await run((tx) => saveWeighbridgeSettings(tx, s, { actor }));
     expect((await note(`SELECT count(*)::int AS n FROM audit_log WHERE action = 'weighbridge.settings.update'`))[0]!.n).toBeGreaterThanOrEqual(2);
+  });
+
+  describe('archive and reports', () => {
+    const ctx = { locale: 'en' as const, timeZone: 'UTC', userId: '' };
+    const collect = async (found: AsyncIterable<Record<string, unknown>>) => { const out: Record<string, unknown>[] = []; for await (const r of found) out.push(r); return out; };
+    const db = () => orm as never;
+    let fixed: string, plain: string, other: string, party: string;
+
+    beforeAll(async () => {
+      party = newId();
+      await sql`INSERT INTO parties (id, code, type, names) VALUES (${party}, 'S9', 'supplier', ${JSON.stringify({ en: 'Report Supplier' })}::jsonb)`;
+      const a = await open('buy', party, scrap, { referenceNo: 'REP-1' });
+      await pass(a.id, 'arrival', 'RJ14RP0001', '15000', { weightSource: 'ocr_corrected', weightKg: '15100' });
+      await pass(a.id, 'departure', 'RJ14RP0001', '5000');
+      await close(a.id);
+      const b = await visit('buy', party, scrap, 'RJ14RP0002', '9000', '4000');
+      await close(b.id);
+      const c = await open('buy', party, scrap);
+      await run((tx) => cancelTransaction(tx, { transactionId: c.id, reason: 'Left the queue' }, { actor }));
+      fixed = a.id; plain = b.id; other = c.id; ctx.userId = userId;
+    });
+
+    it('filters by material, operator and corrections', async () => {
+      const ids = async (f: Record<string, unknown>) => (await listTransactions({ partyId: party, status: 'closed', ...f }, { tx: db(), limit: 50, offset: 0, sort: 'opened_at', direction: 'asc' })).rows.map((r) => r.id).sort();
+      expect(await ids({ itemId: scrap, operatorId: userId })).toEqual([fixed, plain].sort());
+      expect(await ids({ itemId: tmt })).toEqual([]);
+      expect(await ids({ operatorId: newId() })).toEqual([]);
+      expect(await ids({ corrections: true })).toEqual([fixed]);
+      expect(await ids({ corrections: false })).toEqual([plain]);
+      expect((await listHistory({ partyId: party, corrections: true }, { tx: db(), limit: 50, offset: 0, sort: 'closed_at', direction: 'desc' })).rows.map((r) => r.id)).toEqual([fixed]);
+      const options = await historyOptions({ tx: db() });
+      expect(options.parties.map((o) => o.id)).toContain(party);
+      expect(options.items.map((o) => o.id)).toContain(scrap);
+      expect(options.operators.map((o) => o.id)).toEqual([userId]);
+    });
+
+    it('exports every visit with both weighings', async () => {
+      const rows = await collect(recordRows({ partyId: party }, ctx, db()));
+      expect(rows.map((r) => r.id).sort()).toEqual([fixed, plain, other].sort());
+      const row = rows.find((r) => r.id === fixed)!;
+      expect(row).toMatchObject({ party: 'Report Supplier', partyCode: 'S9', reference: 'REP-1', arrivalKg: '15100.000', departureKg: '5000.000', net: '10100.000', issued: 0 });
+      expect(String(row.pictureHashes).split('; ')).toHaveLength(8);
+      expect(rows.find((r) => r.id === other)).toMatchObject({ cancelReason: 'Left the queue', cancelledBy: 'Gate One', arrivalKg: null });
+    });
+
+    it('summarises tonnes and rates, and lists a party statement and the exceptions', async () => {
+      const summary = await collect(summaryRows({ partyId: party }, 'month', ctx, db()));
+      expect(summary).toEqual([expect.objectContaining({ party: 'Report Supplier', vehicles: 2, bought: '15.100000', sold: null })]);
+      const rates = await collect(rateRows({ partyId: party }, 'day', ctx, db()));
+      expect(rates).toEqual([expect.objectContaining({ vehicles: 2, weighings: 4, read: 4, corrected: 1, manual: 0, pictures: 16, missing: 0, correctedRate: '25.0', manualRate: '0.0', missingRate: '0.0' })]);
+      expect(await collect(statementRows({}, ctx, db()))).toEqual([]);
+      const statement = await collect(statementRows({ partyId: party }, ctx, db()));
+      expect(statement.map((r) => [r.bought, r.sold])).toEqual([['10100.000', null], ['5000.000', null]]);
+      const exceptions = await collect(exceptionRows({ partyId: party }, undefined, ctx, db()));
+      expect(exceptions.map((r) => r.exception)).toEqual(expect.arrayContaining(['Weight corrected', 'Visit cancelled']));
+      expect(await collect(exceptionRows({ partyId: party }, 'cancelled', ctx, db()))).toHaveLength(1);
+    });
+
+    it('downloads many reports at once, and the reprint rule covers each of them', async () => {
+      const get = (ids: string[], format: 'pdf' | 'zip', canReprint: boolean) =>
+        run((tx) => bulkReports(tx, { ids, format, locale: 'en', canReprint, baseUrl: 'http://plant.test' }, { actor, now: new Date(), ip: '127.0.0.1', mutationId: null }));
+      expect(await code(get([other], 'pdf', true))).toBe('report_not_ready');
+      const pdf = await get([fixed, plain], 'pdf', false);
+      expect(pdf.body.subarray(0, 5).toString()).toBe('%PDF-');
+      expect(pdf.count).toBe(2);
+      expect(await code(get([fixed, plain], 'zip', false))).toBe('bulk_reprint_not_allowed');
+      const zip = await JSZip.loadAsync((await get([fixed, plain], 'zip', true)).body);
+      expect(Object.keys(zip.files)).toHaveLength(2);
+      expect((await zip.files[Object.keys(zip.files)[0]!]!.async('nodebuffer')).subarray(0, 5).toString()).toBe('%PDF-');
+      expect((await collect(recordRows({ partyId: party }, ctx, db()))).find((r) => r.id === plain)!.issued).toBe(2);
+    }, 120_000);
   });
 });

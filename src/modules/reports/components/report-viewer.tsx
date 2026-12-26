@@ -9,6 +9,7 @@ import { useSessionUser } from '@/modules/auth/client';
 import { useApiErrorText } from '@/modules/auth/components/use-api-error';
 import { PrintButton } from '@/modules/print/client';
 import { activeFilterCount, cleanPreset } from '../lib/query';
+import { LookupFilter } from './lookup-filter';
 import { deletePreset, exportUrl, fetchPresets, fetchReport, reportKeys, savePreset, type FilterField, type Preset } from './report-client';
 
 type Values = Record<string, string>;
@@ -87,6 +88,7 @@ export function ReportViewer({ reportId, canPrint }: { reportId: string; canPrin
   const control = (f: FilterField) => {
     const value = draft[f.key] ?? '';
     const set = (v: string) => setDraft((d) => ({ ...d, [f.key]: v }));
+    if (f.kind === 'lookup') return <LookupFilter lookup={f.lookup} value={value} onChange={set} label={label(f)} />;
     if (f.kind === 'date') return <DateField value={value || null} onChange={(v) => set(v ?? '')} aria-label={label(f)} />;
     if (f.kind === 'enum' || f.kind === 'boolean') {
       const options = f.kind === 'enum' ? f.options.map((o) => ({ value: o, label: valueLabel(o) })) : [{ value: 'true', label: r('viewer.yes') }, { value: 'false', label: r('viewer.no') }];
@@ -95,18 +97,20 @@ export function ReportViewer({ reportId, canPrint }: { reportId: string; canPrin
     return <Input value={value} onChange={(e) => set(e.target.value)} inputMode={f.kind === 'number' ? 'numeric' : undefined} maxLength={f.kind === 'text' ? f.max ?? 100 : 64} aria-label={label(f)} onKeyDown={(e) => { if (e.key === 'Enter') apply(draft); }} />;
   };
 
+  const has = (format: 'xlsx' | 'csv' | 'pdf') => view?.formats.includes(format) ?? false;
+  const missing = view?.missing ?? [];
   const exportButtons = (
     <div className="flex flex-wrap gap-2">
-      <Button variant="secondary" asChild><a href={exportUrl(reportId, 'xlsx', cleaned)}><FileSpreadsheet className="size-5" aria-hidden />{r('viewer.excel')}</a></Button>
-      <Button variant="secondary" asChild><a href={exportUrl(reportId, 'pdf', cleaned)}><FileText className="size-5" aria-hidden />{r('viewer.pdf')}</a></Button>
-      <Button variant="secondary" asChild><a href={exportUrl(reportId, 'csv', cleaned)}><Download className="size-5" aria-hidden />{r('viewer.csv')}</a></Button>
-      <PrintButton canPrint={canPrint && Boolean(user)} title={title} documentUrl={exportUrl(reportId, 'pdf', cleaned)} entityType="report" entityId={reportId} userId={user?.id ?? ''} label={r('viewer.print')} />
+      {has('xlsx') ? <Button variant="secondary" asChild><a href={exportUrl(reportId, 'xlsx', cleaned)}><FileSpreadsheet className="size-5" aria-hidden />{r('viewer.excel')}</a></Button> : null}
+      {has('pdf') ? <Button variant="secondary" asChild><a href={exportUrl(reportId, 'pdf', cleaned)}><FileText className="size-5" aria-hidden />{r('viewer.pdf')}</a></Button> : null}
+      {has('csv') ? <Button variant="secondary" asChild><a href={exportUrl(reportId, 'csv', cleaned)}><Download className="size-5" aria-hidden />{r('viewer.csv')}</a></Button> : null}
+      {has('pdf') ? <PrintButton canPrint={canPrint && Boolean(user)} title={title} documentUrl={exportUrl(reportId, 'pdf', cleaned)} entityType="report" entityId={reportId} userId={user?.id ?? ''} label={r('viewer.print')} /> : null}
     </div>
   );
 
   return (
     <div className="mx-auto flex w-full max-w-7xl flex-col gap-4">
-      <PageHeader title={title || r('viewer.loading')} breadcrumbs={[{ label: r('index.title'), href: '/reports' }]} actions={view ? exportButtons : null} />
+      <PageHeader title={title || r('viewer.loading')} breadcrumbs={[{ label: r('index.title'), href: '/reports' }]} actions={view && !missing.length ? exportButtons : null} />
 
       <FilterBar activeCount={activeFilterCount(applied)} onReset={reset}
         actions={<Button onClick={() => apply(draft)} loading={data.isFetching}>{r('viewer.apply')}</Button>}>
@@ -134,6 +138,9 @@ export function ReportViewer({ reportId, canPrint }: { reportId: string; canPrin
         <Button variant="secondary" disabled={!presetName.trim()} loading={save.isPending} onClick={() => save.mutate()}><Save className="size-5" aria-hidden />{r('viewer.savePreset')}</Button>
       </Card>
 
+      {missing.length ? (
+        <p role="status" className="rounded-md border border-border bg-muted p-3 text-sm">{r('viewer.choose', { filters: fields.filter((x) => missing.includes(x.key)).map(label).join(', ') })}</p>
+      ) : null}
       {view?.pdfTooLong ? <p role="status" className="rounded-md border border-border bg-muted p-3 text-sm">{r('viewer.pdfLimit', { limit: view.pdfLimit, count: view.total })}</p> : null}
       {view?.truncated ? <p role="status" className="rounded-md border border-border bg-muted p-3 text-sm">{r('viewer.viewLimit', { limit: view.limit })}</p> : null}
 
