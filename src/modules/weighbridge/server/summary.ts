@@ -42,10 +42,10 @@ export async function searchWeighbridge(query: string, opts: { locale: string; l
     FROM weighbridge_transactions t JOIN parties p ON p.id = t.party_id
     WHERE t.report_no ILIKE ${byText} OR COALESCE(t.plate_front_confirmed, '') ILIKE ${byPlate} OR COALESCE(t.plate_rear_confirmed, '') ILIKE ${byPlate}
     ORDER BY t.opened_at DESC LIMIT ${limit}`);
-  const vehicles = await rows<{ id: string; plateDisplay: string }>(executor, sql`
-    SELECT id, plate_display AS "plateDisplay" FROM vehicles WHERE plate_normalized ILIKE ${byPlate} ORDER BY last_seen_at DESC NULLS LAST LIMIT ${limit}`);
+  const vehicles = await rows<{ id: string; plateDisplay: string; plate: string }>(executor, sql`
+    SELECT id, plate_display AS "plateDisplay", plate_normalized AS plate FROM vehicles WHERE plate_normalized ILIKE ${byPlate} ORDER BY last_seen_at DESC NULLS LAST LIMIT ${limit}`);
   return [
     ...visits.map((r): WeighbridgeSearchHit => ({ kind: 'transaction', id: r.id, number: r.reportNo, label: [r.plate, localizedName(r, opts.locale) || r.code].filter(Boolean).join(' · '), href: `/weighbridge/transactions/${r.id}` })),
-    ...vehicles.map((r): WeighbridgeSearchHit => ({ kind: 'vehicle', id: r.id, number: r.plateDisplay, label: r.plateDisplay, href: '/weighbridge/history' })),
-  ].slice(0, limit);
+    ...vehicles.map((r): WeighbridgeSearchHit => ({ kind: 'vehicle', id: r.id, number: r.plateDisplay, label: r.plateDisplay, href: `/weighbridge/transactions?q=${encodeURIComponent(r.plate)}` })),
+  ];
 }

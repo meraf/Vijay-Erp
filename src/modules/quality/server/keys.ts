@@ -47,6 +47,20 @@ export async function loadSigner(tx: Executor, env: { APP_SECRET?: string; CERT_
   }
 }
 
+export type SignerState = 'present' | 'stored' | 'onFirstUse' | 'missing' | 'invalid' | 'envMissing' | 'unreadable';
+
+/** Read-only twin of `loadSigner` for the health page: says whether signing would work, without creating or switching a key. */
+export async function signerState(tx: Executor, env: { APP_SECRET?: string; CERT_SIGNING_PRIVATE_KEY?: string } = serverEnv()): Promise<SignerState> {
+  if (env.CERT_SIGNING_PRIVATE_KEY) {
+    try { parsePrivateKeyEnv(env.CERT_SIGNING_PRIVATE_KEY); return 'present'; } catch { return 'invalid'; }
+  }
+  if (!env.APP_SECRET) return 'missing';
+  const row = await activeRow(tx);
+  if (!row) return 'onFirstUse';
+  if (row.encrypted === ENV_MARK) return 'envMissing';
+  try { createPrivateKey(decryptPrivateKey(row.encrypted, env.APP_SECRET)); return 'stored'; } catch { return 'unreadable'; }
+}
+
 export async function listPublicKeys(tx: Executor) {
   return rows<{ id: string; publicKey: string; active: boolean; createdAt: string }>(tx, sql`SELECT id, public_key AS "publicKey", active, created_at::text AS "createdAt" FROM signing_keys ORDER BY created_at`);
 }

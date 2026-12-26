@@ -117,6 +117,8 @@ describe('save state and routes', () => {
   });
   it('answers health and sync status', async () => {
     expect(await (await health(new Request('http://x/api/health'))).json()).toMatchObject({ ok: true, data: { database: 'not_checked' } });
-    expect(await (await syncStatus()).json()).toMatchObject({ ok: true, data: { headOffice: 'not_configured' } });
+    const anonymous = await syncStatus(new Request('http://x/api/sync/status'));
+    expect(anonymous.status).toBe(401);
+    expect(await anonymous.json()).not.toHaveProperty('data');
   });
 });

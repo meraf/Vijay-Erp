@@ -3,7 +3,7 @@ import { newId } from '@/lib/ids';
 import { one, rows, sql, type Executor } from '@/modules/inventory/server/sql';
 import { assignUnmatchedInput, correctionInput, decisionInput, manualPunchInput, pageInput } from '../lib/schema';
 import { plantDate } from '@/modules/batches/lib/shifts';
-import { AttendanceError, audit, like, need, nowOf, parse, plantZone, userId, uuidList, type Ctx } from './common';
+import { AttendanceError, audit, like, need, nowOf, parse, plantZone, setting, userId, uuidList, type Ctx } from './common';
 import { recomputeTouched } from './days';
 
 /** Clock tolerance between a browser and the server. */
@@ -65,14 +65,17 @@ export async function decidePunches(tx: Executor, input: unknown, ctx: Ctx): Pro
   const now = nowOf(ctx);
   if (data.decision === 'reject' && !data.note) throw new AttendanceError('note_required');
   const ids = [...new Set(data.ids)];
-  const found = await rows<{ id: string; employeeId: string | null; at: string; source: string; approval: string; originalAt: string | null }>(tx, sql`
-    SELECT p.id, p.employee_id AS "employeeId", p.punched_at AS at, p.source, p.approval_status AS approval,
+  const found = await rows<{ id: string; employeeId: string | null; at: string; source: string; approval: string; enteredBy: string | null; originalAt: string | null }>(tx, sql`
+    SELECT p.id, p.employee_id AS "employeeId", p.punched_at AS at, p.source, p.approval_status AS approval, p.entered_by::text AS "enteredBy",
       (SELECT o.punched_at FROM attendance_punches o WHERE o.id = p.corrects_id) AS "originalAt"
     FROM attendance_punches p WHERE p.id IN (${uuidList(ids)}) FOR UPDATE`);
   if (found.length !== ids.length) throw new AttendanceError('punch_not_found', {}, 404);
+  // Rejecting your own entry only withdraws it, so only approval needs a second person.
+  const separate = data.decision === 'approve' && (await setting(tx, 'attendance.separation_of_duties'));
   for (const p of found) {
     if (p.approval !== 'pending') throw new AttendanceError('already_decided', {}, 409);
     if (p.source === 'shift_sheet') throw new AttendanceError('decide_via_sheet');
+    if (separate && (p.source === 'manual' || p.source === 'correction') && p.enteredBy === by) throw new AttendanceError('own_entry', {}, 403);
     if (data.decision === 'approve' && !p.employeeId) throw new AttendanceError('punch_unmatched');
   }
   const status = data.decision === 'approve' ? 'approved' : 'rejected';
@@ -100,7 +103,7 @@ export async function assignUnmatched(tx: Executor, input: unknown, ctx: Ctx): P
 
 export interface PunchRow {
   id: string; employeeId: string | null; code: string | null; names: Record<string, string> | null; devicePin: string | null; at: string;
-  direction: string; source: string; approval: string; reasonCode: string | null; note: string | null; correctsId: string | null;
+  direction: string; source: string; approval: string; enteredByName: string | null; reasonCode: string | null; note: string | null; correctsId: string | null;
   sheetId: string | null; sheetLineId: string | null; decisionNote: string | null; originalAt: string | null;
 }
 export interface PunchFilter {
@@ -123,6 +126,7 @@ export async function listPunches(tx: Executor, f: PunchFilter = {}) {
   const total = await one<{ n: number }>(tx, sql`SELECT count(*)::int AS n ${join} WHERE ${where}`);
   const items = await rows<PunchRow>(tx, sql`SELECT p.id, p.employee_id AS "employeeId", e.code, e.names, p.device_pin AS "devicePin", p.punched_at AS at,
       p.direction, p.source, p.approval_status AS approval, p.reason_code AS "reasonCode", p.note, p.corrects_id AS "correctsId",
+      (SELECT u.full_name FROM users u WHERE u.id = p.entered_by) AS "enteredByName",
       l.sheet_id AS "sheetId", p.shift_sheet_line_id AS "sheetLineId", p.decision_note AS "decisionNote",
       (SELECT o.punched_at FROM attendance_punches o WHERE o.id = p.corrects_id) AS "originalAt"
     ${join} WHERE ${where} ORDER BY p.punched_at ${dir === 'desc' ? sql`DESC` : sql`ASC`}, p.id LIMIT ${pageSize} OFFSET ${(page - 1) * pageSize}`);

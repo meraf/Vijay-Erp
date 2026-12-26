@@ -4,7 +4,7 @@ import { one, rows, sql, type Executor } from '@/modules/inventory/server/sql';
 import { plantDate } from '@/modules/batches/lib/shifts';
 import { pageInput, sheetDecisionInput, sheetInput, sheetLinesInput } from '../lib/schema';
 import { HOUR, nearestTime, shiftSpan } from '../lib/windows';
-import { AttendanceError, audit, need, nowOf, parse, plantZone, toDate, userId, uuidList, type Ctx } from './common';
+import { AttendanceError, audit, need, setting, nowOf, parse, plantZone, toDate, userId, uuidList, type Ctx } from './common';
 import { recomputeRange } from './days';
 
 interface SheetRow {
@@ -135,6 +135,10 @@ export async function decideSheet(tx: Executor, input: unknown, ctx: Ctx): Promi
   if (d.decision === 'reject' && !d.note) throw new AttendanceError('note_required');
   const sheet = await load(tx, d.sheetId, true);
   if (sheet.status !== 'submitted') throw new AttendanceError('sheet_not_submitted', {}, 409);
+  if (d.decision === 'approve' && (await setting(tx, 'attendance.separation_of_duties'))) {
+    const own = await one(tx, sql`SELECT 1 AS x FROM shift_sheets WHERE id = ${d.sheetId}::uuid AND (created_by = ${by}::uuid OR submitted_by = ${by}::uuid)`);
+    if (own) throw new AttendanceError('own_entry', {}, 403);
+  }
   const status = d.decision === 'approve' ? 'approved' as const : 'rejected' as const;
   const grid = await lines(tx, d.sheetId);
   await tx.execute(sql`UPDATE attendance_punches SET approval_status = ${status}, approved_by = ${by}::uuid, approved_at = ${now.toISOString()}::timestamptz, decision_note = ${d.note ?? null}

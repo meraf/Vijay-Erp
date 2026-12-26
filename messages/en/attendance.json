@@ -46,7 +46,8 @@
     "device_unauthorized": "The terminal token or signature was refused.",
     "device_clock_skew": "The gateway computer’s clock is wrong. Correct its date and time.",
     "serial_in_use": "Terminal {serial} is already registered.",
-    "device_missing": "This terminal no longer exists."
+    "device_missing": "This terminal no longer exists.",
+    "own_entry": "You typed one of these entries, so another person must approve it."
   },
   "status": {
     "present": "Present",
@@ -154,6 +155,10 @@
     "device_status_keys": {
       "label": "Use terminal in/out keys",
       "description": "Turn on only if staff press the in or out key every time."
+    },
+    "separation_of_duties": {
+      "label": "Separate entering and approving attendance",
+      "description": "When on, the person who typed a manual punch, a correction or a shift sheet cannot approve it. Another person must."
     }
   },
   "ui": {
@@ -195,7 +200,8 @@
     "search": "Search name or code",
     "empty": "No records",
     "emptyHint": "Change the date or filters.",
-    "allStatuses": "All statuses"
+    "allStatuses": "All statuses",
+    "enteredBy": "Entered by"
   },
   "manual": {
     "title": "Manual punch",

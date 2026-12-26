@@ -70,7 +70,7 @@ describe.skipIf(!url)('payroll runs (database)', () => {
   it('calculates from verified days, lists who is left out and gates exclusions', async () => {
     const a = await punch('2026-03-10', '06:00', 'in');
     const b = await punch('2026-03-10', '14:00', 'out');
-    await run((tx) => att.decidePunches(tx, { ids: [a.id, b.id], decision: 'approve' }, manager));
+    await run((tx) => att.decidePunches(tx, { ids: [a.id, b.id], decision: 'approve' }, other));
     await punch('2026-03-11', '06:00', 'in');
     expect(await run((tx) => checkAttendance(tx, march, manager))).toEqual({ unverified: 1 });
     runId = (await run((tx) => calculateRun(tx, { periodId: march, exclusions: [] }, manager))).id;

@@ -26,6 +26,7 @@ export const settings: SettingDef[] = [
   def('attendance.weekly_off_days', 'text', z.string().regex(/^([0-6](,[0-6]){0,5})?$/), 80),
   def('attendance.deduct_break', 'boolean', z.boolean(), 90),
   def('attendance.auto_approve_device', 'boolean', z.boolean(), 100),
+  def('attendance.separation_of_duties', 'boolean', z.boolean(), 105),
   def('attendance.gateway_host', 'text', z.string().trim().max(253).regex(/^[A-Za-z0-9.-]*$/), 110),
   def('attendance.adms_port', 'number', z.number().int().min(1).max(65535), 120),
   def('attendance.device_status_keys', 'boolean', z.boolean(), 130),

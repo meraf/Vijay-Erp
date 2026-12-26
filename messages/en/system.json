@@ -33,13 +33,18 @@
     "failed": "The check failed. See the server log.",
     "drift": "Difference from database clock: {value} s",
     "present": "Key is set",
-    "missing": "Key is not set. Certificates cannot be signed.",
+    "missing": "No key: APP_SECRET is not set. Certificates cannot be signed.",
     "hosted": "Handled by the hosting provider",
     "backupNone": "No backup found",
     "backupAge": "Last backup: {value} h ago",
     "backupFailed": "The last run failed. Last good backup: {value} h ago",
     "diskUsed": "Used: {value}%",
     "on": "On: changes are blocked",
-    "offState": "Off"
+    "offState": "Off",
+    "stored": "Key is stored in the database",
+    "onFirstUse": "No key yet. One is created with the first certificate.",
+    "invalid": "CERT_SIGNING_PRIVATE_KEY is not a valid key.",
+    "envMissing": "The active key is kept in CERT_SIGNING_PRIVATE_KEY, which is not set.",
+    "unreadable": "The stored key cannot be opened. APP_SECRET may have changed."
   }
 }

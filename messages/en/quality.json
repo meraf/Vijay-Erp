@@ -55,6 +55,14 @@
     "separationOfDuties": {
       "label": "Separate entering and approving results",
       "description": "When on, the person who entered the results cannot approve them or decide on a failed result."
+    },
+    "certificateFooter": {
+      "label": "Certificate footer text",
+      "description": "Printed on certificates issued from now on. Certificates already issued do not change."
+    },
+    "defaultStandardText": {
+      "label": "Default standard text",
+      "description": "Filled in for you when a new test template is made. You can change it on each template."
     }
   },
   "status": {

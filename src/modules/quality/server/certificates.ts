@@ -13,6 +13,7 @@ import { QualityError, type Actor } from '../lib/types';
 import { clean, iso, parse, requirePermission } from './common';
 import { getInspection } from './inspections';
 import { loadSigner } from './keys';
+import { loadQualitySettings } from './settings';
 
 const CHAIN_LOCK = 727276;
 
@@ -90,6 +91,7 @@ async function create(tx: Executor, b: Build, ctx: { actor: Actor; now?: Date },
   const { company } = await loadCompany(tx);
   const lines = buildParamLines(insp.parameters, insp.values);
   const signer = await loadSigner(tx);
+  const { certificateFooter } = await loadQualitySettings(tx);
 
   await tx.execute(sql`SELECT pg_advisory_xact_lock(${CHAIN_LOCK})`);
   const prev = await chainHead(tx);
@@ -109,6 +111,7 @@ async function create(tx: Executor, b: Build, ctx: { actor: Actor; now?: Date },
     decisions: insp.decisions.map((d) => ({ decision: d.decision, reason: d.reason, decidedAt: d.decidedAt })),
     approver: { id: insp.approvedBy, name: approver?.name ?? '', approvedAt: insp.approvedAt },
     supersedes: b.supersedes ? { number: b.supersedes.number, version: b.supersedes.version, reason: b.supersedes.reason } : null,
+    ...(Object.values(certificateFooter).some(Boolean) ? { footer: certificateFooter } : {}),
   };
   const contentHash = hashContent(content);
   const signature = signText(signingInput({ number, version, contentHash, prevCertificateHash: prev }), signer.privateKey);

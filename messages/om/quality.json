@@ -55,6 +55,14 @@
     "separationOfDuties": {
       "label": "Bu'aa galchuu fi mirkaneessuu addaan baasuu",
       "description": "Yeroo banamu, namni bu'aa galche isa mirkaneessuu yookaan bu'aa kufe irratti murteessuu hin danda'u."
+    },
+    "certificateFooter": {
+      "label": "Barreeffama miiljalee waraqaa ragaa",
+      "description": "Waraqaa ragaa amma booda kennamu irratti maxxanfama. Kanneen duraan kennaman hin jijjiiraman."
+    },
+    "defaultStandardText": {
+      "label": "Barreeffama istaandaardii durtii",
+      "description": "Yeroo unkaan qorannoo haaraa hojjetamu ofumaan guutama. Unka hunda irratti jijjiiruun ni danda'ama."
     }
   },
   "status": {

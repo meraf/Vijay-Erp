@@ -54,6 +54,8 @@ export interface CertificateContent {
   decisions: { decision: string; reason: string; decidedAt: string }[];
   approver: { id: string; name: string; approvedAt: string };
   supersedes: { number: string; version: number; reason: string } | null;
+  /** Footer setting at the time of issue; frozen and signed with the rest. Absent when none was set. */
+  footer?: Names;
 }
 
 /** One table line per parameter of the frozen template, with every sample's value and verdict. */

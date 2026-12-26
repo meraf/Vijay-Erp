@@ -451,3 +451,12 @@ Pay rule versions, preview, pay profiles with encrypted bank details, advances s
 - Settings > Payroll: bank file layout editor. Rules screen: add a shipped standard component. `PrintDialog` takes `copyNames`.
 - Registries regenerated (payroll settings, reports and dashboard were missing from the committed `src/generated`).
 - Checked: message key parity (en/hi/am/om) for payroll, payslip, settings, paycomponents, reports. NOT VERIFIED: typecheck, tests, i18n:check, build, payslip PDF rendering, browser (dependencies could not be installed).
+
+## Fix B7: small fixes
+- System page reads the real signing-key state (`signerState`), read-only.
+- `/api/sync/status` needs a session.
+- Typed attendance (manual, correction, shift sheet) needs a second person to approve: setting `attendance.separation_of_duties`, on by default. Approvals shows "Entered by". Imported terminal files are not covered.
+- Settings `quality.certificate_footer` (frozen and signed into new certificates) and `quality.default_standard_text` (prefills new templates; the example template keeps its disclaimer).
+- Weighbridge global search (`weighbridge/search.ts`); a vehicle hit opens Transactions filtered by plate.
+- `excel` allowed as an untranslated word (the i18n check failed on `payroll.outputs.excel`). Removed the empty `rebar-erp.txt`.
+- Checked: typecheck, lint, 1188 tests including the database ones, i18n check, build, smoke against `next start`, certificate footer in Hindi and Amharic.

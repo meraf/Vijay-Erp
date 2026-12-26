@@ -15,9 +15,11 @@ export type InspectionStatus = 'entered' | 'submitted' | 'approved' | 'rejected'
 export type Overall = 'pass' | 'fail' | 'pending';
 
 export const MAX_SAMPLES = 20;
-export const SETTING_KEYS = { separationOfDuties: 'quality.separation_of_duties' } as const;
-export const DEFAULT_QUALITY_SETTINGS = { separationOfDuties: true };
-export interface QualitySettings { separationOfDuties: boolean }
+export const SETTING_KEYS = {
+  separationOfDuties: 'quality.separation_of_duties', certificateFooter: 'quality.certificate_footer', defaultStandardText: 'quality.default_standard_text',
+} as const;
+export interface QualitySettings { separationOfDuties: boolean; certificateFooter: Names; defaultStandardText: string }
+export const DEFAULT_QUALITY_SETTINGS: QualitySettings = { separationOfDuties: true, certificateFooter: {}, defaultStandardText: '' };
 
 /** Roles told when a test fails. */
 export const FAIL_NOTIFY_ROLES = ['quality_technician', 'qc_manager'] as const;

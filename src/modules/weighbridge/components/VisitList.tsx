@@ -17,11 +17,11 @@ interface Row {
   netKg?: string | null; arrivalKg?: string; openedAt: string; arrivedAt?: string;
 }
 
-export function VisitList({ mode }: { mode: 'onSite' | 'all' }) {
+export function VisitList({ mode, initialQuery = '' }: { mode: 'onSite' | 'all'; initialQuery?: string }) {
   const t = useTranslations('weighbridge');
   const locale = useLocale();
   const format = useFormatter();
-  const [filters, setFilters] = useState({ q: '', status: '', type: '', from: '', to: '', sort: 'opened_at' });
+  const [filters, setFilters] = useState({ q: initialQuery, status: '', type: '', from: '', to: '', sort: 'opened_at' });
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(25);
   const all = mode === 'all';

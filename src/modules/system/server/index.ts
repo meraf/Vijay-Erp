@@ -5,6 +5,7 @@ import { serverEnv } from '@/config/env';
 import { db } from '@/db/client';
 import { overview } from '@/modules/backup/server';
 import { rows, sql, type Executor } from '@/modules/inventory/server/sql';
+import { signerState } from '@/modules/quality/server/keys';
 import { above, backupLevel, type Check } from '../lib/health';
 
 const tx = () => db as unknown as Executor;
@@ -50,7 +51,10 @@ export async function systemChecks(now = new Date()): Promise<Check[]> {
       const seconds = Math.round(Math.abs(Date.now() - Number(row!.ms)) / 1000);
       return { level: above(seconds, 5, 60), code: 'drift', value: seconds };
     }),
-    guard('signing', async () => (env.CERT_SIGNING_PRIVATE_KEY ? { level: 'ok', code: 'present' } : { level: 'bad', code: 'missing' })),
+    guard('signing', async () => {
+      const code = await signerState(tx(), env);
+      return { level: code === 'present' || code === 'stored' || code === 'onFirstUse' ? 'ok' : 'bad', code };
+    }),
     guard('backup', async () => {
       if (!server) return { level: 'off', code: 'hosted' };
       const info = await overview(tx());

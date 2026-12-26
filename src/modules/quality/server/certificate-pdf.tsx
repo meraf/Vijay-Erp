@@ -86,6 +86,7 @@ function CertificateDocument({ cert, status, token, contentHash, prevHash, local
           { label: t('previous'), value: prevHash === GENESIS_HASH ? t('firstInChain') : shortHash(prevHash) },
         ]} />
         <PdfQr value={verifyPageUrl(baseUrl, locale, token)} size={84} caption={t('scan')} />
+        {cert.footer ? <ScriptText style={{ marginTop: 6, color: color.muted, textAlign: 'center' }}>{name(cert.footer)}</ScriptText> : null}
       </PdfPage>
     </PdfDocument>
   );

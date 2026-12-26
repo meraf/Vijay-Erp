@@ -1,6 +1,6 @@
 'use client';
 
-import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { ArrowDown, ArrowUp, Plus, Trash2 } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useMemo, useState, type FormEvent } from 'react';
@@ -10,7 +10,7 @@ import type { Names } from '@/modules/masterdata/lib/names';
 import { comparisonsFor, formulaProblem, lineError, linesPayload, moveItem, newLine, type LineDraft } from '../lib/screen-logic';
 import { COMPARISONS, type ParameterRow, type TemplateRow, type TemplateVersionRow } from '../lib/types';
 import { ParameterDialog } from './ParameterDialog';
-import { postTemplate, postTemplateVersion, qcKeys } from './qc-client';
+import { postTemplate, postTemplateVersion, qcKeys, fetchQualitySettings } from './qc-client';
 import { fe, useQcError, useQcName } from './use-qc';
 
 let counter = 0;
@@ -34,7 +34,10 @@ export function TemplateBuilder({ open, onOpenChange, template, latest, paramete
   const editing = Boolean(template);
   const [names, setNames] = useState<Names>(template?.names ?? { en: '' });
   const [itemId, setItemId] = useState(template?.itemId ?? '');
-  const [standardText, setStandardText] = useState(latest?.standardText ?? '');
+  // A new template starts from the plant's default standard text until the person types their own.
+  const settings = useQuery({ queryKey: qcKeys.settings, queryFn: fetchQualitySettings, staleTime: 60_000, enabled: !editing });
+  const [typedStandard, setStandardText] = useState<string | null>(latest?.standardText ?? null);
+  const standardText = typedStandard ?? settings.data?.defaultStandardText ?? '';
   const [lines, setLines] = useState<LineDraft[]>(() => fromVersion(latest));
   const [adding, setAdding] = useState(false);
   const [tried, setTried] = useState(false);

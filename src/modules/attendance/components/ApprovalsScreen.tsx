@@ -59,6 +59,7 @@ export function ApprovalsScreen() {
     { id: 'at', header: ui('time'), cell: (r) => <span className="flex flex-col tabular-nums"><span className="font-medium">{times.dateTime(r.at)}</span>{r.originalAt ? <span className="text-sm text-muted-foreground">{ui('original', { time: times.dateTime(r.originalAt) })}</span> : null}</span> },
     { id: 'dir', header: ui('direction'), cell: (r) => dir(r.direction as never) },
     { id: 'source', header: ui('source'), cell: (r) => src(r.source as never) },
+    { id: 'enteredBy', header: ui('enteredBy'), cell: (r) => <span className="break-words">{r.enteredByName}</span> },
     { id: 'note', header: ui('note'), cell: (r) => <span className="break-words">{r.note}</span> },
   ];
   const nothing = (!showSheets || sheets.data?.total === 0) && (!showPunches || punches.data?.total === 0);

@@ -13,7 +13,7 @@ import {
   addTemplateVersion, approveInspection, createInspection, createParameter, createTemplate, decideHold, getInspection, issueCertificate, revokeCertificate, saveInspectionValues,
   submitInspection, supersedeCertificate, verifyCertificateToken,
 } from './server';
-import { loadSigner } from './server/keys';
+import { loadSigner, signerState } from './server/keys';
 
 /** Runs only with PG_TEST_URL set. Each run uses its own schema and drops it at the end. */
 const url = process.env.PG_TEST_URL;
@@ -147,6 +147,18 @@ describe.skipIf(!url)('quality server on PostgreSQL', () => {
     expect((await getInspection(orm as never, before.id))!.templateVersion).toBe(1);
   });
 
+  it('freezes the certificate footer setting at issue and prints it', async () => {
+    const footer = { en: 'Disputes are subject to Addis Ababa courts.', am: 'አዲስ አበባ' };
+    await sql`INSERT INTO app_settings (key, scope, scope_id, value) VALUES ('quality.certificate_footer', 'global', '', ${JSON.stringify(footer)}::text::jsonb)`;
+    const insp = await inspected('H-FOOT', '0.050', '560');
+    await run((tx) => submitInspection(tx, insp.id, { actor: lab }));
+    await run((tx) => approveInspection(tx, insp.id, {}, { actor: chief }));
+    const cert = await run((tx) => issueCertificate(tx, { inspectionId: insp.id }, { actor: chief }));
+    expect(cert.content.footer).toEqual(footer);
+    await sql`DELETE FROM app_settings WHERE key = 'quality.certificate_footer'`;
+    expect(await run((tx) => verifyCertificateToken(tx, cert.verifyToken))).toMatchObject({ authenticity: 'authentic' });
+  });
+
   it('signing key is created once, kept encrypted, and reused', async () => {
     const a = await run((tx) => loadSigner(tx, env));
     const b = await run((tx) => loadSigner(tx, env));
@@ -154,5 +166,17 @@ describe.skipIf(!url)('quality server on PostgreSQL', () => {
     const row = (await sql`SELECT encrypted_private_key AS e FROM signing_keys WHERE active`) as unknown as { e: string }[];
     expect(row).toHaveLength(1);
     expect(row[0]!.e).not.toContain('PRIVATE KEY');
+  });
+
+  it('the health check reads the signing key state without changing it', async () => {
+    const state = (e: Parameters<typeof signerState>[1]) => run((tx) => signerState(tx, e));
+    expect(await state(env)).toBe('stored');
+    expect(await state({ APP_SECRET: 'another-secret-that-did-not-encrypt-the-key' })).toBe('unreadable');
+    expect(await state({})).toBe('missing');
+    expect(await state({ ...env, CERT_SIGNING_PRIVATE_KEY: 'not a key' })).toBe('invalid');
+    await sql`UPDATE signing_keys SET active = false`;
+    expect(await state(env)).toBe('onFirstUse');
+    expect((await sql`SELECT 1 FROM signing_keys WHERE active`).length).toBe(0);
+    await sql`UPDATE signing_keys SET active = true`;
   });
 });
