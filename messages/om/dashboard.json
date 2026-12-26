@@ -52,5 +52,23 @@
     "certificates": "Waraqaa ragaa kenname (guyyaa 30)",
     "present": "Har’a kan argaman",
     "unverified": "Guyyoota argamaa hin mirkanoofne"
+  },
+  "insights": {
+    "summary": "Cuunfaa bulchiinsaa",
+    "from": "Irraa",
+    "to": "Hanga",
+    "shift": "Shiftii",
+    "allShifts": "Shiftii hunda",
+    "error": "Cuunfaan fe’amuu hin dandeenye.",
+    "date": "Guyyaa",
+    "received": "Fudhatame (t)",
+    "dispatched": "Ergame (t)",
+    "visits": "Madaallii",
+    "manual": "Ulfaatina harkaan galfame",
+    "certificates": "Ragaalee",
+    "pdf": "PDF buusi",
+    "xlsx": "Excel buusi",
+    "produced": "Oomishame (t)",
+    "pieces": "Baay’ina oomishame"
   }
 }

@@ -52,5 +52,23 @@
     "certificates": "Certificates issued (30 days)",
     "present": "Present today",
     "unverified": "Unverified attendance days"
+  },
+  "insights": {
+    "summary": "Management summary",
+    "from": "From",
+    "to": "To",
+    "shift": "Shift",
+    "allShifts": "All shifts",
+    "error": "Could not load the summary.",
+    "date": "Date",
+    "received": "Received (t)",
+    "dispatched": "Dispatched (t)",
+    "visits": "Weighings",
+    "manual": "Manual weight",
+    "certificates": "Certificates",
+    "pdf": "Download PDF",
+    "xlsx": "Download Excel",
+    "produced": "Produced (t)",
+    "pieces": "Pieces produced"
   }
 }

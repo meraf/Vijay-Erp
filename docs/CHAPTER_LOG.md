@@ -486,3 +486,7 @@ Plant files now copy to head office after their records, with hash check and ret
 
 ## B12 System page
 OCR, gateway, camera and sync checks; app_logs with retention; diagnostics download; sync worker stops on SIGTERM. Not verified.
+
+## B13 Dashboards (partial, 2026-12-27)
+Added a management summary to /dashboard and report `dashboard.management` (PDF, Excel, CSV). Added recharts 2.15.4; package-lock.json not yet updated. NOT VERIFIED: no dependencies could be installed.
+Then added produced tonnes and pieces, and a date-range test. B13 code complete, still NOT VERIFIED.

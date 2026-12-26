@@ -25,6 +25,7 @@ import { roleLayout } from '@/modules/dashboard/lib/layouts';
 import type { Layout } from '@/modules/dashboard/lib/compose';
 import { CustomizeDashboard } from '@/modules/dashboard/components/CustomizeDashboard';
 import { one, sql, type Executor } from '@/modules/inventory/server/sql';
+import { Insights } from '@/modules/dashboard/components/Insights';
 import { cn } from '@/lib/cn';
 
 export const dynamic = 'force-dynamic';
@@ -78,6 +79,7 @@ export default async function DashboardPage({ params }: { params: Promise<{ loca
       <PageHeader title={t('title')} description={t('welcome', { name: user.fullName })} />
       {setup && showsSetupBanner(user.roles, setup) ? <SetupBanner status={setup} /> : null}
       {overview ? <OverviewSection data={overview} canBatches={can(user, 'batches.view')} canQuality={can(user, 'quality.approve')} /> : null}
+      {can(user, 'weighbridge.reports') ? <Insights /> : null}
       {choices.length > 0 ? <CustomizeDashboard items={choices} /> : null}
       {loaded.length === 0 && !overview ? (
         <GettingStarted steps={steps} roleLabel={roleLabel} />

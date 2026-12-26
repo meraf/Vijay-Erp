@@ -11,6 +11,6 @@
 - [x] B10 Network cameras. Key parity checked by script; i18n:check, typecheck, tests, build and the GATEWAY_SIMULATE_CAMERAS=4 test NOT run (no dependencies).
 - [ ] B11 Head-office sync. DONE: plant-to-head-office file copy (migration 1706, /api/sync/blob, pushBlobs), not verified. LEFT: head-office-to-plant files (logos), chunking for files over 3.5 MB (now retried, never sent), blob tests, Sync now, conflict list, sync/settings.ts, dashboard tile, cloud certificate verification.
 - [x] B12 System page. Not run: typecheck, tests, i18n:check, build, browser. Migration 1707. B15: role test for /api/system/diagnostics; only unexpected API 500s are logged (not page or worker errors).
-- [ ] B13 Dashboards
+- [x] B13 Dashboards (code complete; typecheck, tests, i18n check and build NOT VERIFIED; package-lock updates on npm install)
 - [ ] B14 Preferences and help
 - [ ] B15 Final verification

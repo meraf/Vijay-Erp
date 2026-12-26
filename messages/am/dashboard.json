@@ -52,5 +52,23 @@
     "certificates": "የተሰጡ የምስክር ወረቀቶች (30 ቀናት)",
     "present": "ዛሬ የተገኙ",
     "unverified": "ያልተረጋገጡ የመገኘት ቀናት"
+  },
+  "insights": {
+    "summary": "የአስተዳደር ማጠቃለያ",
+    "from": "ከ",
+    "to": "እስከ",
+    "shift": "ፈረቃ",
+    "allShifts": "ሁሉም ፈረቃዎች",
+    "error": "ማጠቃለያውን መጫን አልተቻለም።",
+    "date": "ቀን",
+    "received": "የተቀበለ (t)",
+    "dispatched": "የተላከ (t)",
+    "visits": "ምዘናዎች",
+    "manual": "በእጅ የገባ ክብደት",
+    "certificates": "ሰርተፍኬቶች",
+    "pdf": "PDF አውርድ",
+    "xlsx": "Excel አውርድ",
+    "produced": "የተመረተ (t)",
+    "pieces": "የተመረቱ ቁርጥራጮች"
   }
 }

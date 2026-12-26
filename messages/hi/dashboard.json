@@ -52,5 +52,23 @@
     "certificates": "जारी प्रमाणपत्र (30 दिन)",
     "present": "आज उपस्थित",
     "unverified": "असत्यापित उपस्थिति दिन"
+  },
+  "insights": {
+    "summary": "प्रबंधन सारांश",
+    "from": "से",
+    "to": "तक",
+    "shift": "शिफ़्ट",
+    "allShifts": "सभी शिफ़्ट",
+    "error": "सारांश लोड नहीं हो सका।",
+    "date": "तारीख",
+    "received": "प्राप्त (t)",
+    "dispatched": "भेजा गया (t)",
+    "visits": "तौल",
+    "manual": "हाथ से भरा वज़न",
+    "certificates": "प्रमाणपत्र",
+    "pdf": "PDF डाउनलोड",
+    "xlsx": "Excel डाउनलोड",
+    "produced": "उत्पादन (t)",
+    "pieces": "बने नग"
   }
 }
