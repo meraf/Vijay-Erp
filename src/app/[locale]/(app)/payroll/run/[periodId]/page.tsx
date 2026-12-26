@@ -28,6 +28,9 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
       canProfiles={can(access.user, 'payroll.profiles')}
       canViewAttendance={can(access.user, 'attendance.view')}
       canApproveAttendance={can(access.user, 'attendance.approve')}
+      canPayslips={can(access.user, 'payroll.payslips')}
+      canExport={can(access.user, 'payroll.export')}
+      canBank={can(access.user, 'payroll.bank_details')}
     />
   );
 }

@@ -4,7 +4,7 @@
 - [x] B3 Gate visit flow
 - [x] B4 Payroll rules and profiles
 - [x] B5 Payroll run screens. B6 builds on payroll_run_lines.breakdown (adjustment steps are `adj:<id>` with `adjusts` and `reason`) and server/view.ts. B11 must check that the 1400 lock triggers accept replicated rows (1705 skips them when sync.applying is on).
-- [ ] B6 Payroll outputs
+- [x] B6 Payroll outputs. Not run (no dependencies): B15 must run tests and typecheck, run `pdf:selftest`, and look at Hindi and Amharic payslips.
 - [ ] B7 Small fixes
 - [ ] B8 Vehicles and drivers
 - [ ] B9 Weighbridge archive and reports

@@ -27,6 +27,8 @@ export interface PrintDialogProps {
   userId: string;
   /** Called after a print, download or open is recorded, so the caller can ask for a freshly rendered (watermarked) copy. */
   onIssued?: () => void;
+  /** Translated names of the first and second copy, for documents that are not the driver's and the office's. */
+  copyNames?: [string, string];
 }
 
 type Mode = PrintAuditInput['mode'];
@@ -54,7 +56,7 @@ async function fetchPdf(url: string, signal?: AbortSignal): Promise<{ blob: Blob
   return { blob, fileName: response.headers.has('Content-Disposition') ? fileNameFromDisposition(response.headers.get('Content-Disposition'), '') || null : null };
 }
 
-export function PrintDialog({ open, onOpenChange, title, documentUrl, entityType, entityId, fileName = 'document.pdf', userId, onIssued }: PrintDialogProps) {
+export function PrintDialog({ open, onOpenChange, title, documentUrl, entityType, entityId, fileName = 'document.pdf', userId, onIssued, copyNames }: PrintDialogProps) {
   const t = useTranslations('print');
   const tl = useTranslations('lang');
   const uiLocale = useLocale();
@@ -188,7 +190,7 @@ export function PrintDialog({ open, onOpenChange, title, documentUrl, entityType
         </DialogHeader>
         <DialogBody className="grid gap-5 lg:grid-cols-[20rem_1fr]">
           <div className="flex flex-col gap-4">
-            <FormField label={t('dialog.copies')} hint={choice ? t(copiesHelpKey(choice.copies)) : undefined}>
+            <FormField label={t('dialog.copies')} hint={!choice ? undefined : !copyNames ? t(copiesHelpKey(choice.copies)) : choice.copies === 2 ? copyNames.join(' + ') : copyNames[0]}>
               <SegmentedControl
                 value={choice ? String(choice.copies) : undefined}
                 onValueChange={(v) => update({ copies: v === '2' ? 2 : 1 })}
@@ -204,7 +206,7 @@ export function PrintDialog({ open, onOpenChange, title, documentUrl, entityType
               <Select value={choice?.paper} onValueChange={(v) => update({ paper: v as DialogPaper })} options={paperOptions} disabled={!choice} />
             </FormField>
             {choice?.copies === 2 ? (
-              <p className="rounded-md border border-border bg-muted p-3 text-sm text-muted-foreground">{t('dialog.copyLabels', { first: t('copyLabels.driver'), second: t('copyLabels.office') })}</p>
+              <p className="rounded-md border border-border bg-muted p-3 text-sm text-muted-foreground">{t('dialog.copyLabels', { first: copyNames?.[0] ?? t('copyLabels.driver'), second: copyNames?.[1] ?? t('copyLabels.office') })}</p>
             ) : null}
           </div>
           <div className="flex min-h-64 flex-col overflow-hidden rounded-lg border border-border bg-muted" aria-live="polite">

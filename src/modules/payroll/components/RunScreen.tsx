@@ -10,10 +10,12 @@ import { Link } from '@/i18n/navigation';
 import { apiFetch } from '@/lib/api/client';
 import type { Exclusion, RunDetail, UnverifiedDay } from '../lib/types';
 import { Note, Problem, RUN_TONE, useFormats } from './run-shared';
+import { OutputsPanel } from './OutputsPanel';
 import { RunReview } from './RunReview';
 
 export interface RunAccess {
   canRun: boolean; canApprove: boolean; canLock: boolean; canProfiles: boolean; canViewAttendance: boolean; canApproveAttendance: boolean; userId: string;
+  canPayslips?: boolean; canExport?: boolean; canBank?: boolean;
 }
 const STEPS = ['attendance', 'calculate', 'review', 'approve', 'lock'] as const;
 const link = 'inline-flex min-h-11 items-center font-semibold underline underline-offset-2';
@@ -166,6 +168,11 @@ export function RunScreen({ periodId, ...access }: RunAccess & { periodId: strin
       ) : null}
 
       {!run ? (access.canRun ? null : <EmptyState title={t('notStarted')} />) : <RunReview detail={detail} />}
+
+      {run ? (
+        <OutputsPanel runId={run.id} status={run.status} people={detail.lines} userId={access.userId}
+          canPayslips={access.canPayslips} canExport={access.canExport} canBank={access.canBank} />
+      ) : null}
 
       {run ? (
         <section className="space-y-3">

@@ -105,7 +105,7 @@ export function SettingsScreen({ metas }: { metas: SettingMeta[] }) {
               {g.defs.map((m) => {
                 const id = `setting-${m.key.replace(/\./g, '-')}`;
                 const isDirty = dirty.includes(m.key);
-                const wide = ['batches.shifts', 'batches.custom_fields', 'print.copy_label_first', 'print.copy_label_second', 'print.header_text', 'print.footer_text'].includes(m.key);
+                const wide = ['batches.shifts', 'batches.custom_fields', 'print.copy_label_first', 'print.copy_label_second', 'print.header_text', 'print.footer_text', 'payroll.bank_templates'].includes(m.key);
                 return (
                   <section key={m.key} className={cn('flex flex-col gap-3 rounded-xl border bg-card p-4', isDirty ? 'border-accent' : 'border-border', wide ? '' : 'sm:max-w-2xl')}>
                     <div className="flex items-start justify-between gap-3">

@@ -4,13 +4,11 @@ import { pdfT } from '@/modules/print/pdf/translate';
 import { LOCALES, type Copies, type Locale, type PaperSize } from '@/modules/print/lib/types';
 import { renderPdf } from '@/modules/print/server/render';
 import { PayrollError } from '../lib/engine';
+import { PAYSLIPS_PER_FILE } from '../lib/outputs';
 import type { Names } from '../lib/types';
 import { PayslipDocument } from '../pdf/PayslipDocument';
 import { payrollConfig } from './config';
 import { finishedRun, runLines } from './outputs';
-
-/** PDF layout is slow on long documents, so a bulk file holds at most this many payslips; larger runs come in parts. */
-export const PAYSLIPS_PER_FILE = 100;
 
 export interface PayslipRequest { runId: string; employeeId?: string; part?: number; locale: Locale; copies?: Copies; paper?: PaperSize }
 

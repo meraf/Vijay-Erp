@@ -3,12 +3,20 @@ import { useState } from 'react';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import { useLocale, useTranslations } from 'next-intl';
 import { apiFetch } from '@/lib/api/client';
+import enComponents from '../../../../messages/en/paycomponents.json';
 import { button, Failure, Field, Select } from './shared';
 
 const KINDS = ['earning', 'deduction', 'employer_contribution', 'advance_recovery'];
 const CALCS = ['basic', 'hours', 'per_day', 'fixed', 'percent_of', 'slab', 'formula'];
 const LANGS = ['en', 'hi', 'am', 'om'] as const;
 type Names = Record<string, string>;
+/** Shipped components. Only the English name is stored; the other languages come from `paycomponents` messages. */
+const STANDARD = {
+  basic: ['earning', 'basic', ''], overtime: ['earning', 'hours', 'overtime'], night_allowance: ['earning', 'hours', 'night'],
+  weekend_holiday_pay: ['earning', 'hours', 'weekend'], allowance: ['earning', 'fixed', ''], deduction: ['deduction', 'fixed', ''],
+  advance_recovery: ['advance_recovery', 'fixed', ''],
+} as const;
+type StandardKey = keyof typeof STANDARD;
 type Row = Record<'key' | 'kind' | 'calc' | 'ref' | 'formula' | 'rate' | 'amount' | 'min' | 'max' | 'slabs', string> & { names: Names; taxable: boolean };
 type Stored = Omit<Row, 'slabs'> & { slabs: { upTo: string | null; percent: string }[] | null };
 type RuleSet = { id: string; names: Names; versions: { id: string; effectiveFrom: string; components: Stored[] }[] };
@@ -18,6 +26,7 @@ const toSlabs = (text: string) => (text.trim() ? text.split(',').map((p) => { co
 
 export function RulesScreen({ canEdit }: { canEdit: boolean }) {
   const t = useTranslations('payroll');
+  const shipped = useTranslations('paycomponents');
   const locale = useLocale();
   const rules = useQuery({ queryKey: ['payroll', 'rules'], queryFn: () => apiFetch<RuleSet[]>('/api/payroll/rules') });
   const [setId, setSetId] = useState('');
@@ -39,6 +48,15 @@ export function RulesScreen({ canEdit }: { canEdit: boolean }) {
     save.reset(); calc.reset();
   };
   const change = (i: number, patch: Partial<Row>) => { setList(list.map((c, n) => (n === i ? { ...c, ...patch } : c))); save.reset(); };
+  const addStandard = (value: string) => {
+    if (!value) return;
+    const key = value as StandardKey;
+    const [kind, how, ref] = STANDARD[key];
+    const row: Row = { ...blank(), key, names: { en: enComponents[key] }, kind, calc: how, ref };
+    // An untouched empty row is replaced, not left behind to fail the save.
+    setList([...list.filter((c) => c.key || c.names.en), row]);
+    save.reset();
+  };
   const current = rules.data?.find((s) => s.id === setId);
   const opts = (values: string[], group: string): [string, string][] => values.map((v) => [v, t(`${group}.${v}`)]);
 
@@ -67,6 +85,8 @@ export function RulesScreen({ canEdit }: { canEdit: boolean }) {
         </fieldset>
       ))}
       <button type="button" className={button} onClick={() => setList([...list, blank()])}>{t('addComponent')}</button>
+      <Select label={t('standard.add')} value="" onChange={addStandard}
+        options={[['', t('choose')], ...(Object.keys(STANDARD) as StandardKey[]).filter((k) => !list.some((c) => c.key === k)).map((k): [string, string] => [k, shipped(k)])]} />
       {canEdit && (
         <>
           <h2 className="font-bold">{t('preview')}</h2>

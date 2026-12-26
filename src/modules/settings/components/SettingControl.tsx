@@ -3,6 +3,8 @@
 import { useTranslations } from 'next-intl';
 import { Input, NumberField, Select, Switch, TranslatableInput } from '@/components/ui';
 import type { Names } from '@/modules/masterdata/lib/names';
+import type { BankTemplate } from '@/modules/payroll/lib/bank';
+import { BankLayoutsEditor } from '@/modules/payroll/components/BankLayoutsEditor';
 import type { SettingMeta } from '../lib/registry';
 import { BlockCloseEditor, JsonEditor, LabelSizeEditor } from './SimpleEditors';
 import { CustomFieldsEditor, type CustomFieldsValue } from './CustomFieldsEditor';
@@ -21,6 +23,7 @@ export function SettingControl({ meta, value, onChange, disabled, invalid, id }:
   const t = useTranslations();
   const label = t(meta.labelKey as never);
   switch (meta.key) {
+    case 'payroll.bank_templates': return <BankLayoutsEditor value={value as BankTemplate[]} onChange={onChange} disabled={disabled} />;
     case 'batches.shifts': return <ShiftsEditor value={value as ShiftValue[]} onChange={onChange} disabled={disabled} />;
     case 'batches.label': return <LabelSizeEditor value={value as { widthMm: number; heightMm: number }} onChange={onChange} disabled={disabled} />;
     case 'batches.custom_fields': return <CustomFieldsEditor value={(value ?? {}) as CustomFieldsValue} onChange={onChange} disabled={disabled} />;

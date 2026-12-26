@@ -6,6 +6,9 @@ import type { BankAccount, BankField, BankTemplate } from './bank';
 
 /** Component names the app ships in four languages (messages/<locale>/paycomponents.json). */
 export const STANDARD_COMPONENTS = ['basic', 'overtime', 'night_allowance', 'weekend_holiday_pay', 'allowance', 'deduction', 'advance_recovery', 'net_pay'] as const;
+/** PDF layout is slow on long documents, so a bulk file holds at most this many payslips; larger runs come in parts. */
+export const PAYSLIPS_PER_FILE = 100;
+
 export const isStandard = (key: string) => (STANDARD_COMPONENTS as readonly string[]).includes(key);
 
 /** The admin's name in the wanted language, else the shipped translation, else the admin's English name. */

@@ -444,3 +444,10 @@ Pay rule versions, preview, pay profiles with encrypted bank details, advances s
 - Rules added: approval recalculates and refuses changed figures; no approval before the period ends; one approved-unlocked run at a time; only an approver may leave a day out; a monthly salary needs a 28-31 day period; inactive staff without an end date are not paid and are listed; one advance-recovery component takes the instalment.
 - Attendance Approvals accepts `?from&to`; the day board accepts `?date&q`. Added the missing `settings.groups.quality` label.
 - Policy to confirm with the client: daily-paid staff are currently paid for weekly offs and holidays.
+
+## Fix B6: payroll outputs
+- The services, routes, payslip PDF, reports, dashboard tile and messages were already in the code; the screens were not.
+- Run screen (approved or locked): payslips (all, parts of 100, or one person; 1 or 2 copies in `PrintDialog`), register Excel/CSV/PDF, accounting CSV, bank file with layout choice and the list of people left out.
+- Settings > Payroll: bank file layout editor. Rules screen: add a shipped standard component. `PrintDialog` takes `copyNames`.
+- Registries regenerated (payroll settings, reports and dashboard were missing from the committed `src/generated`).
+- Checked: message key parity (en/hi/am/om) for payroll, payslip, settings, paycomponents, reports. NOT VERIFIED: typecheck, tests, i18n:check, build, payslip PDF rendering, browser (dependencies could not be installed).
