@@ -136,6 +136,9 @@
     "weighbridge_transaction_open": "ሚዛን ተከፍቷል",
     "weighbridge_vehicle_create": "ተሽከርካሪ ተጨምሯል",
     "weighbridge_vehicle_update": "ተሽከርካሪ ተዘምኗል",
-    "print_document": "ሰነድ ታተመ፣ ወረደ ወይም ተከፈተ"
+    "print_document": "ሰነድ ታተመ፣ ወረደ ወይም ተከፈተ",
+    "notifications_preferences_save": "የማሳወቂያ ምርጫ ተቀምጧል",
+    "notifications_preferences_reset": "የማሳወቂያ ምርጫ ወደ ነባሪ ተመልሷል",
+    "help_tour_seen": "የመጀመሪያ መግቢያ ታይቷል"
   }
 }

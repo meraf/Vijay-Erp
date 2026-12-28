@@ -61,6 +61,12 @@
     "schema_mismatch": "Vershiniin sooftiweerii garaagara (waajjira muummee: {local}, warshaa: {remote}). Lamaan isaanii vershinii tokkotti haaromsaa.",
     "table_refused": "Gabateen {table} walsimsiisamuu hin danda’u.",
     "payroll_refused": "Waajjirri muummee daataa mindaa hin fudhatu.",
-    "apply_failed": "Baachiin hojiirra ooluu hin dandeenye."
+    "apply_failed": "Baachiin hojiirra ooluu hin dandeenye.",
+    "hash_mismatch": "Faayiliin galmee isaa wajjin wal hin simu.",
+    "read_failed": "Faayiliin kuusaa irraa dubbifamuu hin dandeenye.",
+    "incomplete": "Kutaaleen faayilii hundi hin geenye.",
+    "conflict_resolved": "Walitti bu’iinsi kun duraan murtaa’eera.",
+    "resolve_protected": "Kun fuula mataa waajjira muummee irratti jijjiiramuu qaba.",
+    "resolve_failed": "Gatiin sun hojiirra ooluu hin dandeenye. Galmee sana kallattiin jijjiiri."
   }
 }

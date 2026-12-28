@@ -12,11 +12,13 @@ export const routeMethods = (source) => ['GET', 'POST', 'PUT', 'PATCH', 'DELETE'
 export const fillPath = (url) => url.replace(/\[([^\]]+)\]/g, (_, name) => (/^(id|passId)$/.test(name) ? DUMMY_ID : name === 'slot' ? '1' : 'none'));
 
 /** Routes that answer without a session by design (public, or protected by their own token). */
-const PUBLIC = [/^\/api\/health$/, /^\/api\/auth\/(login|logout|setup|cleanup)$/, /^\/api\/verify\//, /^\/api\/sync\/(pull|push|status)$/, /^\/api\/attendance\/ingest$/];
+const PUBLIC = [/^\/api\/health$/, /^\/api\/auth\/(login|logout|setup|cleanup)$/, /^\/api\/verify\//, /^\/api\/sync\/(blob|pull|push|status)$/, /^\/api\/attendance\/ingest$/];
 export const isPublic = (url) => PUBLIC.some((re) => re.test(url));
 
 /** Writes on the user's own data or print log, or routes that look the record up before checking the permission. */
-const SELF_SERVICE = [/^\/api\/auth\//, /^\/api\/me(\/|$)/, /^\/api\/notifications\//, /^\/api\/reports\/[^/]+\/presets$/, /^\/api\/files(\/|$)/, /^\/api\/audit\/verify$/, /^\/api\/(reports\/hub|dashboard\/layout|print\/audit)$/];
+const SELF_SERVICE = [/^\/api\/auth\//, /^\/api\/me(\/|$)/, /^\/api\/notifications\//, /^\/api\/reports\/[^/]+\/presets$/, /^\/api\/files(\/|$)/, /^\/api\/audit\/verify$/, /^\/api\/(reports\/hub|dashboard\/layout|print\/audit|help\/tour)$/,
+  // A POST that only exports: it needs weighbridge.reports, which the auditor holds, and writes the print log.
+  /^\/api\/weighbridge\/history\/bulk$/];
 export const isSelfService = (url) => SELF_SERVICE.some((re) => re.test(url));
 
 /** A request without a session must be refused. */

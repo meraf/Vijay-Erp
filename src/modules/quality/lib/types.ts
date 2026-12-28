@@ -17,9 +17,12 @@ export type Overall = 'pass' | 'fail' | 'pending';
 export const MAX_SAMPLES = 20;
 export const SETTING_KEYS = {
   separationOfDuties: 'quality.separation_of_duties', certificateFooter: 'quality.certificate_footer', defaultStandardText: 'quality.default_standard_text',
+  verifyBaseUrl: 'quality.verify_base_url',
 } as const;
-export interface QualitySettings { separationOfDuties: boolean; certificateFooter: Names; defaultStandardText: string }
-export const DEFAULT_QUALITY_SETTINGS: QualitySettings = { separationOfDuties: true, certificateFooter: {}, defaultStandardText: '' };
+export interface QualitySettings { separationOfDuties: boolean; certificateFooter: Names; defaultStandardText: string; verifyBaseUrl: string }
+export const DEFAULT_QUALITY_SETTINGS: QualitySettings = { separationOfDuties: true, certificateFooter: {}, defaultStandardText: '', verifyBaseUrl: '' };
+/** Empty, or the public address (head office) that certificate QR codes should open. */
+export const VERIFY_URL = /^$|^https?:\/\/[^\s/?#]+[^\s?#]*$/;
 
 /** Roles told when a test fails. */
 export const FAIL_NOTIFY_ROLES = ['quality_technician', 'qc_manager'] as const;

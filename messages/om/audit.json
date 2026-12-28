@@ -136,6 +136,9 @@
     "weighbridge_transaction_open": "Madaalliin banameera",
     "weighbridge_vehicle_create": "Konkolaataan dabalameera",
     "weighbridge_vehicle_update": "Konkolaataan haaromfameera",
-    "print_document": "Sanadni maxxanfame, buufame ykn bane"
+    "print_document": "Sanadni maxxanfame, buufame ykn bane",
+    "notifications_preferences_save": "Filannoon beeksisaa olkaaʼame",
+    "notifications_preferences_reset": "Filannoon beeksisaa durtiitti deebiʼe",
+    "help_tour_seen": "Seensi jalqabaa ilaalameera"
   }
 }

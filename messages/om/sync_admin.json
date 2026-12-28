@@ -14,5 +14,42 @@
   "byTable": "Gabateedhaan eegaa jiran",
   "empty": "Galmeen eegaa jiru hin jiru.",
   "conflicts": "Walitti bu’iinsa",
-  "noConflicts": "Walitti bu’iinsi hin jiru."
+  "noConflicts": "Walitti bu’iinsi hin jiru.",
+  "filesWaiting": "Faayiloota eeggachaa jiran",
+  "filesFailed": "Faayiloota erguun hin danda’amne",
+  "lastReceived": "Yeroo dhumaatiif warshaa irraa kan fudhatame",
+  "now": "Amma walsimsiisi",
+  "requested": "Walsimsiisuun gaafatameera. Sekondii muraasa keessatti jalqaba.",
+  "fileProblems": "Rakkoolee faayilii",
+  "attempts": "{n, plural, one {yaalii #} other {yaalii #}}",
+  "plantValue": "Warshaa:",
+  "headValue": "Waajjira muummee:",
+  "source": {
+    "files": "Faayilii ol fe’ame",
+    "evidence_images": "Suuraa kaameraa",
+    "generated_documents": "PDF kenname"
+  },
+  "choice": {
+    "keep_head_office": "Gatii waajjira muummee tursi",
+    "send_to_head_office": "Waajjirri muummee gatii warshaa akka fayyadamu gaafadhu",
+    "use_plant": "Gatii warshaa fayyadami"
+  },
+  "confirm": {
+    "send_to_head_office": "Gatiin warshaa murtiif waajjira muummeetti ergama. Asitti amma wanti jijjiiramu hin jiru.",
+    "use_plant": "Galmeen waajjira muummee gatii warshaatiin bakka bu’ama; warshaanis ni argata."
+  },
+  "outcome": {
+    "head_office": "Gatiin waajjira muummee turfameera",
+    "sent_to_head_office": "Murtiif waajjira muummeetti ergameera",
+    "plant": "Gatiin warshaa fayyadameera"
+  },
+  "tile": {
+    "synced": "Hanga {time} walsimeera",
+    "received": "Yeroo dhumaa fudhatame {time}",
+    "never": "ammaaf hin jiru",
+    "records": "Galmeewwan eeggachaa jiran: {n}",
+    "files": "Faayiloota eeggachaa jiran: {n}, kan kufan: {failed}",
+    "conflicts": "Walitti bu’iinsa hin furamne: {n}",
+    "open": "Walsimsiisaa bani"
+  }
 }

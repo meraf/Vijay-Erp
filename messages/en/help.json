@@ -1,37 +1,151 @@
 {
   "title": "Help",
+  "open": "Help for this screen",
+  "search": "Search help",
+  "noMatch": "No guide matches. Try another word.",
+  "thisScreen": "This screen",
+  "allHelp": "Open all help",
+  "showTour": "Show the tour again",
+  "shortcuts": {
+    "title": "Keyboard shortcuts",
+    "search": "Search pages, records and actions",
+    "shortcuts": "Show this list",
+    "help": "Help for this screen",
+    "home": "Go to the home page",
+    "notifications": "Go to notifications",
+    "reports": "Go to reports",
+    "next": "Move to the next field or button",
+    "choose": "Press the selected button",
+    "close": "Close a window or panel",
+    "capture": "Gate console: capture",
+    "confirmCapture": "Gate console: confirm the reading",
+    "singleKeys": "Single-key shortcuts",
+    "singleKeysHint": "Turn off if letters typed by voice or another tool open windows by mistake. Saved on this device."
+  },
   "topics": {
     "start": {
       "title": "Getting started",
-      "body": "Use the menu to open your work. You only see what your role allows. Press Ctrl+K to search."
+      "body": "The menu shows only the work your role allows.\nSearch opens with the magnifier button, or Ctrl+K.\nThe “?” button explains the screen you are on."
     },
-    "weighbridge": {
-      "title": "Weighbridge",
-      "body": "Record the truck, capture both weights, check the number plate, close the ticket, then print one or two copies."
+    "saveStates": {
+      "title": "What the save labels mean",
+      "body": "“Saved on device”: kept here and not yet sent. Do not clear the browser data.\n“Saved on plant server”: the plant has the record.\n“Synced to head office”: head office has it too.\n“Needs attention”: open the outbox, read the reason, then retry or discard it.\n“Pending number”: the server gives the document number when the record arrives."
+    },
+    "offline": {
+      "title": "Working without network",
+      "body": "Keep working: forms save on this device and send themselves in order when the connection returns.\nSign in while online before going somewhere with no signal.\nSome pages and reports need the server and will say so.\nDo not sign out or clear the browser while items are waiting."
+    },
+    "gate": {
+      "title": "Gate console: one truck visit",
+      "body": "Choose this workstation, then buying or selling, the party and the material.\nPress Capture at arrival. Compare each reading with its photo, then confirm or correct it.\nAfter loading or unloading, capture the departure. Choose the vehicle if the plate is not matched.\nCheck the weights and warnings, then close the visit and print."
+    },
+    "cameraLost": {
+      "title": "A camera stopped working",
+      "body": "Check its cable or power, then use Reconnect on the Cameras screen.\nAt the gate you can continue without that picture. Choose the true reason; it is recorded.\nIf the weight cannot be read, type it and give the reason. Only permitted users can do this."
+    },
+    "printing": {
+      "title": "Printing 1 or 2 copies",
+      "body": "1 copy is the driver copy only.\n2 copies are the driver copy and the office file copy.\nA document printed again is marked as a reprint.\nIf the preview stays empty on a phone, use Open in new tab."
+    },
+    "visits": {
+      "title": "Visits and history",
+      "body": "On site lists trucks that arrived and have not left.\nTransactions opens one visit with its photos and weights.\nHistory filters closed visits, exports them and prints several together."
+    },
+    "vehicles": {
+      "title": "Vehicles and drivers",
+      "body": "Search by plate, name or phone.\nCheck the list before adding, so the same truck is not entered twice.\nThe history button shows earlier visits."
+    },
+    "integrity": {
+      "title": "Weighbridge integrity check",
+      "body": "Enter a report number or a date range.\nThe check compares stored photos and values with the fingerprints taken at capture.\nReport any mismatch to a manager and do not change the record."
+    },
+    "cameras": {
+      "title": "Camera setup",
+      "body": "Name the workstation, then assign a camera to each position.\nSet its purpose: number plate, scale display, overall view or not used.\nFor the scale display, draw a box around the digits only and save.\nUse Test capture to check the picture."
     },
     "stock": {
-      "title": "Stock",
-      "body": "Check balances, receive and dispatch material, and count stock. Open an item to see its movements."
+      "title": "Stock and alerts",
+      "body": "Search by code or name. Switch between the base unit and tonnes.\nOpen an item to see every movement.\nStock alerts set the minimum level and who is told."
+    },
+    "stockMove": {
+      "title": "Receiving and dispatching",
+      "body": "Choose the item and quantity, and the supplier or customer.\nCheck the unit before you save.\nThe server gives the document number.\nA booked movement is not edited. It is reversed and entered again."
+    },
+    "stockCheck": {
+      "title": "Counts and adjustments",
+      "body": "Start a count, enter what you find, then submit it.\nCount what is there; do not copy the system figure.\nAn adjustment needs a reason and is recorded."
     },
     "batches": {
       "title": "Batches",
-      "body": "Create a batch, issue material to it, record output, print labels and trace where it came from."
+      "body": "Create the batch, then issue the material used.\nRecord output and bundles, then print labels.\nCorrect a mistake with Reverse and a reason."
+    },
+    "trace": {
+      "title": "Traceability",
+      "body": "Search a batch, heat or bundle number.\nFollow it back to the material used, or forward to where it went."
     },
     "quality": {
-      "title": "Quality",
-      "body": "Enter test results for a batch. An approver checks them and issues the signed certificate."
+      "title": "Entering test results",
+      "body": "Open the batch waiting for inspection and enter the measured values.\nCheck units and sample references before you submit.\nHeld batches wait for a quality decision."
+    },
+    "qualityApprove": {
+      "title": "Approving quality",
+      "body": "Compare the results with the limits.\nApprove, reject, send for rework or release with deviation, with a reason where asked.\nA template change creates a new version; old certificates keep the old one."
+    },
+    "certificates": {
+      "title": "Certificates",
+      "body": "Find a certificate by number or batch and print it.\nThe QR code lets a customer check that it is genuine.\nA revoked certificate must not be used."
     },
     "attendance": {
       "title": "Attendance",
-      "body": "Check the day’s entries, correct mistakes, and approve the sheets."
+      "body": "The day view shows who came and what is missing.\nAdd a missing punch manually with a reason. Another person approves it.\nA correction keeps the original time.\nLink unmatched terminal numbers to employees."
+    },
+    "attendanceApprove": {
+      "title": "Approving attendance",
+      "body": "Check each entry and its reason.\nOnly approved entries count towards pay.\nReject with a reason so it can be fixed."
+    },
+    "people": {
+      "title": "Employees, shifts and terminals",
+      "body": "Keep one record per employee with the correct department.\nSet shifts, weekly offs and holidays before the month starts.\nRegister fingerprint terminals and check that they report."
+    },
+    "paySetup": {
+      "title": "Pay rules, profiles and advances",
+      "body": "A rule change is saved as a new version with a start date.\nEach employee needs a pay profile. Bank details are stored encrypted.\nAn advance is recovered from later pay."
     },
     "payroll": {
-      "title": "Payroll",
-      "body": "Check attendance first, then run payroll, review it and print payslips."
+      "title": "Running payroll",
+      "body": "Create the pay period.\nCheck attendance first; unverified days must be approved.\nCalculate, then review changes since the previous run.\nApprove and lock, then print payslips and export the files."
+    },
+    "masterdata": {
+      "title": "Items, parties and units",
+      "body": "Search before adding, to avoid duplicates.\nEnter names in each language you can.\nDeactivate what is no longer used; history keeps it."
     },
     "reports": {
       "title": "Reports",
-      "body": "Choose a report, set the dates, then view or export it."
+      "body": "Pick a report, set the filters and apply them.\nExport to Excel, CSV or PDF, or print.\nSave filters you use often and mark favourites."
+    },
+    "dashboard": {
+      "title": "Dashboard",
+      "body": "Choose dates and shift for the figures.\nCustomise dashboard moves or hides cards.\nDownload the management summary as PDF or Excel."
+    },
+    "users": {
+      "title": "Users, roles and audit",
+      "body": "Give each person their own account and the smallest role that does the job.\nDeactivate a person who leaves.\nThe audit trail shows who did what and cannot be edited."
+    },
+    "settings": {
+      "title": "Settings and company",
+      "body": "Company details and logo appear on printed documents.\nNumber formats control document numbers.\nSettings apply to the whole plant unless marked for one workstation."
+    },
+    "system": {
+      "title": "System, backups and sync",
+      "body": "System health shows what needs action.\nCheck that a recent backup exists.\nHead-office sync shows waiting records and conflicts."
+    },
+    "notifications": {
+      "title": "Notifications",
+      "body": "The bell shows alerts for you and your roles.\nIn notification preferences choose alert types, desktop pop-ups and quiet hours.\nAllow notifications in the browser on each device that should show pop-ups."
+    },
+    "shortcuts": {
+      "title": "Keyboard",
+      "body": "Press ? to see all shortcuts.\nPress H for help on the current screen.\nCtrl+K opens search."
     }
   }
 }

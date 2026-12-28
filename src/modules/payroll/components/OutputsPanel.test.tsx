@@ -34,7 +34,9 @@ describe('payroll outputs', () => {
   it('shows nothing before approval or without permission', () => {
     show({ canExport: true, canPayslips: true }, 'calculated');
     show({});
+    show({ canExport: true, canBank: true }, 'calculated');
     expect(screen.queryByText(payroll.outputs.title)).toBeNull();
+    expect(calls.some((u) => u.includes('bank/summary'))).toBe(false);
   });
   it('asks for bank figures only with the bank permission', () => {
     show({ canExport: true });

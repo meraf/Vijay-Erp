@@ -490,3 +490,29 @@ OCR, gateway, camera and sync checks; app_logs with retention; diagnostics downl
 ## B13 Dashboards (partial, 2026-12-27)
 Added a management summary to /dashboard and report `dashboard.management` (PDF, Excel, CSV). Added recharts 2.15.4; package-lock.json not yet updated. NOT VERIFIED: no dependencies could be installed.
 Then added produced tonnes and pieces, and a date-range test. B13 code complete, still NOT VERIFIED.
+
+## Fix B14: preferences and help (2026-12-27)
+- `/notifications/preferences`: alert types, desktop pop-ups (with browser permission and a test), quiet hours in plant time, reset to plant defaults. Muted types leave the bell, list and count. Settings > Notifications holds the plant defaults. API `GET/PUT/DELETE /api/notifications/preferences`.
+- "?" in the top bar of every signed-in screen: the guide for that screen first, role guides, search. `/help` uses the same list. Shortcut list (`?`, `H`, `G` then `H`/`N`/`R`; single keys can be switched off).
+- First-login tour per role, skippable, remembered per user (`/api/help/tour`), repeatable from Help. Existing users see it once after the upgrade.
+- Migration 1708 (`notification_preferences`, `user_tours`; never synced). `docs/USER_GUIDE.md`.
+- Also fixed: top bar 20 px too wide at 360 px; theme button moved to the account menu on phones; two lint errors; `package-lock.json` lacked recharts (B13), so `npm ci` failed.
+- A new alert type must be added to `notifications/lib/types.ts`; a new screen needs a route in `help/lib/topics.ts` (a test checks every menu entry).
+
+## Fix B11: head-office sync (2026-12-27)
+- Gate photos (`evidence_images`) and issued PDFs (`generated_documents`) were never copied; only `files` rows were. Migration 1709 queues all three, including existing ones.
+- Large files go in 1 MB parts and resume. Settings > Head-office sync (set at head office): batch size, interval, upload limit, attempts per file.
+- Sync page: Sync now, file problems, conflicts with a decision. Plant: keep, or ask head office. Head office: keep, or use the plant value (never for accounts, roles or keys). Dashboard tile.
+- Certificates: signing keys now arrive inactive on the other side (a second active key would have stopped sync); setting `quality.verify_base_url` points QR codes at head office.
+- Checked: syntax of changed files, message key and placeholder parity, `src/modules/sync/blob.test.ts` run with stand-ins for vitest and drizzle. NOT VERIFIED: typecheck, lint, tests with real packages and databases, i18n:check, build, browser.
+
+## Fix B15: final verification (2026-12-28)
+- The seeded `hr` role could not be assigned, filtered or edited: role keys had to be 3+ characters. Existing keys may now have 2; new roles still need 3.
+- Hydration errors: Chrome has no Oromo date data (screen dates now use English for `om`, PDFs unchanged); batch and quality dates had no plant time zone; notification preferences could draw data before the server placeholder was replaced.
+- Long status pills wrap on phones. Payroll review no longer asks for bank totals before approval.
+- `weighbridge.auto_fullscreen` did nothing and the gate had no full-screen button. Both added; browsers need a first tap.
+- `tests/unit/access.test.ts` checks every API route and page guard; a new route changes `route-access.txt` (review, then `-u`). The auditor bulk export is allowed by design.
+- Packages: vitest 4, jsdom 27, pdfjs-dist 6, semver override, Vite held on 7 (8 does not parse our test JSX). Gateway: fastify 5.12.8, tsx, vitest; its lockfile was out of sync, so `npm ci` failed there.
+- Open: 4 high audit findings (`zod` bundled under `@vercel/blob` 2.x; fixed only in blob 3, new at the time). Check again before go-live.
+- Open: real cameras, scale-display OCR, desktop pop-ups and the Vercel deployment are untested; hi/am/om text needs a native reader.
+- Open: the gate Start screen takes the driver as typed text; a missing-picture reason is saved in the operator's language; an auditor's bulk download counts as an issued copy; the B11 certificate clash at head office.

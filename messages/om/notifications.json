@@ -33,5 +33,49 @@
   "page": {
     "description": "Akeekkachiisa isiniif fi gahee keessaniif, kan haaraan duraa.",
     "listLabel": "Tarree beeksisawwanii"
+  },
+  "preferences": {
+    "title": "Filannoo beeksisaa",
+    "description": "Filannoo kee. Waan namoonni biraa argatan hin jijjiiru.",
+    "typesTitle": "Akeekkachiisa ani argadhu",
+    "noTypes": "Gahee keetiif akeekkachiisni ergamu hin jiru.",
+    "desktopTitle": "Beeksisa deskitooppii",
+    "desktop": "Beeksisa olbahu agarsiisi",
+    "desktopHint": "Yeroo appiin banaa jiru. Biraawzariin hundis hayyamuu qaba.",
+    "allowHere": "Meeshaa kana irratti hayyami",
+    "test": "Yaalii ergi",
+    "testTitle": "Beeksisa yaalii",
+    "testBody": "Beeksisni deskitooppii meeshaa kana irratti ni hojjeta.",
+    "quietTitle": "Saʼaatii calʼisaa",
+    "quietHint": "Saʼaatii kana gidduutti ({zone}) beeksisni olbahu hin jiru. Akeekkachiisni bilbila irra ni gaʼa. Yoo hin barbaanne lamaanuu duwwaa dhiisi.",
+    "from": "Irraa",
+    "to": "Hanga",
+    "save": "Filannoo olkaaʼi",
+    "saved": "Filannoon olkaaʼameera",
+    "savedOnDevice": "Meeshaa kana irratti olkaaʼameera. Yeroo toora irra jirtu ergama.",
+    "outboxLabel": "Filannoo beeksisaa",
+    "custom": "Filannoo kee fayyadamaa jirta.",
+    "plantDefaults": "Filannoo durtii warshaa fayyadamaa jirta.",
+    "reset": "Durtii warshaa fayyadami",
+    "resetTitle": "Durtii warshaa fayyadamtaa?",
+    "resetBody": "Filannoon kee ni haqama.",
+    "permission": {
+      "unsupported": "Biraawzariin kun beeksisa deskitooppii agarsiisuu hin dandaʼu.",
+      "denied": "Beeksisni dhorkameera. Qindaaʼina biraawzaraa keessatti saayitii kanaaf hayyami, ergasii irra deebiʼii feʼi."
+    }
+  },
+  "types": {
+    "low_stock": {
+      "label": "Kuusaa xiqqaa",
+      "description": "Meeshaan sadarkaa xiqqaa isaatti yoo gadi buʼu."
+    },
+    "quality_failed": {
+      "label": "Qorannoo qulqullinaa kufe",
+      "description": "Baachiin daangaa isaa yoo hin guunne."
+    }
+  },
+  "errors": {
+    "quiet_pair": "Saʼaatii lamaanuu galchi yookiin lamaanuu duwwaa dhiisi.",
+    "quiet_same": "Saʼaatiin lamaan adda taʼuu qaba."
   }
 }

@@ -17,7 +17,7 @@ const widgets = [...headerEntries].sort((a, b) => a.order - b.order);
 export function TopBar({ crumb, onOpenMenu }: { crumb: { group: NavGroup; item: NavItem } | null; onOpenMenu: () => void }) {
   const t = useTranslations();
   return (
-    <header className="sticky top-0 z-20 flex min-h-16 items-center gap-3 border-b border-border bg-card/95 px-3 backdrop-blur sm:px-6 lg:min-h-[4.5rem] lg:px-8">
+    <header className="sticky top-0 z-20 flex min-h-16 items-center gap-2 border-b border-border bg-card/95 px-3 backdrop-blur sm:px-6 lg:min-h-[4.5rem] lg:px-8">
       <DrawerButton onClick={onOpenMenu} />
       <nav aria-label={t('ui.breadcrumb.label')} className="min-w-0 flex-1">
         <ol className="flex min-w-0 items-center gap-1.5 text-[13px] text-muted-foreground">
@@ -34,13 +34,14 @@ export function TopBar({ crumb, onOpenMenu }: { crumb: { group: NavGroup; item: 
           ) : null}
         </ol>
       </nav>
-      <div className="flex shrink-0 items-center gap-2 sm:gap-3">
+      <div className="flex shrink-0 items-center gap-1 sm:gap-3">
         <div className="hidden md:block"><ShellLanguageSwitcher variant="segmented" /></div>
         <div className="md:hidden"><ShellLanguageSwitcher variant="icon" /></div>
         {widgets.map(({ id, Component }) => (
           <Component key={id} />
         ))}
-        <ThemeToggle />
+        {/* On phones the theme button moves into the account menu to make room for Help. */}
+        <div className="hidden sm:block"><ThemeToggle /></div>
         <UserMenu />
       </div>
     </header>

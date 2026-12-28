@@ -6,6 +6,15 @@ interface WorkerScope {
   __SW_MANIFEST: (PrecacheEntry | string)[] | undefined;
   skipWaiting(): Promise<void>;
   addEventListener(type: 'message', listener: (event: { data?: { type?: string } }) => void): void;
+  addEventListener(type: 'notificationclick', listener: (event: NotificationClick) => void): void;
+  clients: {
+    matchAll(options: { type: 'window'; includeUncontrolled: boolean }): Promise<{ focus(): Promise<unknown>; navigate(url: string): Promise<unknown> }[]>;
+    openWindow(url: string): Promise<unknown>;
+  };
+}
+interface NotificationClick {
+  notification: { close(): void; data?: { url?: string | null } };
+  waitUntil(work: Promise<unknown>): void;
 }
 declare const self: WorkerScope;
 
@@ -55,6 +64,20 @@ serwist.setCatchHandler(async ({ request, url }) => {
 
 self.addEventListener('message', (event) => {
   if (event.data?.type === 'SKIP_WAITING') void self.skipWaiting();
+});
+
+// A tapped desktop alert brings the app forward on the page it is about. Only same-origin paths are opened.
+self.addEventListener('notificationclick', (event) => {
+  event.notification.close();
+  const url = event.notification.data?.url;
+  const path = url && url.startsWith('/') && !url.startsWith('//') ? url : null;
+  event.waitUntil((async () => {
+    const [open] = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
+    if (!open) return self.clients.openWindow(path ?? '/');
+    await open.focus();
+    if (path) await open.navigate(path).catch(() => self.clients.openWindow(path));
+    return undefined;
+  })());
 });
 
 serwist.addEventListeners();

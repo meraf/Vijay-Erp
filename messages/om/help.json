@@ -1,37 +1,151 @@
 {
   "title": "Gargaarsa",
+  "open": "Gargaarsa fuula kanaa",
+  "search": "Gargaarsa keessa barbaadi",
+  "noMatch": "Qajeelfamni walsimu hin jiru. Jecha biraa yaali.",
+  "thisScreen": "Fuula kana",
+  "allHelp": "Gargaarsa guutuu bani",
+  "showTour": "Seensa irra deebiʼii agarsiisi",
+  "shortcuts": {
+    "title": "Karaa gabaabaa kiiboordii",
+    "search": "Fuula, galmee fi gochaa barbaadi",
+    "shortcuts": "Tarree kana agarsiisi",
+    "help": "Gargaarsa fuula kanaa",
+    "home": "Gara fuula jalqabaa deemi",
+    "notifications": "Gara beeksisaa deemi",
+    "reports": "Gara gabaasaa deemi",
+    "next": "Gara dirree yookiin qabduu itti aanuu deemi",
+    "choose": "Qabduu filatame tuqi",
+    "close": "Foddaa yookiin paanelii cufi",
+    "capture": "Balbala: suuraa kaasi",
+    "confirmCapture": "Balbala: dubbisa mirkaneessi",
+    "singleKeys": "Karaa gabaabaa furtuu tokkoo",
+    "singleKeysHint": "Qubeewwan sagaleen yookiin meeshaa biraan barreeffaman dogoggoraan foddaa yoo banan cufi. Meeshaa kana irratti olkaaʼama."
+  },
   "topics": {
     "start": {
-      "title": "Jalqabuuf",
-      "body": "Hojii kee banuuf baafata fayyadami. Kan argitu waan gaheen kee hayyamu qofa. Barbaaduuf Ctrl+K tuqi."
+      "title": "Jalqabuu",
+      "body": "Baafanni hojii gaheen kee hayyamu qofa agarsiisa.\nBarbaacha qabduu barbaachaa yookiin Ctrl+K fayyadamii bani.\nQabduun “?” fuula amma irra jirtu ibsa."
     },
-    "weighbridge": {
-      "title": "Madaalii konkolaataa",
-      "body": "Konkolaataa galmeessi, ulfaatina lamaan fudhu, lakkoofsa gabatee mirkaneessi, tikeetii cufi, achiis koppii tokko yookiin lama maxxansi."
+    "saveStates": {
+      "title": "Hiika mallattoo olkaaʼuu",
+      "body": "“Meeshaa irratti olkaaʼameera”: asitti qabameera, hin ergamne. Daataa biraawzarii hin haqin.\n“Sarvarii warshaa irratti olkaaʼameera”: galmeen warshaa biraa jira.\n“Waajjira muummee waliin wal simateera”: waajjirri muummees qaba.\n“Xiyyeeffannoo barbaada”: saanduqa ergaa banii sababa dubbisi, ergasii irra deebiʼii ergi yookiin haqi.\n“Lakkoofsi eegaa jira”: yeroo galmeen gaʼu sarvariin lakkoofsa sanadaa kenna."
+    },
+    "offline": {
+      "title": "Networkii malee hojjechuu",
+      "body": "Hojii itti fufi: unkaawwan meeshaa kana irratti olkaaʼamu; yeroo walqunnamtiin deebiʼu tartiibaan ofumaan ergamu.\nBakka siginaalli hin jirre deemuu dura utuu toora irra jirtuu seeni.\nFuulli fi gabaasni tokko tokko sarvarii barbaadu; kanas ni himu.\nWanti eegaa jiru osoo jiruu hin baʼin, biraawzarii hin qulqulleessin."
+    },
+    "gate": {
+      "title": "Balbala: imala konkolaataa tokkoo",
+      "body": "Buufata hojii kana, sana booda bituu yookiin gurguruu, qaamaa fi meeshaa filadhu.\nYeroo seenu “Suuraa kaasi” tuqi. Dubbisa hunda suuraa isaa waliin ilaaltee mirkaneessi yookiin sirreessi.\nErga feʼamee yookiin buʼee booda suuraa baʼiinsaa kaasi. Gabateen yoo wal hin simne konkolaataa filadhu.\nUlfaatinaa fi akeekkachiisa ilaaltee imala cufii maxxansi."
+    },
+    "cameraLost": {
+      "title": "Kaameraan hojii yoo dhaabe",
+      "body": "Kaabilii yookiin humna isaa ilaali; ergasii fuula kaameraa irratti “Deebisii walqunnamsiisi” tuqi.\nBalbala irratti suuraa sana malee itti fufuu dandeessa. Sababa dhugaa filadhu; ni galmaaʼa.\nUlfaatinni yoo hin dubbifamne barreessiitii sababa kenni. Kana fayyadamtoota hayyama qaban qofatu godha."
+    },
+    "printing": {
+      "title": "Koppii 1 yookiin 2 maxxansuu",
+      "body": "Koppiin 1 garagalcha konkolaachisaa qofa.\nKoppiin 2 garagalcha konkolaachisaa fi garagalcha faayilii waajjiraati.\nSanadni irra deebiʼamee maxxanfame mallattoo irra deebii qaba.\nBilbila irratti durargiin duwwaa yoo taʼe taabii haaraatti bani."
+    },
+    "visits": {
+      "title": "Imaloota fi seenaa",
+      "body": "“Bakka hojii keessa” konkolaattota seenanii hin baane tarreessa.\nSochiiwwan imala tokko suuraa fi ulfaatina isaa waliin bana.\nSeenaan imaloota cufaman calala, gad baasa, baayʼees waliin maxxansa."
+    },
+    "vehicles": {
+      "title": "Konkolaattota fi konkolaachistoota",
+      "body": "Gabatee, maqaa yookiin bilbilaan barbaadi.\nKonkolaataan tokko yeroo lama akka hin galmoofne dabaluu dura tarree ilaali.\nQabduun seenaa imaloota darban agarsiisa."
+    },
+    "integrity": {
+      "title": "Sakattaʼa amanamummaa galmee madaalii",
+      "body": "Lakkoofsa gabaasaa yookiin daangaa guyyaa galchi.\nSakattaʼni suuraa fi gatii olkaaʼaman ashaaraa yeroo suuraa kaafamu fudhatame waliin madaala.\nGaraagarummaa yoo argite hogganaatti himi; galmee hin jijjiirin."
+    },
+    "cameras": {
+      "title": "Qophii kaameraa",
+      "body": "Buufata hojii moggaasi, ergasii iddoo hundaaf kaameraa ramadi.\nKaayyoo isaa filadhu: gabatee lakkoofsaa, agarsiistuu madaalii, ilaalcha waliigalaa yookiin hin fayyadamnu.\nAgarsiistuu madaaliitiif naannoo lakkoofsotaa qofa saanduqa kaasii olkaaʼi.\nSuuraa mirkaneessuuf “Suuraa yaalii kaasi” fayyadami."
     },
     "stock": {
-      "title": "Kuusaa",
-      "body": "Hamma hafe ilaali, meeshaa fudhu akkasumas ergi, kuusaa lakkaa’i. Sochii isaa arguuf meeshaa sana bani."
+      "title": "Kuusaa fi akeekkachiisa",
+      "body": "Koodii yookiin maqaan barbaadi. Safartuu buʼuuraa fi toonii gidduutti jijjiiri.\nSochii hunda ilaaluuf meeshaa bani.\nAkeekkachiisni kuusaa sadarkaa xiqqaa fi eenyutti akka himamu murteessa."
+    },
+    "stockMove": {
+      "title": "Meeshaa fudhachuu fi erguu",
+      "body": "Meeshaa, hamma, dhiyeessaa yookiin maamila filadhu.\nOlkaaʼuu dura safartuu ilaali.\nLakkoofsa sanadaa sarvarittu kenna.\nSochiin galmaaʼe hin gulaalamu; deebifamee irra deebiʼamee galfama."
+    },
+    "stockCheck": {
+      "title": "Lakkaaʼinsa fi sirreeffama",
+      "body": "Lakkaaʼinsa jalqabi, waan argite galchi, ergasii dhiheessi.\nWaan jiru lakkaaʼi; lakkoofsa sirnaa hin garagalchin.\nSirreeffamni sababa barbaada; ni galmaaʼas."
     },
     "batches": {
-      "title": "Baachiiwwan",
-      "body": "Baachii uumi, meeshaa dheedhii kenniif, oomisha galmeessi, mallattoo maxxansi, madda isaas hordofi."
+      "title": "Baachii",
+      "body": "Baachii uumi, ergasii meeshaa fayyadame kenni.\nOomishaa fi hidhaa galmeessi, ergasii mallattoo maxxansi.\nDogoggora sababa waliin deebisuun sirreessi."
+    },
+    "trace": {
+      "title": "Hordoffii",
+      "body": "Lakkoofsa baachii, hiitii yookiin hidhaa barbaadi.\nGara duubaatti meeshaa fayyadame, gara fuulduraatti eessa akka deeme hordofi."
     },
     "quality": {
-      "title": "Qulqullina",
-      "body": "Bu’aa qorannoo baachii galchi. Mirkaneessaan ilaalee waraqaa ragaa mallatteeffame kenna."
+      "title": "Buʼaa qorannoo galchuu",
+      "body": "Baachii qorannoo eegu banii gatii safarame galchi.\nDhiheessuu dura safartuu fi wabii saamudaa ilaali.\nBaachiiwwan qabaman murtoo qulqullinaa eegu."
+    },
+    "qualityApprove": {
+      "title": "Qulqullina mirkaneessuu",
+      "body": "Buʼaa daangaa waliin madaali.\nMirkaneessi, kuffisi, hojii irra deebiif ergi yookiin garaagarummaa waliin gadi lakkisi; bakka gaafatamutti sababa kenni.\nUnkaan yoo jijjiirame gosti haaraan uumama; waraqaan ragaa durii isa durii qabata."
+    },
+    "certificates": {
+      "title": "Waraqaa ragaa",
+      "body": "Lakkoofsa yookiin baachiidhaan barbaadii maxxansi.\nKoodiin QR maamilli dhugummaa isaa akka mirkaneessu dandeessisa.\nWaraqaan ragaa haqame hojii irra hin oolu."
     },
     "attendance": {
-      "title": "Argama hojii",
-      "body": "Galmee guyyaa mirkaneessi, dogoggora sirreessi, waraqaa argamaa raggaasisi."
+      "title": "Argama",
+      "body": "Ilaalchi guyyaa eenyu akka dhufee fi maaltu akka hirʼate agarsiisa.\nGalmee hirʼate sababa waliin harkaan dabali. Namni biraa mirkaneessa.\nSirreeffamni yeroo jalqabaa ni eega.\nLakkoofsa meeshaa hin walsimne hojjettootaan walqabsiisi."
+    },
+    "attendanceApprove": {
+      "title": "Argama mirkaneessuu",
+      "body": "Galmee hundaa fi sababa isaa ilaali.\nMindaaf kan lakkaaʼaman galmeewwan mirkanaaʼan qofa.\nAkka sirraaʼuuf sababa waliin kuffisi."
+    },
+    "people": {
+      "title": "Hojjettoota, jijjiirraa fi meeshaalee",
+      "body": "Hojjetaa hundaaf galmee tokko kutaa sirrii waliin qabi.\nJiʼi osoo hin jalqabin jijjiirraa, boqonnaa torbanii fi ayyaanota murteessi.\nMeeshaalee ashaaraa galmeessii erguu isaanii mirkaneessi."
+    },
+    "paySetup": {
+      "title": "Seera mindaa, piroofaayilii fi liqii dursaa",
+      "body": "Jijjiiramni seeraa gosa haaraa guyyaa jalqabaa qabu taʼee olkaaʼama.\nHojjetaan hundi piroofaayilii mindaa barbaada. Odeeffannoon baankii icciitiidhaan olkaaʼama.\nLiqiin dursaa mindaa itti aanu irraa hirʼifama."
     },
     "payroll": {
-      "title": "Mindaa",
-      "body": "Jalqaba argama mirkaneessi, achiis mindaa herregi, sakatta’i, waraqaa kaffaltii maxxansi."
+      "title": "Mindaa hojjechuu",
+      "body": "Yeroo kaffaltii uumi.\nDura argama ilaali; guyyoonni hin mirkanoofne mirkanaaʼuu qabu.\nHerregi, ergasii jijjiirama isa darbe irraa jiru ilaali.\nMirkaneessii cufi, ergasii waraqaa mindaa maxxansii faayiloota gad baasi."
+    },
+    "masterdata": {
+      "title": "Meeshaalee, qaamolee fi safartuu",
+      "body": "Irra deddeebii hambisuuf dabaluu dura barbaadi.\nAfaan dandeessu hundaan maqaa galchi.\nKan hin fayyadamne dhaabi; seenaan isaa ni turfama."
     },
     "reports": {
-      "title": "Gabaasota",
-      "body": "Gabaasa filadhu, guyyaa murteessi, achiis ilaali yookiin alatti ergi."
+      "title": "Gabaasa",
+      "body": "Gabaasa filadhu, calaltuu guutii hojii irra oolchi.\nGara Excel, CSV yookiin PDF gad baasi yookiin maxxansi.\nCalaltuu yeroo baayʼee fayyadamtu olkaaʼi; filatamoo mallatteessi."
+    },
+    "dashboard": {
+      "title": "Daashboordii",
+      "body": "Lakkoofsotaaf guyyaa fi jijjiirraa filadhu.\nDaashboordii mijeessuun kaardii sochoosi yookiin dhoksi.\nCuunfaa hoggansaa PDF yookiin Excel taasisii buufadhu."
+    },
+    "users": {
+      "title": "Fayyadamtoota, gahee fi oditii",
+      "body": "Nama hundaaf herrega ofii fi gahee hojii sanaaf gahaa ta’e xiqqaa kenni.\nHerrega nama gadhiisee dhaabi.\nGalmeen oditii eenyu maal akka godhe agarsiisa; hin jijjiiramu."
+    },
+    "settings": {
+      "title": "Qindaaʼina fi dhaabbata",
+      "body": "Odeeffannoo fi asxaan dhaabbataa sanada maxxanfame irratti mulʼata.\nBifti lakkoofsaa lakkoofsa sanadaa murteessa.\nBuufata hojii tokkoof yoo jedhame malee qindaaʼinni warshaa guutuuf hojjeta."
+    },
+    "system": {
+      "title": "Sirna, kuusaa eeggumsaa fi wal simsiisuu",
+      "body": "Haalli sirnaa waan tarkaanfii barbaadu agarsiisa.\nKuusaan eeggumsaa dhiyoo jiraachuu mirkaneessi.\nWal simsiisni waajjira muummee galmee eegaa jiruu fi walitti buʼiinsa agarsiisa."
+    },
+    "notifications": {
+      "title": "Beeksisa",
+      "body": "Bilbilli akeekkachiisa siifi gahee keetiif dhufe agarsiisa.\nFilannoo beeksisaa keessatti gosa akeekkachiisaa, beeksisa deskitooppii fi saʼaatii calʼisaa filadhu.\nMeeshaa beeksisni irratti akka mulʼatu barbaaddu hunda irratti biraawzarii keessatti hayyami."
+    },
+    "shortcuts": {
+      "title": "Kiiboordii",
+      "body": "Karaa gabaabaa hunda ilaaluuf ? tuqi.\nGargaarsa fuula ammaatiif H tuqi.\nCtrl+K barbaacha bana."
     }
   }
 }

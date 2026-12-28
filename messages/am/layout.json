@@ -10,7 +10,9 @@
     "menu": "የ{name} መለያ ማውጫ",
     "profile": "የእኔ መለያ",
     "changePassword": "የይለፍ ቃል ቀይር",
-    "noRoles": "እስካሁን ሚና የለም"
+    "noRoles": "እስካሁን ሚና የለም",
+    "notificationSettings": "የማሳወቂያ ምርጫዎች",
+    "theme": "ገጽታ"
   },
   "tagline": "የብረት ዘንግ ማምረቻ ፋብሪካ",
   "status": {

@@ -7,6 +7,7 @@ export const GROUP_ORDER = ['localization', 'print', 'security', 'inventory', 'w
 export const GROUP_WRITE_PERMISSION: Readonly<Record<string, string>> = {
   inventory: 'inventory.settings',
   payroll: 'payroll.rules',
+  sync: 'sync.manage',
   weighbridge: 'weighbridge.settings',
 };
 

@@ -48,12 +48,13 @@ export function OutputsPanel({ runId, status, people, canPayslips, canExport, ca
   const [layout, setLayout] = useState('');
   const download = useMutation({ mutationFn: saveFile });
   const showBank = Boolean(canExport && canBank);
+  const released = status === 'approved' || status === 'locked';
   const bank = useQuery({
-    queryKey: ['payroll', 'bank', runId], enabled: showBank,
+    queryKey: ['payroll', 'bank', runId], enabled: showBank && released,
     queryFn: () => apiFetch<BankSummary>('/api/payroll/exports/bank/summary', { query: { runId } }),
   });
 
-  if ((!canPayslips && !canExport) || (status !== 'approved' && status !== 'locked')) return null;
+  if ((!canPayslips && !canExport) || !released) return null;
 
   const query = `runId=${runId}&locale=${locale}`;
   const template = layout || bank.data?.templates[0]?.id || '';

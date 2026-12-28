@@ -33,5 +33,49 @@
   "page": {
     "description": "Alerts for you and your roles, newest first.",
     "listLabel": "List of notifications"
+  },
+  "preferences": {
+    "title": "Notification preferences",
+    "description": "Your own choices. They do not change what other people receive.",
+    "typesTitle": "Alerts I receive",
+    "noTypes": "No alerts are sent to your role.",
+    "desktopTitle": "Desktop notifications",
+    "desktop": "Show pop-ups",
+    "desktopHint": "While the app is open. Each browser must also allow it.",
+    "allowHere": "Allow on this device",
+    "test": "Send a test",
+    "testTitle": "Test notification",
+    "testBody": "Desktop notifications work on this device.",
+    "quietTitle": "Quiet hours",
+    "quietHint": "No pop-ups between these times ({zone}). Alerts still reach the bell. Leave both empty for none.",
+    "from": "From",
+    "to": "Until",
+    "save": "Save preferences",
+    "saved": "Preferences saved",
+    "savedOnDevice": "Saved on this device. It will be sent when you are online.",
+    "outboxLabel": "Notification preferences",
+    "custom": "You are using your own choices.",
+    "plantDefaults": "You are using the plant defaults.",
+    "reset": "Use plant defaults",
+    "resetTitle": "Use the plant defaults?",
+    "resetBody": "Your own choices are removed.",
+    "permission": {
+      "unsupported": "This browser cannot show desktop notifications.",
+      "denied": "Notifications are blocked. Allow them in the browser settings for this site, then reload."
+    }
+  },
+  "types": {
+    "low_stock": {
+      "label": "Low stock",
+      "description": "An item falls to its minimum level."
+    },
+    "quality_failed": {
+      "label": "Failed quality test",
+      "description": "A batch does not meet its limits."
+    }
+  },
+  "errors": {
+    "quiet_pair": "Enter both times, or leave both empty.",
+    "quiet_same": "The two times must be different."
   }
 }

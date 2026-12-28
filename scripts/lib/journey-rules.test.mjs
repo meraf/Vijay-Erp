@@ -14,6 +14,7 @@ describe('journey rules', () => {
   });
   it('keeps the public and self-service lists narrow', () => {
     expect(isPublic('/api/verify/[token]')).toBe(true);
+    expect(isPublic('/api/sync/blob')).toBe(true);
     expect(isPublic('/api/users')).toBe(false);
     expect(isSelfService('/api/me/password')).toBe(true);
     expect(isSelfService('/api/masterdata/items')).toBe(false);

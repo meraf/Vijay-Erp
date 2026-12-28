@@ -1,6 +1,7 @@
 'use client';
 
-import { useLocale } from 'next-intl';
+import { useLocale, useTimeZone } from 'next-intl';
+import { screenLocale } from '@/lib/format';
 import { useCallback } from 'react';
 import { localizedName, type Names } from '@/modules/masterdata/lib/names';
 
@@ -17,10 +18,11 @@ export function useNameOf() {
 /** Date-time text for the plant's display: the browser's locale, Latin digits. */
 export function useDateTime() {
   const locale = useLocale();
+  const timeZone = useTimeZone() ?? 'Africa/Addis_Ababa';
   return useCallback((iso: string | null | undefined, withTime = true) => {
     if (!iso) return '';
     const d = new Date(iso);
     if (Number.isNaN(d.getTime())) return iso;
-    return new Intl.DateTimeFormat(`${locale}-u-nu-latn`, withTime ? { dateStyle: 'medium', timeStyle: 'short' } : { dateStyle: 'medium' }).format(d);
-  }, [locale]);
+    return new Intl.DateTimeFormat(`${screenLocale(locale)}-u-nu-latn`, { timeZone, dateStyle: 'medium', ...(withTime ? { timeStyle: 'short' as const } : {}) }).format(d);
+  }, [locale, timeZone]);
 }

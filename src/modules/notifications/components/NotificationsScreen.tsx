@@ -1,10 +1,11 @@
 'use client';
 
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { BellOff, CheckCheck } from 'lucide-react';
+import { BellOff, CheckCheck, Settings2 } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
-import { Button, EmptyState, FilterBar, PageHeader, Pagination, Select, SegmentedControl, Skeleton } from '@/components/ui';
+import { Button, buttonVariants, EmptyState, FilterBar, PageHeader, Pagination, Select, SegmentedControl, Skeleton } from '@/components/ui';
+import { Link } from '@/i18n/navigation';
 import { useApiErrorText } from '@/modules/auth/components/use-api-error';
 import { SEVERITIES } from '../lib/notification-view';
 import { NotificationItem } from './NotificationItem';
@@ -28,7 +29,10 @@ export function NotificationsScreen() {
       <PageHeader
         title={t('title')}
         description={t('page.description')}
-        actions={<Button variant="secondary" disabled={unread === 0} loading={readAll.isPending} onClick={() => readAll.mutate()}><CheckCheck aria-hidden="true" className="size-5" />{t('markAllRead')}</Button>}
+        actions={<>
+          <Link href="/notifications/preferences" className={buttonVariants({ variant: 'outline' })}><Settings2 aria-hidden="true" className="size-5" />{t('preferences.title')}</Link>
+          <Button variant="secondary" disabled={unread === 0} loading={readAll.isPending} onClick={() => readAll.mutate()}><CheckCheck aria-hidden="true" className="size-5" />{t('markAllRead')}</Button>
+        </>}
       />
       <FilterBar activeCount={(filters.status !== 'all' ? 1 : 0) + (filters.severity !== 'all' ? 1 : 0)} onReset={() => patch({ status: 'all', severity: 'all' })}>
         <SegmentedControl size="md" fullWidth={false} aria-label={t('filters.status')} value={filters.status} onValueChange={(v) => patch({ status: v as NotificationFilters['status'] })}

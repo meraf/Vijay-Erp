@@ -8,8 +8,11 @@ import { localeSchema, usernameSchema } from './schemas';
 const req = 'auth.validation.required';
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-export const ROLE_KEY_PATTERN = /^[a-z][a-z0-9_]{2,39}$/;
+/** An existing role. Two characters are allowed because the seeded `hr` role has them. */
+export const ROLE_KEY_PATTERN = /^[a-z][a-z0-9_]{1,39}$/;
 export const roleKeySchema = z.string().trim().regex(ROLE_KEY_PATTERN, 'roles.form.key_invalid');
+/** A role an administrator creates: at least 3 characters, as the form says. */
+const newRoleKeySchema = roleKeySchema.min(3, 'roles.form.key_invalid');
 export const permissionKeySchema = z.string().trim().min(3).max(80).regex(/^[a-z_]+(\.[a-z_]+)+$/);
 
 /** Empty text means "no e-mail". */
@@ -57,7 +60,7 @@ export const namesSchema = z.object({
   om: nameText.optional(),
 });
 export const roleCreateSchema = z.object({
-  key: roleKeySchema,
+  key: newRoleKeySchema,
   names: namesSchema,
   description: z.string().trim().max(300, 'roles.form.description_long').default(''),
   permissions: z.array(permissionKeySchema).max(500).default([]),

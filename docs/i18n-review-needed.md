@@ -103,3 +103,6 @@
 
 ## Step 54 (device gateway)
 - om "karra meeshaa" and am "ጌትዌይ" for device gateway; hi "पेयर" for pairing: need a native check.
+
+## B14 (help, tour, notification preferences)
+Native speakers should read `help.json`, `tour.json` and `notifications.json > preferences` in hi, am and om, especially: quiet hours, pop-up, first-login tour, outbox, scale display, traceability.

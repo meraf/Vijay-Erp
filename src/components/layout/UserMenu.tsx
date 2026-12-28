@@ -1,9 +1,9 @@
 'use client';
 
-import { KeyRound, LogOut, UserRound } from 'lucide-react';
+import { BellRing, KeyRound, LogOut, UserRound } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
-import { Button, Popover, PopoverContent, PopoverTrigger, toast } from '@/components/ui';
+import { Button, Popover, PopoverContent, PopoverTrigger, ThemeToggle, toast } from '@/components/ui';
 import { Link } from '@/i18n/navigation';
 import { useSessionUser } from '@/modules/auth/client';
 import { useSignOut } from '@/modules/auth/client/use-sign-out';
@@ -56,6 +56,8 @@ export function UserMenu() {
         <ul className="flex flex-col pt-1">
           <li><Link href="/admin/profile" className={item} onClick={() => setOpen(false)}><UserRound aria-hidden="true" className="size-5" />{t('profile')}</Link></li>
           <li><Link href="/change-password" className={item} onClick={() => setOpen(false)}><KeyRound aria-hidden="true" className="size-5" />{t('changePassword')}</Link></li>
+          <li><Link href="/notifications/preferences" className={item} onClick={() => setOpen(false)}><BellRing aria-hidden="true" className="size-5" />{t('notificationSettings')}</Link></li>
+          <li className="flex items-center justify-between gap-3 px-3 sm:hidden"><span className="text-base">{t('theme')}</span><ThemeToggle /></li>
           <li>
             <button type="button" className={item} disabled={busy} onClick={run}>
               <LogOut aria-hidden="true" className="size-5" />

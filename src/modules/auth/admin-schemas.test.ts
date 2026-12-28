@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import {
-  namesSchema, profileUpdateSchema, roleCreateSchema, roleKeySchema, rolePermissionsSchema, userCreateSchema, userListQuery, userUpdateSchema,
+  namesSchema, profileUpdateSchema, roleCreateSchema, roleKeySchema, rolePermissionsSchema, roleKeyParams, userCreateSchema, userListQuery, userUpdateSchema,
 } from './lib/admin-schemas';
+import { ROLE_KEYS } from './lib/roles';
 
 describe('user schemas', () => {
   it('fills the defaults of a new user', () => {
@@ -34,9 +35,17 @@ describe('user schemas', () => {
 });
 
 describe('role schemas', () => {
-  it('accepts snake_case keys of 3 to 40 characters', () => {
+  it('accepts snake_case keys; a new role needs 3 to 40 characters', () => {
     expect(roleKeySchema.safeParse('night_shift').success).toBe(true);
-    for (const bad of ['ab', 'Night', '1abc', 'has space', 'x'.repeat(41), 'drop;table']) expect(roleKeySchema.safeParse(bad).success).toBe(false);
+    for (const bad of ['a', 'Night', '1abc', 'has space', 'x'.repeat(41), 'drop;table']) expect(roleKeySchema.safeParse(bad).success).toBe(false);
+    for (const short of ['ab', 'hr']) expect(roleCreateSchema.safeParse({ key: short, names: { en: 'Short' } }).success).toBe(false);
+  });
+  it('every seeded role can be assigned, filtered and edited', () => {
+    for (const key of ROLE_KEYS) {
+      expect(userCreateSchema.safeParse({ username: 'abebe', fullName: 'Abebe', roles: [key] }).success, key).toBe(true);
+      expect(userListQuery.parse({ role: key }).role, key).toBe(key);
+      expect(roleKeyParams.safeParse({ key }).success, key).toBe(true);
+    }
   });
   it('needs the English name; other languages are optional', () => {
     expect(namesSchema.safeParse({ en: 'Night lead' }).success).toBe(true);

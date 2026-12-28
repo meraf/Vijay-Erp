@@ -1,13 +1,14 @@
 'use client';
 
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { Bell, CheckCheck } from 'lucide-react';
+import { Bell, CheckCheck, Settings2 } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 import { Button, IconButton, Popover, PopoverContent, PopoverTrigger, Skeleton } from '@/components/ui';
 import { Link } from '@/i18n/navigation';
 import { badgeText } from '../lib/notification-view';
 import { NotificationItem } from './NotificationItem';
+import { useDesktopNotifications } from './use-desktop-notifications';
 import { fetchLatest, fetchUnread, markAllRead, markRead, notificationKeys, POLL_MS, type NotificationRow } from './notification-client';
 
 /** Header widget: unread badge (polled every 30 s and on focus) and a popover with the latest 8. */
@@ -15,6 +16,7 @@ export function NotificationBell() {
   const t = useTranslations('notifications');
   const qc = useQueryClient();
   const [open, setOpen] = useState(false);
+  useDesktopNotifications();
   const unread = useQuery({ queryKey: notificationKeys.unread, queryFn: fetchUnread, refetchInterval: POLL_MS, refetchOnWindowFocus: true, retry: false });
   const latest = useQuery({ queryKey: notificationKeys.latest, queryFn: fetchLatest, enabled: open, refetchOnWindowFocus: true });
   const count = unread.data?.unread ?? 0;
@@ -44,8 +46,11 @@ export function NotificationBell() {
             : latest.data.rows.length === 0 ? <p className="p-6 text-center text-sm text-muted-foreground">{t('empty.bell')}</p>
             : latest.data.rows.map((n) => <NotificationItem key={n.id} n={n} compact onOpen={openItem} />)}
         </div>
-        <div className="border-t border-border p-2">
-          <Link href="/notifications" onClick={() => setOpen(false)} className="flex min-h-11 items-center justify-center rounded-md text-sm font-medium hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">{t('viewAll')}</Link>
+        <div className="flex items-center gap-2 border-t border-border p-2">
+          <Link href="/notifications" onClick={() => setOpen(false)} className="flex min-h-11 flex-1 items-center justify-center rounded-md px-2 text-center text-sm font-medium hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">{t('viewAll')}</Link>
+          <Link href="/notifications/preferences" onClick={() => setOpen(false)} aria-label={t('preferences.title')} title={t('preferences.title')} className="grid size-11 shrink-0 place-items-center rounded-md hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+            <Settings2 aria-hidden="true" className="size-5" />
+          </Link>
         </div>
       </PopoverContent>
     </Popover>

@@ -1,0 +1,71 @@
+{
+  "progress": "Step {number} of {total}",
+  "skip": "Skip tour",
+  "back": "Back",
+  "next": "Next",
+  "finish": "Finish",
+  "steps": {
+    "welcome": {
+      "title": "Welcome",
+      "body": "This short tour shows where your work is. You can skip it and open it again from Help.\nThe menu shows only what your role allows."
+    },
+    "search": {
+      "title": "Find anything",
+      "body": "Press the magnifier, or Ctrl+K, to open pages, records and actions."
+    },
+    "saving": {
+      "title": "Check that your work was saved",
+      "body": "Each save shows where the record is: on this device, on the plant server or at head office.\nWithout network you can keep working; waiting items send themselves later."
+    },
+    "alerts": {
+      "title": "Alerts",
+      "body": "The bell shows alerts for you. Open it to choose which ones you want, desktop pop-ups and quiet hours."
+    },
+    "help": {
+      "title": "Help on every screen",
+      "body": "Press “?” in the top bar for short steps about the screen you are on."
+    }
+  },
+  "roles": {
+    "admin": {
+      "title": "Your work: administrator",
+      "body": "Set up the company, users, roles and settings.\nCheck System health and backups every week."
+    },
+    "manager": {
+      "title": "Your work: manager",
+      "body": "Start at the dashboard, then handle approvals.\nReports give the daily and monthly figures."
+    },
+    "supervisor": {
+      "title": "Your work: supervisor",
+      "body": "Watch trucks on site, stock alerts and production.\nApprove attendance for your shift."
+    },
+    "store_keeper": {
+      "title": "Your work: store keeper",
+      "body": "Receive and dispatch material, and count stock.\nCheck stock alerts every day."
+    },
+    "weighbridge_operator": {
+      "title": "Your work: gate operator",
+      "body": "Open the Gate console for each truck.\nCompare every reading with its photo before you confirm it."
+    },
+    "production": {
+      "title": "Your work: production",
+      "body": "Create batches, issue material, record output and print bundle labels."
+    },
+    "quality_technician": {
+      "title": "Your work: quality technician",
+      "body": "Enter test results for batches waiting for inspection."
+    },
+    "qc_manager": {
+      "title": "Your work: quality manager",
+      "body": "Approve results, decide on held batches and issue certificates."
+    },
+    "hr": {
+      "title": "Your work: HR and payroll",
+      "body": "Keep employees and attendance correct.\nRun payroll only after attendance is approved."
+    },
+    "auditor": {
+      "title": "Your work: auditor",
+      "body": "You can read records and reports and check the audit trail. You cannot change them."
+    }
+  }
+}

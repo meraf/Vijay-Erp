@@ -7,6 +7,7 @@ import { one, sql, type Executor } from '@/modules/inventory/server/sql';
 import { checkAuthenticity } from '../lib/certificate';
 import { QualityError } from '../lib/types';
 import { renderCertificatePdf } from './certificate-pdf';
+import { loadQualitySettings } from './settings';
 import type { CertificateRow } from './certificates';
 
 /** Bump when the printed layout changes, so stored copies are rendered again. */
@@ -21,7 +22,8 @@ interface Options { locale: Locale; copies: 1 | 2; paper: 'A4' | 'LETTER'; timeZ
 export async function certificateDocument(tx: Executor, row: CertificateRow & { publicKey: string | null }, o: Options): Promise<Uint8Array> {
   // Checked before the stored copy is used: an altered record is never served.
   if (checkAuthenticity(row, row.publicKey).authenticity === 'altered') throw new QualityError('certificate_altered', {}, 409);
-  const site = (await sha256Hex(new TextEncoder().encode(`${serverEnv().PUBLIC_BASE_URL}|${o.timeZone ?? ''}`))).slice(0, 8);
+  const baseUrl = (await loadQualitySettings(tx)).verifyBaseUrl || serverEnv().PUBLIC_BASE_URL;
+  const site = (await sha256Hex(new TextEncoder().encode(`${baseUrl}|${o.timeZone ?? ''}`))).slice(0, 8);
   const kind = `certificate.${LAYOUT}.${row.status}.${o.paper}.${o.copies}.${site}`;
   try {
     const stored = await one<{ id: string }>(tx, sql`
@@ -32,7 +34,7 @@ export async function certificateDocument(tx: Executor, row: CertificateRow & { 
   } catch (error) {
     console.error('certificate document read failed', error);
   }
-  const body = await renderCertificatePdf(row, row.publicKey, o);
+  const body = await renderCertificatePdf(row, row.publicKey, { ...o, baseUrl });
   try {
     await saveGeneratedDocument({ kind, entityType: 'certificate', entityId: row.id, locale: o.locale, body, createdBy: o.userId }, { storage: getStorage() });
   } catch (error) {

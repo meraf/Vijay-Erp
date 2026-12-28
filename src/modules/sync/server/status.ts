@@ -1,6 +1,9 @@
 import { sql, type SQL } from 'drizzle-orm';
 import type { HeadOfficeStatus } from '@/modules/offline/lib/save-state';
 import { NEVER_SYNCED, PAYROLL } from '../config';
+import { actionsFor, differences, type ServerRole } from '../conflicts';
+import { blobFiles } from './blob';
+import { readOptions } from './options';
 
 type Db = { execute: (q: SQL) => PromiseLike<Iterable<Record<string, unknown>>> };
 const all = async (db: Db, q: SQL) => Array.from(await db.execute(q));
@@ -28,8 +31,44 @@ export async function readOverview(db: Db) {
     schema: (s?.schema_version as string) ?? null,
     error: (s?.last_error as string) ?? null,
     tables: tables.map((t) => ({ table: String(t.table_name), pending: Number(t.n) })),
-    conflicts: (await all(db, sql`select id::text as id, table_name, row_id, created_at::text as at from sync_conflicts order by created_at desc limit 50`))
-      .map((c) => ({ id: String(c.id), table: String(c.table_name), rowId: String(c.row_id), at: iso(c.at)! })),
+  };
+}
+
+export const serverRole = (): ServerRole => (process.env.APP_ROLE === 'cloud' ? 'cloud' : 'site');
+
+/** Counts shared by the sync page and the dashboard tile. */
+export async function readCounts(db: Db) {
+  const { max_attempts: max } = await readOptions(db);
+  const [f] = await all(db, sql`select count(*) filter (where q.attempts < ${max})::int as waiting,
+    count(*) filter (where q.attempts >= ${max})::int as failed
+    from sync_blob_queue q join ${blobFiles()} f on f.source = q.source and f.id = q.file_id where q.done_at is null`);
+  const [c] = await all(db, sql`select count(*)::int as n from sync_conflicts where resolved_at is null`);
+  const [r] = await all(db, sql`select max(applied_at)::text as at from sync_inbox_applied where origin_site_id <> 'hq'`);
+  return { filesWaiting: Number(f?.waiting ?? 0), filesFailed: Number(f?.failed ?? 0), openConflicts: Number(c?.n ?? 0), lastReceived: iso(r?.at) };
+}
+
+/** Everything the sync page shows. The header polls `readOverview`, which stays small. */
+export async function readAdmin(db: Db) {
+  const role = serverRole();
+  const problems = await all(db, sql`select f.source, f.id::text as id, q.last_error, q.attempts
+    from sync_blob_queue q join ${blobFiles()} f on f.source = q.source and f.id = q.file_id
+    where q.done_at is null and q.last_error is not null order by q.attempts desc limit 20`);
+  // Open conflicts first, then the most recent decided ones.
+  const conflicts = await all(db, sql`select id::text as id, table_name, row_id, local, remote, resolution,
+    created_at::text as at, resolved_at::text as resolved from sync_conflicts
+    order by (resolved_at is not null), created_at desc limit 50`);
+  return {
+    ...(await readOverview(db)),
+    ...(await readCounts(db)),
+    role,
+    enabled: role === 'site' && process.env.SYNC_ENABLED === 'true',
+    problems: problems.map((p) => ({ source: String(p.source), id: String(p.id), error: String(p.last_error), attempts: Number(p.attempts) })),
+    conflicts: conflicts.map((c) => ({
+      id: String(c.id), table: String(c.table_name), rowId: String(c.row_id), at: iso(c.at)!,
+      resolution: c.resolved ? String(c.resolution) : null,
+      actions: c.resolved ? [] : actionsFor(role, String(c.table_name)),
+      changes: differences(role, c.local as Record<string, unknown> | null, c.remote as Record<string, unknown> | null),
+    })),
   };
 }
 

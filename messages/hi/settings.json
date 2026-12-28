@@ -18,7 +18,9 @@
     "ocr": "पाठ पहचान (OCR)",
     "payroll": "वेतन",
     "quality": "गुणवत्ता",
-    "system": "सिस्टम"
+    "system": "सिस्टम",
+    "notifications": "सूचनाएँ",
+    "sync": "मुख्य कार्यालय सिंक"
   },
   "guard": {
     "title": "बिना सहेजे छोड़ें?",
@@ -411,6 +413,38 @@
     "system_logRetentionDays": {
       "label": "त्रुटि लॉग रखें (दिन)",
       "description": "पुरानी प्रविष्टियाँ हटा दी जाती हैं।"
+    },
+    "notifications_default_desktop": {
+      "label": "तय रूप से डेस्कटॉप पॉप-अप",
+      "description": "जिन्होंने पसंद नहीं चुनी उनके लिए। हर ब्राउज़र में अनुमति फिर भी चाहिए।"
+    },
+    "notifications_default_quiet_from": {
+      "label": "शांत समय आरंभ",
+      "description": "प्लांट समय में HH:MM। न चाहिए तो खाली।"
+    },
+    "notifications_default_quiet_to": {
+      "label": "शांत समय समाप्त",
+      "description": "प्लांट समय में HH:MM। आरंभ और समाप्त दोनों भरें।"
+    },
+    "notifications_default_muted": {
+      "label": "तय रूप से बंद अलर्ट",
+      "description": "अल्पविराम से अलग: low_stock, quality_failed। खाली रखने पर सभी अलर्ट चालू।"
+    },
+    "sync_batch_size": {
+      "label": "प्रति बैच रिकॉर्ड",
+      "description": "10 से 500। कमज़ोर कनेक्शन पर कम करें। इसे मुख्य कार्यालय में सेट करें।"
+    },
+    "sync_interval_seconds": {
+      "label": "दो सिंक के बीच सेकंड",
+      "description": "5 से 3600।"
+    },
+    "sync_bandwidth_kbps": {
+      "label": "फ़ाइल अपलोड सीमा (KB प्रति सेकंड)",
+      "description": "0 का अर्थ कोई सीमा नहीं। औसत इससे कम रखा जाता है; रिकॉर्ड पर सीमा नहीं।"
+    },
+    "sync_max_attempts": {
+      "label": "प्रति फ़ाइल प्रयास",
+      "description": "इसके बाद फ़ाइल तब तक रुकती है जब तक कोई “अभी सिंक करें” न दबाए।"
     }
   }
 }

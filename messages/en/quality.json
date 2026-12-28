@@ -63,6 +63,10 @@
     "defaultStandardText": {
       "label": "Default standard text",
       "description": "Filled in for you when a new test template is made. You can change it on each template."
+    },
+    "verifyBaseUrl": {
+      "label": "Certificate check address",
+      "description": "Head office web address for the QR code on certificates, for example https://erp.example.com. Empty uses this server."
     }
   },
   "status": {

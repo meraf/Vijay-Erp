@@ -45,6 +45,8 @@ export function ThemeToggle({ variant = 'ghost', ...props }: Omit<IconButtonProp
     const next = nextTheme(choice);
     document.cookie = `${COOKIE}=${next}; path=/; max-age=31536000; samesite=lax`;
     setChoice(next);
+    // There can be two toggles (top bar and account menu): tell the others.
+    window.dispatchEvent(new Event('theme-change'));
   };
   const Icon = choice === 'light' ? Sun : choice === 'dark' ? Moon : Monitor;
 

@@ -605,3 +605,6 @@ Added `scripts/audit-roles.mjs` (static role matrix) and `modules/sync/component
 
 ## Step 74
 No new files or routes. Edited: src/modules/batches/components/IssueScreen.tsx.
+
+## B14 preferences and help
+`modules/notifications`: `lib/{types,preference-schema,desktop}`, `server/preferences`, `settings.ts`, `components/{PreferencesScreen,use-desktop-notifications}`. `modules/help`: `header.ts`, `lib/{topics,shortcuts,tour}`, `components/{HelpWidget,HelpList,HelpActions,ShortcutsDialog,TourDialog}`.

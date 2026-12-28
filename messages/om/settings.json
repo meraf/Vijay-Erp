@@ -18,7 +18,9 @@
     "ocr": "Barreeffama dubbisuu (OCR)",
     "payroll": "Mindaa",
     "quality": "Qulqullina",
-    "system": "Sirna"
+    "system": "Sirna",
+    "notifications": "Beeksisa",
+    "sync": "Walsimsiisa waajjira muummee"
   },
   "guard": {
     "title": "Osoo hin olkaa'in ba'uu?",
@@ -411,6 +413,38 @@
     "system_logRetentionDays": {
       "label": "Galmee dogoggoraa tursuu (guyyaa)",
       "description": "Galmeewwan moofaan ni haqamu."
+    },
+    "notifications_default_desktop": {
+      "label": "Beeksisa deskitooppii durtiidhaan",
+      "description": "Namoota hin filanneef. Biraawzariin hundi ammas hayyamuu qaba."
+    },
+    "notifications_default_quiet_from": {
+      "label": "Jalqaba saʼaatii calʼisaa",
+      "description": "HH:MM saʼaatii warshaatiin. Yoo hin barbaachisne duwwaa."
+    },
+    "notifications_default_quiet_to": {
+      "label": "Dhuma saʼaatii calʼisaa",
+      "description": "HH:MM saʼaatii warshaatiin. Jalqabaa fi dhuma lamaanuu galchi."
+    },
+    "notifications_default_muted": {
+      "label": "Akeekkachiisa durtiidhaan cufame",
+      "description": "Qoodduu (,) dhaan: low_stock, quality_failed. Duwwaan hunda bansiisa."
+    },
+    "sync_batch_size": {
+      "label": "Galmee tuuta tokkotti",
+      "description": "10 hanga 500. Quunnamtii dadhabaa irratti xiqqeessi. Waajjira muummeetti qindeessi."
+    },
+    "sync_interval_seconds": {
+      "label": "Sekondii walsimsiisa gidduu",
+      "description": "5 hanga 3600."
+    },
+    "sync_bandwidth_kbps": {
+      "label": "Daangaa ol fe’iinsa faayilii (KB sekondiitti)",
+      "description": "0 jechuun daangaa hin qabu. Giddu-galeessi kanaa gadi taa’a; galmeewwan hin daangeffaman."
+    },
+    "sync_max_attempts": {
+      "label": "Yaalii faayilii tokkoof",
+      "description": "Kana booda faayiliin hanga “Amma walsimsiisi” tuqamutti eega."
     }
   }
 }

@@ -18,7 +18,9 @@
     "ocr": "ጽሑፍ ንባብ (OCR)",
     "payroll": "ደመወዝ",
     "quality": "ጥራት",
-    "system": "ሥርዓት"
+    "system": "ሥርዓት",
+    "notifications": "ማሳወቂያዎች",
+    "sync": "የዋና መሥሪያ ቤት ማመሳሰል"
   },
   "guard": {
     "title": "ሳያስቀምጡ ይውጡ?",
@@ -411,6 +413,38 @@
     "system_logRetentionDays": {
       "label": "የስህተት መዝገብ ማቆያ (ቀናት)",
       "description": "የቆዩ መዝገቦች ይሰረዛሉ።"
+    },
+    "notifications_default_desktop": {
+      "label": "የዴስክቶፕ ብቅ-ባይ በነባሪ",
+      "description": "ምርጫ ላላደረጉ ሰዎች። እያንዳንዱ አሳሽ አሁንም መፍቀድ አለበት።"
+    },
+    "notifications_default_quiet_from": {
+      "label": "የጸጥታ ሰዓት መጀመሪያ",
+      "description": "በፋብሪካው ሰዓት HH:MM። ካልተፈለገ ባዶ።"
+    },
+    "notifications_default_quiet_to": {
+      "label": "የጸጥታ ሰዓት መጨረሻ",
+      "description": "በፋብሪካው ሰዓት HH:MM። መጀመሪያና መጨረሻ ሁለቱንም ያስገቡ።"
+    },
+    "notifications_default_muted": {
+      "label": "በነባሪ የጠፉ ማንቂያዎች",
+      "description": "በነጠላ ሰረዝ የተለዩ፦ low_stock, quality_failed። ባዶ ከሆነ ሁሉም ማንቂያዎች ይበራሉ።"
+    },
+    "sync_batch_size": {
+      "label": "በአንድ ጥቅል የሚላኩ መዝገቦች",
+      "description": "ከ10 እስከ 500። ደካማ ግንኙነት ላይ ይቀንሱ። በዋና መሥሪያ ቤት ያስተካክሉት።"
+    },
+    "sync_interval_seconds": {
+      "label": "በማመሳሰሎች መካከል ሰከንዶች",
+      "description": "ከ5 እስከ 3600።"
+    },
+    "sync_bandwidth_kbps": {
+      "label": "የፋይል መላኪያ ገደብ (KB በሰከንድ)",
+      "description": "0 ማለት ገደብ የለም። አማካዩ ከዚህ በታች ይቆያል፤ መዝገቦች አይገደቡም።"
+    },
+    "sync_max_attempts": {
+      "label": "በአንድ ፋይል ሙከራዎች",
+      "description": "ከዚህ በኋላ ፋይሉ “አሁን አመሳስል” እስኪጫን ድረስ ይጠብቃል።"
     }
   }
 }

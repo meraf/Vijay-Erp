@@ -35,14 +35,15 @@ export async function notifyRole(tx: Executor, n: RoleNotification): Promise<voi
     ON CONFLICT (dedupe_key) DO NOTHING`);
 }
 
-/** Who is asking: a user sees notifications addressed to them and to any of their roles. */
-export interface Recipient { id: string; roles: readonly string[] }
+/** Who is asking: a user sees notifications addressed to them and to any of their roles, except types they muted. */
+export interface Recipient { id: string; roles: readonly string[]; muted?: readonly string[] }
 export interface NotificationRow {
   id: string; severity: Severity; titleKey: string; bodyKey: string; params: Record<string, unknown>;
   link: string | null; createdAt: string; read: boolean;
 }
 
-const visible = (who: Recipient) => sql`(n.user_id = ${who.id}::uuid OR n.role_key IN (SELECT jsonb_array_elements_text(${jsonb(who.roles)})))`;
+export const visible = (who: Recipient) => sql`(n.user_id = ${who.id}::uuid OR n.role_key IN (SELECT jsonb_array_elements_text(${jsonb(who.roles)})))
+  AND n.title_key NOT IN (SELECT jsonb_array_elements_text(${jsonb(who.muted ?? [])}))`;
 
 export async function listNotifications(tx: Executor, who: Recipient, options: { limit?: number; offset?: number; unreadOnly?: boolean } = {}): Promise<NotificationRow[]> {
   const limit = Math.min(Math.max(options.limit ?? 30, 1), 200);

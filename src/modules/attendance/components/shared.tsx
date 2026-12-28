@@ -2,6 +2,7 @@
 
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useLocale, useTimeZone, useTranslations } from 'next-intl';
+import { screenLocale } from '@/lib/format';
 import { useCallback, useMemo } from 'react';
 import { Combobox, Select, toast, type ComboboxOption } from '@/components/ui';
 import { ApiError } from '@/lib/api/client';
@@ -40,7 +41,7 @@ export function useTimes() {
   const locale = useLocale();
   const zone = useTimeZone() ?? 'Africa/Addis_Ababa';
   return useMemo(() => {
-    const dt = new Intl.DateTimeFormat(locale, { timeZone: zone, month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit', hourCycle: 'h23', numberingSystem: 'latn' });
+    const dt = new Intl.DateTimeFormat(screenLocale(locale), { timeZone: zone, month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit', hourCycle: 'h23', numberingSystem: 'latn' });
     return {
       zone,
       today: localParts(new Date(), zone).date,

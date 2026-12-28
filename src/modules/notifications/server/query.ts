@@ -1,10 +1,8 @@
-import { jsonb, one, rows, sql, type Executor } from '@/modules/inventory/server/sql';
+import { one, rows, sql, type Executor } from '@/modules/inventory/server/sql';
 import type { NotificationRow, Recipient, Severity } from './index';
-import { countUnread } from './index';
+import { countUnread, visible } from './index';
 
 export interface NotificationPage { rows: NotificationRow[]; total: number; unread: number }
-
-const visible = (who: Recipient) => sql`(n.user_id = ${who.id}::uuid OR n.role_key IN (SELECT jsonb_array_elements_text(${jsonb(who.roles)})))`;
 
 /** One page of what this person may see, newest first, with the number of matches and the unread total. */
 export async function listNotificationPage(tx: Executor, who: Recipient, o: { status: 'all' | 'unread'; severity?: Severity; page: number; pageSize: number }): Promise<NotificationPage> {

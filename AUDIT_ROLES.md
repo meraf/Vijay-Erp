@@ -99,6 +99,7 @@ Source: module permissions.ts, nav.ts and page guards. Not a live probe; dynamic
 | /masterdata/parties | yes | yes | yes | yes | yes | yes | - | - | - | yes |
 | /masterdata/units | yes | yes | yes | yes | yes | yes | - | - | - | yes |
 | /notifications | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes |
+| /notifications/preferences | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes |
 | /payroll/adjustments | yes | yes | - | - | - | - | - | - | yes | yes |
 | /payroll/advances | yes | yes | - | - | - | - | - | - | yes | - |
 | /payroll/history | yes | yes | - | - | - | - | - | - | yes | yes |
@@ -136,9 +137,9 @@ Source: module permissions.ts, nav.ts and page guards. Not a live probe; dynamic
 | /weighbridge/integrity | yes | yes | - | - | - | - | - | - | - | yes |
 | /weighbridge/on-site | yes | yes | yes | - | yes | - | - | - | - | yes |
 | /weighbridge/transactions | yes | yes | yes | - | yes | - | - | - | - | yes |
-| /weighbridge/vehicles | yes | yes | yes | - | yes | - | - | - | - | yes |
 | /weighbridge/transactions/[id] | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes |
 | /weighbridge/transactions/[id]/review | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes |
+| /weighbridge/vehicles | yes | yes | yes | - | yes | - | - | - | - | yes |
 
 ## Permissions
 |  | admin | manager | supervisor | store_keeper | weighbridge_operator | production | quality_technician | qc_manager | hr | auditor |

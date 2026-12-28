@@ -18,7 +18,9 @@
     "ocr": "Text reading (OCR)",
     "payroll": "Payroll",
     "quality": "Quality",
-    "system": "System"
+    "system": "System",
+    "notifications": "Notifications",
+    "sync": "Head-office sync"
   },
   "guard": {
     "title": "Leave without saving?",
@@ -411,6 +413,38 @@
     "system_logRetentionDays": {
       "label": "Keep error log (days)",
       "description": "Older entries are deleted."
+    },
+    "notifications_default_desktop": {
+      "label": "Desktop pop-ups by default",
+      "description": "For people who have not chosen. Each browser still has to allow them."
+    },
+    "notifications_default_quiet_from": {
+      "label": "Quiet hours start",
+      "description": "HH:MM in plant time. Empty for none."
+    },
+    "notifications_default_quiet_to": {
+      "label": "Quiet hours end",
+      "description": "HH:MM in plant time. Set both start and end."
+    },
+    "notifications_default_muted": {
+      "label": "Alerts switched off by default",
+      "description": "Comma-separated: low_stock, quality_failed. Empty keeps all alerts on."
+    },
+    "sync_batch_size": {
+      "label": "Records per batch",
+      "description": "10 to 500. Lower it on a weak link. Set this at head office."
+    },
+    "sync_interval_seconds": {
+      "label": "Seconds between syncs",
+      "description": "5 to 3600."
+    },
+    "sync_bandwidth_kbps": {
+      "label": "File upload limit (KB per second)",
+      "description": "0 means no limit. The average is kept below this; records are not limited."
+    },
+    "sync_max_attempts": {
+      "label": "Attempts per file",
+      "description": "After this the file waits until someone presses Sync now."
     }
   }
 }

@@ -93,13 +93,13 @@ function CertificateDocument({ cert, status, token, contentHash, prevHash, local
 }
 
 /** Renders the frozen content of a stored certificate. An altered record is never printed. */
-export async function renderCertificatePdf(row: CertificateRow, publicKey: string | null, options: { locale: Locale; timeZone?: string; copies?: 1 | 2; paper?: 'A4' | 'LETTER' }): Promise<Buffer> {
+export async function renderCertificatePdf(row: CertificateRow, publicKey: string | null, options: { locale: Locale; timeZone?: string; copies?: 1 | 2; paper?: 'A4' | 'LETTER'; baseUrl?: string }): Promise<Buffer> {
   if (checkAuthenticity(row, publicKey).authenticity === 'altered') throw new QualityError('certificate_altered', {}, 409);
   const env = serverEnv();
   const { company } = row.content;
   const label = (key: 'customer' | 'office') => Object.fromEntries(LOCALES.map((l) => [l, pdfT(l, `quality.cert.copy.${key}`)])) as Record<Locale, string>;
   return renderPdf(
-    <CertificateDocument cert={row.content} status={row.status} token={row.verifyToken} contentHash={row.contentHash} prevHash={row.prevCertificateHash} locale={options.locale} baseUrl={env.PUBLIC_BASE_URL} />,
+    <CertificateDocument cert={row.content} status={row.status} token={row.verifyToken} contentHash={row.contentHash} prevHash={row.prevCertificateHash} locale={options.locale} baseUrl={options.baseUrl || env.PUBLIC_BASE_URL} />,
     { locale: options.locale, copies: options.copies ?? 1, paper: options.paper, copyLabels: [label('customer'), label('office')], timeZone: options.timeZone, documentNumber: row.number, generatedAt: new Date(row.issuedAt), company: { legalName: company.legalName, address: company.address, taxIds: company.taxIds } },
   );
 }

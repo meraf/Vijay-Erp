@@ -10,7 +10,9 @@
     "menu": "{name} का खाता मेनू",
     "profile": "मेरा खाता",
     "changePassword": "पासवर्ड बदलें",
-    "noRoles": "अभी कोई भूमिका नहीं"
+    "noRoles": "अभी कोई भूमिका नहीं",
+    "notificationSettings": "सूचना पसंद",
+    "theme": "थीम"
   },
   "tagline": "रीबार निर्माण संयंत्र",
   "status": {

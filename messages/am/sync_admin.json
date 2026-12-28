@@ -14,5 +14,42 @@
   "byTable": "በሰንጠረዥ በመጠባበቅ ላይ",
   "empty": "በመጠባበቅ ላይ ያለ መዝገብ የለም።",
   "conflicts": "ግጭቶች",
-  "noConflicts": "ምንም ግጭት የለም።"
+  "noConflicts": "ምንም ግጭት የለም።",
+  "filesWaiting": "በመጠባበቅ ላይ ያሉ ፋይሎች",
+  "filesFailed": "መላክ ያልተቻሉ ፋይሎች",
+  "lastReceived": "ከፋብሪካው ለመጨረሻ ጊዜ የተቀበለው",
+  "now": "አሁን አመሳስል",
+  "requested": "ማመሳሰል ተጠይቋል። በጥቂት ሰከንዶች ውስጥ ይጀምራል።",
+  "fileProblems": "የፋይል ችግሮች",
+  "attempts": "{n, plural, one {# ሙከራ} other {# ሙከራዎች}}",
+  "plantValue": "ፋብሪካ፦",
+  "headValue": "ዋና መሥሪያ ቤት፦",
+  "source": {
+    "files": "የተሰቀለ ፋይል",
+    "evidence_images": "የካሜራ ፎቶ",
+    "generated_documents": "የወጣ PDF"
+  },
+  "choice": {
+    "keep_head_office": "የዋና መሥሪያ ቤቱን ዋጋ አቆይ",
+    "send_to_head_office": "ዋና መሥሪያ ቤቱ የፋብሪካውን ዋጋ እንዲጠቀም ጠይቅ",
+    "use_plant": "የፋብሪካውን ዋጋ ተጠቀም"
+  },
+  "confirm": {
+    "send_to_head_office": "የፋብሪካው ዋጋ ለውሳኔ ወደ ዋና መሥሪያ ቤት ይላካል። እዚህ ገና ምንም አይለወጥም።",
+    "use_plant": "የዋና መሥሪያ ቤቱ መዝገብ በፋብሪካው ዋጋ ይተካል፤ ፋብሪካውም ይቀበለዋል።"
+  },
+  "outcome": {
+    "head_office": "የዋና መሥሪያ ቤቱ ዋጋ ቆይቷል",
+    "sent_to_head_office": "ለውሳኔ ወደ ዋና መሥሪያ ቤት ተልኳል",
+    "plant": "የፋብሪካው ዋጋ ጥቅም ላይ ውሏል"
+  },
+  "tile": {
+    "synced": "እስከ {time} ተመሳስሏል",
+    "received": "ለመጨረሻ ጊዜ የተቀበለው {time}",
+    "never": "ገና አይደለም",
+    "records": "በመጠባበቅ ላይ ያሉ መዝገቦች፦ {n}",
+    "files": "በመጠባበቅ ላይ ያሉ ፋይሎች፦ {n}፣ ያልተሳኩ፦ {failed}",
+    "conflicts": "ያልተፈቱ ግጭቶች፦ {n}",
+    "open": "ማመሳሰልን ክፈት"
+  }
 }

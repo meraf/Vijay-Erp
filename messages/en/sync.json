@@ -61,6 +61,12 @@
     "schema_mismatch": "Software versions differ (head office: {local}, plant: {remote}). Update both to the same version.",
     "table_refused": "The table {table} cannot be synced.",
     "payroll_refused": "Head office does not accept payroll data.",
-    "apply_failed": "The batch could not be applied."
+    "apply_failed": "The batch could not be applied.",
+    "hash_mismatch": "The file does not match its record.",
+    "read_failed": "The file could not be read from storage.",
+    "incomplete": "Not all parts of the file arrived.",
+    "conflict_resolved": "This conflict was already decided.",
+    "resolve_protected": "This must be changed on the head office’s own screen.",
+    "resolve_failed": "The value could not be applied. Change the record directly instead."
   }
 }

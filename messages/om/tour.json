@@ -1,0 +1,71 @@
+{
+  "progress": "Tarkaanfii {number} / {total}",
+  "skip": "Seensa irra darbi",
+  "back": "Duubatti",
+  "next": "Itti aanu",
+  "finish": "Xumuri",
+  "steps": {
+    "welcome": {
+      "title": "Baga nagaan dhuftan",
+      "body": "Seensi gabaabaan kun hojiin kee eessa akka jiru agarsiisa. Irra darbuu, Gargaarsa irraas irra deebiʼii banuu dandeessa.\nBaafanni waan gaheen kee hayyamu qofa agarsiisa."
+    },
+    "search": {
+      "title": "Waan barbaadde argadhu",
+      "body": "Fuula, galmee fi gochaa banuuf qabduu barbaachaa yookiin Ctrl+K tuqi."
+    },
+    "saving": {
+      "title": "Hojiin kee olkaaʼamuu mirkaneessi",
+      "body": "Olkaaʼuun hundi galmeen eessa akka jiru agarsiisa: meeshaa kana, sarvarii warshaa yookiin waajjira muummee.\nNetworkii malees hojjechuu dandeessa; wanti eegu booda ofumaan ergama."
+    },
+    "alerts": {
+      "title": "Akeekkachiisa",
+      "body": "Bilbilli akeekkachiisa kee agarsiisa. Banii kan barbaaddu, beeksisa deskitooppii fi saʼaatii calʼisaa filadhu."
+    },
+    "help": {
+      "title": "Fuula hunda irratti gargaarsa",
+      "body": "Tarkaanfiiwwan gabaabaa fuula irra jirtuu ilaaluuf “?” gubbaa jiru tuqi."
+    }
+  },
+  "roles": {
+    "admin": {
+      "title": "Hojii kee: bulchaa",
+      "body": "Dhaabbata, fayyadamtoota, gahee fi qindaaʼina qopheessi.\nHaala sirnaa fi kuusaa eeggumsaa torbanitti ilaali."
+    },
+    "manager": {
+      "title": "Hojii kee: hogganaa",
+      "body": "Daashboordii irraa jalqabi, ergasii mirkaneessa raawwadhu.\nGabaasni lakkoofsa guyyaa fi jiʼaa kenna."
+    },
+    "supervisor": {
+      "title": "Hojii kee: toʼataa",
+      "body": "Konkolaattota dallaa keessa jiran, akeekkachiisa kuusaa fi oomisha hordofi.\nArgama jijjiirraa keetii mirkaneessi."
+    },
+    "store_keeper": {
+      "title": "Hojii kee: eegduu kuusaa",
+      "body": "Meeshaa fudhadhu, ergi, kuusaa lakkaaʼi.\nAkeekkachiisa kuusaa guyyaa guyyaan ilaali."
+    },
+    "weighbridge_operator": {
+      "title": "Hojii kee: hojjetaa balbalaa",
+      "body": "Konkolaataa hundaaf toʼannoo balbalaa bani.\nMirkaneessuu dura dubbisa hunda suuraa isaa waliin madaali."
+    },
+    "production": {
+      "title": "Hojii kee: oomisha",
+      "body": "Baachii uumi, meeshaa kenni, oomisha galmeessi, mallattoo hidhaa maxxansi."
+    },
+    "quality_technician": {
+      "title": "Hojii kee: teeknishaanii qulqullinaa",
+      "body": "Baachiiwwan qorannoo eegan irratti buʼaa galchi."
+    },
+    "qc_manager": {
+      "title": "Hojii kee: hogganaa qulqullinaa",
+      "body": "Buʼaa mirkaneessi, baachii qabame irratti murteessi, waraqaa ragaa kenni."
+    },
+    "hr": {
+      "title": "Hojii kee: humna namaa fi mindaa",
+      "body": "Hojjettootaa fi argama sirriitti qabi.\nErga argamni mirkanaaʼee qofa mindaa hojjedhu."
+    },
+    "auditor": {
+      "title": "Hojii kee: oditara",
+      "body": "Galmee fi gabaasa dubbisuu, galmee oditii mirkaneessuu dandeessa. Jijjiiruu hin dandeessu."
+    }
+  }
+}

@@ -16,7 +16,7 @@ async function* query(f: z.output<typeof filters>, ctx: ReportContext): AsyncGen
   for (const row of await insightDays(db as unknown as Executor, { ...range, shift: f.shift }, ctx.timeZone)) yield { ...row, received: tonnes(row.received), dispatched: tonnes(row.dispatched), produced: tonnes(row.produced) };
 }
 
-export const reports: ReportDef<any>[] = [defineReport({
+export const reports: ReportDef<any>[] = [defineReport({ // eslint-disable-line @typescript-eslint/no-explicit-any
   id: 'dashboard.management', titleKey: 'dashboard.insights.summary', permission: 'weighbridge.reports', group: 'weighbridge', filters,
   columns: [col('date', 'date', false), col('received', 'quantity'), col('dispatched', 'quantity'), col('produced', 'quantity'), col('pieces', 'integer'), col('visits', 'integer'), col('manual', 'integer'), col('certificates', 'integer')],
   query,

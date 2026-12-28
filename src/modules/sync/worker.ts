@@ -6,9 +6,12 @@ import type { Storage } from '@/adapters/storage/types';
 import { serverEnv } from '@/config/env';
 import { withTx } from '@/db/client';
 import { NEVER_SYNCED, PAYROLL, classify } from './config';
+import { CHUNK_BYTES, MAX_FILE_BYTES, chunkCount, chunkOf, chunkSignText, statusSignText, throttleMs, type BlobSource } from './blob';
 import { sealBatch, verifyBatch, type Batch, type Change } from './protocol';
 import { applyBatch } from './server/apply';
+import { blobFiles } from './server/blob';
 import { MAX_BODY, signPull } from './server/endpoint';
+import { readOptions, type SyncOptions } from './server/options';
 
 /** Plant-side sync worker. Head office only serves the route handlers. */
 export interface SyncContext {
@@ -22,8 +25,10 @@ export interface SyncContext {
 }
 
 const LEADER_LOCK = 727276;
-const IDLE_MS = 15_000;
+const POLL_MS = 2_000;
 const MAX_PAGES = 20;
+/** File copies stop after this long in one cycle, so records are not held back by a large backlog. */
+const BLOB_BUDGET_MS = 60_000;
 
 export class SyncError extends Error {
   constructor(public code: string, public params: Record<string, string> = {}) {
@@ -62,10 +67,10 @@ async function schemaOf(ctx: SyncContext) {
   return String(found[0]?.name ?? '');
 }
 
-async function call(ctx: SyncContext, path: string, init: RequestInit): Promise<unknown> {
+async function call(ctx: SyncContext, path: string, init: RequestInit, timeoutMs = 30_000): Promise<unknown> {
   let body: { ok: boolean; data?: unknown; error?: { code: string; params?: Record<string, string> } };
   try {
-    const response = await ctx.fetch(new URL(path, ctx.peerUrl), { ...init, signal: AbortSignal.timeout(30_000) });
+    const response = await ctx.fetch(new URL(path, ctx.peerUrl), { ...init, signal: AbortSignal.timeout(timeoutMs) });
     body = await response.json();
   } catch {
     throw new SyncError('unreachable');
@@ -75,15 +80,16 @@ async function call(ctx: SyncContext, path: string, init: RequestInit): Promise<
 }
 
 /** Sends the next ordered batch. An unconfirmed batch is resent unchanged, so head office sees a duplicate. */
-export async function pushOnce(ctx: SyncContext): Promise<number> {
+export async function pushOnce(ctx: SyncContext, batchSize = 500): Promise<number> {
   const excluded = [...NEVER_SYNCED, ...(ctx.allowPayroll ? [] : PAYROLL)];
   const found = await ctx.run(async (tx) => {
     // Waits for in-flight writers so that batches keep commit order.
     await tx.execute(sql`lock table sync_outbox in share mode`);
-    const select = (which: SQL) => tx.execute(sql`select seq::text as seq, table_name, row_id, op, row from sync_outbox
-      where acked_at is null and ${which} and table_name not in (${list(excluded)}) order by seq limit 500`);
-    const inFlight = await select(sql`batch_id is not null`);
-    return inFlight.length ? inFlight : select(sql`batch_id is null`);
+    // A batch already marked is resent whole, even if the batch size setting has since been lowered.
+    const select = (which: SQL, limit: number) => tx.execute(sql`select seq::text as seq, table_name, row_id, op, row from sync_outbox
+      where acked_at is null and ${which} and table_name not in (${list(excluded)}) order by seq limit ${limit}`);
+    const inFlight = await select(sql`batch_id is not null`, 500);
+    return inFlight.length ? inFlight : select(sql`batch_id is null`, batchSize);
   });
   if (!found.length) return 0;
   const page = fitBody(found.map((r) => ({
@@ -122,40 +128,82 @@ export async function pullOnce(ctx: SyncContext): Promise<number> {
   return batch.rows.length;
 }
 
-/** Copies files whose records head office already has. Each file is tracked, so a restart carries on. */
-export async function pushBlobs(ctx: SyncContext): Promise<number> {
+const signed = (ctx: SyncContext, what: string, hash: string): Record<string, string> => {
+  const at = String(Date.now());
+  return { 'x-sync-site': ctx.siteId, 'x-sync-time': at, 'x-sync-signature': signPull(ctx.token, ctx.siteId, at, what, hash) };
+};
+const sleep = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
+
+/** Sends one file, in parts when it is large, skipping the parts head office already holds. */
+async function sendFile(ctx: SyncContext, source: BlobSource, id: string, body: Uint8Array, kbps: number) {
+  const count = chunkCount(body.byteLength);
+  const path = `/api/sync/blob?source=${source}&id=${id}&parts=${count}`;
+  let have: number[] = [];
+  if (count > 1) {
+    const found = (await call(ctx, path, { headers: signed(ctx, statusSignText(source, id, count), '') })) as { stored: boolean; have: number[] };
+    if (found.stored) return;
+    // With every part present but no file, one part is sent again so that head office assembles it.
+    have = found.have.length === count ? found.have.slice(1) : found.have;
+  }
+  let stored = false;
+  for (let index = 0; index < count && !stored; index++) {
+    if (have.includes(index)) continue;
+    const part = new Uint8Array(chunkOf(body, index));
+    const started = Date.now();
+    const hash = createHash('sha256').update(part).digest('hex');
+    const answer = (await call(ctx, `${path}&part=${index}`, {
+      method: 'PUT', body: part,
+      headers: { 'content-type': 'application/octet-stream', ...signed(ctx, chunkSignText(source, id, index, count), hash) },
+    }, 120_000)) as { stored: boolean };
+    stored = answer.stored;
+    const wait = throttleMs(part.byteLength, kbps, Date.now() - started);
+    if (wait) await sleep(wait);
+  }
+  if (!stored) throw new SyncError('incomplete');
+}
+
+/** Copies gate photos, issued PDFs and uploads whose records head office already has. Each is tracked, so a restart carries on. */
+export async function pushBlobs(ctx: SyncContext, options?: SyncOptions): Promise<number> {
   const { storage } = ctx;
   if (!storage) return 0;
-  const due = await ctx.run((tx) => tx.execute(sql`select f.id::text as id, f.key, f.sha256 from sync_blob_queue q
-    join files f on f.id = q.file_id where q.done_at is null and q.next_attempt_at <= now()
-    and not exists (select 1 from sync_outbox o where o.acked_at is null and o.table_name = 'files' and o.row_id = f.id::text)
+  const { bandwidth_kbps: kbps, max_attempts: max } = options ?? (await ctx.run((tx) => readOptions(tx)));
+  const due = await ctx.run((tx) => tx.execute(sql`select q.source, f.id::text as id, f.key, f.sha256, f.size::text as size
+    from sync_blob_queue q join ${blobFiles()} f on f.source = q.source and f.id = q.file_id
+    where q.done_at is null and q.next_attempt_at <= now() and q.attempts < ${max}
+    and not exists (select 1 from sync_outbox o where o.acked_at is null and o.table_name = q.source and o.row_id = f.id::text)
     order by q.attempts, f.created_at limit 20`));
+  const deadline = Date.now() + BLOB_BUDGET_MS;
   let sent = 0;
   for (const file of due) {
+    if (Date.now() > deadline) break;
     const id = String(file.id);
+    const source = String(file.source) as BlobSource;
+    const mine = sql`source = ${source} and file_id = ${id}::uuid`;
     try {
+      if (Number(file.size) > MAX_FILE_BYTES) throw new SyncError('too_large');
       const body = new Uint8Array(await storage.get(String(file.key)));
-      const hash = createHash('sha256').update(body).digest('hex');
-      if (hash !== file.sha256) throw new SyncError('hash_mismatch');
-      if (body.byteLength > MAX_BODY) throw new SyncError('too_large');
-      const at = String(Date.now());
-      await call(ctx, `/api/sync/blob?id=${id}`, {
-        method: 'PUT', body,
-        headers: {
-          'content-type': 'application/octet-stream', 'x-sync-site': ctx.siteId, 'x-sync-time': at,
-          'x-sync-signature': signPull(ctx.token, ctx.siteId, at, `blob:${id}`, hash),
-        },
-      });
-      await ctx.run((tx) => tx.execute(sql`update sync_blob_queue set done_at = now(), last_error = null where file_id = ${id}::uuid`));
+      if (createHash('sha256').update(body).digest('hex') !== file.sha256) throw new SyncError('hash_mismatch');
+      await sendFile(ctx, source, id, body, kbps);
+      await ctx.run((tx) => tx.execute(sql`update sync_blob_queue set done_at = now(), last_error = null where ${mine}`));
       sent++;
     } catch (error) {
       const reason = error instanceof SyncError ? error.code : 'read_failed';
-      await ctx.run((tx) => tx.execute(sql`update sync_blob_queue set attempts = attempts + 1, last_error = ${reason},
-        next_attempt_at = now() + make_interval(secs => least(3600, 30 * power(2, least(attempts, 7)))) where file_id = ${id}::uuid`));
+      // An unreachable head office says nothing about the file, so it does not use up one of its attempts.
       if (reason === 'unreachable') break;
+      await ctx.run((tx) => tx.execute(sql`update sync_blob_queue set attempts = attempts + 1, last_error = ${reason},
+        next_attempt_at = now() + make_interval(secs => least(3600, 30 * power(2, least(attempts, 7)))) where ${mine}`));
     }
   }
   return sent;
+}
+
+/** "Sync now": the waiting loop sees the request, and files that had given up are tried again. */
+export function requestSync(run: typeof withTx) {
+  return run(async (tx) => {
+    await tx.execute(sql`insert into sync_state (peer, requested_at) values ('hq', now())
+      on conflict (peer) do update set requested_at = now()`);
+    await tx.execute(sql`update sync_blob_queue set attempts = 0, next_attempt_at = now() where done_at is null`);
+  });
 }
 
 /**
@@ -221,8 +269,9 @@ export async function runCycle(ctx: SyncContext): Promise<'paused' | 'synced'> {
   if (state[0]?.paused) return 'paused';
   for (let i = 0; i < MAX_PAGES && (await pullOnce(ctx)) > 0; i++);
   await backfill(ctx);
-  for (let i = 0; i < MAX_PAGES && (await pushOnce(ctx)) > 0; i++);
-  await pushBlobs(ctx);
+  const options = await ctx.run((tx) => readOptions(tx));
+  for (let i = 0; i < MAX_PAGES && (await pushOnce(ctx, options.batch_size)) > 0; i++);
+  await pushBlobs(ctx, options);
   const schema = await schemaOf(ctx);
   await ctx.run((tx) => tx.execute(sql`insert into sync_state (peer, last_success_at, schema_version) values ('hq', now(), ${schema})
     on conflict (peer) do update set last_success_at = now(), last_error = null, schema_version = excluded.schema_version`));
@@ -256,23 +305,32 @@ export function startSyncWorker(): (() => Promise<void>) | null {
   };
   let stopped = false;
   let wake = () => {};
+  const requested = async () => String((await ctx.run((tx) => tx.execute(sql`select requested_at::text as at from sync_state where peer = 'hq'`)))[0]?.at ?? '');
+  // Waits for the interval, but returns early on shutdown or when someone presses "Sync now".
+  const pause = async (ms: number, seen: string) => {
+    for (const end = Date.now() + ms; !stopped && Date.now() < end;) {
+      await new Promise<void>((resolve) => {
+        const timer = setTimeout(resolve, Math.min(POLL_MS, end - Date.now()));
+        wake = () => { clearTimeout(timer); resolve(); };
+      });
+      if (!stopped && (await requested().catch(() => seen)) !== seen) return;
+    }
+  };
   const loop = (async () => {
     let failures = 0;
     while (!stopped) {
-      let wait = IDLE_MS;
+      const seen = await requested().catch(() => '');
+      let wait: number;
       try {
         if (await isLeader()) await runCycle(ctx);
         failures = 0;
+        wait = (await ctx.run((tx) => readOptions(tx))).interval_seconds * 1000;
       } catch (error) {
         wait = backoffMs(failures++);
         console.error('sync cycle failed', error);
         await recordError(ctx, error).catch(() => {});
       }
-      if (stopped) break;
-      await new Promise<void>((resolve) => {
-        const timer = setTimeout(resolve, wait);
-        wake = () => { clearTimeout(timer); resolve(); };
-      });
+      if (!stopped) await pause(wait, seen);
     }
   })();
   return async () => {

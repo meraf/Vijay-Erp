@@ -18,6 +18,12 @@ export const formatQuantity = (value: DecimalInput, unit: string, o: LocaleOptio
 export const formatCurrency = (value: DecimalInput, currency: string, o: LocaleOptions) =>
   run(new Intl.NumberFormat(tag(o.locale), { style: 'currency', currency }), value);
 
+/**
+ * Language for dates rendered on a screen. Node has Afaan Oromoo calendar data and Chrome does not, so without this
+ * the server and the browser write different text and React discards the server HTML. PDFs keep `om`.
+ */
+export const screenLocale = (locale: string) => (locale === 'om' ? 'en' : locale);
+
 type DateInput = Date | string | number;
 export const formatDate = (d: DateInput, o: DateOptions) =>
   new Intl.DateTimeFormat(tag(o.locale), { dateStyle: 'medium', timeZone: o.timeZone }).format(new Date(d));

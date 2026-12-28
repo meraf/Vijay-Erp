@@ -14,5 +14,42 @@
   "byTable": "Waiting by table",
   "empty": "No records are waiting.",
   "conflicts": "Conflicts",
-  "noConflicts": "No conflicts."
+  "noConflicts": "No conflicts.",
+  "filesWaiting": "Files waiting",
+  "filesFailed": "Files that could not be sent",
+  "lastReceived": "Last received from the plant",
+  "now": "Sync now",
+  "requested": "Sync requested. It starts within a few seconds.",
+  "fileProblems": "File problems",
+  "attempts": "{n, plural, one {# attempt} other {# attempts}}",
+  "plantValue": "Plant:",
+  "headValue": "Head office:",
+  "source": {
+    "files": "Upload",
+    "evidence_images": "Camera photo",
+    "generated_documents": "Issued PDF"
+  },
+  "choice": {
+    "keep_head_office": "Keep head office value",
+    "send_to_head_office": "Ask head office to use plant value",
+    "use_plant": "Use plant value"
+  },
+  "confirm": {
+    "send_to_head_office": "The plant value is sent to head office for a decision. Nothing changes here yet.",
+    "use_plant": "The head office record is replaced with the plant value, and the plant receives it."
+  },
+  "outcome": {
+    "head_office": "Head office value kept",
+    "sent_to_head_office": "Sent to head office for a decision",
+    "plant": "Plant value used"
+  },
+  "tile": {
+    "synced": "Synced up to {time}",
+    "received": "Last received {time}",
+    "never": "not yet",
+    "records": "Records waiting: {n}",
+    "files": "Files waiting: {n}, failed: {failed}",
+    "conflicts": "Open conflicts: {n}",
+    "open": "Open sync"
+  }
 }

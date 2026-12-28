@@ -10,7 +10,9 @@
     "menu": "Account menu for {name}",
     "profile": "My account",
     "changePassword": "Change password",
-    "noRoles": "No role yet"
+    "noRoles": "No role yet",
+    "notificationSettings": "Notification preferences",
+    "theme": "Theme"
   },
   "tagline": "Rebar manufacturing plant",
   "status": {

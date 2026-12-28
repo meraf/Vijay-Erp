@@ -31,7 +31,7 @@ export function StatusPill({ tone = 'neutral', showDot = true, className, childr
   return (
     <span
       data-tone={tone}
-      className={cn('inline-flex min-h-6 items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-1 text-xs font-semibold leading-none', pill[tone], className)}
+      className={cn('inline-flex min-h-6 max-w-full items-center gap-1.5 whitespace-nowrap rounded-full max-sm:whitespace-normal max-sm:rounded-lg max-sm:text-start max-sm:leading-snug px-2.5 py-1 text-xs font-semibold leading-none', pill[tone], className)}
       {...props}
     >
       {showDot ? <span aria-hidden="true" className={cn('size-1.5 shrink-0 rounded-full', dot[tone])} /> : null}

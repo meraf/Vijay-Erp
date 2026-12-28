@@ -1,6 +1,7 @@
 'use client';
 
-import { useLocale, useTranslations } from 'next-intl';
+import { useLocale, useTranslations, useTimeZone } from 'next-intl';
+import { screenLocale } from '@/lib/format';
 import { useCallback } from 'react';
 import { ApiError } from '@/lib/api/client';
 import { useApiErrorText } from '@/modules/auth/components/use-api-error';
@@ -18,12 +19,13 @@ export function useQcName() {
 /** Date-time text in the reader's language with Latin digits. */
 export function useQcDate() {
   const locale = useLocale();
+  const timeZone = useTimeZone() ?? 'Africa/Addis_Ababa';
   return useCallback((iso: string | null | undefined, withTime = true) => {
     if (!iso) return '';
     const d = new Date(iso);
     if (Number.isNaN(d.getTime())) return iso;
-    return new Intl.DateTimeFormat(`${locale}-u-nu-latn`, withTime ? { dateStyle: 'medium', timeStyle: 'short' } : { dateStyle: 'medium' }).format(d);
-  }, [locale]);
+    return new Intl.DateTimeFormat(`${screenLocale(locale)}-u-nu-latn`, { timeZone, dateStyle: 'medium', ...(withTime ? { timeStyle: 'short' as const } : {}) }).format(d);
+  }, [locale, timeZone]);
 }
 
 /** Error text for anything thrown by `apiFetch` or the device queue: `quality.errors.<code>`, `batches.errors.<code>`, offline, then shared. */

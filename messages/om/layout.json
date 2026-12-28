@@ -10,7 +10,9 @@
     "menu": "Baafata akkaawuntii {name}",
     "profile": "Akkaawuntii koo",
     "changePassword": "Jecha icciitii jijjiiri",
-    "noRoles": "Ammaaf gahee hin qabu"
+    "noRoles": "Ammaaf gahee hin qabu",
+    "notificationSettings": "Filannoo beeksisaa",
+    "theme": "Bifa"
   },
   "tagline": "Warshaa oomisha sibiila rebar",
   "status": {
