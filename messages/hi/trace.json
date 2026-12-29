@@ -15,7 +15,10 @@
   "sources": {
     "weighbridge_transaction": "वेब्रिज रिपोर्ट",
     "production_batch": "उत्पादन बैच",
-    "stock_count": "स्टॉक गणना"
+    "stock_count": "स्टॉक गणना",
+    "manual": "हाथ से दर्ज",
+    "manual_dispatch": "हस्तचालित प्रेषण",
+    "other": "अन्य रिकॉर्ड"
   },
   "reversed": "उलटा गया"
 }

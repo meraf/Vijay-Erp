@@ -45,9 +45,11 @@ const config: NextConfig = {
   serverExternalPackages: ['@react-pdf/renderer', 'exceljs', 'postgres'],
   // Only the routes that draw PDFs carry the (large) TTF files; every other function stays small and starts faster.
   outputFileTracingIncludes: {
-    '/api/**': ['./assets/fonts/*.ttf', './node_modules/pdfkit/js/**/*'],
+    // pdfkit loads its built-in fonts at run time, which file tracing cannot see (500 on Vercel). Pages that merely
+    // import a module which imports it need them too, so every function gets this small folder.
+    '/**': ['./node_modules/pdfkit/js/**/*'],
+    '/api/**': ['./assets/fonts/*.ttf'],
     '/[locale]/system/pdf-selftest': ['./assets/fonts/*.ttf'],
-    // pdfkit requires its built-in fonts at run time, which file tracing cannot see (500 on Vercel).
   },
   experimental: { optimizePackageImports: ['lucide-react', '@radix-ui/react-select', '@radix-ui/react-popover', '@radix-ui/react-dialog'] },
   async headers() {

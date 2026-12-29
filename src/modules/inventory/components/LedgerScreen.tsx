@@ -2,6 +2,7 @@
 
 import { keepPreviousData, useQuery } from '@tanstack/react-query';
 import { useFormatter, useTranslations } from 'next-intl';
+import { parseDbDate } from '@/lib/format';
 import { useState } from 'react';
 import { Button, DataTable, DateField, FilterBar, FormField, PageHeader, StatusPill, type DataColumn } from '@/components/ui';
 import { Link } from '@/i18n/navigation';
@@ -9,8 +10,6 @@ import { useCan } from '@/modules/auth/client';
 import { fetchLedger, invKeys, type LedgerRow } from './inv-client';
 import { groupDigits, trimZeros } from '../lib/screen-logic';
 import { useInvName } from './use-inv';
-
-const asDate = (text: string) => new Date(text.includes('T') || text.endsWith('Z') ? text : text.replace(' ', 'T') + 'Z');
 
 export function LedgerScreen({ itemId }: { itemId: string }) {
   const t = useTranslations('inv.ledger');
@@ -32,7 +31,7 @@ export function LedgerScreen({ itemId }: { itemId: string }) {
 
   const columns: DataColumn<LedgerRow>[] = [
     { id: 'number', header: t('columns.number'), mobile: 'title', hideable: false, accessor: (r) => r.number, cell: (r) => <Link href={`/inventory/movements/${r.id}`} className="font-mono text-sm font-semibold underline-offset-4 hover:underline">{r.number}</Link> },
-    { id: 'at', header: t('columns.date'), accessor: (r) => r.occurredAt, cell: (r) => format.dateTime(asDate(r.occurredAt), { dateStyle: 'medium', timeStyle: 'short' }) },
+    { id: 'at', header: t('columns.date'), accessor: (r) => r.occurredAt, cell: (r) => format.dateTime(parseDbDate(r.occurredAt), { dateStyle: 'medium', timeStyle: 'short' }) },
     { id: 'kind', header: t('columns.kind'), accessor: (r) => r.kind, cell: (r) => tk(r.kind as never) },
     { id: 'lot', header: t('columns.lot'), accessor: (r) => r.lotNo ?? '', cell: (r) => <span className="font-mono text-sm">{r.lotNo ?? ''}</span> },
     { id: 'party', header: t('columns.party'), accessor: (r) => r.partyCode ?? '', cell: (r) => (r.partyNames ? `${r.partyCode} · ${name({ names: r.partyNames })}` : '') },

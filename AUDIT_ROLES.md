@@ -25,9 +25,9 @@ Source: module permissions.ts, nav.ts and page guards. Not a live probe; dynamic
 | /inventory/dispatch | yes | yes | yes | yes | - | - | - | - | - | - |
 | /inventory/receive | yes | yes | yes | yes | - | - | - | - | - | - |
 | /inventory/stock | yes | yes | yes | yes | yes | yes | - | - | - | yes |
-| /masterdata/items | yes | yes | yes | yes | yes | yes | - | - | - | yes |
-| /masterdata/parties | yes | yes | yes | yes | yes | yes | - | - | - | yes |
-| /masterdata/units | yes | yes | yes | yes | yes | yes | - | - | - | yes |
+| /masterdata/items | yes | yes | yes | yes | yes | yes | yes | yes | - | yes |
+| /masterdata/parties | yes | yes | yes | yes | yes | yes | yes | yes | - | yes |
+| /masterdata/units | yes | yes | yes | yes | yes | yes | yes | yes | - | yes |
 | /payroll/adjustments | yes | yes | - | - | - | - | - | - | yes | yes |
 | /payroll/advances | yes | yes | - | - | - | - | - | - | yes | - |
 | /payroll/history | yes | yes | - | - | - | - | - | - | yes | yes |
@@ -93,11 +93,11 @@ Source: module permissions.ts, nav.ts and page guards. Not a live probe; dynamic
 | /inventory/stock | yes | yes | yes | yes | yes | yes | - | - | - | yes |
 | /inventory/stock/[itemId] | yes | yes | yes | yes | yes | yes | - | - | - | yes |
 | /masterdata | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes |
-| /masterdata/categories | yes | yes | yes | yes | yes | yes | - | - | - | yes |
+| /masterdata/categories | yes | yes | yes | yes | yes | yes | yes | yes | - | yes |
 | /masterdata/import | yes | yes | - | - | - | - | - | - | - | - |
-| /masterdata/items | yes | yes | yes | yes | yes | yes | - | - | - | yes |
-| /masterdata/parties | yes | yes | yes | yes | yes | yes | - | - | - | yes |
-| /masterdata/units | yes | yes | yes | yes | yes | yes | - | - | - | yes |
+| /masterdata/items | yes | yes | yes | yes | yes | yes | yes | yes | - | yes |
+| /masterdata/parties | yes | yes | yes | yes | yes | yes | yes | yes | - | yes |
+| /masterdata/units | yes | yes | yes | yes | yes | yes | yes | yes | - | yes |
 | /notifications | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes |
 | /notifications/preferences | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes |
 | /payroll/adjustments | yes | yes | - | - | - | - | - | - | yes | yes |
@@ -179,7 +179,7 @@ Source: module permissions.ts, nav.ts and page guards. Not a live probe; dynamic
 | inventory.settings | yes | yes | - | - | - | - | - | - | - | - |
 | inventory.view | yes | yes | yes | yes | yes | yes | - | - | - | yes |
 | masterdata.manage | yes | yes | - | - | - | - | - | - | - | - |
-| masterdata.view | yes | yes | yes | yes | yes | yes | - | - | - | yes |
+| masterdata.view | yes | yes | yes | yes | yes | yes | yes | yes | - | yes |
 | notifications.manage | yes | yes | - | - | - | - | - | - | - | - |
 | numbering.manage | yes | - | - | - | - | - | - | - | - | - |
 | numbering.view | yes | yes | - | - | - | - | - | - | - | yes |

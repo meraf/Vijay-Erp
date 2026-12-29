@@ -15,7 +15,10 @@
   "sources": {
     "weighbridge_transaction": "Weighbridge report",
     "production_batch": "Production batch",
-    "stock_count": "Stock count"
+    "stock_count": "Stock count",
+    "manual": "Booked by hand",
+    "manual_dispatch": "Manual dispatch",
+    "other": "Other record"
   },
   "reversed": "Reversed"
 }

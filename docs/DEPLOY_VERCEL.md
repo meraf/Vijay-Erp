@@ -2,7 +2,7 @@
 
 ## Set up
 1. Create a PostgreSQL database (Neon or Supabase) and import the repository into Vercel. Node 26.x comes from `package.json`.
-2. Connect a Blob store (Storage tab), which sets `BLOB_READ_WRITE_TOKEN`; or set `STORAGE_DRIVER=s3` with the `S3_*` variables.
+2. Connect a **Public** Blob store (Storage tab; the app uploads with public access and serves files only through its own checked address), which sets `BLOB_READ_WRITE_TOKEN`. Without it every photo and attachment upload fails; or set `STORAGE_DRIVER=s3` with the `S3_*` variables.
 3. Set the variables below, then deploy.
 
 | Variable | Value |

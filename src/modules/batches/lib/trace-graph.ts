@@ -3,6 +3,10 @@ import { localizedName } from '@/modules/masterdata/lib/names';
 import { resolveSourceLink } from './source-links';
 import type { BatchTrace, LotTrace, PartyRef, SourceRef, TraceDispatch, TraceLot } from './trace-types';
 
+const SOURCES = ['weighbridge_transaction', 'production_batch', 'stock_count', 'manual', 'manual_dispatch'];
+/** Label for where a lot came from. The type is free text on a stock movement, so an unknown one reads "other". */
+export const sourceMessageKey = (type: string) => `trace.sources.${SOURCES.includes(type) ? type : 'other'}`;
+
 export type TraceNodeKind = 'batch' | 'group' | 'lot' | 'receipt' | 'supplier' | 'source' | 'dispatch' | 'customer' | 'consumption';
 export interface TraceNode {
   id: string;
@@ -20,7 +24,7 @@ export interface TraceOptions { locale: string; existingRoutes?: readonly string
 
 const party = (p: PartyRef, locale: string) => localizedName(p, locale) || p.code;
 const sourceNode = (source: SourceRef, id: string, o: TraceOptions): TraceNode => ({
-  id, kind: 'source', labelKey: `trace.sources.${source.type}`, title: source.id, href: resolveSourceLink(source.type, source.id, o.existingRoutes), children: [],
+  id, kind: 'source', labelKey: sourceMessageKey(source.type), title: source.id, href: resolveSourceLink(source.type, source.id, o.existingRoutes), children: [],
 });
 
 function lotNode(lot: TraceLot, o: TraceOptions, withReceipt = true): TraceNode {
@@ -105,7 +109,7 @@ export function buildBatchFlow(trace: BatchTrace, o: TraceOptions): Flow {
     if (use.lot.supplier) link(place(`party:${use.lot.supplier.id}`, 'supplier', 'trace.nodes.supplier', party(use.lot.supplier, o.locale), 0), lotId);
     if (use.lot.source) {
       const href = resolveSourceLink(use.lot.source.type, use.lot.source.id, o.existingRoutes);
-      link(place(`source:${use.lot.source.type}:${use.lot.source.id}`, 'source', `trace.sources.${use.lot.source.type}`, use.lot.source.id, 0, href), lotId);
+      link(place(`source:${use.lot.source.type}:${use.lot.source.id}`, 'source', sourceMessageKey(use.lot.source.type), use.lot.source.id, 0, href), lotId);
     }
     link(lotId, batchId, use.qtyBase);
   }

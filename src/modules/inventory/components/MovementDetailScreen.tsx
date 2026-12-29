@@ -3,6 +3,7 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { FileText, Undo2 } from 'lucide-react';
 import { useFormatter, useTranslations } from 'next-intl';
+import { parseDbDate } from '@/lib/format';
 import { useState, type FormEvent } from 'react';
 import { Button, Card, CardContent, CardHeader, CardTitle, Dialog, DialogBody, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, EmptyState, FormField, KeyValueGrid, PageHeader, Select, Skeleton, StatusPill, Textarea, toast } from '@/components/ui';
 import { Link } from '@/i18n/navigation';
@@ -11,8 +12,6 @@ import { fileUrl } from '@/modules/files/components/files-client';
 import { fetchMovement, fetchReasons, invKeys, reverseMovement } from './inv-client';
 import { canReverse, groupDigits, sourceLabelKey, trimZeros } from '../lib/screen-logic';
 import { useInvError, useInvName } from './use-inv';
-
-const asDate = (text: string) => new Date(text.includes('T') || text.endsWith('Z') ? text : text.replace(' ', 'T') + 'Z');
 
 export function MovementDetailScreen({ id }: { id: string }) {
   const t = useTranslations('inv.movement');
@@ -47,7 +46,7 @@ export function MovementDetailScreen({ id }: { id: string }) {
   if (q.isError || !q.data) return <EmptyState title={t('loadError')} action={<Button onClick={() => void q.refetch()}>{t('retry')}</Button>} />;
   const { movement: m, reversedBy, reversalOfNumber, siblings, lot, audit, attachments } = q.data;
   const qty = (v: string) => groupDigits(trimZeros(v));
-  const when = (v: string) => format.dateTime(asDate(v), { dateStyle: 'medium', timeStyle: 'short' });
+  const when = (v: string) => format.dateTime(parseDbDate(v), { dateStyle: 'medium', timeStyle: 'short' });
   const srcKey = sourceLabelKey(m.sourceType);
 
   return (
@@ -75,7 +74,7 @@ export function MovementDetailScreen({ id }: { id: string }) {
             { label: t('fields.supplierLot'), value: m.supplierLotNo ?? '—' },
             { label: t('fields.lot'), value: m.lotNo ?? '—' },
             { label: t('fields.reason'), value: m.reasonNames ? name({ names: m.reasonNames }) : '—' },
-            { label: t('fields.source'), value: srcKey && m.sourceType ? `${tsrc(m.sourceType as never)}${m.sourceId ? ` · ${m.sourceId}` : ''}` : '—' },
+            { label: t('fields.source'), value: srcKey && m.sourceType ? `${tsrc.has(m.sourceType as never) ? tsrc(m.sourceType as never) : m.sourceType}${m.sourceId ? ` · ${m.sourceId}` : ''}` : '—' },
             { label: t('fields.notes'), value: m.notes ?? '—' },
             { label: t('fields.createdBy'), value: `${m.createdByName ?? '—'} · ${when(m.createdAt)}` },
           ]} />

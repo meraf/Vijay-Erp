@@ -5,6 +5,7 @@ import { localizedName, type Names } from '@/modules/masterdata/lib/names';
 import { pdfT } from '@/modules/print/pdf/translate';
 import { lossKg, yieldPercent } from '../lib/maths';
 import { like } from './util';
+import { sourceMessageKey } from '../lib/trace-graph';
 
 /** Row sources for the batch reports. They take an executor so tests can run them on any connection. */
 const t = (ctx: ReportContext, key: string) => pdfT(ctx.locale, key);
@@ -96,7 +97,7 @@ export async function* consumptionRows(ex: Executor, f: ConsumptionFilters, ctx:
       AND (${f.includeReversed} OR c.reversed_at IS NULL)
     ORDER BY b.production_date DESC, b.batch_no, c.created_at, c.id`);
   for (const r of list) {
-    const type = r.sourceType ? (t(ctx, `trace.sources.${r.sourceType}`)) : '';
+    const type = r.sourceType ? (t(ctx, sourceMessageKey(r.sourceType))) : '';
     yield {
       batchNo: r.batchNo, date: r.date, item: `${r.code} ${localizedName({ names: r.names }, ctx.locale)}`.trim(), lotNo: r.lotNo, supplierLotNo: r.supplierLotNo ?? '',
       supplier: r.supplierNames ? localizedName({ names: r.supplierNames }, ctx.locale) || r.supplierCode || '' : '', quantity: toDb(r.qty), unit: r.unit, kg: r.kg ? toDb(r.kg) : '',

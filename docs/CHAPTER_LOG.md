@@ -516,3 +516,12 @@ Then added produced tonnes and pieces, and a date-range test. B13 code complete,
 - Open: 4 high audit findings (`zod` bundled under `@vercel/blob` 2.x; fixed only in blob 3, new at the time). Check again before go-live.
 - Open: real cameras, scale-display OCR, desktop pop-ups and the Vercel deployment are untested; hi/am/om text needs a native reader.
 - Open: the gate Start screen takes the driver as typed text; a missing-picture reason is saved in the operator's language; an auditor's bulk download counts as an issued copy; the B11 certificate clash at head office.
+
+## Review of the merged build (2026-12-29)
+- A visit could not be cancelled from any screen. Added to the visit page for `weighbridge.cancel`.
+- Movement ledger, movement detail and stock count dates were invalid; one shared `parseDbDate` now reads database timestamps.
+- Batch consumption report failed with a 500 for lots booked by hand (no label for that source). Unknown sources now read "Other record".
+- QC manager and quality technician could not read master data: blank product names on templates, empty customer picker on certificates. Granted `masterdata.view` (applied by `db:seed`, which the Vercel build runs).
+- Vercel: pages that import the PDF code lacked pdfkit's built-in fonts; `next.config.ts` now includes them everywhere.
+- Live site (needs action, no code change): storage is `local`, so every upload fails; connect a public Blob store. `OCR_DRIVER` should be `browser`.
+- Open: inventory reason codes cannot be added or edited in any screen (the API only lists them).

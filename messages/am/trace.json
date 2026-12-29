@@ -15,7 +15,10 @@
   "sources": {
     "weighbridge_transaction": "የተሽከርካሪ ሚዛን ሪፖርት",
     "production_batch": "የምርት ባች",
-    "stock_count": "የክምችት ቆጠራ"
+    "stock_count": "የክምችት ቆጠራ",
+    "manual": "በእጅ የተመዘገበ",
+    "manual_dispatch": "በእጅ ማስወጣት",
+    "other": "ሌላ መዝገብ"
   },
   "reversed": "የተሻረ"
 }

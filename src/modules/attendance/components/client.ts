@@ -17,4 +17,4 @@ export type Query = Record<string, string | number | boolean | undefined | null>
 const clean = (q: Query) => Object.fromEntries(Object.entries(q).filter(([, v]) => v !== undefined && v !== null && v !== '')) as Record<string, string | number | boolean>;
 export const get = <T>(url: string, query: Query = {}) => apiFetch<T>(url, { query: clean(query) });
 /** Database timestamps arrive as text such as `2026-12-23 08:00:00+00`. */
-export const asDate = (value: string) => new Date(value.replace(' ', 'T').replace(/([+-]\d\d)$/, '$1:00'));
+export { parseDbDate as asDate } from '@/lib/format';

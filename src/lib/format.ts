@@ -25,6 +25,14 @@ export const formatCurrency = (value: DecimalInput, currency: string, o: LocaleO
 export const screenLocale = (locale: string) => (locale === 'om' ? 'en' : locale);
 
 type DateInput = Date | string | number;
+
+/** A timestamp as the database sends it (`2026-12-28 10:00:00.5+00`) or as ISO text; no zone means UTC. */
+export function parseDbDate(value: string): Date {
+  const text = value.replace(' ', 'T');
+  if (!text.includes('T')) return new Date(text);
+  const full = text.replace(/([+-]\d\d)(\d\d)?$/, (_, hours: string, minutes?: string) => `${hours}:${minutes ?? '00'}`);
+  return new Date(/(Z|[+-]\d\d:\d\d)$/.test(full) ? full : `${full}Z`);
+}
 export const formatDate = (d: DateInput, o: DateOptions) =>
   new Intl.DateTimeFormat(tag(o.locale), { dateStyle: 'medium', timeZone: o.timeZone }).format(new Date(d));
 export const formatDateTime = (d: DateInput, o: DateOptions) =>

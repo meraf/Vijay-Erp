@@ -10,9 +10,11 @@ import { useApiErrorText } from '@/modules/auth/components/use-api-error';
 import { localizedName } from '@/modules/masterdata/lib/names';
 import { PrintButton } from '@/modules/print/client';
 import { PRINT_ENTITY } from '../lib/print';
+import { canCancel } from '../lib/status';
+import { CancelVisit } from './CancelVisit';
 import type { TransactionDetail } from '../server/detail';
 
-export interface VisitReportRights { print: boolean; reprint: boolean; close: boolean; integrity: boolean; history: boolean; photos: boolean; stock: boolean }
+export interface VisitReportRights { print: boolean; reprint: boolean; close: boolean; integrity: boolean; history: boolean; photos: boolean; stock: boolean; cancel: boolean }
 const LINK = 'inline-flex min-h-11 items-center rounded-md border border-border px-4 font-semibold';
 
 export function VisitReport({ id, rights, printed }: { id: string; rights: VisitReportRights; printed: { full: boolean; slip: boolean } }) {
@@ -54,6 +56,7 @@ export function VisitReport({ id, rights, printed }: { id: string; rights: Visit
             {v.passes.some((p) => p.kind === 'arrival') ? print('arrival_slip', tr('printSlip'), printed.slip) : null}
             {v.status === 'open' || v.status === 'arrival_done' ? <Link className={LINK} href={v.status === 'open' ? `/weighbridge/gate/${v.id}` : `/weighbridge/gate/${v.id}?pass=departure`}>{t(v.status === 'open' ? 'actions.capture' : 'actions.captureDeparture')}</Link> : null}
             {v.status === 'departure_done' && rights.close ? <Link className={LINK} href={`/weighbridge/transactions/${v.id}/review`}>{t('steps.review')}</Link> : null}
+            {rights.cancel && canCancel(v.status) ? <CancelVisit id={v.id} /> : null}
             {rights.integrity ? <Link className={LINK} href={`/weighbridge/integrity?id=${v.id}`}>{tr('checkPictures')}</Link> : null}
             {rights.history ? <Link className={LINK} href="/weighbridge/history">{tr('history')}</Link> : null}
           </div>

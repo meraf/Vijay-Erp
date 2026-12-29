@@ -15,7 +15,10 @@
   "sources": {
     "weighbridge_transaction": "Gabaasa madaallii konkolaataa",
     "production_batch": "Baachii oomishaa",
-    "stock_count": "Lakkaa'insa kuusaa"
+    "stock_count": "Lakkaa'insa kuusaa",
+    "manual": "Harkaan galmaa'e",
+    "manual_dispatch": "Erguu harkaa",
+    "other": "Galmee biraa"
   },
   "reversed": "Kan deebifame"
 }

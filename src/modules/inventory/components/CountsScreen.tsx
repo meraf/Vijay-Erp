@@ -3,6 +3,7 @@
 import { keepPreviousData, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Plus, X } from 'lucide-react';
 import { useFormatter, useTranslations } from 'next-intl';
+import { parseDbDate } from '@/lib/format';
 import { useMemo, useState, type FormEvent } from 'react';
 import { Button, Checkbox, DataTable, Dialog, DialogBody, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, FormField, IconButton, PageHeader, SegmentedControl, StatusPill, Tabs, TabsList, TabsTrigger, Textarea, toast, type DataColumn } from '@/components/ui';
 import { Link, useRouter } from '@/i18n/navigation';
@@ -14,8 +15,6 @@ import { ItemPicker, useItems } from './pickers';
 import { COUNT_STATUSES, countTone } from '../lib/screen-logic';
 import type { CountListRow } from '../server/queries';
 import { useInvError, useInvName } from './use-inv';
-
-const asDate = (text: string) => new Date(text.includes('T') || text.endsWith('Z') ? text : text.replace(' ', 'T') + 'Z');
 
 export function CountsScreen() {
   const t = useTranslations('inv.counts');
@@ -68,7 +67,7 @@ export function CountsScreen() {
     { id: 'scope', header: t('columns.scope'), accessor: (r) => r.scope, cell: (r) => (r.scope === 'all' ? t('scopeAll') : t('scopeItems')) },
     { id: 'blind', header: t('columns.blind'), accessor: (r) => (r.blind ? 1 : 0), cell: (r) => (r.blind ? t('blindYes') : '') },
     { id: 'progress', header: t('columns.progress'), align: 'end', accessor: (r) => r.counted, cell: (r) => t('progress', { counted: r.counted, lines: r.lines }) },
-    { id: 'created', header: t('columns.created'), accessor: (r) => r.createdAt, cell: (r) => format.dateTime(asDate(r.createdAt), { dateStyle: 'medium', timeStyle: 'short' }) },
+    { id: 'created', header: t('columns.created'), accessor: (r) => r.createdAt, cell: (r) => format.dateTime(parseDbDate(r.createdAt), { dateStyle: 'medium', timeStyle: 'short' }) },
     { id: 'by', header: t('columns.by'), defaultHidden: true, accessor: (r) => r.createdByName ?? '', cell: (r) => r.createdByName ?? '' },
   ];
 

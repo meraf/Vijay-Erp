@@ -61,6 +61,14 @@ describe('API route access', () => {
   });
 });
 
+describe('shared lookups', () => {
+  // Product and party pickers read the master data snapshot; without it these screens show blanks.
+  it('lets every role on a stock, production, quality or gate screen read master data', () => {
+    const uses = ['inventory.view', 'batches.view', 'quality.view', 'weighbridge.view'];
+    expect(ROLE_KEYS.filter((role) => can(role, uses) && !can(role, ['masterdata.view']))).toEqual([]);
+  });
+});
+
 describe('page access', () => {
   const root = 'src/app/[locale]/(app)';
   const pages = walk(root, /^page\.tsx$/).map((file) => {

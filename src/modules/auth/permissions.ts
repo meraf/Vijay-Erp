@@ -65,8 +65,8 @@ export const roleGrants: Record<string, string[]> = {
   store_keeper: ['masterdata.view', 'print.use'],
   weighbridge_operator: ['ocr.read', 'ocr.confirm', 'cameras.view', 'masterdata.view', 'print.use'],
   production: ['masterdata.view', 'print.use'],
-  quality_technician: ['quality.view', 'quality.enter', 'print.use'],
-  qc_manager: [...QUALITY_ALL, 'print.use'],
+  quality_technician: ['quality.view', 'quality.enter', 'masterdata.view', 'print.use'],
+  qc_manager: [...QUALITY_ALL, 'masterdata.view', 'print.use'],
   hr: [...PAYROLL_ALL, 'print.use'],
   auditor: [...all.filter((k) => k.endsWith('.view')), 'audit.verify', 'audit.export', 'reports.export'],
 };

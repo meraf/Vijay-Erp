@@ -25,7 +25,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
   return (
     <VisitReport id={id} printed={{ full: full > 0, slip: slip > 0 }} rights={{
       print: has('print.use'), reprint: has('weighbridge.reprint'), close: has('weighbridge.close'), integrity: has('weighbridge.integrity'),
-      history: has('weighbridge.reports'), photos: has('evidence.view'), stock: has('inventory.view'),
+      history: has('weighbridge.reports'), photos: has('evidence.view'), stock: has('inventory.view'), cancel: has('weighbridge.cancel'),
     }} />
   );
 }
